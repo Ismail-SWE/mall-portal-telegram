@@ -7,5 +7,6 @@
 
 | Sana | Vosita / model | Faza | Vaqt (soat) | Tokenlar (in / out) | Narx ($) | Izoh |
 |---|---|---|---|---|---|---|
+| 2026-12-20 | Claude Code (Claude ilovasi loyiha thread'i), Claude Pro obunasi | 1 | unknown (jurnal 01:01 dan 17:53 gacha, orada uzun tanaffuslar) | unknown | unknown | Token va narx hozircha noma'lum, hech narsa taxmin qilinmadi. Aniq raqamlar olinsa shu qatorga yoziladi |
 
-**Jami:** 0 soat · 0 token · $0
+**Jami:** unknown soat · unknown token · unknown narx (2026-12-20 holatida; Claude Pro obunasi ishlatilgan)
