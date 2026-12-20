@@ -136,7 +136,7 @@ Bu versiyada (MVP, 0.x) **qilinmaydi**:
 
 ## 9. Texnik yo'nalish (Faza 3 da to'ldiriladi)
 
-Hali tanlanmagan. Research (Faza 2) uchun asosiy savollar:
+Hali tanlanmagan. Research (Faza 2) natijalari va tavsiya: `docs/RESEARCH.md` (taklif: Express + TypeScript + Handlebars + MongoDB Atlas + grammY, Vercel'da; muqobillar: PostgreSQL, Next.js; yakuniy tanlov Faza 3 da). Research savollari:
 - Bitta adaptiv veb-portalni Telegram Mini App sifatida ham ishlatish mumkinmi?
 - Sayt, bot va Mini App uchun umumiy backend va bitta baza.
 - SVG qavat xaritasi: zona ↔ do'kon bog'lanishi, mobil'da zoom.
@@ -152,7 +152,7 @@ Batafsil: `ARCHITECTURE.md`, `decisions.md`.
 - A2. Ovozli xabardagi "to'lov moslashgan" = "to'liq moslashgan" (adaptiv); onlayn to'lov MVP da yo'q.
 - A3. MVP bot xaridorlar uchun; ijarachilar ma'lumotni admin orqali yangilaydi (ovozli xabar 2 dan ongli farq: vaqt sababli).
 - A4. MVP da bitta Admin roli; tizim keyin rol qo'shishga tayyor bo'ladi.
-- A5. Interfeys: o'zbek (lotin) + rus. Qidiruv: dasturchi "eski/yangi alifbo" deganda faqat kirill/lotinni emas, turk-uslubidagi yozuvni ham nazarda tutgan (ş, ç, ğ, ö, õ). Harf moslashuvi dasturchi tomonidan **tasdiqlandi**: ş=sh, ç=ch, ğ=g', ö=õ=o'; apostrofli va apostrofsiz yozuv ikkalasi ham topiladi. Aynan mos natijalar birinchi, normallashtirish orqali topilganlar keyin chiqadi. Amalga oshirish usuli Research'da o'rganiladi.
+- A5. Interfeys: o'zbek (lotin) + rus. Qidiruv: dasturchi "eski/yangi alifbo" deganda faqat kirill/lotinni emas, turk-uslubidagi yozuvni ham nazarda tutgan (ş, ç, ğ, ö, õ). Harf moslashuvi dasturchi tomonidan **tasdiqlandi**: ş=sh, ç=ch, ğ=g', ö=õ=o'; apostrofli va apostrofsiz yozuv ikkalasi ham topiladi. Aynan mos natijalar birinchi, normallashtirish orqali topilganlar keyin chiqadi. **Research (2026-12-20):** ş, ç, ğ, ö 2026-yil 21-oktabrda imzolangan qonun bo'yicha rasmiy alifbo harflari, 2027-yil 22-aprelda kuchga kiradi (`RESEARCH.md` 0-bo'lim); amalga oshirish taklifi `RESEARCH.md` 2.3.
 - A6. Xaridor ro'yxatdan o'tmaydi, shaxsiy ma'lumot saqlanmaydi.
 - A7. Mini App MVP da (TZ da 2-bosqich), chunki Telegram O'zbekistonda asosiy kanal (TZ 10-bo'lim).
 - A8. Savdo markazi manzili, ish vaqti, aloqa ma'lumotlari, tavsiflar va rasmlar demo (o'ylab topilgan); haqiqiy qiymatlarni admin kiritadi.

@@ -11,6 +11,26 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-20 — Developer approved the search-normalisation approach (shared normalize() + stored searchKey); this confirms the entry of the same day that was "pending the developer's approval"
+Why: Approved by the developer on 2026-12-20, with two conditions kept as requirements: exact matches are ranked first, normalisation-only matches after; and search works the same across scripts (Cyrillic, current Latin, the 2026 alphabet letters Ş Ç Ö Ğ, õ, all apostrophe variants). Field name follows the chosen MongoDB stack: searchKey.
+Rejected: See the earlier entry (unaccent-only, external search service, pg_trgm).
+Revisit when: Same as the earlier entry.
+
+## 2026-12-20 — MVP stack: Express 5 + TypeScript + Handlebars (server-rendered) + MongoDB Atlas (Mongoose) + JWT in an httpOnly cookie + grammY (express adapter), deployed on Vercel Hobby
+Why: Chosen by the developer on 2026-12-20 from the options in docs/RESEARCH.md 3.1–3.2. Every part is a tool the developer already knows (Node.js, Express, TypeScript, MongoDB, Mongoose, JWT, Handlebars), which matters most with a 7-day deadline. Server rendering covers the TZ SEO requirement; the map is inline SVG + svg-pan-zoom; the Mini App is the same pages inside Telegram. Atlas M0 (0.5 GB, 500 connections) is enough for 12 stores and does not expire (pauses only after 30 days with no connections). Vercel runs Express as one function with free HTTPS (vercel.com/docs/frameworks/backend/express, checked 2026-12-20). The TZ stack (Next.js, PostgreSQL) was a non-binding suggestion.
+Rejected: Express + Handlebars + PostgreSQL (Neon) — SQL is new to the developer, 1–2 days of learning. Next.js + PostgreSQL — React/Next.js would have to be relearned. Express API + React SPA — weak SEO, two builds. Python (FastAPI + aiogram) on Render — free Postgres deleted after 30 days, 15-minute sleep delays the bot.
+Revisit when: Marketplace, orders or payments (P2) are started (heavily related data favours PostgreSQL), or Atlas M0 limits are reached.
+
+## 2026-12-20 — Search normalisation runs in application code: one shared normalize() function and a stored search_key column; no pg_trgm or external search service in the MVP
+Why: Research (docs/RESEARCH.md 2.3). One function used by the site, the bot and the Mini App gives the same results everywhere (PRD F12) and is easy to unit-test. Cyrillic rules such as е→ye at word start and ц→ts/s are awkward in SQL, and on Neon the unaccent rules file cannot be changed (neon.com/docs/extensions/unaccent, checked 2026-12-20). With 12 stores a full scan is instant. Ranking: exact match first, normalised-only matches after. Proposed by Claude, pending the developer's approval.
+Rejected: PostgreSQL unaccent + translate() only — rules not editable on Neon, harder to test. Algolia/Meilisearch — an extra service and key for 12 stores. pg_trgm typo search — P2.
+Revisit when: The store list grows past a few hundred, or shoppers need typo-tolerant search.
+
+## 2026-12-20 — The Ş Ç Ö Ğ letters are the official 2026 Uzbek alphabet (law signed 2026-10-21, in force 2027-04-22); this closes the "new alphabet" ASSUMPTION of the script decision of the same day
+Why: gov.uz (uzbmb news 241113), gazeta.uz (2026-09-10) and uzdaily.uz, checked 2026-12-20: Sh→Ş, Ch→Ç, Oʻ→Ö, Gʻ→Ğ, Ng is no longer a separate letter. The mapping the developer confirmed (ş=sh, ç=ch, ğ=g', ö=o') matches the law exactly. õ is not in the official alphabet (2023 proposal, not adopted) but stays mapped to o' as a typing variant. Store names after April 2027 may be written in old Latin, new Latin or Cyrillic, so normalisation is a requirement, not a nicety.
+Rejected: Treating ş ç ğ ö as rare Turkish-keyboard typos only — they become the official spelling.
+Revisit when: Implementing rules for the reform are published and change the apostrophe or Ng spelling.
+
 ## 2026-12-20 — Prompts from the Claude app thread are copied into ai-log/raw/ by hand (override of "never edit raw")
 Why: AGENTS.md says raw logs are written only by the hook and never edited, but the hook does not run for prompts sent through the Claude app thread, so today's real prompts were missing from raw/. The developer explicitly asked to save them there as close to the original as possible (precedence: developer's instruction > AGENTS.md). Entries are marked with a comment and the source "claude-app (project thread)".
 Rejected: Leaving raw/ without these prompts — the submission checks that all prompts are present. Silently editing the hook entries — the two original /holat lines stay untouched.
