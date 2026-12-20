@@ -102,3 +102,99 @@
 - **Muqobil:** bcrypt (work factor ≥10) — ko'p tutorial'larda, lekin OWASP endi birinchi tanlov sifatida ko'rsatmaydi.
 - **Tekshiruv savoli:** Nega parolni shifrlash (encrypt) emas, xeshlash (hash) kerak?
 - **Holat:** needs review
+
+## 2026-12-20 — Qatlamli arxitektura: routes → controllers → services → models
+- **Faza / stage:** 3 (Planning)
+- **Qaror / vaziyat:** Qidiruv, aksiya muddati va audit log `services/` ga joylashtirildi; sayt, Mini App va bot bir xil service funksiyasini chaqiradi.
+- **Nega:** Logika bitta joyda bo'lsa, natija hamma joyda bir xil (PRD F12) va uni bir marta test qilish yetadi. Controller faqat so'rovni o'qiydi va javob beradi.
+- **Muqobil:** Hammasini route ichida yozish — kichik loyihada tezroq, lekin bot uchun kod takrorlanadi va test qilish qiyinlashadi.
+- **Tekshiruv savoli:** Nega audit log yozuvi controller'da emas, service'da yoziladi?
+- **Holat:** needs review
+
+## 2026-12-20 — CSRF himoyasi: token + SameSite + Origin
+- **Faza / stage:** 3 (Planning)
+- **Qaror / vaziyat:** Admin formalarida imzolangan yashirin CSRF token, cookie `SameSite=Strict`, va `Origin` sarlavhasi tekshiruvi.
+- **Nega:** Brauzer cookie'ni avtomatik yuboradi; begona sayt admin nomidan forma yuborishi mumkin (CSRF). OWASP bo'yicha asosiy himoya — token; SameSite faqat qo'shimcha qatlam (defense in depth).
+- **Muqobil:** Faqat `SameSite` — oddiyroq, lekin OWASP yetarli demaydi (eski brauzerlar, GET orqali o'zgarishlar).
+- **Tekshiruv savoli:** `httpOnly` cookie XSS dan himoya qiladi; CSRF dan nima uchun himoya qilmaydi?
+- **Holat:** needs review
+
+## 2026-12-20 — Til URL'da (/uz, /ru) va kontent { uz, ru } shaklida
+- **Faza / stage:** 3 (Planning)
+- **Qaror / vaziyat:** Har sahifa ikki manzilda: `/uz/stores/...` va `/ru/stores/...`; bazada matnlar `name: { uz, ru }`.
+- **Nega:** Qidiruv tizimlari har tilni alohida sahifa sifatida ko'radi (SEO); ulashilgan havola tilni saqlaydi.
+- **Muqobil:** Tilni cookie'da saqlash — oddiyroq, lekin Google faqat bitta tilni indekslaydi.
+- **Tekshiruv savoli:** Agar ingliz tili qo'shilsa, ma'lumot modelida nima o'zgaradi?
+- **Holat:** needs review
+
+## 2026-12-20 — Test yiqilsa deploy chiqmasligi (release gate)
+- **Faza / stage:** 3 (Planning)
+- **Qaror / vaziyat:** Vercel build buyrug'i `npm test && npm run build`; testlar Vitest + Supertest bilan, baza `mongodb-memory-server` da.
+- **Nega:** Buzilgan kod foydalanuvchiga yetib bormaydi (AGENTS.md 7). Test haqiqiy Atlas ma'lumotini buzmaydi va internetsiz ishlaydi.
+- **Muqobil:** GitHub Actions — pull request'larda yaxshi, lekin Vercel baribir push'da deploy qiladi; ikkinchi dasturchi qo'shilganda qo'shiladi.
+- **Tekshiruv savoli:** Nega testlar haqiqiy Atlas bazasiga emas, xotiradagi bazaga ulanadi?
+- **Holat:** needs review
+
+## 2026-12-20 — Vaqt zonasi: aksiya Toshkent vaqtida tugaydi
+- **Faza / stage:** 3 (Planning)
+- **Qaror / vaziyat:** Bazada sanalar UTC da; admin kiritgan tugash kuni Toshkent vaqti bilan 23:59:59 ga aylantiriladi. Muddat cron bilan emas, so'rov paytida filtrlanadi.
+- **Nega:** Toshkent UTC+5. Agar faqat sana saqlansa, aksiya Toshkentda soat 05:00 da tugab qoladi.
+- **Muqobil:** Har kuni ishlaydigan cron — yana bir qism, Vercel Hobby'da cheklangan va bir kungacha kechikadi.
+- **Tekshiruv savoli:** 27-dekabr tugash sanasi bazada qaysi UTC vaqt bo'lib saqlanadi?
+- **Holat:** needs review
+
+## 2026-12-20 — Tranzaksiya: o'zgarish va audit yozuvi birga saqlanadi
+- **Faza / stage:** 3 (Planning, audit'dan keyin)
+- **Qaror / vaziyat:** Do'konni saqlash va audit log yozuvi bitta MongoDB tranzaksiyasida bajariladi.
+- **Nega:** Ikki alohida yozuv orasida baza uzilsa, o'zgarish bor-u, logi yo'q holat chiqadi. Tranzaksiyada ikkalasi yoki hech biri saqlanadi.
+- **Muqobil:** Ketma-ket ikki yozuv: oddiyroq, lekin log yo'qolishi mumkin. Tranzaksiya replica set talab qiladi, shuning uchun testda `MongoMemoryReplSet` kerak.
+- **Tekshiruv savoli:** Nega rasm yuklashni tranzaksiya ichiga qo'ymaymiz?
+- **Holat:** needs review
+
+## 2026-12-20 — Partial unique index: bitta zonada bitta faol do'kon
+- **Faza / stage:** 3 (Planning, audit'dan keyin)
+- **Qaror / vaziyat:** `{ floorId, zoneId }` bo'yicha yagona indeks faqat `isActive: true` yozuvlarga qo'llanadi.
+- **Nega:** "Joy bo'shmi?" degan kod tekshiruvi bir vaqtdagi ikki so'rovda ikkalasiga ham "ha" deydi (race condition). Indeksni baza o'zi majburlaydi.
+- **Muqobil:** Faqat kod tekshiruvi. Oddiy (to'liq) unique indeks faolsiz do'konlarni ham zonada ushlab turardi.
+- **Tekshiruv savoli:** Ikkita admin bir soniyada bitta zonaga do'kon qo'shsa nima bo'ladi?
+- **Holat:** needs review
+
+## 2026-12-20 — Serverless'da xotira keshi nega xavfli
+- **Faza / stage:** 3 (Planning, audit'dan keyin)
+- **Qaror / vaziyat:** 60 soniyalik kesh rejadan olib tashlandi; har so'rov bazadan o'qiydi.
+- **Nega:** Vercel bir nechta nusxa ishga tushirishi mumkin va har birining o'z xotirasi bor. Birida keshni tozalash boshqasiga ta'sir qilmaydi, shuning uchun bir xil ma'lumot turli joyda turlicha ko'rinadi.
+- **Muqobil:** Umumiy kesh servisi (Redis): 12 do'kon uchun ortiqcha.
+- **Tekshiruv savoli:** Nega bu muammo bitta doimiy serverda bo'lmasdi?
+- **Holat:** needs review
+
+## 2026-12-20 — Sessiya versiyasi: logout'dan keyin eski token ishlamasligi
+- **Faza / stage:** 3 (Planning, audit'dan keyin)
+- **Qaror / vaziyat:** Admin yozuvida `sessionVersion` bor; JWT ichidagi `sv` bilan har so'rovda solishtiriladi, logout uni oshiradi.
+- **Nega:** JWT o'zi serverda hech narsa eslamaydi; imzosi to'g'ri bo'lsa 8 soat yaroqli. Serverda bitta son saqlab, eski tokenlarni darhol bekor qilamiz.
+- **Muqobil:** Bekor qilingan token ID lari ro'yxati (denylist).
+- **Tekshiruv savoli:** Logout'dan keyin o'g'irlangan cookie nega endi ishlamaydi?
+- **Holat:** needs review
+
+## 2026-12-20 — Atlas'ni Vercel'ga ulash: nega 0.0.0.0/0 va u qanday xavf
+- **Faza / stage:** 3 (Planning, audit'dan keyin)
+- **Qaror / vaziyat:** Bepul demo uchun tarmoq ruxsati hamma uchun ochiladi; xavf alohida loyiha, faqat bitta bazaga huquqli foydalanuvchi va uzun parol bilan kamaytiriladi.
+- **Nega:** Vercel chiqish IP manzillari o'zgaruvchan, doimiy IP faqat Pro rejada ($100/oy). Parol va huquq chegarasi endi asosiy himoya.
+- **Muqobil:** Static IP yoki boshqa hosting: haqiqiy mijoz uchun to'g'ri yo'l.
+- **Tekshiruv savoli:** Nega DB foydalanuvchiga `readWriteAnyDatabase` emas, faqat bitta bazaga `readWrite` beramiz?
+- **Holat:** needs review
+
+## 2026-12-20 — Shaxsiy ma'lumotni minimal saqlash va TTL indeks bilan avtomatik o'chirish
+- **Faza / stage:** 3 (Planning)
+- **Qaror / vaziyat:** Bot faqat chat ID, til va oxirgi faollik vaqtini saqlaydi; `lastActiveAt` ga 180 kunlik TTL indeks qo'yiladi, `/delete` bilan foydalanuvchi o'zi ham o'chira oladi.
+- **Nega:** Saqlanmagan ma'lumot oshib ketmaydi va sizib chiqmaydi. TTL indeks (MongoDB o'zi eski yozuvni o'chiradi) kodda "tozalash skripti" yozishdan ishonchliroq. `lastActiveAt` ni 24 soatda bir marta yangilaymiz, aks holda har xabar bazaga yozuv bo'ladi va Atlas Free'ning 100 op/s limitiga yaqinlashamiz.
+- **Muqobil:** Cron bilan tozalash: Vercel Hobby'da cheklangan va qo'shimcha qism.
+- **Tekshiruv savoli:** Nega faollik vaqtini har xabarda emas, sutkada bir marta yozamiz?
+- **Holat:** needs review
+
+## 2026-12-20 — Xavfli taxminni birinchi kunda isbotlash
+- **Faza / stage:** 3 (Planning)
+- **Qaror / vaziyat:** Tranzaksiya va "deploy testdan o'tmasa chiqmaydi" taxminlari Stage 1 da amalda sinaladi; ishlamasa zaxira yo'l tayyor.
+- **Nega:** Butun admin va audit dizayni shu taxminlarga tayanadi; 4-kunda bilib qolish hamma narsani buzadi. Erta sinash arzon, kech sinash qimmat.
+- **Muqobil:** Hujjatga ishonib, kech sinash.
+- **Tekshiruv savoli:** Nega `/health` baza uzilganda 503 qaytaradi, 200 emas?
+- **Holat:** needs review

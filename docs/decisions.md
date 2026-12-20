@@ -11,6 +11,136 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-20 — Independent security review before each risky feature goes live
+Why: The developer asked that every security-relevant feature (webhook, login/CSRF, upload, public search/bot endpoints) gets a short independent review before it is exposed to the internet, not only at the end. Stage 6 keeps a final overall review. Matches AGENTS.md section 7.
+Rejected: One review only at Stage 6 (a flaw would already be live for days).
+Revisit when: A review slows a stage so much that the deadline is at risk; then shrink its scope, never skip it for auth and webhook.
+
+## 2026-12-20 — Release gate fallback, transaction test on day 1, health semantics, ranking tiers, strict Origin and real image decode
+Why: Second independent audit found docs implied a failing test keeps the old site live; this is only true if Deployment Checks really hold production, so Stage 1 proves it (failing test, compare Vercel commit ID with `/health` `commit`), with a fallback of manual promotion after green CI. Atlas Free transactions are the base of "change + audit in one step", so they are tested on day 1, not on day 4. `/health` returns 503 when the DB is down so monitors see it. Search ranks in tiers (full name, name/word start, contains), exact before normalised in each tier ("Nur" before "Nuron"). Login accepts only a strict Origin; upload is decoded with `sharp` instead of trusting magic bytes.
+Rejected: Trusting Deployment Checks without a proof; testing transactions at Stage 4; a single flat ranking; CSRF token on login (one admin account); magic-bytes-only upload.
+Revisit when: Deployment Checks are unavailable on Hobby; Atlas transactions fail; `sharp` causes a deploy problem (then pick from demo images).
+
+## 2026-12-20 — Bot stores chat ID, language and last-activity time only; deleted automatically after 180 days without activity, on request (`/delete`), or when the user blocks the bot (supersedes the retention wording of the bot-language note in the first architecture draft)
+Why: The developer approved the proposal on 2026-12-20 and added the last-activity field and the on-request deletion. Remembering the language is a convenience, so the data is kept minimal: no name, phone or message text, and none of it is written to logs. `lastActiveAt` carries a MongoDB TTL index of 180 days (the TTL job deletes with a short delay, which is enough here) and is updated at most once per 24 hours so that it does not use up the Atlas Free limit of 100 operations per second. Bot handlers still only read the content collections; they write only to `botChats`, and every such write is safe to repeat, so storing `update_id` stays unnecessary. Hosting and Telegram keep their own technical logs; we do not put personal data into ours.
+Rejected: Storing nothing and asking for the language every time — poor experience. Keeping records for ever — no reason to hold data we do not need. Updating `lastActiveAt` on every message — needless writes.
+Revisit when: The bot stores more (tenant cabinet, notifications), then a privacy policy and a longer review are needed.
+
+## 2026-12-20 — Developer confirmed: floors are limited to the two ready-made ones in the MVP; creating a new floor is postponed to a later version (confirms the floors-and-zones decision of the same day)
+Why: Developer's answer on 2026-12-20 to OPEN_QUESTIONS #18. A floor plan is a drawing, and building a safe upload and zone editor does not fit seven days. The limit is written in the PRD (F11, out of scope, TZ differences) and in docs/ARCHITECTURE.md 3.4, so the final report states it openly.
+Rejected: Admin-created floors with SVG upload — risk and time.
+Revisit when: The client needs to add floors without a developer.
+
+## 2026-12-20 — Developer's note on Vercel Deployment Checks: available for projects connected to GitHub; Stage 1 verifies it on the real project (confirms the release-order decision of the same day)
+Why: The developer read in Vercel's official information that Deployment Checks work for every project connected to GitHub; the documentation page I read states no plan limits either way. So the plan relies on them, and Stage 1 proves it with a deliberately failing test before the first release. The fallback (typecheck and database-free unit tests in the build command, integration tests in GitHub Actions) stays written down in case it does not work.
+Rejected: Assuming it works without a check — a release gate that is not proven is not a gate.
+Revisit when: The Stage 1 check fails on Hobby.
+
+## 2026-12-20 — Release order: tag a version only after the live deploy of that exact commit passes its checks; GitHub Actions runs the full tests and Vercel Deployment Checks hold production until they pass (supersedes the "build command runs the tests" entry)
+Why: An independent audit pointed out that a tag made before the deploy cannot prove the live site works, and that full integration tests may not run inside the Vercel build (mongodb-memory-server downloads a MongoDB binary on first use). Vercel Deployment Checks can hold a production deployment until a required GitHub check passes (vercel.com/docs/deployment-checks, checked 2026-12-20); the docs do not state plan limits, so Stage 1 verifies it on Hobby. Fallback if Hobby lacks it: the build command runs typecheck and the database-free unit tests, integration tests run in GitHub Actions, and the tag is made only after a green run. Order: version and changelog, tests and docs, developer approval, push, deploy, live check of `/health` version, tag the same commit.
+Rejected: Tagging before deploy — the tag may point to a broken release. Running integration tests only in the Vercel build — needs a database binary download in a clean environment.
+Revisit when: Deployment Checks are unavailable on Hobby (use the fallback) or a second developer joins.
+
+## 2026-12-20 — Promotion end is stored as the start of the next Tashkent day and compared with `now < endsAt` (supersedes the "23:59:59" promotion entry)
+Why: Audit finding, confirmed by arithmetic: a `now <= 23:59:59.000` rule hides the last 999 ms and mixes inclusive and exclusive ends. With `endsAt` = 00:00 Tashkent of the day after the end date (19:00 UTC the day before) the rule is `startsAt <= now < endsAt`, and the table in docs/ARCHITECTURE.md 3.6 gives the test cases. Dates are computed in `Asia/Tashkent` and stored in UTC; a form with an end date before the start date is rejected.
+Rejected: Inclusive 23:59:59.999 — easy to get wrong in tests. Plain dates without a zone — the promotion would end at 05:00 Tashkent.
+Revisit when: The client wants promotions that end at a specific hour.
+
+## 2026-12-20 — Floors and zones come from the repository (SVG and stable zone IDs); the admin edits names and labels and assigns stores to free zones; adding or deleting a floor is not an admin feature in the MVP
+Why: F11 asked for floor management, but a floor plan is a drawing; the admin form cannot create one and a floor model without a plan would break the map. Audit option "a floor from a template" was rejected because both templates are already used, so the function would do nothing. Zone IDs (`z-1-01`…`z-2-07`, 14 zones for 12 stores) are fixed on day 1 so seed data, the SVG and the map tests agree. The PRD narrows F11 openly and lists this in the TZ differences; the developer must confirm (OPEN_QUESTIONS #18).
+Rejected: Full floor CRUD with SVG upload — XSS and file-path risk and 1–2 extra days. Leaving F11 unchanged on paper — would claim a feature that is not built.
+Revisit when: The client needs to add floors without a developer.
+
+## 2026-12-20 — One active store per zone is enforced by a partial unique index on { floorId, zoneId } where isActive is true
+Why: Audit finding: an application-level "is the zone free?" check lets two simultaneous requests both pass. A partial unique index (mongodb.com/docs/manual/core/index-partial/) lets the database accept one and reject the other with "this place is taken"; reactivating a store follows the same rule. Test: two parallel requests, one succeeds.
+Rejected: Only a code check — has a race condition. A full unique index — would block deactivated stores from keeping their old zone.
+Revisit when: A zone may hold several stores (kiosks).
+
+## 2026-12-20 — Every admin change and its audit record are written in one MongoDB transaction; sign-in is granted only after its audit record is written
+Why: Audit finding: two sequential writes can leave a change with no log if the connection drops between them. The audit log is a TZ acceptance criterion. Atlas Free clusters are 3-node replica sets (mongodb.com/docs/atlas/reference/free-shared-limitations/, checked 2026-12-20), so transactions work; tests must use `MongoMemoryReplSet` because a single test server cannot run transactions. Uploading an image and any Telegram message stay outside the transaction; a newly uploaded file is deleted if the transaction fails.
+Rejected: Two sequential writes — can lose a log entry. Logging after the response — same problem.
+Revisit when: Transactions prove unreliable on Atlas Free in the Stage 1 check (then write the audit record first and mark the change as pending).
+
+## 2026-12-20 — No in-memory cache in the MVP (supersedes the 60-second cache idea in the first architecture draft)
+Why: Audit finding, accepted: Vercel can run several instances and clearing one instance's cache does not clear the others, so one admin edit could show up at different times on the site, bot and Mini App, against F12. The data is 12 stores and a few collections; Atlas Free allows 100 operations per second and 500 connections, which is enough for about 10 testers.
+Rejected: 60-second cache — stale data across instances. A shared cache service — another service for no need.
+Revisit when: Read load approaches the Atlas limit; then add a short cache with an explicit invalidation plan.
+
+## 2026-12-20 — Map zoom library: @panzoom/panzoom instead of svg-pan-zoom (supersedes the library in the MVP stack entry)
+Why: The map must pinch-zoom on a phone. The @panzoom/panzoom README states touch gestures including pinch zoom, SVG support, MIT licence and about 3.7 kB (github.com/timmywil/panzoom, checked 2026-12-20). The svg-pan-zoom README shows pinch only as a custom Hammer.js example (github.com/bumbu/svg-pan-zoom). Stage 3 starts by testing it on a real phone with a plain SVG.
+Rejected: svg-pan-zoom + Hammer.js — two libraries for one feature. Leaflet CRS.Simple — a map engine we do not need.
+Revisit when: The phone test in Stage 3 fails; then try svg-pan-zoom with Hammer.js.
+
+## 2026-12-20 — Atlas network access allows 0.0.0.0/0 for the free demo, with compensating controls
+Why: Vercel's outgoing IP addresses change and Vercel does not publish a range; fixed addresses (Static IPs) exist only on Pro and Enterprise at $100/month per project (vercel.com/docs/networking/static-ips, checked 2026-12-20), and MongoDB's own Vercel integration adds 0.0.0.0/0 for the same reason (mongodb.com/docs/atlas/reference/partner-integrations/vercel). Controls: a separate Atlas project holding only demo data, a database user with `readWrite` on the app database only (not `readWriteAnyDatabase`), a random password of 32+ characters kept in environment variables, TLS. The audit asked not to open the database to everyone; that is right in principle, and here the free tier leaves no free alternative.
+Rejected: Opening 0.0.0.0/0 with a broad admin user — larger damage if a secret leaks. Paying for Static IPs — outside a zero-cost demo.
+Revisit when: The portal serves a real mall or holds real data: then Static IPs or another host.
+
+## 2026-12-20 — Mini App uses no user identity in the MVP; if sign-in or personal actions are added, `initData` is verified on the server first
+Why: The catalog, map and promotions are public, so nothing in the Mini App needs to know who the user is. The first architecture draft deferred `initData` while the PRD required it; the audit caught the conflict. `initDataUnsafe` can be forged (core.telegram.org/bots/webapps#validating-data-received-via-the-mini-app), so no right is ever granted from a Telegram name or ID.
+Rejected: Verifying `initData` now — code with no feature behind it. Trusting `initDataUnsafe` — forgeable.
+Revisit when: Tenant cabinet or analytics by user (P1) is built.
+
+## 2026-12-20 — Admin sessions: JWT cookie plus a per-admin `sessionVersion`, checked on every request; login CSRF is covered by the Origin check only
+Why: Audit finding: an 8-hour JWT stays valid after logout unless the server remembers something. `sessionVersion` in the admin record is raised on logout and checked on each request, so old cookies stop working at once, and a deactivated admin is cut off too. The sign-in form carries no CSRF token: a login-CSRF attacker could only sign the victim into the attacker's own account, and this project has one admin account, so the `Origin` check is enough. Other admin forms use a token bound to the session (a token from another session returns 403).
+Rejected: Denylist of token IDs — a collection and cleanup for the same effect. A pre-login token — complexity with no benefit here.
+Revisit when: More admin accounts or roles exist.
+
+## 2026-12-20 — Mongoose `sanitizeFilter` is not enabled globally; query values are checked with zod and filters are built on the server
+Why: The audit suggested testing with it. Mongoose's documentation says it wraps nested objects whose keys start with `$` in `$eq` (mongoosejs.com/docs/api/mongoose.html#Mongoose.prototype.sanitizeFilter(), checked 2026-12-20); by that rule a server-built `{ endsAt: { $gt: now } }` would be wrapped too (my inference from the example, not stated on the page; Stage 2 tests will confirm). So user input is reduced to plain strings by zod and never placed in a filter as an object. Search stays safe because it is done in application code.
+Rejected: Global `sanitizeFilter` with `trusted()` wrappers everywhere — easy to forget one.
+Revisit when: A query must accept an object from a user.
+
+## 2026-12-20 — Vercel entry point is src/app.ts with `export default app`; local start is src/dev.ts; the language router is mounted twice (/uz and /ru) after the special routes
+Why: Vercel detects Express in `src/app.ts` among a listed set of paths (vercel.com/docs/frameworks/backend/express, checked 2026-12-20), so one entry file avoids mixing two entry styles. Express 5 does not accept regex route patterns, and a bare `/:lang` route would also swallow `/health` and `/admin`; mounting the public router under `/uz` and `/ru` after `/health`, `/api`, `/admin` and `/bot` removes the clash.
+Rejected: `api/index.ts` plus rewrites — extra configuration. `/:lang` first — captures special routes.
+Revisit when: The app is split into several functions.
+
+## 2026-12-20 — Two Telegram bots: production (webhook only) and a development bot (long polling)
+Why: One bot cannot receive updates by webhook and by polling at the same time (core.telegram.org/bots/api#getupdates), so running the project locally would switch off the live webhook. Mini App buttons use the production base URL, never a Vercel preview link, which may ask for a login.
+Rejected: One bot and switching modes by hand — breaks the live demo.
+Revisit when: Never needed for a small project.
+
+## 2026-12-20 — Build order: deploy and the Telegram webhook on day 1, then portal, map, admin, bot + Mini App, release (6 stages, 0.1.0 → 1.0.0)
+Why: Telegram works only over HTTPS and must be tested on a real phone (PRD success criteria), so the riskiest integration is proven first. The portal and map are the core of the product (PRD risk list), so they come before admin and bot; seed data lets the bot and map work before the admin panel exists. Plan and fallback list: docs/STAGES.md. Proposed by Claude in Phase 3, pending the developer's review.
+Rejected: Admin first (classic CRUD order) — leaves deploy and Telegram to the end, when there is no time to fix them. Bot first — the bot only repeats data the portal already shows.
+Revisit when: A stage slips by more than one day; then the fallback list in docs/STAGES.md is applied.
+
+## 2026-12-20 — Layered single app: routes → controllers → services → models; the bot and the site call the same services
+Why: PRD F12 says the site, bot and Mini App must show the same data; putting search, the active-promotion rule and audit logging in services/ means one implementation and one set of tests. Proposed by Claude in Phase 3, pending the developer's review.
+Rejected: Logic inside route handlers — faster to write, but the bot would duplicate it. Separate bot service — two deploys for one database.
+Revisit when: The bot or the admin panel needs to scale separately from the site.
+
+## 2026-12-20 — UI language lives in the URL (/uz/..., /ru/...); content fields are stored as { uz, ru }
+Why: SEO is a TZ requirement; with a URL prefix each language version is a separate indexable page and a shared link keeps its language. Proposed by Claude in Phase 3, pending the developer's review.
+Rejected: Language in a cookie — simpler, but search engines see only one language. Separate collections per language — duplicated data.
+Revisit when: A third language is added (the { uz, ru } shape then grows to { uz, ru, en }).
+
+## 2026-12-20 — Admin CSRF defence: HMAC-signed token in every admin form + SameSite=Strict cookie + Origin header check
+Why: OWASP CSRF Cheat Sheet (checked 2026-12-20): tokens are the main defence; SameSite is only defence in depth; Origin verification is a recommended extra check. Express has no built-in CSRF protection and the old csurf package is deprecated, so a small middleware is written and tested. Proposed by Claude in Phase 3, pending the developer's review.
+Rejected: SameSite cookie only — OWASP says it does not replace a CSRF defence. Unmaintained csurf package.
+Revisit when: The admin panel becomes a JSON API used from another origin.
+
+## 2026-12-20 — Password hashing library: @node-rs/argon2 (Argon2id by default)
+Why: OWASP recommends Argon2id (RESEARCH 6.1). @node-rs/argon2 2.0.2 ships prebuilt binaries with "no node-gyp and postinstall" (npmjs.com, checked 2026-12-20), which avoids native build problems on Vercel. Proposed by Claude in Phase 3, pending the developer's review.
+Rejected: argon2 (may need node-gyp at install). bcrypt — OWASP's second choice, truncates passwords at 72 bytes.
+Revisit when: The package stops being maintained or fails to load on Vercel (then fall back to bcrypt with work factor >= 10 and record it).
+
+## 2026-12-20 — Tests: Vitest + Supertest + mongodb-memory-server; the Vercel build command runs the tests, so a failing test blocks the deploy
+Why: Vitest runs TypeScript without extra setup (latest stable 5.1.2, checked 2026-12-20); Supertest calls the Express app without opening a port; an in-memory MongoDB keeps tests fast and off the real Atlas data. AGENTS.md section 7: the deploy must not go out if tests fail. Proposed by Claude in Phase 3, pending the developer's review.
+Rejected: Jest — needs extra TypeScript configuration. GitHub Actions as the only gate — Vercel would still deploy on push.
+Revisit when: Tests become slow (> 1 minute) or a second developer joins (then add GitHub Actions on pull requests).
+
+## 2026-12-20 — Images are uploaded through the server (jpeg/png/webp, <= 2 MB) and stored in Vercel Blob; the database keeps only the URL
+Why: Vercel Hobby limits a request body to 4.5 MB (RESEARCH 7); 2 MB is well below it and enough for a compressed 1600 px photo. A normal form POST is simpler than direct browser-to-Blob uploads. Proposed by Claude in Phase 3, pending the developer's review.
+Rejected: Direct client upload to Blob — needed only for large files. Images in MongoDB — fills the 0.5 GB M0 quickly.
+Revisit when: Tenants upload many or large images (P1 tenant cabinet).
+
+## 2026-12-20 — Promotion dates are entered as Tashkent calendar days; a promotion ends at 23:59:59 Tashkent time of its end date; expiry is checked at query time (no cron)
+Why: Shoppers and the admin think in local days; filtering at query time (one shared activeFilter()) means an expired promotion disappears everywhere at once (PRD F8) without a scheduled job, which Vercel Hobby would limit. ASSUMPTION A11 in PRD; the client did not specify.
+Rejected: Storing plain dates without a time zone — a promotion would end at 05:00 Tashkent (midnight UTC). A daily cron that deactivates promotions — extra moving part, up to a day late.
+Revisit when: The client asks for promotions that end at a specific hour.
+
 ## 2026-12-20 — Developer approved the search-normalisation approach (shared normalize() + stored searchKey); this confirms the entry of the same day that was "pending the developer's approval"
 Why: Approved by the developer on 2026-12-20, with two conditions kept as requirements: exact matches are ranked first, normalisation-only matches after; and search works the same across scripts (Cyrillic, current Latin, the 2026 alphabet letters Ş Ç Ö Ğ, õ, all apostrophe variants). Field name follows the chosen MongoDB stack: searchKey.
 Rejected: See the earlier entry (unaccent-only, external search service, pg_trgm).

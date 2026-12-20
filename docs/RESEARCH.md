@@ -41,7 +41,7 @@ natijasidan olinganlari "qidiruv natijasi" deb belgilangan (6 ta; asosiy qarorla
 | Baza | **MongoDB Atlas** (Mongoose), bepul M0 | Tanish; 12 do'konlik ma'lumot uchun yetarli [S39] |
 | Admin kirish | **JWT** `httpOnly` cookie'da, parol **Argon2id** bilan xeshlangan | OWASP tavsiyalari [S43][S44] |
 | Telegram bot | **grammY**, webhook, Express adapteri | Bot alohida server emas, shu ilovaning bitta marshruti [S37] |
-| Xarita | Inline SVG + **svg-pan-zoom** | Har zona bosiladigan element, kutubxona kichik [S24] |
+| Xarita | Inline SVG + **@panzoom/panzoom** (Planning'da svg-pan-zoom o'rniga, `decisions.md`) | Har zona bosiladigan element; pinch-zoom kutubxonaning o'zida bor |
 | Rasmlar | **Vercel Blob** (bazada faqat URL) | Bepul 1 GB [S48] |
 | Hosting | **Vercel Hobby**, HTTPS avtomatik | Telegram webhook va Mini App HTTPS talab qiladi [S50] |
 
@@ -192,7 +192,7 @@ Zoom kutubxonalari: `svg-pan-zoom` (BSD-2; sensorli pan bor, pinch uchun qo'shim
 (MIT, faqat React uchun) [S23] — React ishlatmaganimiz uchun tanlanmadi.
 
 **Fikr:** 2 qavat uchun SVG Figma yoki Inkscape da chiziladi, har zonaga `id`; bazada do'kon ↔ zona bog'lanadi; SVG Handlebars partial
-sifatida serverda sahifaga qo'yiladi, zoom va bosish `svg-pan-zoom` + oz TypeScript. Admin zonani ro'yxatdan tanlaydi (brauzerda chizish P2).
+sifatida serverda sahifaga qo'yiladi, zoom va bosish `@panzoom/panzoom` (Planning'da `svg-pan-zoom` o'rniga tanlandi, `decisions.md`) + oz TypeScript. Admin zonani ro'yxatdan tanlaydi (brauzerda chizish P2).
 
 ---
 
@@ -307,7 +307,7 @@ MVP da AI funksiya yo'q (PRD). Tashqi API: faqat Telegram Bot API (bepul) [S1][S
 
 1. **Stack:** Express 5 + TypeScript + Handlebars + MongoDB Atlas + JWT (`httpOnly` cookie) + grammY, Vercel Hobby'da (dasturchi tanladi).
 2. **Mini App:** shu adaptiv sayt; Telegram ichida tema, BackButton, safe-area.
-3. **Xarita:** qo'lda chizilgan inline SVG + `svg-pan-zoom`.
+3. **Xarita:** qo'lda chizilgan inline SVG + `@panzoom/panzoom` (Planning'da `svg-pan-zoom` o'rniga, sabab `decisions.md`).
 4. **Qidiruv:** `normalize()` + `searchKey`, aynan mos birinchi; Ş Ç Ö Ğ, kirill va apostrof variantlari testlar bilan tekshiriladi.
 5. **Xavfsizlik:** Argon2id, login rate limit, webhook `secret_token`, faqat qo'shiladigan audit log, sirlar faqat `.env` da.
 6. **Deploy erta:** 1-stage oxirida oddiy sahifa va bot Vercel'da; Telegram'da telefondan har kuni sinov.

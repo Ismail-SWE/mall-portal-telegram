@@ -4,8 +4,9 @@
 > Stakeholder hal qilishi kerak bo'lgan savollar → `OPEN_QUESTIONS.md`. Taxminlar **ASSUMPTION** deb belgilanadi.
 
 - **Loyiha:** Mohir Mall — savdo markazi uchun veb-portal, admin panel, Telegram bot va Mini App
-- **Versiya:** 0.1 · **Sana:** 2026-12-20 · **Holat:** draft
-- **Manbalar:** `projects/mall-portal/inputs/` (3 ta ovozli xabar + TZ), `docs/brainstorm/01–03`
+- **Versiya:** 0.3 (Planning, mustaqil audit bo'yicha yangilangan) · **Sana:** 2026-12-20 · **Holat:** dasturchi qarorlari kiritilgan (2026-12-20), commit tasdig'ini kutmoqda
+- **Manbalar:** `projects/mall-portal/inputs/` (3 ta ovozli xabar + TZ), `docs/brainstorm/01–04`, `docs/RESEARCH.md`
+- **Texnik hujjatlar:** `docs/ARCHITECTURE.md` (qanday quriladi), `docs/STAGES.md` (qachon va qaysi tartibda)
 - **Muddat:** 2026-12-27, 23:59 (Toshkent vaqti), 7 kun, bitta dasturchi
 
 ## 1. Muammo
@@ -62,7 +63,7 @@ aksiya ko'rishlar. Sayt ko'rishlari savdo markaziga **real tashrif** deb hisobla
 ## 5. Funksional talablar
 
 Muhimlik: **Must** = P0 (MVP), **Should** = P1 (vaqt yetsa), **Could** = P2 (keyingi versiyalar).
-Buyurtmachi tasdiqlamagan, o'zimiz taxmin qilgan joylar **ASSUMPTION** deb belgilangan (A1–A10, 10-bo'lim); belgi yo'q joylar buyurtmachi materiallari (ovozli xabar, TZ) yoki dasturchining aniq qaroridan olingan.
+Buyurtmachi tasdiqlamagan, o'zimiz taxmin qilgan joylar **ASSUMPTION** deb belgilangan (A1–A14, 10-bo'lim); belgi yo'q joylar buyurtmachi materiallari (ovozli xabar, TZ) yoki dasturchining aniq qaroridan olingan.
 
 | ID | Talab | Muhimlik |
 |---|---|---|
@@ -70,20 +71,20 @@ Buyurtmachi tasdiqlamagan, o'zimiz taxmin qilgan joylar **ASSUMPTION** deb belgi
 | F2 | Do'konlar katalogi: ro'yxat, nom / kategoriya / qavat / kalit so'z bo'yicha filtr va qidiruv | Must |
 | F3 | **Qidiruvni normallashtirish (search normalisation):** qidiruv matni va saqlangan nomlar yagona shaklga keltiriladi, shuning uchun o'zbek lotin (do'kon, dokon), kirill (дўкон) va turk-uslubidagi belgilar (ş, ç, ğ, ö, õ: şarf, sharf) bir xil natija beradi; harf registri, apostrof turlari (' ʻ ‘ ` ’) va diakritikalar hisobga olinmaydi. **Tartib:** aynan mos keladigan natijalar birinchi, normallashtirish orqali topilganlar keyin chiqadi (ortiqcha natijalar xalaqit bermasligi uchun). Rus tilidagi qidiruv ham ishlaydi. Qoidalar jadvali: `brainstorm/04` | Must |
 | F4 | Interaktiv xarita: 2 qavat (**ASSUMPTION A1**), qavat tanlash, kattalashtirish, do'kon zonasini bosish, tanlangan do'konni rang/nuqta bilan belgilash | Must |
-| F5 | Katalogdan yoki qidiruvdan do'kon tanlanganda xaritada uning qavati avtomatik ochiladi | Must |
+| F5 | Katalog va qidiruvda do'kon nomi kartochkaga olib boradi; yonidagi "Xaritada" tugmasi (va kartochkadagi "Xaritada ko'rish") xaritani **bitta bosishda** ochadi: uning qavati avtomatik tanlanadi va zona belgilanadi. `store` va `floor` zid bo'lsa do'konning haqiqiy qavati ustun; noma'lum yoki faolsiz do'konda hech qaysi zona belgilanmaydi | Must |
 | F6 | Do'kon kartochkasi: nom, rasm, tavsif (nima sotadi), kategoriya, qavat, xaritadagi joyi, ish vaqti, telefon, Telegram havolasi | Must |
 | F7 | Aksiyalar bo'limi: ikki tur — savdo markazi aksiyasi (do'konga bog'lanmagan) va do'kon aksiyasi; sarlavha, shart, rasm, boshlanish va tugash sanasi | Must |
-| F8 | Hali boshlanmagan va muddati o'tgan aksiyalar faol aksiyalar orasida ko'rinmaydi (sayt, bot, Mini App); faqat boshlanish va tugash oralig'idagi aksiya ko'rinadi | Must |
+| F8 | Hali boshlanmagan, muddati o'tgan, qo'lda o'chirilgan aksiyalar va yopiq do'kon aksiyalari faol ro'yxatda ko'rinmaydi (sayt, bot, Mini App). Aksiya tugash kunining oxirigacha (Toshkent vaqti bilan keyingi kun 00:00 gacha) ko'rinadi | Must |
 | F9 | Telegram bot (xaridorlar uchun; **ASSUMPTION A3**): til tanlash, do'kon qidirish, kategoriyalar, aksiyalar, savdo markazi haqida, manzil/ish vaqti, aloqa; natijada do'kon kartochkasi va "Xaritada ko'rish" tugmasi | Must |
 | F10 | Telegram Mini App (MVP da; **ASSUMPTION A7**, TZ da 2-bosqich): portalning asosiy imkoniyatlari (katalog, xarita, kartochka, aksiyalar) Telegram ichida | Must |
-| F11 | Admin panel: xavfsiz kirish; do'konlar, kategoriyalar, qavatlar (va do'konning xaritadagi zonasi), aksiyalar uchun qo'shish / tahrirlash / faolsizlantirish / o'chirish; savdo markazining manzili, ish vaqti va aloqa ma'lumotlarini tahrirlash | Must |
+| F11 | Admin panel: xavfsiz kirish; do'konlar, kategoriyalar va aksiyalar uchun qo'shish / tahrirlash / faolsizlantirish / o'chirish; do'konni xaritadagi **bo'sh zonaga** biriktirish; qavatlar uchun nom va zona yorliqlarini tahrirlash; savdo markazining manzili, ish vaqti va aloqa ma'lumotlarini tahrirlash. **Torayish (OPEN_QUESTIONS #18, dasturchi tasdiqladi):** qavat rejasi (SVG) chizma ishi bo'lgani uchun yangi qavat qo'shish yoki qavatni o'chirish adminga berilmaydi; qavatlar ro'yxati repodan keladi. Faol do'koni bor kategoriya o'chirilmaydi va faolsizlantirilmaydi (avval do'konlar boshqa kategoriyaga ko'chiriladi); aksiyasi bor do'kon o'chirilmaydi | Must |
 | F12 | Sayt, bot va Mini App bitta ma'lumot manbaidan foydalanadi: admin o'zgarishi hamma joyda ko'rinadi | Must |
-| F13 | Ikki interfeys tili: o'zbek (lotin) va rus, tilni almashtirish | Must |
+| F13 | Xaridor interfeysi (sayt, Mini App, bot) ikki tilda: o'zbek (lotin) va rus; til almashtirilganda shu sahifa, qavat va filtrlar saqlanadi, bot tilni eslaydi. Admin panel interfeysi faqat o'zbek tilida, kontent esa ikki tilda kiritiladi (**ASSUMPTION A13**) | Must |
 | F24 | Qisqacha foydalanish yo'riqnomasi: admin uchun (kirish, do'kon va aksiya qo'shish, audit log) va xaridor uchun (sayt, bot, Mini App); `README.md` ichida yoki `docs/` da qisqa hujjat (kengaytirilgan qo'llanma va trening doiradan tashqari) | Must |
 | F14 | Oddiy analitika: qidiruvlar, kartochka ko'rishlar, telefon/Telegram bosishlar; kun/hafta/oy kesimi | Should |
 | F15 | Ijarachi kabineti: faqat o'z do'koni ma'lumoti va aksiyalarini o'zgartirish (bot yoki veb orqali) | Should |
 | F16 | Moderatsiya: ijarachi o'zgarishi admin tasdiqlagandan keyin chiqadi; rad etish | Should |
-| F17 | Oddiy audit log: admin kimligi, qanday o'zgarish qilgani (qaysi yozuv, qo'shish/tahrir/o'chirish) va vaqti saqlanadi; admin panelda **alohida bo'lim** ("Audit log") sifatida ro'yxat ko'rinadi. Murakkab imkoniyatlar (eski/yangi qiymat taqqoslash, filtr, eksport, o'zgarishni qaytarish) keyingi versiyada. TZ da bu admin panelning qabul mezoni | Must |
+| F17 | Oddiy audit log: admin kimligi, qanday o'zgarish qilgani (qaysi yozuv, qo'shish/tahrir/o'chirish/faolsizlantirish, kirish/chiqish) va vaqti saqlanadi; admin panelda **alohida bo'lim** ("Audit log"). **Audit yozuvi va o'zgarish bitta tranzaksiyada**: audit yozilmasa o'zgarish ham saqlanmaydi. Murakkab imkoniyatlar (eski/yangi qiymat taqqoslash, filtr, eksport, qaytarish) keyingi versiyada. TZ da bu admin panelning qabul mezoni | Must |
 | F18 | Qo'shimcha rollar: moderator, ijarachi, analitik | Should |
 | F19 | CSV/Excel import | Could |
 | F20 | QR kod orqali "Siz shu yerdasiz" navigatsiyasi | Could |
@@ -100,9 +101,9 @@ Buyurtmachi tasdiqlamagan, o'zimiz taxmin qilgan joylar **ASSUMPTION** deb belgi
 - **Tillar:** interfeys o'zbek (lotin) + rus; qidiruv yozuvdan mustaqil (lotin, kirill, turk-uslubidagi belgilar) — F3.
 - **Xavfsizlik:** HTTPS; admin uchun xavfsiz login; huquqlar server tomonda tekshiriladi; kiritilgan ma'lumot
   validatsiya qilinadi; login va ochiq endpointlarda rate limiting; bot tokeni, parollar va kalitlar faqat `.env` da,
-  repoga tushmaydi; Mini App foydalanuvchi ma'lumoti server tomonda tekshiriladi.
-- **Shaxsiy ma'lumot:** xaridor ro'yxatdan o'tmaydi; MVP da xaridorning telefon raqami yoki Telegram ID si
-  saqlanmaydi (**ASSUMPTION**).
+  repoga tushmaydi; Mini App ochiq ma'lumotni ko'rsatadi va foydalanuvchi kimligidan foydalanmaydi (Telegram ismi yoki ID ga qarab huquq berilmaydi); keyinchalik kirish yoki shaxsiy amal qo'shilsa, avval serverda `initData` imzosi tekshiriladi.
+- **Shaxsiy ma'lumot:** xaridor ro'yxatdan o'tmaydi; ismi, telefon raqami va xabar matni saqlanmaydi. Botda faqat Telegram chat ID, tanlangan til va oxirgi faollik vaqti saqlanadi (bot tilni eslashi uchun); 180 kun faol bo'lmasa avtomatik o'chadi, foydalanuvchi so'rasa (`/delete`) darhol o'chiriladi, bot bloklansa ham o'chiriladi (A12, `OPEN_QUESTIONS.md` #17, dasturchi tasdiqladi). Hosting va bot servislari o'z texnik loglarini yuritadi, biz ularga shaxsiy ma'lumot yozmaymiz.
+  chat ID va tanlangan til saqlanadi, shunda bot tilni eslab qoladi (**ASSUMPTION A12**, `OPEN_QUESTIONS.md` #17).
 - **Accessibility:** klaviatura bilan foydalanish va ekran o'quvchi uchun asosiy belgilar (alt matn, yorliqlar).
 - **SEO:** sahifa sarlavhalari va meta teglar, do'kon sahifalari qidiruv tizimlarida topiladi.
 - **Ishonchlilik:** 2FA, avtomatik backup, monitoring va 99,5% uptime MVP da **qilinmaydi**; buni hujjatlarda ochiq aytamiz.
@@ -117,8 +118,24 @@ Bu versiyada (MVP, 0.x) **qilinmaydi**:
 - Xaridor ro'yxatdan o'tishi va shaxsiy kabineti.
 - Haqiqiy savdo markazi ma'lumotlari: reja, do'konlar, rasm, logotip, dron video (demo kontent ishlatiladi).
 - Ingliz tili.
+- Yangi qavat yaratish va qavatni o'chirish (hozircha 2 ta tayyor qavat; keyingi versiyada, #18).
 - Murakkab audit funksiyalari (qiymatlarni taqqoslash, filtr, eksport, qaytarish).
-- P1 bandlari (F14–F16, F18) vaqt qolsa qilinadi, qilinmasa bu yerda qoladi.
+- P1 bandlari (F14–F16, F18) shu 7 kunlik reja doirasida boshlanmaydi (`STAGES.md` bilan bir xil); keyingi versiyada.
+
+### 7.1 TZ dan farqlar (reliz hisobotiga ochiq yoziladi)
+
+| TZ talabi | MVP da | Sabab | Real mijozga topshirishdan oldin |
+|---|---|---|---|
+| 4 ta rol (superadmin, kontent-menejer, ijarachi, analitik) | Bitta Admin roli | 7 kun; qaror `decisions.md` | Rollar va huquqlar qo'shiladi |
+| Ijarachi kabineti va moderatsiya | Yo'q (P1) | Vaqt | Alohida bosqich |
+| Analitika (qidiruv, ko'rishlar, bosishlar) | Yo'q (P1) | Vaqt | KPI shu bilan o'lchanadi |
+| Mini App 2-bosqichda | MVP da, faqat ochiq ma'lumot | Telegram asosiy kanal (A7) | `initData` tekshiruvi shaxsiy amal bilan birga |
+| Qavatlarni admin to'liq boshqaradi | Nom va zona yorliqlari; hozircha 2 ta tayyor qavat, yangi qavat yaratish keyingi versiyada (dasturchi tasdiqladi, #18) | SVG chizma ishi | Admin'da chizma yuklash yoki zona muharriri |
+| 2FA, avtomatik backup, monitoring, 99,5% uptime | Yo'q | Bepul rejalar | Pullik tarif va monitoring |
+| Shaxsiy ma'lumotlar siyosati | Minimal saqlash (A12) va qisqa matn `/help` da | Xaridor ro'yxatdan o'tmaydi | To'liq siyosat va huquqiy ko'rik |
+| Test va jonli muhitni ajratish | Alohida bazalar (test, lokal, jonli), alohida dev bot; preview muhit yo'q | Kichik loyiha | Staging muhit |
+| Sitemap va tuzilmali ma'lumot (SEO) | `sitemap.xml`, `robots.txt` Stage 6 da; tuzilmali ma'lumot yo'q | Vaqt | Do'kon sahifalariga schema.org |
+| Vercel Hobby | Faqat shaxsiy/notijorat foydalanish | Bepul demo | Pullik reja yoki boshqa hosting (OPEN_QUESTIONS #9) |
 
 ## 8. Ekranlar / sahifalar ro'yxati
 
@@ -130,37 +147,66 @@ Bu versiyada (MVP, 0.x) **qilinmaydi**:
 5. Aksiyalar — savdo markazi va do'kon aksiyalari, muddati bilan.
 6. Biz haqimizda / aloqa — manzil, ish vaqti, xarita havolasi, telefon.
 
-**Telegram bot:** menyu — "Do'kon topish", "Qavatlar xaritasi", "Aksiyalar", "Biz haqimizda", "Manzil va ish vaqti", "Bog'lanish", "Til".
+**Telegram bot:** menyu — "Do'kon topish" (matn bilan qidirish yoki kategoriya tanlash), "Qavatlar xaritasi", "Aksiyalar", "Biz haqimizda", "Manzil va ish vaqti", "Bog'lanish", "Til", "Ma'lumotimni o'chirish".
 
 **Admin panel:** kirish; boshqaruv paneli; do'konlar (ro'yxat + forma); kategoriyalar; qavatlar va xarita zonalari; aksiyalar (ikki tur); savdo markazi ma'lumotlari (manzil, ish vaqti, aloqa); audit log (alohida bo'lim).
 
-## 9. Texnik yo'nalish (Faza 3 da to'ldiriladi)
+## 9. Texnik yo'nalish
 
-Stack tanlangan (2026-12-20, `decisions.md`): Express 5 + TypeScript + Handlebars (server render) + MongoDB Atlas (Mongoose) + JWT (`httpOnly` cookie) + grammY webhook, Vercel'da. Asoslash va muqobillar: `docs/RESEARCH.md` (Executive Summary, 5-bo'lim). Research savollari:
-- Bitta adaptiv veb-portalni Telegram Mini App sifatida ham ishlatish mumkinmi?
-- Sayt, bot va Mini App uchun umumiy backend va bitta baza.
-- SVG qavat xaritasi: zona ↔ do'kon bog'lanishi, mobil'da zoom.
-- Qidiruvni normallashtirish: o'zbek lotin/kirill/turk-uslubidagi harflar mosligi, apostrof turlari, qidiruv usullari (bazada va ilovada), 12 do'kon uchun yetarlimi.
-- Bepul yoki arzon HTTPS hosting.
+Stack (2026-12-20, `decisions.md`): Express 5 + TypeScript + Handlebars (server render) + MongoDB Atlas (Mongoose) + JWT (`httpOnly` cookie)
++ grammY webhook, Vercel'da; rasmlar Vercel Blob'da. Asoslash va muqobillar: `RESEARCH.md` (Executive Summary, 5-bo'lim).
 
-Batafsil: `ARCHITECTURE.md`, `decisions.md`.
+Planning'da hal qilinganlar (batafsil `ARCHITECTURE.md`):
+- **Bitta ilova:** sayt, Mini App (o'sha sahifalar Telegram ichida), admin panel va bot webhook'i bitta Express ilovasida, bitta bazada (F12).
+- **Umumiy logika** `services/` da: qidiruv (`normalize()` + `searchKey`), faol aksiya filtri, audit log. Sayt va bot bir xil funksiyani chaqiradi.
+- **Tillar:** URL'da (`/uz/...`, `/ru/...`), kontent `{ uz, ru }` shaklida (F13, SEO).
+- **Xarita:** qavat SVG si repoda, do'kon bazada `floorId` + `zoneId` bilan bog'lanadi (F4, F5).
+- **Xavfsizlik:** Argon2id, JWT cookie, login rate limit, CSRF token, webhook `secret_token`, `zod` validatsiya.
+- **Testlar:** Vitest + Supertest; to'liq testlar GitHub Actions'da ishlaydi. Vercel aynan shu commitning majburiy testlari muvaffaqiyatli tugaguncha yangi versiyani asosiy domenga avtomatik ulamaydi (Deployment Checks). Bu sozlama ishlamasa, avtomatik ulash o'chiriladi va testdan o'tgan versiya qo'lda chiqariladi. Jonli sinovdan keyin o'sha commitga teg qo'yiladi. Eski sayt test yiqilganda ishlashda davom etadi (Stage 1 da isbotlanadi).
+
+## 9.1 P0 talablarining qabul mezonlari va bosqichlari
+
+Har bir P0 talab qaysi stage'da qilinadi va qachon "tayyor" hisoblanadi (`STAGES.md`). Stage 6 da har qatorga dalil
+(test nomi, skrinshot yoki qisqa video) biriktiriladi. Bu jadval hali bajarilgan sinovlar ro'yxati emas.
+
+| ID | Qabul mezoni (qanday tekshiriladi) | Stage |
+|---|---|---|
+| F1 | 360 px da yon tomonga chiqmaydi. Banner, qisqa ma'lumot, qidiruv, kategoriyalar, faol aksiyalar, manzil, ish vaqti, aloqa bor | 2 |
+| F2 | Kategoriya + qavat + kalit so'z birga tanlanadi; havolani qayta ochganda shu filtrlar va natijalar qoladi; mos kelmasa bo'sh holat va "filtrni tozalash" | 2 |
+| F3 | `do'kon, doʻkon, do‘kon, dokon, дўкон, dökon, dõkon` va `sharf, şarf, шарф` bir guruhni topadi; `ç/ch`, `ğ/g'`, katta harf, NFC/NFD va ruscha nom ham; yozilganiga aynan mosi birinchi; takror yo'q; do'kon tahrirlangach qidiruv yangilanadi; filtr (`floor=2`) jonli va oddiy qidiruvda bir xil; natijalar tartibi: "Nur" so'rovida "Nur" do'koni "Nuron" dan oldin (to'liq nom → nom boshi → ichida bor; ARCHITECTURE 5.1) | 2 |
+| F4 | 2 qavat; barmoq bilan surish va kattalashtirish telefonda; ± tugmalari; zona bosilsa do'kon nomi va kartochkaga havola; zonalar klaviaturadan tanlanadi va fokus ko'rinadi | 3 |
+| F5 | 12 do'kon uchun **oldindan yozilgan** (`tests/fixtures/map-zones.ts`) qavat va zona juftligi bilan solishtiriladi; sahifada aynan bitta zona belgilanadi; noma'lum yoki faolsiz do'kon hech qaysi zonani belgilamaydi; "Xaritada" tugmasi bitta bosish | 3 |
+| F6 | Bosh sahifadan ≤ 3 bosish; rasm, nom, tavsif, kategoriya, qavat, ish vaqti bor; telefon va Telegram bir bosishda ochiladi | 2 |
+| F7 | Ikki tur aksiya: sarlavha, shart, rasm, sanalar; do'kon aksiyasida do'kon nomi ham | 2 |
+| F8 | Boshlanmagan, tugagan, o'chirilgan aksiya va yopiq do'kon aksiyasi sayt, bot va Mini App'da yo'q; chegara testi (ARCHITECTURE 3.6): 27-dek 23:59:59.999 ko'rinadi, 28-dek 00:00 yashiriladi | 2, 5 |
+| F9 | Haqiqiy telefonda shaxsiy chatda: til, kategoriya, qidiruv, aksiyalar, aloqa, manzil, ish vaqti, xarita; natija saytdagi bilan bir xil; `/delete` saqlangan tilni o'chiradi va bot standart tilga qaytadi; `botChats` da 180 kunlik TTL indeks bor | 5 |
+| F10 | Telegram ichida menyudan va aniq do'kondan ochiladi; katalog, aksiya, kartochka, to'g'ri qavatdagi xarita, tema rangi va "Orqaga" (tarix bor va yo'q holatda) ishlaydi | 5 |
+| F11 | Har bir kelishilgan obyekt uchun qo'shish, tahrirlash, faolsizlantirish, qayta yoqish, o'chirish; qavatda faqat nom va zona yorlig'i tahrirlanadi; 13-do'kon bo'sh zonaga qo'shiladi; ikki bir vaqtdagi so'rovdan faqat bittasi zonani egallaydi; do'kon faolsizlantirilib, o'rniga boshqasi qo'yilsa, avvalgisini qayta yoqish yangi joy talab qiladi; faol do'koni bor kategoriya faolsizlantirilmaydi; loginsiz `/admin` ochilmaydi; CSRF siz 403; 5 xatodan keyingi urinish 429 | 4 |
+| F12 | **Stage 4:** admin telefonni o'zgartiradi; bazada, auditda, saytda va Telegram ichida qayta ochilgan sahifada yangi raqam ko'rinadi. **Stage 5:** botga yangi so'rov yuborilganda sayt, bot javobi va Mini App bir xil yangi raqamni beradi (eski xabarlarni qayta yozish talab qilinmaydi) | 4, 5 |
+| F13 | Sayt va Mini App til almashtirganda sahifa, qavat va filtrni saqlaydi; bot tilni keyingi xabarda eslaydi; admin interfeysi o'zbekcha (A13) | 2, 5 |
+| F17 | Login va har muvaffaqiyatli o'zgarishga bitta yozuv (kim, nima, qaysi obyekt, qachon); audit yiqitilsa o'zgarish saqlanmaydi (test); ilova logni tahrirlamaydi va o'chirmaydi | 4 |
+| F24 | `/uz/help` va `/ru/help` xaridorga tushunarli (Stage 5 da tayyor); admin yo'riqnomasi Stage 4 davomida yoziladi: kirish, do'kon, aksiya va audit; boshqa odam ko'rsatma bilan vazifani bajara oladi (Stage 6 da tekshiriladi) | 4, 5, 6 |
 
 ## 10. Xavf va taxminlar
 
 **ASSUMPTION lar:**
-- A1. Demo savdo markazi "Mohir Mall": 2 qavat, 12 do'kon, 5 kategoriya (erkaklar, ayollar, bolalar kiyimi, oyoq kiyim, kosmetika); reja va kontent o'ylab topilgan.
+- A1. Demo savdo markazi "Mohir Mall": 2 qavat (har birida 7 zona, jami 14; 2 tasi bo'sh, yangi do'kon sinovi uchun), 12 do'kon, 5 kategoriya (erkaklar, ayollar, bolalar kiyimi, oyoq kiyim, kosmetika); reja va kontent o'ylab topilgan.
 - A2. Ovozli xabardagi "to'lov moslashgan" = "to'liq moslashgan" (adaptiv); onlayn to'lov MVP da yo'q.
 - A3. MVP bot xaridorlar uchun; ijarachilar ma'lumotni admin orqali yangilaydi (ovozli xabar 2 dan ongli farq: vaqt sababli).
 - A4. MVP da bitta Admin roli; tizim keyin rol qo'shishga tayyor bo'ladi.
-- A5. Interfeys: o'zbek (lotin) + rus. Qidiruv: dasturchi "eski/yangi alifbo" deganda faqat kirill/lotinni emas, turk-uslubidagi yozuvni ham nazarda tutgan (ş, ç, ğ, ö, õ). Harf moslashuvi dasturchi tomonidan **tasdiqlandi**: ş=sh, ç=ch, ğ=g', ö=õ=o'; apostrofli va apostrofsiz yozuv ikkalasi ham topiladi. Aynan mos natijalar birinchi, normallashtirish orqali topilganlar keyin chiqadi. **Research (2026-12-20):** ş, ç, ğ, ö 2026-yil 21-oktabrda imzolangan qonun bo'yicha rasmiy alifbo harflari, 2027-yil 22-aprelda kuchga kiradi (`RESEARCH.md` 0-bo'lim); amalga oshirish taklifi `RESEARCH.md` 2.3.
-- A6. Xaridor ro'yxatdan o'tmaydi, shaxsiy ma'lumot saqlanmaydi.
+- A5. Interfeys: o'zbek (lotin) + rus. Qidiruv: dasturchi "eski/yangi alifbo" deganda faqat kirill/lotinni emas, turk-uslubidagi yozuvni ham nazarda tutgan (ş, ç, ğ, ö, õ). Harf moslashuvi dasturchi tomonidan **tasdiqlandi**: ş=sh, ç=ch, ğ=g', ö=õ=o'; apostrofli va apostrofsiz yozuv ikkalasi ham topiladi. Aynan mos natijalar birinchi, normallashtirish orqali topilganlar keyin chiqadi. **Research (2026-12-20):** ş, ç, ğ, ö 2026-yil 21-oktabrda imzolangan qonun bo'yicha rasmiy alifbo harflari, 2027-yil 22-aprelda kuchga kiradi (`RESEARCH.md` 2.1-bo'lim); amalga oshirish taklifi `RESEARCH.md` 2.3.
+- A6. Xaridor ro'yxatdan o'tmaydi. Bot tili uchun saqlanadigan ma'lumotlar A12 da ko'rsatilgan.
 - A7. Mini App MVP da (TZ da 2-bosqich), chunki Telegram O'zbekistonda asosiy kanal (TZ 10-bo'lim).
 - A8. Savdo markazi manzili, ish vaqti, aloqa ma'lumotlari, tavsiflar va rasmlar demo (o'ylab topilgan); haqiqiy qiymatlarni admin kiritadi.
 - A9. Audit log MVP da oddiy: kim, nima, qachon (dasturchi qarori; buyurtmachi tafsilotni aytmagan).
 - A10. Muvaffaqiyat mezonlari (2-bo'lim) va 12/12 do'kon tekshiruvi bizning o'z mezonlarimiz.
+- A11. Aksiya sanalari Toshkent kalendar kunlarida kiritiladi; aksiya tugash kuni oxirigacha, ya'ni keyingi kun 00:00 (Toshkent) gacha ko'rinadi (`endsAt` chegaraga kirmaydi) (Planning, `decisions.md`).
+- A12. Bot tilni eslab qolishi uchun faqat Telegram chat ID, tanlangan til va oxirgi faollik vaqti saqlanadi (dasturchi tasdiqladi 2026-12-20); ism, telefon va xabarlar saqlanmaydi. 180 kun faol bo'lmasa avtomatik o'chadi; foydalanuvchi so'rasa ("Ma'lumotimni o'chirish", `/delete`) o'chiriladi; bloklansa o'chiriladi. Bu A6 ga aniqlik kiritadi (`OPEN_QUESTIONS.md` #17).
+- A13. Admin panel interfeysi faqat o'zbek tilida; F13 xaridor interfeysi uchun (admin bitta, savdo markazi xodimi).
+- A14. Yuklama maqsadi: 1 demo admin va bir vaqtda ~10 sinovchi; pullik servis xarajati 0 (bu buyurtmachining trafik bashorati emas).
 
 **Xavflar:**
-- **Hajm:** P0 da uchta mahsulot (portal, admin, bot + Mini App) 7 kunda. Choralar: Planning'da P0 ichida tartib, avval portal va xarita.
+- **Hajm:** P0 da uchta mahsulot (portal, admin, bot + Mini App) 7 kunda. Choralar: `STAGES.md` dagi tartib (1-kun deploy va webhook, keyin portal va xarita) va kechikilsa soddalashtirish ro'yxati.
 - **Qidiruv:** normallashtirish qoidalari noto'g'ri bo'lsa, xaridor do'konni topa olmaydi yoki ortiqcha natija chiqadi; 12 ta do'kon uchun test ro'yxati (do'kon, dokon, дўкон, şarf/sharf...) yoziladi.
 - **Xarita:** demo SVG rejani chizish va zonalarni do'konga bog'lash kutilganidan ko'p vaqt olishi mumkin.
 - **Telegram:** bot va Mini App HTTPS va haqiqiy telefonda sinovni talab qiladi; deploy erta bo'lishi kerak.

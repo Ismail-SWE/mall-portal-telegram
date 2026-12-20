@@ -1,31 +1,508 @@
-# Arxitektura
+# Arxitektura: Mohir Mall
 
-> Faza 3 da to'ldiriladi (`RESEARCH.md` asosida). Har bir muhim tanlov `decisions.md` ga yoziladi.
+| | |
+|---|---|
+| **Faza** | 3 — Planning |
+| **Sana** | 2026-12-20 (v2: mustaqil audit bo'yicha yangilandi) |
+| **Holat** | Dasturchi qarorlari kiritilgan (2026-12-20), commit tasdig'ini kutmoqda |
+| **Asos** | `docs/PRD.md` v0.3, `docs/RESEARCH.md`, `docs/decisions.md` |
 
-## 1. Umumiy ko'rinish
+**Qanday o'qish kerak.** 1-bo'lim butun arxitekturani bir sahifada beradi. Qolgan bo'limlar Build paytida ma'lumotnoma.
+Atamalar `RESEARCH.md` dagi lug'atda va shu hujjat oxirida (12-bo'lim).
+
+---
+
+## 1. Qisqacha
+
+- **Bitta ilova, bitta deploy, bitta baza.** Bitta Express 5 + TypeScript ilovasi: veb-portal, Mini App (o'sha sahifalar
+  Telegram ichida), admin panel, Telegram bot webhook'i va `GET /health`.
+- **Sahifalar serverda tayyorlanadi** (Handlebars). Brauzerda faqat kichik TypeScript: xarita, jonli qidiruv, Telegram sozlamalari.
+- **Ma'lumot MongoDB Atlas'da**, rasmlar Vercel Blob'da (bazada faqat URL). **Kesh yo'q**: har so'rov bazadan o'qiydi, shuning
+  uchun admin o'zgarishi keyingi so'rovdayoq sayt, bot va Mini App'da bir xil (F12).
+- **Qatlamlar:** `routes → controllers → services → models`. Qidiruv, aksiya muddati va audit log faqat `services/` da.
+- **Har bir admin o'zgarishi va uning audit yozuvi bitta tranzaksiyada**: yo ikkalasi saqlanadi, yo hech biri (F17).
+- **Qavatlar va zonalar repodagi SVG dan keladi**, zona ID lari 1-kundan o'zgarmaydi; bitta zonada bitta faol do'kon
+  (bazadagi yagona indeks kafolatlaydi).
+- **Xavfsizlik:** Argon2id, JWT cookie + sessiya versiyasi, login rate limit, CSRF token, webhook `secret_token`, fayl
+  formatini tekshirish, barcha sirlar `.env` da.
+
 ```mermaid
 flowchart LR
-  User[Foydalanuvchi] --> FE[Frontend]
-  FE --> BE[Backend / API]
-  BE --> DB[(Database)]
+  Shopper["Xaridor (brauzer)"] -->|HTTPS| App
+  TG["Telegram (bot chat va Mini App)"] -->|"webhook POST /bot/webhook"| App
+  TG -->|"Mini App = sayt sahifalari"| App
+  Admin["Admin (brauzer)"] -->|"HTTPS, /admin"| App
+  subgraph Vercel["Vercel (bitta funksiya)"]
+    App["Express 5 + TypeScript<br/>Handlebars sahifalar<br/>grammY bot<br/>services/"]
+  end
+  App -->|"Mongoose, TLS, alohida DB foydalanuvchi"| DB[("MongoDB Atlas (Free)")]
+  App -->|"rasm yuklash"| Blob[("Vercel Blob")]
+  Shopper -->|"rasmlar (CDN)"| Blob
+  App -->|"Bot API: sendMessage"| TG
 ```
 
+### Foydalanuvchilar va yuklama (guide/03: "kim ishlatadi va qancha odam?")
+| Kim | Qancha (demo maqsadi, **ASSUMPTION A14**) |
+|---|---|
+| Admin | 1 ta demo akkaunt |
+| Xaridorlar | Bir vaqtda ~10 sinovchi (ustoz, sharhlovchilar, telefon sinovlari) |
+| Ma'lumot | 2 qavat, 14 zona, 12 do'kon, 5 kategoriya, ~6 aksiya, ~30 rasm |
+| Pullik servislar | 0 so'm: Vercel Hobby, Atlas Free, Blob bepul limiti, Telegram bepul |
+
+Bu buyurtmachining trafik bashorati emas. Haqiqiy savdo markaziga topshirishda tarif, monitoring va backup qayta ko'riladi
+(Vercel Hobby faqat notijorat foydalanish uchun, RESEARCH 8).
+
+---
+
 ## 2. Stack
-| Qatlam | Texnologiya | Qaror (decisions.md) |
+
+| Qatlam | Texnologiya | Qaror |
 |---|---|---|
-| Frontend | | |
-| Backend | | |
-| Database | | |
-| Hosting | | |
-| Auth | | |
+| Til va runtime | Node.js LTS + TypeScript (strict), `"type": "module"` | MVP stack |
+| Web framework | Express 5 | MVP stack |
+| Sahifalar | Handlebars (`express-handlebars`), layout + partials | MVP stack |
+| Brauzer JS | Vanilla TypeScript → esbuild → `public/js/` | Planning |
+| Xarita | Inline SVG + **`@panzoom/panzoom`** (pinch-zoom o'zida bor, MIT, ~3.7 kB) | **Audit'dan keyin o'zgardi** (6-bo'lim) |
+| Baza | MongoDB Atlas Free + Mongoose; tranzaksiyalar | MVP stack + audit |
+| Validatsiya | `zod` | Planning |
+| Auth | JWT (HS256, 8 soat) `httpOnly` cookie + `sessionVersion`; parol `@node-rs/argon2` | Planning + audit |
+| CSRF | Sessiyaga bog'langan HMAC token + `SameSite=Strict` + `Origin` tekshiruvi | Planning |
+| Rate limit | `rate-limiter-flexible` (MongoDB'da) | RESEARCH 6.1 |
+| Fayl yuklash | `multer` (xotirada, 1 fayl, ≤ 2 MB) + `sharp` bilan haqiqiy rasm tekshiruvi → `@vercel/blob` | Planning + audit |
+| Bot | grammY, webhook; lokalda **alohida test bot** bilan long polling | Planning + audit |
+| Xavfsizlik sarlavhalari | `helmet` (CSP: Telegram SDK va Blob domeniga aniq ruxsat) | Planning + audit |
+| Testlar | Vitest + Supertest + `mongodb-memory-server` (`MongoMemoryReplSet`) | Planning + audit |
+| CI | GitHub Actions (to'liq testlar) + Vercel Deployment Checks | **Audit'dan keyin o'zgardi** |
+| Hosting | Vercel Hobby | MVP stack |
+
+Versiyalar Stage 1 da `npm install` paytida `package-lock.json` da qotiriladi; Node versiyasi `package.json` `engines` da.
+
+---
 
 ## 3. Ma'lumotlar modeli
-<Asosiy jadvallar/entitylar va ular orasidagi bog'lanish.>
 
-## 4. Asosiy oqimlar (flows)
-<Masalan: ro'yxatdan o'tish, mahsulot qidirish, admin kontent qo'shishi.>
+Ikki tilli matn: `{ uz: string, ru: string }` (`I18n`). Hamma kolleksiyada `createdAt`, `updatedAt`.
 
-## 5. Xavfsizlik
-<Auth, rollar, maxfiy ma'lumotlar, .env.>
+```mermaid
+erDiagram
+  CATEGORY ||--o{ STORE : "categoryId"
+  FLOOR ||--o{ STORE : "floorId + zoneId"
+  STORE ||--o{ PROMOTION : "storeId (faqat store turida)"
+  ADMIN ||--o{ AUDIT_LOG : "adminId"
+  MALL_SETTINGS
+  BOT_CHAT
+```
 
-## 6. Papkalar tuzilmasi
+### 3.1 Barqaror identifikatorlar (1-kundan)
+
+| Qavat | Zonalar | Seed'dagi do'konlar | Bo'sh zona |
+|---|---|---|---|
+| 1 | `z-1-01` … `z-1-07` | 6 ta: `z-1-01` … `z-1-06` | `z-1-07` |
+| 2 | `z-2-01` … `z-2-07` | 6 ta: `z-2-01` … `z-2-06` | `z-2-07` |
+
+- Zona ID si **bir marta beriladi va hech qachon o'zgarmaydi**. Stage 3 dagi SVG aynan shu ID larni ishlatadi.
+- Bo'sh zonalar admin "yangi do'kon qo'shish" sinovi uchun (Stage 4). 14 zona / 12 do'kon bizning taklifimiz, buyurtmachi soni emas (A1).
+- Do'kon `slug`, kategoriya `slug` va qavat `number` ham barqaror kalitlar: seed ularni topish uchun ishlatadi.
+
+### 3.2 `mallSettings` (bitta hujjat)
+`name`, `about`, `address`, `workingHours` (I18n); `phone` (E.164: `+998XXXXXXXXX`); `telegramUrl` (`https://t.me/...`);
+`mapUrl` (faqat `yandex.uz`, `yandex.ru`, `maps.google.com`, `google.com/maps` domenlari); `heroImageUrl` (faqat Blob domeni yoki `/img/`).
+
+### 3.3 `categories`
+`slug` (unique), `name` (I18n), `order`, `isActive`. **Faol do'koni bor kategoriyani o'chirib ham, faolsizlantirib ham bo'lmaydi**: avval do'konlar boshqa kategoriyaga ko'chiriladi (service tekshiradi, xato matni aytadi).
+
+### 3.4 `floors` (qavatlar ro'yxati repodan keladi)
+| Maydon | Tur | Izoh |
+|---|---|---|
+| `number` | number, unique | 1, 2 |
+| `name` | I18n | Admin tahrirlaydi |
+| `svgKey` | `"floor-1" \| "floor-2"` | **Kod ichidagi ro'yxatdan** tanlanadi; foydalanuvchi matni fayl yo'liga aylanmaydi |
+| `zones` | `[{ zoneId, label }]` | `zoneId` repodan, `label` ni admin tahrirlaydi |
+
+**MVP qavat boshqaruvi (dasturchi tasdiqladi 2026-12-20, OPEN_QUESTIONS #18):** admin qavat nomini va zona yorliqlarini
+tahrirlaydi, do'konni bo'sh zonaga biriktiradi. Yangi qavat qo'shish = dasturchi repoga yangi SVG va seed qatorini qo'shadi
+(qavat rejasi chizma ishi, admin forma bilan qila olmaydi). Qavatni o'chirish va faolsizlantirish yo'q. **Cheklov:** hozircha faqat ikkita tayyor qavat bilan ishlanadi; yangi qavat yaratish keyingi versiyaga qoldirilgan. Bu F11 ni toraytiradi,
+PRD da (F11, 7 va 7.1) ochiq yozilgan.
+
+### 3.5 `stores`
+| Maydon | Tur | Izoh |
+|---|---|---|
+| `slug` | string, unique | Nom tahrirlansa ham **o'zgarmaydi** (eski bot va ulashilgan havolalar ishlaydi) |
+| `name`, `description`, `workingHours` | I18n | `workingHours` bo'sh bo'lsa savdo markazi vaqti |
+| `categoryId`, `floorId` | ObjectId | |
+| `zoneId` | string | O'sha qavatning `zones` ro'yxatidan bo'lishi shart (service tekshiradi) |
+| `keywords` | string[] | "krossovka", "sharf" |
+| `phone` | string | E.164 ga keltiriladi |
+| `telegramUrl` | string | `@username` → `https://t.me/username` ga aylantirib saqlanadi |
+| `logoUrl`, `imageUrl` | string | Faqat Blob domeni yoki `/img/demo/...` |
+| `isActive` | boolean | |
+| `searchText` | string | Aynan moslik uchun: nomlar va kalit so'zlar, kichik harf, apostroflar tenglashtirilgan, `\|` bilan ajratilgan |
+| `searchKey` | string | Normallashtirilgan shakl, xuddi shunday `\|` bilan ajratilgan |
+
+**Indekslar:** `slug` unique; **`{ floorId, zoneId }` unique, faqat `isActive: true` uchun** (partial index). Shunda bir vaqtda
+kelgan ikki so'rovdan faqat bittasi zonani egallaydi, ikkinchisi "Bu joy band" xabarini oladi; qayta faollashtirishda ham
+shu qoida ishlaydi ([MongoDB partial indexes](https://www.mongodb.com/docs/manual/core/index-partial/)).
+
+`searchText` va `searchKey` **service'da** hisoblanadi (`storeService.create/update` va seed), Mongoose hook'ida emas:
+`pre('save')` hook'i `findOneAndUpdate` orqali tahrirda ishlamaydi ([Mongoose middleware](https://mongoosejs.com/docs/middleware.html)).
+Qoidalar o'zgarsa `npm run search:reindex` hammasini qayta hisoblaydi.
+
+Do'konga aksiya bog'langan bo'lsa **o'chirib bo'lmaydi**: avval aksiyalarni o'chirish yoki do'konni faolsizlantirish kerak.
+
+### 3.6 `promotions`
+| Maydon | Tur | Izoh |
+|---|---|---|
+| `type` | `"mall" \| "store"` | Do'kon aksiyasi hech qachon avtomatik umumiy aksiyaga aylanmaydi |
+| `storeId` | ObjectId | `type = "store"` da majburiy, `"mall"` da yo'q |
+| `title`, `terms` | I18n | |
+| `imageUrl` | string | |
+| `startsAt` | Date (UTC) | Toshkent kunining boshlanishi (00:00 Toshkent) |
+| `endsAt` | Date (UTC) | **Tugash kunidan keyingi kunning boshlanishi** (00:00 Toshkent), ya'ni chegara kirmaydi |
+| `isActive` | boolean | |
+
+**Faol aksiya qoidasi bitta joyda** (`promotionService.activeFilter(now)`):
+`isActive && startsAt ≤ now < endsAt`, do'kon aksiyasi bo'lsa do'kon ham faol. Forma: tugash sanasi boshlanishdan oldin bo'lsa xato.
+
+| 27-dekabr oxirigacha aksiya (`endsAt` = 2026-12-27T19:00:00Z) | Natija |
+|---|---|
+| 27-dek 23:59:59.999 Toshkent (18:59:59.999 UTC) | Ko'rinadi |
+| 28-dek 00:00:00.000 Toshkent (19:00:00.000 UTC) | Yashiriladi |
+| O'chirilgan aksiya, yopiq do'kon yoki hali boshlanmagan | Ko'rinmaydi |
+
+### 3.7 `admins`
+`email` (unique), `name`, `passwordHash` (Argon2id), `role: "admin"`, `isActive`, **`sessionVersion`** (number).
+JWT ichida `sv` bor; har himoyalangan so'rovda admin faol va `sv === sessionVersion` ekanligi tekshiriladi. Logout
+`sessionVersion` ni oshiradi, shuning uchun eski cookie darhol yaroqsiz bo'ladi (denylist kerak emas).
+
+### 3.8 `auditLogs` (faqat qo'shiladi)
+`adminId`, `adminName`, `action` (`create | update | delete | deactivate | activate | login | logout`), `entityType`,
+`entityId`, `entityName`, `createdAt`. Ilovada tahrir va o'chirish kodi yo'q. Parol, token, cookie yozilmaydi.
+
+### 3.9 `botChats`
+`chatId` (unique), `lang`, `lastActiveAt`. Faqat bot tilni eslashi uchun (PRD A12). Boshqa hech narsa saqlanmaydi: ism, telefon va xabar matni yozilmaydi va logga ham tushmaydi. Haqiqiy chat ID lar demo do'kon ma'lumotidan (seed) ajratiladi va ochiq repoga, loglarga yoki skrinshotlarga tushmaydi.
+- **Avtomatik o'chirish:** `lastActiveAt` bo'yicha TTL indeks (`expireAfterSeconds` = 180 kun). MongoDB TTL jarayoni yozuvni 180 kundan keyin, odatda bir daqiqa ichida emas, bir oz kechikib o'chiradi; bu maqsad uchun yetarli.
+- **`lastActiveAt` yangilanishi:** foydalanuvchi har xabar yuborganda emas, oxirgi yangilanishdan 24 soatdan ko'p o'tgan bo'lsa (ortiqcha yozuvlar Atlas'ning 100 op/s limitini yemasligi uchun).
+- **Foydalanuvchi so'rasa o'chirish:** menyuda "Ma'lumotimni o'chirish" tugmasi va `/delete` buyrug'i yozuvni darhol o'chiradi va tasdiq xabarini yuboradi; shundan keyin bot standart til (uz) bilan ishlaydi va hech narsani eslamaydi.
+- Foydalanuvchi botni bloklasa (`my_chat_member` → `kicked`) yozuv ham o'chiriladi.
+
+### 3.10 `rateLimits`
+`rate-limiter-flexible` boshqaradi.
+
+---
+
+## 4. Marshrutlar va ularning tartibi
+
+Express'da marshrut tartibi muhim. `GET /:lang` birinchi tursa, `/health` yoki `/admin` ni til deb qabul qilishi mumkin.
+Express 5 da `/:lang(uz|ru)` kabi regex yozuv ham yo'q. Shuning uchun:
+
+1. Maxsus marshrutlar: `/health`, `/bot/webhook`, `/api/*`, `/admin/*`, `/sitemap.xml`, `/robots.txt`.
+2. `/` → brauzer tiliga qarab `/uz` yoki `/ru` ga 302.
+3. Bitta `publicRouter` **ikki marta ulanadi**: `app.use("/uz", ...)` va `app.use("/ru", ...)`; til `req.baseUrl` dan olinadi.
+4. Eng oxirida 404 (`/xx` → tushunarli 404 sahifa, uz tilida) va xato middleware.
+
+### 4.1 Xaridor (sayt va Mini App)
+| Marshrut | Sahifa | PRD |
+|---|---|---|
+| `GET /{uz,ru}` | Bosh sahifa | F1 |
+| `GET /{uz,ru}/stores?q=&category=&floor=` | Katalog + qidiruv + filtrlar (filtrlar URL'da) | F2, F3 |
+| `GET /{uz,ru}/stores/:slug` | Do'kon kartochkasi | F6 |
+| `GET /{uz,ru}/map?floor=&store=` | Xarita | F4, F5 |
+| `GET /{uz,ru}/promotions` | Faol aksiyalar | F7, F8 |
+| `GET /{uz,ru}/about`, `/{uz,ru}/help` | Biz haqimizda; qisqa yo'riqnoma | F1, F24 |
+| `GET /api/search?q=&category=&floor=&lang=` | Jonli qidiruv JSON; **katalog bilan bir xil parametrlar** | F3 |
+| `GET /health` | Baza ishlasa 200 `{ status: "ok", version, commit, db: "ok" }`; baza sozlanmagan yoki uzilgan bo'lsa 503 `{ status: "degraded", version, commit, db: "down" }`; baza tiklanganda o'zi 200 ga qaytadi | AGENTS 5 |
+
+**Til almashtirgich** shu yo'l va query'ni saqlaydi: `/uz/map?store=adidas` ↔ `/ru/map?store=adidas`.
+**Admin panel interfeysi faqat o'zbek tilida**, kontent esa ikki tilda kiritiladi (**ASSUMPTION A13**, F13 xaridor interfeysi uchun).
+
+**Katalogdan xaritaga:** do'kon nomi kartochkaga olib boradi; yonidagi "Xaritada" tugmasi **to'g'ridan-to'g'ri** `/map?store=` ni
+ochadi (bitta bosish). Kartochkada ham shu tugma. Xaritada zona bosilsa qisqa kartochka chiqadi.
+
+**`/map` qoidalari:** `store` va `floor` zid bo'lsa do'konning haqiqiy qavati ustun. Noma'lum yoki faolsiz do'kon: hech qaysi
+zona belgilanmaydi, "Do'kon topilmadi" xabari va katalogga havola, sahifa 404 holat kodi bilan.
+
+### 4.2 Admin panel (`/admin`)
+| Marshrut | Vazifa | PRD |
+|---|---|---|
+| `GET/POST /admin/login`, `POST /admin/logout` | Kirish / chiqish | F11 |
+| `GET /admin` | Boshqaruv paneli | F11 |
+| `/admin/stores`, `/admin/categories`, `/admin/promotions` | Ro'yxat, `new`, `:id/edit`, `POST :id/delete`, `POST :id/toggle` | F11 |
+| `/admin/floors` | Qavat nomi va zona yorliqlari, zonalar bandligi | F11 (toraytirilgan, #18) |
+| `GET/POST /admin/settings` | Savdo markazi ma'lumotlari | F11 |
+| `GET /admin/audit` | Audit log (sahifalangan, eng yangisi tepada) | F17 |
+
+### 4.3 Telegram
+`POST /bot/webhook`: `X-Telegram-Bot-Api-Secret-Token` mos kelmasa 401. Admin cookie yoki CSRF talab qilinmaydi.
+
+---
+
+## 5. Asosiy oqimlar
+
+### 5.1 Qidiruv (F3)
+```mermaid
+sequenceDiagram
+  participant U as Xaridor (sayt / bot)
+  participant S as searchService
+  participant DB as MongoDB
+  U->>S: search({ q: "şarf", category, floor, lang })
+  S->>S: exact = simplify(q); key = normalize(q)
+  S->>DB: faol do'konlar + category/floor filtri
+  S->>S: 1) searchText ichida exact (aynan mos)
+  S->>S: 2) searchKey ichida key (faqat normallashtirish orqali), takrorlar olib tashlanadi
+  S-->>U: [aynan moslar..., qolganlari...]
+```
+- **Natijalar tartibi** (har daraja ichida avval aynan mos, keyin faqat normallashtirish orqali topilganlar): 1) to'liq nom teng ("Nur" → "Nur"), 2) so'z yoki nom boshi mos ("Nur" → "Nur Optika", "Nuron"), 3) nom ichida bor. Shunda "Nur" so'rovida "Nur" do'koni "Nuron" dan oldin chiqadi. Daraja bir xil bo'lsa nom bo'yicha alifbo.
+- `simplify()`: Unicode NFC, kichik harf, barcha apostrof turlari (' ʻ ʼ ‘ ’ `) bitta belgiga.
+- `normalize()` tartibi muhim: NFC → kichik harf → **ş→sh, ç→ch, ğ→g, ö/õ→o** → kirill→lotin (е so'z boshida va unlidan keyin
+  ye, ц unlidan keyin ts aks holda s, щ→sh, ы→i) → apostroflar olib tashlanadi → qolgan diakritikalar (NFD) olib tashlanadi.
+  Agar diakritikalar avval olib tashlansa, ş oddiy s ga aylanib "sharf" bilan mos kelmay qoladi.
+- Testlar NFC va NFD (ajratilgan belgilar) shakllarini, ruscha asl nomni (masalan, "Детский мир") ham tekshiradi.
+- Jonli qidiruv: 300 ms kutish (debounce), eski so'rov `AbortController` bilan bekor qilinadi, shunda eski javob yangisini bosmaydi.
+  JS ishlamasa oddiy forma ishlaydi.
+
+### 5.2 Admin o'zgarishi va audit (F11, F12, F17)
+1. `requireAdmin`: JWT, admin faol, `sv` mos.
+2. `Origin` tekshiruvi (sarlavha yo'q, `null` yoki begona bo'lsa rad etiladi; faqat `PUBLIC_BASE_URL` manbasi o'tadi), keyin forma o'qiladi (fayl bo'lsa `multer`: 1 fayl, ≤ 2 MB), keyin CSRF token (noto'g'ri token → 403 va ma'lumot o'zgarmaydi), keyin `zod`.
+   Bular o'tmaguncha Blob yoki bazaga hech narsa yozilmaydi.
+3. Rasm bo'lsa: fayl **haqiqatan ochiladi** (`sharp` metadata: JPEG/PNG/WebP), o'lchami ≤ 4000×4000 px va hajmi ≤ 2 MB; faqat dastlabki baytlarga tayanilmaydi → Blob'ga yangi nom bilan yuklash. Vaqt yetmasa: tayyor demo rasmlardan tanlash (STAGES 4).
+4. **Tranzaksiya** (`withAudit(session => ...)` yordamchisi): do'kon saqlanadi **va** audit yozuvi qo'shiladi, ikkalasi bir
+   `session` bilan. Biri yiqilsa ikkalasi bekor ([MongoDB transactions](https://www.mongodb.com/docs/manual/core/transactions/),
+   [Mongoose](https://mongoosejs.com/docs/transactions.html)). Atlas Free klasteri 3 nodali replica set, tranzaksiyalar ishlaydi.
+5. Tranzaksiya yiqilsa va yangi rasm yuklangan bo'lsa, u Blob'dan o'chiriladi; eski rasm o'z joyida qoladi.
+6. Keyingi so'rovda sayt, bot va Mini App yangi qiymatni ko'radi (kesh yo'q). Avval yuborilgan Telegram xabarlari va ochiq
+   sahifalar o'zi yangilanmaydi (bu alohida funksiya, MVP da yo'q).
+
+### 5.3 Admin kirishi
+1. `POST /admin/login`: `Origin` tekshiruvi; rate limit: **bir email uchun 15 daqiqada 5 ta xato urinish, keyingisi 429**;
+   bir IP uchun 15 daqiqada 20 ta. IP `x-forwarded-for` dan Vercel orqali to'g'ri olinadi (`trust proxy`), Stage 1 da tekshiriladi.
+2. Parol to'g'ri: **avval** `login` audit yozuvi, **keyin** JWT cookie `mm_admin` (`httpOnly; Secure; SameSite=Strict; Path=/admin`).
+   Audit yozilmasa kirish berilmaydi. Muvaffaqiyatli kirish xatolar hisoblagichini tozalaydi.
+3. Xato: har doim bir xil matn.
+4. Logout: `sessionVersion++`, cookie aynan `Path=/admin` bilan tozalanadi, audit.
+
+Login formasida CSRF token yo'q, faqat qat'iy `Origin` tekshiruvi: yo'q, `null` yoki begona manba rad etiladi (sabab 6-bo'limda; bitta admin borligi manbani tekshirish o'rnini bosmaydi).
+
+### 5.4 Telegram bot (F9)
+- Menyu: **Do'kon topish** (ichida: matn bilan qidirish yoki kategoriya tanlash), Aksiyalar, Qavatlar xaritasi, Biz haqimizda,
+  Manzil va ish vaqti, Bog'lanish, Til, Ma'lumotimni o'chirish (`/delete`).
+- Do'kon xabari: rasm, tavsif, qavat, telefon, Telegram + "Xaritada ko'rish" `web_app` tugmasi. URL **to'liq HTTPS**:
+  `PUBLIC_BASE_URL + "/" + lang + "/map?store=" + slug`. `PUBLIC_BASE_URL` = production domeni (Vercel preview havolalari
+  himoyalangan bo'lishi mumkin, Telegram'da ishlatilmaydi).
+- Handler'lar kontent kolleksiyalarini faqat o'qiydi. Ular yozadigan yagona kolleksiya `botChats`: til tanlash, `lastActiveAt` (24 soatda bir marta), `/delete` va bloklash. Bu amallarning hammasi takrorlansa zarar qilmaydi (bir xil qiymatni qayta yozish, bo'lmagan yozuvni o'chirish), shuning uchun Telegram bir update'ni qayta yuborsa ham tanlov buzilmaydi va `update_id` saqlanmaydi (6-bo'lim). Qolgan xavf: bir xil update ikki marta kelsa, foydalanuvchiga javob xabari ikki marta yuborilishi mumkin; webhook tez javob berishi (2xx) buni deyarli yo'q qiladi, qolgan kam hollar MVP uchun qabul qilinadi.
+- **Ikki bot:** `@MohirMallBot` (production, faqat webhook) va `@MohirMallDevBot` (lokal, long polling). Bitta bot bir vaqtda
+  webhook va polling bilan ishlay olmaydi ([Bot API getUpdates](https://core.telegram.org/bots/api#getupdates)).
+- `scripts/set-webhook.ts` webhook'ni `secret_token` bilan o'rnatadi va `getWebhookInfo` natijasini (URL, navbat, oxirgi xato) chiqaradi.
+
+### 5.5 Mini App (F10)
+Mini App = shu sayt. Layout `https://telegram.org/js/telegram-web-app.js` ni ulaydi; `client/telegram.ts` `Telegram.WebApp` bor bo'lsa:
+`ready()`, `expand()`, tema ranglari → CSS o'zgaruvchilar, safe-area, `BackButton`:
+sahifa tarixi bo'lsa `history.back()` (katalog filtrlari URL'da, shuning uchun saqlanadi), bo'lmasa (botdan to'g'ridan-to'g'ri
+xaritaga kirilgan) shu tildagi katalogga o'tadi.
+
+**Foydalanuvchi kimligi ishlatilmaydi.** Mini App faqat ochiq ma'lumotni ko'rsatadi; Telegram bergan ism yoki ID ga qarab hech
+qanday huquq berilmaydi. Kelajakda shaxsiy amal qo'shilsa, avval serverda `initData` imzosi tekshiriladi, `initDataUnsafe`
+ishonchli manba emas ([Telegram](https://core.telegram.org/bots/webapps#validating-data-received-via-the-mini-app)). PRD NFR shu bilan moslandi.
+
+### 5.6 Xarita (F4, F5)
+- Server to'g'ri qavat SVG sini render qiladi va tanlangan zonaga `is-selected` + `aria-current` qo'shadi (JS siz ham ishlaydi).
+- `client/map.ts`: `@panzoom/panzoom` (pan, pinch, g'ildirak), **± va "markazga" tugmalari**, tanlangan zonaga yaqinlashish.
+- Foydalanuvchi qavatni qo'lda almashtirsa, `store` parametri URL'dan olib tashlanadi (aks holda yangilashda eski tanlov uni avvalgi qavatga qaytaradi); tanlangan zona faqat o'z qavatida ko'rinadi.
+- Zonalar `<a>` elementlari: klaviatura bilan tanlanadi, ko'rinadigan fokus, `aria-label` = do'kon nomi. Xarita ostida qavatdagi do'konlar ro'yxati.
+- Bo'sh zona kulrang, bosilmaydi.
+
+---
+
+## 6. Texnik tanlovlar va audit natijalari
+
+Batafsil: `docs/decisions.md`. Bu yerda faqat qisqa sabab.
+
+| Tanlov | Nega | Muqobil |
+|---|---|---|
+| Qatlamlar: routes → controllers → services → models | Bot va sayt bir xil service'ni chaqiradi | Logika route ichida: bot uchun takror |
+| Til URL'da, bitta router ikki marta ulanadi | SEO; Express 5 da regex yo'l yo'q | Cookie: Google bitta tilni ko'radi |
+| **Kesh yo'q** | Vercel bir nechta nusxa ishga tushirishi mumkin, bir nusxa keshini tozalash boshqasiga ta'sir qilmaydi; 12 do'kon uchun Atlas'ning 100 op/s limiti yetadi | 60 s kesh (avvalgi reja): admin o'zgarishi 60 s gacha turli joyda turlicha |
+| **Kontent + audit bitta tranzaksiyada** | "O'zgarish bor, logi yo'q" holati bo'lmaydi | Ketma-ket ikki yozuv: o'rtada uzilish logsiz o'zgarish qoldiradi |
+| **Qavatlar repodan, F11 toraytirilgan** (#18) | Yangi qavat = yangi chizma, admin formasi buni qila olmaydi | Shablondan qavat yaratish: 2 shablon ham band, funksiya bo'sh ishlaydi |
+| **Partial unique index `{floorId, zoneId}`** | Ikki bir vaqtdagi so'rovda ham zona bitta do'konda | Faqat kodda "bo'shmi?" tekshiruvi: poyga holatida ikkalasi o'tadi |
+| **`@panzoom/panzoom`** | Pinch-zoom o'zida bor; `svg-pan-zoom` da pinch uchun Hammer.js qo'shish kerak ([README](https://github.com/bumbu/svg-pan-zoom#custom-events-support)) | `svg-pan-zoom` + Hammer.js: ikki kutubxona |
+| CSRF: sessiyaga bog'langan HMAC token + SameSite + Origin | OWASP: token asosiy, SameSite qo'shimcha [S52] | Faqat SameSite |
+| Login'da CSRF token yo'q, faqat `Origin` | "Login CSRF" hujumida hujumchi qurbonni **o'z** akkauntiga kiritadi; bizda yagona admin akkaunti, hujumchida akkaunt yo'q | Kirishdan oldingi token: foydasiz murakkablik |
+| `sessionVersion` | Logout va admin bloklash darhol ishlaydi, 1 ta qo'shimcha o'qish | JWT ni 8 soat ishonchli deb qoldirish |
+| **Global `sanitizeFilter` yoqilmaydi** | U server yaratgan `{ $lte: now }` ni ham `$eq` ga o'rab buzadi ([Mongoose](https://mongoosejs.com/docs/api/mongoose.html#Mongoose.prototype.sanitizeFilter())); o'rniga `zod` query qiymatlarini faqat string qiladi, filtrlarni server o'zi quradi | Yoqib, har joyda `trusted()`: xato qilish oson |
+| `update_id` saqlanmaydi | Handler'lar idempotent: kontentni faqat o'qiydi, `botChats` ga yozish takrorlansa zarar qilmaydi | Har update'ni bazada belgilash: ortiqcha yozuv |
+| Kirish nuqtasi `src/app.ts` (`export default app`) | Vercel uni avtomatik topadi; lokal ishga tushirish `src/dev.ts` da (Vercel qidiradigan ro'yxatda yo'q, chalkashlik bo'lmaydi) ([Vercel Express](https://vercel.com/docs/frameworks/backend/express)) | `api/index.ts` + rewrite: qo'shimcha sozlama |
+| Rasm serverga, keyin Blob (≤ 2 MB) | Oddiy forma, 4.5 MB chegaradan past | Brauzerdan to'g'ridan-to'g'ri Blob |
+
+---
+
+## 7. Xavfsizlik
+
+| Xavf | Chora | Qayerda |
+|---|---|---|
+| Parol o'g'irlanishi | Argon2id; parol hech qayerda logga yozilmaydi | `authService` |
+| Parolni tanlab topish | Email bo'yicha 5/15 daqiqa, IP bo'yicha 20/15 daqiqa, bir xil xato matni | `POST /admin/login` |
+| O'g'irlangan cookie | `httpOnly`, `Secure`, `SameSite=Strict`, `Path=/admin`, 8 soat, `sessionVersion` | `requireAdmin` |
+| XSS | Handlebars `{{ }}` escape; `{{{ }}}` faqat repodagi SVG partial uchun; `helmet` CSP: `script-src 'self' https://telegram.org`, `img-src 'self' data: <Blob domeni>` | layout, `app.ts` |
+| CSRF | Token `HMAC(CSRF_SECRET, jti)` har admin POST formasida (tahrir, o'chirish, logout, upload); boshqa sessiya tokeni 403 | `middleware/csrf.ts` |
+| NoSQL injection | `zod`: query qiymatlari faqat string; filtrlar server tomonda quriladi; `strictQuery` | `validators/` |
+| Soxta Telegram update | `secret_token` sarlavhasi | `/bot/webhook` |
+| Zararli fayl | Rasm haqiqatan ochiladi (`sharp`), o'lcham ≤ 4000 px, 1 fayl ≤ 2 MB, nomni server beradi, avval auth/Origin | `uploadService` |
+| Begona havolalar | Telefon E.164; Telegram → `https://t.me/...`; xarita va rasm URL'lari ruxsat etilgan domenlardan | `validators/` |
+| Ochiq endpoint'lar | `/api/search` va katalog qidiruvi: IP bo'yicha 60/daqiqa | `middleware/rateLimit.ts` |
+| Baza tarmoqda ochiq | 9-bo'lim | Atlas |
+| Sirlar repoga tushishi | `.env`, `.env.example` bo'sh; `security_check.py` hook; sirlar xato matniga, logga va ai-log'ga yozilmaydi | ildiz |
+
+**Mustaqil review (AGENTS.md 7):** Stage 1 da webhook birinchi marta internetga chiqishidan oldin (qisqa), Stage 4 da auth,
+CSRF va upload, Stage 5 da bot handler'lari. Topilganlar `docs/lessons.md` ga.
+
+### Muhit o'zgaruvchilari
+| O'zgaruvchi | Kim uchun | Yo'q bo'lsa |
+|---|---|---|
+| `MONGODB_URI` | Ilova | Ilova ishga tushmaydi (`/health` `db: down`) |
+| `JWT_SECRET`, `CSRF_SECRET` | Admin | Admin yopiq qoladi, xaridor sahifalari ishlaydi |
+| `PUBLIC_BASE_URL` | Bot, Mini App, sitemap | Bot tugmalari yaratilmaydi |
+| `BOT_TOKEN`, `BOT_WEBHOOK_SECRET` | Bot | `/bot/webhook` 503 |
+| `BLOB_READ_WRITE_TOKEN` | Rasm yuklash | Yuklash o'chiq, qolgan admin ishlaydi |
+| `ADMIN_SEED_EMAIL`, `ADMIN_SEED_PASSWORD` | Faqat `seed:admin` skripti | Faqat shu skript to'xtaydi |
+
+Uchta alohida baza: **test** (`mongodb-memory-server`, avtomatik), **lokal demo** (`mohirmall_dev`), **jonli demo** (`mohirmall`).
+Testlar haqiqiy Telegram'ga xabar yubormaydi va jonli bazaga yozmaydi.
+
+---
+
+## 8. Papkalar tuzilmasi
+
+```text
+mall-portal-telegram/
+├── src/
+│   ├── app.ts                # Express ilovasi, export default app (Vercel kirish nuqtasi)
+│   ├── dev.ts                # Faqat lokal: app.listen(3000)
+│   ├── config/env.ts         # zod: har imkoniyat o'z o'zgaruvchilarini tekshiradi
+│   ├── db.ts                 # Ulanish: bitta va'da (promise) qayta ishlatiladi, xatoda tozalanadi, 5 s timeout
+│   ├── models/  services/  controllers/  routes/  middleware/  validators/
+│   ├── lib/normalize.ts      # simplify() va normalize(): sof funksiyalar
+│   ├── lib/tashkentTime.ts   # Toshkent kunlari ↔ UTC
+│   ├── bot/                  # grammY
+│   ├── i18n/                 # uz.json, ru.json
+│   └── client/               # map.ts, search.ts, telegram.ts (brauzer)
+├── views/  layouts/  partials/floors/floor-1.hbs, floor-2.hbs  public/  admin/
+├── public/                   # css/, js/ (esbuild), img/demo/
+├── scripts/                  # seed.ts, seed-admin.ts, set-webhook.ts, search-reindex.ts (+ shablon skriptlari)
+├── tests/                    # unit/, integration/, fixtures/map-zones.ts
+├── .github/workflows/test.yml
+└── vercel.json               # includeFiles: views/**, src/i18n/**, VERSION
+```
+
+`process.cwd()` faylni topishga yordam beradi, lekin uni deploy paketiga qo'shmaydi. Shuning uchun `vercel.json` da
+`includeFiles` va Stage 1 da jonli serverdan sahifa, CSS va JS ni alohida so'rab tekshirish
+([Vercel: files in functions](https://vercel.com/kb/guide/how-can-i-use-files-in-serverless-functions)).
+
+**Ulanish uzilsa:** birinchi ulanish xatosidan keyin saqlangan va'da tozalanadi, keyingi so'rov qayta urinadi
+(`serverSelectionTimeoutMS: 5000`). Baza ishlamasa sahifa "Xizmat vaqtincha ishlamayapti" (503) ko'rsatadi, "Do'kon topilmadi" emas.
+
+---
+
+## 9. Deploy, tarmoq va reliz tartibi
+
+### 9.1 Atlas tarmoq ruxsati
+Vercel funksiyalari o'zgaruvchan IP manzillardan chiqadi va Vercel ular ro'yxatini e'lon qilmaydi. Doimiy IP (Static IPs) faqat
+Pro va Enterprise rejalarida, loyiha uchun oyiga $100 ([Vercel Static IPs](https://vercel.com/docs/networking/static-ips)).
+Atlas'ning o'zining Vercel integratsiyasi ham shu sababli `0.0.0.0/0` qo'shadi
+([MongoDB: Integrate with Vercel](https://mongodb.com/docs/atlas/reference/partner-integrations/vercel)).
+
+**Qaror (bepul demo uchun, vaqtinchalik):** `0.0.0.0/0` ruxsat etiladi. Bu doimiy xavfsiz sozlama emas, shuning uchun himoya boshqa qatlamlarda:
+- alohida Atlas loyihasi, ichida faqat demo ma'lumot;
+- alohida DB foydalanuvchi, huquqi faqat `mohirmall` bazasida `readWrite` (Atlas integratsiyasidagi `readWriteAnyDatabase` emas);
+- 32+ belgili tasodifiy parol, faqat Vercel env va lokal `.env` da; TLS (Atlas'da majburiy);
+- lokal (`mohirmall_dev`) va jonli (`mohirmall`) bazalar uchun **alohida** foydalanuvchilar, har biri faqat o'z bazasiga huquqli; Atlas'ning tayyor Vercel integratsiyasi keng huquqli (`readWriteAnyDatabase`) foydalanuvchi yaratishi mumkin, uni ishlatmaymiz va Stage 1 da qaysi hisob ulanganini tekshiramiz;
+- haqiqiy mijozga topshirishda Static IP yoki boshqa hosting qayta ko'riladi.
+
+Audit "bazani hammaga ochmang" deydi; to'g'ri, lekin Hobby'da bepul muqobil yo'q. Biz buni ochiq yozib, xavfni boshqa usullar bilan kamaytiramiz.
+
+### 9.2 Testlar deploy'ni qanday to'xtatadi
+- **GitHub Actions** (`test.yml`): `npm ci` → `typecheck` → `test` (unit + integratsion, `MongoMemoryReplSet` bilan, chunki
+  tranzaksiya oddiy yakka serverda ishlamaydi). MongoDB binary birinchi marta yuklab olinadi va CI keshida saqlanadi
+  (avvalgi "internet shart emas" degan gap noto'g'ri edi) ([mongodb-memory-server](https://github.com/typegoose/mongodb-memory-server)).
+- **Vercel Deployment Checks**: production deploy GitHub'dagi `test` tekshiruvi o'tmaguncha domenga ulanmaydi
+  ([Vercel Deployment Checks](https://vercel.com/docs/deployment-checks)). Dasturchi rasmiy ma'lumotga ko'ra bu GitHub'ga ulangan
+  barcha loyihalarda mavjud deb ma'lum qildi; men olgan hujjat sahifasida reja cheklovi yozilmagan. Baribir Stage 1 da amalda tekshiriladi.
+- **Zaxira yo'l** (agar Deployment Checks ishlamasa): Vercel'da production domenlarini **avtomatik ulash o'chiriladi**; yangi deploy yaratiladi, lekin
+  asosiy domenga faqat GitHub Actions'dagi majburiy testlar o'sha commit uchun yashil bo'lgandan keyin qo'lda "Promote" qilinadi
+  ([Vercel promoting](https://vercel.com/docs/deployments/promoting-a-deployment)). Shunda testdan o'tmagan versiya asosiy domenga hech qachon chiqmaydi.
+  (Faqat teg qo'yishni kechiktirish yetarli emas: sayt baribir yangilanib ketardi.) Bu `decisions.md` ga yoziladi.
+- **Stage 1 da isbot:** avval ishlaydigan versiya chiqariladi; keyin bitta majburiy test ataylab yiqitiladi; asosiy URL oldingi versiyani
+  ko'rsatishi kerak. Testni tiklab, chiqqan deploy'ning Git commit identifikatori Vercel panelidagi bilan solishtiriladi: `/health` javobidagi
+  `commit` (`VERCEL_GIT_COMMIT_SHA`) bilan; faqat `version: 0.1.0` ga tayanilmaydi, chunki bir nechta commitda shu raqam bo'lishi mumkin.
+
+### 9.3 Reliz tartibi (har stage oxirida)
+VERSION va CHANGELOG → testlar va hujjatlar → dasturchi tasdig'i → commit va push → Vercel deploy (Deployment Checks) →
+jonli `/health` aynan shu versiyani qaytaradi va qo'lda sinov → **o'sha commitga** `git tag -a vX.Y.Z` → `git push --tags`.
+
+### 9.4 Rollback
+Vercel Hobby faqat **bevosita oldingi** production deploy'ga qaytara oladi. Rollback kodni qaytaradi, lekin Atlas ma'lumotini,
+Blob rasmlarini, env o'zgaruvchilarini va Telegram webhook sozlamasini qaytarmaydi; rollback'dan keyin yangi push avtomatik
+chiqmaydi, "Promote" bilan tiklanadi ([Vercel Instant Rollback](https://vercel.com/docs/instant-rollback)).
+Shuning uchun xavfli o'zgarishdan oldin `mongodump` bilan bazadan nusxa olinadi va demo ma'lumotni `npm run seed` qayta tiklaydi.
+To'liq qadamlar Stage 1 da `docs/DEPLOY.md` da.
+
+### 9.5 Seed (demo ma'lumot)
+- Barqaror kalitlar bo'yicha **upsert**: qayta ishga tushirilganda nusxa yaratmaydi; mavjud yozuvni **o'zgartirmaydi**
+  (`$setOnInsert`), shuning uchun admin tahriri saqlanadi; hech narsani o'chirmaydi.
+- Aksiya sanalari seed ishga tushgan kunga nisbatan (masalan, bugundan −3 / +30 kun), bittasi tugagan, bittasi boshlanmagan.
+- Deploy seed'ni ishga tushirmaydi va bazani tozalamaydi; **jonli bazada seed avtomatik ishlamaydi**, faqat qo'lda. Seed faqat yetishmagan yozuvlarni qo'shadi: admin o'chirgan do'kon qayta paydo bo'lishi yoki uning joyi band bo'lishi mumkin, shuning uchun jonli bazada seed ishga tushirishdan oldin `mongodump` nusxasi olinadi.
+- Tiklash (`mongorestore` yoki seed) Stage 1 da sinab ko'riladi va `docs/DEPLOY.md` ga yoziladi.
+- Seed `normalize()` dan foydalanib `searchText` va `searchKey` ni o'zi hisoblaydi (yangi bazada ham bir xil qoida).
+
+---
+
+## 10. Test strategiyasi
+
+| Nima | Qanday | Nimani himoya qiladi |
+|---|---|---|
+| `normalize()`, `simplify()` | Jadval: do'kon / doʻkon / do‘kon / dokon / дўкон / dökon / dõkon; sharf / şarf / шарф; ç/ch, ğ/g'; katta harf; NFC va NFD; ruscha nom | F3 |
+| Qidiruv tartibi va filtrlar | Daraja tartibi (5.1): "Nur" so'rovida "Nur" do'koni "Nuron" dan oldin; aynan mos birinchi, takror yo'q; `floor=2` + "sharf" 1-qavatni qaytarmaydi; tahrirdan keyin yangi nom topiladi | F2, F3 |
+| Faol aksiya | 3.6 dagi jadval, soat aniq qiymatga qo'yiladi | F8 |
+| Xarita | `tests/fixtures/map-zones.ts` dagi **qo'lda yozilgan** 12 juftlik (do'kon → qavat, zona); har sahifada aynan bitta `is-selected`; noma'lum do'konda hech biri | F5 |
+| Seed | Ikki marta: 12 do'kon, 5 kategoriya, 2 qavat; tahrirlangan nom saqlanadi; yangi bazada `searchKey` bir xil qoida bilan | Ma'lumot yaxlitligi |
+| Tranzaksiya (Atlas, Stage 1) | Alohida Atlas sinov bazasida demo do'kon telefoni va sinov jurnali bitta tranzaksiyada: 1-urinish ikkalasini saqlaydi; 2-urinishda jurnal ataylab yiqitiladi → telefon avvalgidek, ortiqcha jurnal yozuvi yo'q | F17 |
+| `/health` | Baza bor: 200 `db: ok`; baza uzilgan: 503 `db: down`; tiklanganda 200 | Ishga tushirish |
+| Do'kon almashtirish | Do'kon faolsizlantiriladi, uning zonasiga boshqa do'kon qo'yiladi; avvalgisini qayta yoqish yangi joy talab qiladi; 13-do'kon bo'sh zonaga qo'shiladi | F11 |
+| Zona bandligi | Bir vaqtda ikki so'rov bitta zonaga: bittasi o'tadi, biri "band" | Partial index |
+| Admin | Loginsiz 302; CSRF siz 403; boshqa sessiya tokeni 403; 6-xato urinish 429; logout'dan keyin eski cookie 401 | Xavfsizlik |
+| Audit tranzaksiyasi | Audit yozuvini ataylab yiqitish → do'konning eski telefoni saqlanadi; muvaffaqiyatda bitta audit yozuvi | F17 |
+| F12 | Admin telefonni o'zgartiradi → sayt, bot handler va Mini App sahifasi yangi raqamni beradi | F12 |
+| Upload | PNG nomli matn fayl rad etiladi; 2 MB+ rad etiladi | Xavfsizlik |
+| Webhook | Secret'siz 401, to'g'ri secret 200 | Bot |
+| Bot ma'lumoti | `botChats` da TTL indeks 180 kun bilan mavjud; `/delete` yozuvni o'chiradi; `lastActiveAt` 24 soatdan kam bo'lsa yozilmaydi; ism va xabar matni hech qachon yozilmaydi | PRD A12 |
+| Telegram | Qo'lda, haqiqiy telefonda (STAGES checklist) | PRD 2 |
+
+---
+
+## 11. Manbalar (Planning)
+
+RESEARCH.md S1–S51 ga qo'shimcha, hammasi 2026-12-20 da tekshirildi:
+- [S52] [OWASP CSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
+- [S53] [npm: @node-rs/argon2](https://www.npmjs.com/package/@node-rs/argon2) (v2.0.2, node-gyp kerak emas, standart Argon2id)
+- [S54] [Vitest releases](https://releases.sh/vitest.md) (barqaror v5.1.2, 2026-11-25)
+- [S55] [Vercel: Express](https://vercel.com/docs/frameworks/backend/express) (kirish fayllari ro'yxati, `public/`, bitta funksiya)
+- [S56] [Atlas Free cluster limits](https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/) (3 nodali replica set, 100 op/s, 500 ulanish)
+- [S57] [Vercel Static IPs](https://vercel.com/docs/networking/static-ips) (faqat Pro/Enterprise, $100/oy)
+- [S58] [MongoDB: Integrate with Vercel](https://mongodb.com/docs/atlas/reference/partner-integrations/vercel) (0.0.0.0/0 sababi)
+- [S59] [Vercel Deployment Checks](https://vercel.com/docs/deployment-checks)
+- [S60] [Vercel Instant Rollback](https://vercel.com/docs/instant-rollback) (Hobby: faqat oldingi deploy)
+- [S61] [Mongoose sanitizeFilter](https://mongoosejs.com/docs/api/mongoose.html#Mongoose.prototype.sanitizeFilter())
+- [S62] [svg-pan-zoom README](https://github.com/bumbu/svg-pan-zoom#custom-events-support) (pinch uchun Hammer.js) va [@panzoom/panzoom](https://github.com/timmywil/panzoom) (pinch o'zida, MIT)
+- [S63] [MongoDB partial indexes](https://www.mongodb.com/docs/manual/core/index-partial/)
+
+## 12. Atamalar
+
+| Atama | Ma'nosi |
+|---|---|
+| Tranzaksiya | Bir nechta yozuv "hammasi yoki hech biri" tarzida saqlanadi |
+| Partial (qisman) indeks | Faqat shartga mos yozuvlarga qo'llanadigan indeks (bu yerda faqat faol do'konlar) |
+| Idempotent | Bir amalni ikki marta bajarish natijani o'zgartirmaydi |
+| Upsert | Bo'lsa yangilash, bo'lmasa qo'shish |
+| Deployment Checks | Testlar o'tmaguncha yangi versiyani asosiy domenga ulamaslik |
+| Magic bytes | Fayl boshidagi formatni bildiruvchi baytlar (fayl nomidan ishonchliroq) |
+| Session version | Admin chiqqanda oshiriladigan son; eski tokenlar shu bilan bekor bo'ladi |
+| Debounce | Yozish to'xtaguncha biroz kutib, keyin so'rov yuborish |
