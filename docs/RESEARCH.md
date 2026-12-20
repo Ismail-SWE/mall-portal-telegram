@@ -1,289 +1,348 @@
-# Research
+# Research: Mohir Mall (veb-portal, admin panel, Telegram bot va Mini App)
 
-> Faza 2. Har bir fakt manba havolasi va tekshirilgan sana bilan. Faktlar va fikrlar alohida.
-> Manbalar ro'yxati oxirida; matndagi [S1], [S2]... shu ro'yxatga ishora qiladi.
+| | |
+|---|---|
+| **Faza** | 2 — Research |
+| **Sana** | 2026-12-20 (barcha narx va limitlar shu sanadagi holat) |
+| **Holat** | Dasturchi tasdiqlagan; stack tanlangan (`docs/decisions.md`) |
+| **Mualliflar** | Dasturchi + Claude (AI) |
+| **Asos** | `docs/PRD.md` (9-bo'lim savollari), TZ 5-bo'lim (stack faqat taklif, majburiy emas) |
 
-- **Sana:** 2026-12-20
-- **Kim:** Claude (AI), dasturchi bilan birga; **holat:** dasturchi tasdiqlagan (2026-12-20)
-- **Asos:** `docs/PRD.md` v0.1 (9-bo'lim savollari), TZ 5-bo'lim (stack faqat taklif)
-- **Qanday qidirildi:** rasmiy hujjatlar birinchi (core.telegram.org, vercel.com/docs, neon.com/docs, render.com/docs, gov.uz),
-  keyin yangilik saytlari (gazeta.uz, uzdaily.uz), oxirida bloglar. Bloglar faqat rasmiy manba bo'lmaganda ishlatildi.
-  Narx va limitlar har oy o'zgaradi: 3-bo'limdagi raqamlar 2026-12-20 holatida.
+**Qanday o'qish kerak.** Faqat xulosa kerak bo'lsa, **Executive Summary** ni o'qing (1 sahifa). Batafsil dalillar 1–9-bo'limlarda.
+Har bir bo'limda **Faktlar** (manba bilan, `[S1]` kabi belgilar oxiridagi ro'yxatga ishora qiladi) va **Fikr** (bizning xulosamiz) alohida yozilgan.
+Notanish atamalar oxiridagi **Atamalar lug'ati** da qisqa tushuntirilgan.
+
+**Qanday tadqiq qilindi.** Avval rasmiy hujjatlar (lex.uz, gov.uz, core.telegram.org, vercel.com/docs, mongodb.com/docs, OWASP), keyin yangilik
+saytlari (gazeta.uz, uzdaily.uz), bloglar faqat rasmiy manba bo'lmaganda. Sahifasi ochib o'qilgan manbalar "tekshirildi", faqat qidiruv
+natijasidan olinganlari "qidiruv natijasi" deb belgilangan (6 ta; asosiy qarorlarga ta'sir qilmaydi).
 
 ---
 
-## 0. Asosiy topilma (diqqat!)
+## Executive Summary
 
-**Turk-uslubidagi harflar (ş, ç, ğ, ö) endi rasmiy o'zbek alifbosi.**
+### Asosiy topilmalar
 
-- Rasmiy manba: **O'RQ-1184-son Qonun, 21.10.2026** ("Lotin yozuviga asoslangan o'zbek alifbosini joriy etish to'g'risida"gi Qonunga o'zgartirish) [S42]. Qonunchilik palatasi 2026-07-07 da qabul qilgan, Senat 2026-09-10 da ma'qullagan; alifbo 28 harf va 1 belgi (tutuq belgisi ʼ); harflar orasida Ş ş, Ç ç, Ö ö, Ğ ğ [S42]. Prezident imzosi haqida yangilik ham bor [S10].
-  Sh → **Ş**, Ch → **Ç**, Oʻ → **Ö**, Gʻ → **Ğ**; Ng alohida harf emas; 28 harf + 1 apostrof [S9][S10].
-- Qonun **2027-yil 22-aprelda** kuchga kiradi (rasmiy e'londan 6 oy keyin, 4-modda) [S42][S8]. Eski harflar bilan berilgan hujjatlar, pul va qimmatli qog'ozlar amalda qoladi; lavhalar va yozuvlar yaroqsiz bo'lguncha yoki dastur muddatigacha ishlatilishi mumkin (2-modda); Vazirlar Mahkamasi 2 oy ichida amalga oshirish dasturini tasdiqlaydi (3-modda) [S42]. Ya'ni aniq yakuniy muddat yo'q: eski va yangi yozuv uzoq vaqt aralash yuradi.
-- Demak, 2027-yildan keyin do'kon nomlari va foydalanuvchilar yozuvi aralash bo'ladi (eski lotin, yangi lotin, kirill).
-  Dasturchining Faza 1 dagi talabi (ş=sh, ç=ch, ğ=g', ö=o') rasmiy islohotga **to'liq mos keladi**.
-- **õ** rasmiy alifboda yo'q (2023-yilgi olimlar taklifida bo'lgan, qabul qilinmagan [S11]); lekin adashib yozilishi mumkin,
-  shuning uchun ö bilan bir xil hisoblash zararsiz.
-- `decisions.md` dagi "the reform's exact letters are checked in Research" taxmini shu bilan yopiladi.
+1. **Ş, Ç, Ö, Ğ endi rasmiy o'zbek harflari.** O'RQ-1184-son Qonun (21.10.2026) Sh, Ch, Oʻ, Gʻ ni Ş, Ç, Ö, Ğ bilan almashtiradi; qonun
+   **2027-yil 22-aprelda** kuchga kiradi, o'tish davrining yakuniy muddati yo'q [S42]. Eski lotin, yangi lotin va kirill uzoq vaqt aralash
+   yuradi, shuning uchun yozuvdan mustaqil qidiruv qulaylik emas, **zarurat**. Dasturchi tasdiqlagan harf moslashuvi qonunga to'liq mos.
+2. **Bozorda bo'shliq bor.** 9 ta o'xshash loyihadan hech birida bir vaqtda "do'kon → xaritada to'g'ri qavat", yozuvdan mustaqil qidiruv va
+   Telegram Mini App uchramadi. Toshkentdagi Samarqand Darvoza (6 qavat, ~100 do'kon) da hatto rasmiy sayt va katalog topilmadi [S16][S17].
+3. **Mini App uchun alohida ilova shart emas.** Mini App oddiy veb-sahifa; bitta adaptiv sayt Telegram ichida ham ochiladi [S1].
+4. **Interaktiv xarita uchun inline SVG yetarli.** Har do'kon zonasi alohida element bo'ladi; pullik SaaS (Mappedin) kerak emas [S20][S24].
+5. **Bepul hosting MVP va portfolio uchun yetadi**, lekin Vercel Hobby faqat shaxsiy/notijorat foydalanish uchun [S51]: haqiqiy savdo
+   markaziga topshirilsa pullik reja kerak.
+
+### Tanlangan stack (dasturchi qarori, 2026-12-20)
+
+| Qism | Tanlov | Nega |
+|---|---|---|
+| Backend | Node.js + **Express 5** + **TypeScript** | Dasturchiga tanish; Vercel uni sozlamasiz bitta funksiya sifatida ishga tushiradi [S36] |
+| Sahifalar (sayt + Mini App) | **Handlebars** (serverda render) + oz vanilla TypeScript | Tanish; HTML serverda tayyorlanadi, SEO talabi bajariladi |
+| Baza | **MongoDB Atlas** (Mongoose), bepul M0 | Tanish; 12 do'konlik ma'lumot uchun yetarli [S39] |
+| Admin kirish | **JWT** `httpOnly` cookie'da, parol **Argon2id** bilan xeshlangan | OWASP tavsiyalari [S43][S44] |
+| Telegram bot | **grammY**, webhook, Express adapteri | Bot alohida server emas, shu ilovaning bitta marshruti [S37] |
+| Xarita | Inline SVG + **svg-pan-zoom** | Har zona bosiladigan element, kutubxona kichik [S24] |
+| Rasmlar | **Vercel Blob** (bazada faqat URL) | Bepul 1 GB [S48] |
+| Hosting | **Vercel Hobby**, HTTPS avtomatik | Telegram webhook va Mini App HTTPS talab qiladi [S50] |
+
+### Nega aynan shu stack
+
+- **Muddat:** 7 kun, bitta dasturchi. Har bir qism dasturchiga tanish; yangi narsa faqat Telegram (bot, Mini App) va SVG xarita.
+- **Talablar qoplanadi:** SEO (server render), interaktiv xarita (SVG + JS), bot va Mini App (bitta ilova, bitta baza), admin panel.
+- **Bitta ilova, bitta deploy, bitta baza:** admin o'zgarishi sayt, bot va Mini App'da darhol bir xil ko'rinadi (PRD F12).
+- **Rad etilgan variantlar** (batafsil 5-bo'lim): Next.js (React va Next.js ni qayta o'rganish kerak), PostgreSQL (SQL yangi mavzu),
+  Python + Render (bepul baza 30 kunda o'chadi, server uxlab qoladi), Express API + React SPA (SEO zaif, ikki qism).
+
+### Muhim qarorlar (`docs/decisions.md` da)
+
+| Qaror | Holat |
+|---|---|
+| MVP stack: Express + TypeScript + Handlebars + MongoDB Atlas + grammY, Vercel'da | Dasturchi tanladi |
+| Qidiruv: bitta `normalize()` funksiyasi + bazada `searchKey`; aynan mos natijalar birinchi | Dasturchi tasdiqladi |
+| Ş Ç Ö Ğ rasmiy alifbo harflari sifatida qidiruvga kiritiladi | Qonun bilan tasdiqlangan |
+
+### Xavflar va choralar
+
+| Xavf | Ta'siri | Chora |
+|---|---|---|
+| Vercel Hobby faqat notijorat foydalanish uchun [S51] | Haqiqiy mijozga topshirishda | Portfolio demo uchun mos; real ishga tushirishda pullik reja (OPEN_QUESTIONS #9 byudjet) |
+| Serverless'da baza ulanishlari ko'payib ketishi [S40] | Atlas limiti (500 ulanish) to'ladi | Ulanish so'rovdan tashqarida bir marta ochiladi (6-bo'lim) |
+| Handlebars shablonlari deploy'da topilmasligi [S41] | Lokalda ishlaydi, serverda `ENOENT` xatosi | Yo'l `process.cwd()` orqali, kerak bo'lsa `includeFiles` |
+| Rasm yuklash 4.5 MB chegarasi [S46] | Katta rasm yuklanmaydi | Rasm brauzerda kichraytiriladi (7-bo'lim) |
+| Telegram faqat HTTPS bilan ishlaydi [S50] | Telefonda kech sinab ko'rish | 1-stage oxirida deploy, har kuni telefonda sinov |
+| MongoDB kelajakdagi marketplace uchun kuchsizroq (fikr) | Keyingi versiyada qayta qurish | Baza bilan ishlash alohida qatlamda; P2 boshlanganda qayta ko'rib chiqiladi |
+| Bepul rejalarda backup yo'q (Atlas M0 da yopiq preview [S39]) | Ma'lumot yo'qolishi | Demo ma'lumot seed skriptda saqlanadi, istalgan vaqtda qayta yuklanadi |
 
 ---
 
 ## 1. O'xshash loyihalar
 
+**Faktlar:**
+
 | Loyiha | Havola | Nimasi yaxshi | Nimasi yomon / bizga saboq |
 |---|---|---|---|
-| Tashkent City Mall sayti | [tcmall.uz][S14] | RU/EN/UZ til almashtirgich, qidiruv, 5 ta kategoriya (shopping, ovqat, ko'ngilochar, xizmat, tashrif), alohida "sxema" sahifasi [S14]; 160 do'kon va 45 ovqatlanish joyi ro'yxati [S15] | Bosh sahifada aksiyalar va qavat filtri ko'rinmadi [S14]; ba'zi bo'limlar "Loading..." holatida qoladi |
-| Samarqand Darvoza (Toshkent) | [afisha.uz][S16], [occupi][S17] | Instagram va Telegram kanali bor [S16] | 6 qavat, ~100 do'kon [S17], lekin rasmiy sayt, katalog va xarita topilmadi [S16]. Aynan biz hal qiladigan muammo: ma'lumot tarqoq |
-| Westfield ilovasi (Avstraliya) | [westfield.com.au][S18] | Katalog yoki xaritadan do'konni tanlab, "Directions" bilan yo'l ko'rsatish; lift/pandus marshrutlari [S18] | Yo'l ko'rsatish faqat mobil ilovada [S18]; bunday navigatsiya MVP hajmidan katta (QR navigatsiya bizda P2) |
-| Mappedin (SaaS; Simon, Klépierre mijozlari) | [mappedin.com][S19] | 3D ko'p qavatli xarita; CMS: ijarachi ma'lumoti, ish vaqti, aksiyalar bitta joydan hamma ekranga; 40+ til [S19] | Narx sahifada yo'q, sotuv bo'limi orqali [S19]; vendorga bog'lanib qolish; portfolio uchun o'zimiz qurganimiz ko'proq o'rgatadi |
-| Codrops "Interactive 3D Mall Map" | [tympanus.net][S20] | Har qavat alohida inline SVG; ro'yxatdan do'kon tanlansa, qavat ochiladi va pin chiqadi (bizning F5 ning aynan o'zi) [S20] | Muallifning o'zi "eksperimental proof of concept" deydi [S20]; 3D effekt bizga kerak emas |
-| The Dubai Mall (Dubay) | [thedubaimall.com][S30] | Premium ohang ("Redefining luxury"); kategoriyalar (Fashion: erkaklar/ayollar/bolalar, Beauty, Electronics, Home, Toys, "New Stores"); qidiruvda All / Shop / Offers / Events filtrlari; aksiya va tadbirlar alohida bo'lim; arab + ingliz va b. tillar [S30]; ilovada "indoor GPS" kabi yo'l ko'rsatish [S31] | Juda ko'p bo'lim va brend havolalari: bizning 12 do'konlik demo uchun ortiqcha. Dasturchi taklifi: ovozli xabardagi "kechki chiroqlar" premium uslubi uchun vizual namuna (dizayn bosqichida skrinshotlar bilan o'rganiladi; matnli tekshiruv vizual uslubni ko'rsatmaydi) |
-| Mall of America (AQSh) | [mallofamerica.com][S32] | Katalogda **List / Map** almashtirgich; "Categories" filtri va Shopping/Dining/Attractions tanlovi; A–Z indeksi; har do'kon kartochkasida nom, kategoriya, joylashuv va xarita bloki [S32][S33] | Qavat (level) filtri ko'rinmadi [S33]; parkovka va attraksionlar bizga kerak emas |
-| Chadstone (Melburn, Avstraliya) | [chadstone.com.au][S34] | 5 qavatli interaktiv xarita, 550+ do'kon; do'kon nomi bo'yicha qidiruv, qavat bo'yicha ko'rish, eng yaqin parkovka kirishiga yo'nalish; ijarachi o'zgarishlari xaritada real vaqtda yangilanadi [S35] | Xarita Mappedin (pullik SaaS) asosida qurilgan [S35]; o'zimiz qursak, qavat almashtirish va do'kon qidiruvini oddiyroq shaklda takrorlaymiz |
-| Telegram Mini App namunalari (tma-cafe va b.) | [TON docs][S21], [tma-cafe][S22] | Telegram ichida to'liq veb-ilova: katalog, kartochka, tema ranglari | Savdo markazi uchun tayyor Mini App topilmadi; namunalar asosan do'kon/kafe |
+| Tashkent City Mall (Toshkent) | [tcmall.uz][S14] | RU/EN/UZ tillari, qidiruv, 5 ta kategoriya, alohida "sxema" sahifasi [S14]; 160 do'kon, 45 ovqatlanish joyi [S15] | Bosh sahifada aksiyalar va qavat filtri ko'rinmadi; ba'zi bo'limlar "Loading..." holatida qoladi [S14] |
+| Samarqand Darvoza (Toshkent) | [afisha.uz][S16], [occupi][S17] | Instagram va Telegram kanali bor [S16] | 6 qavat, ~100 do'kon [S17], lekin rasmiy sayt, katalog va xarita topilmadi [S16]: aynan biz hal qiladigan muammo |
+| The Dubai Mall (BAA) | [thedubaimall.com][S30] | Premium ohang; aniq kategoriyalar; qidiruvda All / Shop / Offers / Events filtri; aksiya va tadbirlar alohida bo'lim [S30]; ilovada ichki yo'l ko'rsatish [S31] | 12 do'konlik demo uchun bo'limlar juda ko'p. Ovozli xabardagi "kechki chiroqlar" uslubi uchun namuna (vizual uslub dizayn bosqichida skrinshotlar bilan o'rganiladi) |
+| Mall of America (AQSh) | [mallofamerica.com][S32] | Katalogda **Ro'yxat / Xarita** almashtirgich, kategoriya filtri, A–Z indeksi [S33] | Qavat filtri ko'rinmadi [S33] |
+| Chadstone (Avstraliya) | [chadstone.com.au][S34] | 5 qavat, 550+ do'kon; nom bo'yicha qidiruv, qavat bo'yicha ko'rish; ijarachi o'zgarishlari xaritada darhol yangilanadi [S35] | Xarita pullik Mappedin asosida [S35] |
+| Westfield ilovasi (Avstraliya) | [westfield.com.au][S18] | Katalog yoki xaritadan do'kon tanlab yo'l ko'rsatish; lift/pandus marshrutlari [S18] | Faqat mobil ilovada [S18]; bunday navigatsiya MVP dan katta |
+| Mappedin (SaaS) | [mappedin.com][S19] | 3D ko'p qavatli xarita; ijarachi ma'lumoti va aksiyalar bitta CMS dan; 40+ til [S19] | Narx ochiq emas [S19]; vendorga bog'lanib qolish |
+| Codrops "Interactive 3D Mall Map" | [tympanus.net][S20] | Har qavat alohida inline SVG; ro'yxatdan do'kon tanlansa qavat ochiladi va pin chiqadi [S20] | Muallif "eksperimental" deydi [S20]; 3D bizga kerak emas |
+| Telegram Mini App namunalari | [TON docs][S21], [tma-cafe][S22] | Telegram ichida katalog, kartochka, tema ranglari | Savdo markazi uchun tayyor Mini App topilmadi |
 
-**Dasturchi tavsiyasi bilan qo'shilgan 3 ta sayt (2026-12-20) dan olinadigan g'oyalar (fikr):**
-- Mall of America: katalog sahifasida **Ro'yxat / Xarita** almashtirgich (bizning F2 + F4 ni bir sahifada bog'laydi) va kategoriya filtri.
-- Chadstone: qidiruv to'g'ridan-to'g'ri xarita ustida, qavat bo'yicha ko'rish (bizning F4–F5).
-- Dubai Mall: premium vizual uslub, aksiyalar/tadbirlar alohida bo'lim, qidiruvda tur bo'yicha filtr (Do'konlar / Aksiyalar).
-- Uchalasida ham yo'l ko'rsatish (wayfinding) mobil ilova yoki SaaS orqali; bu bizda P2 (QR navigatsiya).
-
-**Xulosa (fikr):** Toshkentdagi savdo markazlaridan kamida bittasida katalog bor, lekin "do'kon → xaritada to'g'ri qavat" bog'lanishi,
-yozuvdan mustaqil qidiruv va Telegram ichidagi Mini App birga uchramadi. Bu portfolio uchun farqlovchi nuqta.
+**Fikr (bizga olinadigan g'oyalar):**
+- **Katalog:** Ro'yxat / Xarita almashtirgich va kategoriya filtri (Mall of America); biz qavat filtrini ham qo'shamiz (F2).
+- **Xarita:** qavat bo'yicha ko'rish va tanlangan do'konni belgilash (Chadstone, Codrops) — F4, F5.
+- **Dizayn:** premium, toza uslub; aksiyalar alohida bo'lim (Dubai Mall) — F1, F7.
+- **Doiradan tashqari:** yo'l ko'rsatish (wayfinding) uchala xorijiy savdo markazida mobil ilova yoki SaaS orqali; bizda P2 (QR navigatsiya).
+- **Farqlovchi nuqta:** yozuvdan mustaqil qidiruv + to'g'ri qavatda ochiladigan xarita + Telegram Mini App birgalikda.
 
 ---
 
-## 2. Qiyin qismlar va ularni hal qilish usullari
+## 2. Yangi o'zbek alifbosi va qidiruvni normallashtirish
 
-### 2.1 Bitta adaptiv portalni Telegram Mini App sifatida ishlatish
+### 2.1 Qonun nima deydi
 
-**Faktlar** [S1][S2]:
-- Mini App oddiy veb-sahifa; `telegram-web-app.js` skripti `<head>` da ulansa, `window.Telegram.WebApp` paydo bo'ladi [S1].
-- Ochish yo'llari: bot profilidagi "Main Mini App", menyu tugmasi (BotFather yoki `setChatMenuButton`), inline/klaviatura tugmasi,
-  to'g'ridan-to'g'ri havola `t.me/<bot>/<app>?startapp=...` [S1]. `startapp` orqali masalan do'kon ID sini berib, kerakli sahifani ochish mumkin.
-- Tema ranglari CSS o'zgaruvchilar sifatida keladi (`var(--tg-theme-bg-color)` va b.), `colorScheme` light/dark;
-  `safeAreaInset` / `contentSafeAreaInset` telefon chekkalari uchun; `BackButton` sarlavhada [S1].
-- `initDataUnsafe` ga ishonib bo'lmaydi; serverda `initData` tekshiriladi: `WebAppData` kaliti va bot tokeni bilan HMAC-SHA256,
-  natija `hash` bilan solishtiriladi; `auth_date` eski bo'lsa rad etish tavsiya qilinadi [S1][S2].
-  Bot tokenisiz uchinchi tomon tekshiruvi ham bor (Ed25519 `signature`) [S2].
-- `openLink` tashqi brauzerni ochadi, `openTelegramLink` Telegram havolasini (masalan do'konning Telegram'i) [S1].
+**Faktlar:**
+- **O'RQ-1184-son Qonun, 21.10.2026**: "Lotin yozuviga asoslangan o'zbek alifbosini joriy etish to'g'risida"gi Qonunga o'zgartirish.
+  Qonunchilik palatasi 2026-07-07 da qabul qilgan, Senat 2026-09-10 da ma'qullagan [S42]; Prezident imzosi haqida yangilik [S10].
+- Alifbo: 28 harf + 1 belgi (tutuq belgisi ʼ); **Sh → Ş, Ch → Ç, Oʻ → Ö, Gʻ → Ğ**; Ng alohida harf emas [S42][S9][S10].
+- Kuchga kirish: **2027-yil 22-aprel** (rasmiy e'londan 6 oy keyin, 4-modda) [S42][S8].
+- O'tish: eski harfli hujjatlar, pul va qimmatli qog'ozlar amalda qoladi; lavhalar yaroqsiz bo'lguncha ishlatiladi (2-modda);
+  Vazirlar Mahkamasi 2 oy ichida amalga oshirish dasturini tasdiqlaydi (3-modda); yakuniy muddat belgilanmagan [S42].
+- **õ** rasmiy alifboda yo'q: 2023-yilgi olimlar taklifida bo'lgan, qabul qilinmagan [S11].
 
-**Fikr:** alohida Mini App yozish shart emas. Bitta adaptiv sayt yetadi; Telegram ichida ochilganini aniqlab
-(`initData` bor-yo'qligi), u yerda tema ranglari, BackButton va safe-area qo'shiladi. Xaridor ma'lumotlari ochiq (do'konlar, aksiyalar),
-shuning uchun MVP da `initData` faqat foydalanuvchiga bog'liq so'rovlarda (P1 analitika yoki ijarachi kabineti) kerak bo'ladi;
-qaysi endpoint uni ishlatsa, tekshiruv o'sha kod bilan birga yoziladi. Haqiqiy telefonda sinov uchun HTTPS URL **birinchi kunlardayoq** kerak.
-
-### 2.2 SVG qavat xaritasi
-
-| Usul | Qanday | Afzallik | Kamchilik | Manba |
-|---|---|---|---|---|
-| A. Inline SVG + zoom kutubxonasi | Har qavat SVG fayl; har do'kon zonasi `<path id="...">`; zoom uchun `react-zoom-pan-pinch` (MIT, mobil gestlar) yoki `svg-pan-zoom` (BSD-2, touch pan bor, pinch uchun qo'shimcha handler kerak) | Har zona DOM elementi: bosish, rang berish, CSS bilan belgilash oson; fayl kichik | Zonalarni qo'lda chizish | [S20][S23][S24] |
-| B. Leaflet `CRS.Simple` | Reja rasmi "xarita" sifatida, zonalar poligon | Tayyor zoom/pan, mobil'da yaxshi | Geografik xarita uchun mo'ljallangan kutubxona, bizga ortiqcha | [S25] |
-| C. Mappedin kabi SaaS | Tayyor 3D xarita va CMS | Eng chiroyli natija, yo'l ko'rsatish | Pullik, vendor lock-in, o'rganish qiymati past | [S19] |
-| D. Canvas (o'zimiz chizamiz) | `<canvas>` ga chizish | Juda ko'p zona bo'lsa tez | Bosishni aniqlash, accessibility hammasi qo'lda | fikr |
-
-TZ ham "qavat rejasidan SVG poligonlar, har zona `store_id` bilan bog'lanadi" deydi (TZ 5-bo'lim).
-
-**Fikr:** A usuli. 2 qavat va 12 do'kon uchun SVG ni Figma yoki Inkscape da chizib, har zonaga `id` beriladi;
-bazada do'kon ↔ `zone_id` bog'lanadi. Admin do'konning zonasini ro'yxatdan tanlaydi (zonani brauzerda chizish P2).
-Zoom kutubxonasini Planning'da Next.js versiyasiga mosligi bo'yicha tekshirib tanlaymiz.
-
-### 2.3 Qidiruvni normallashtirish
+### 2.2 Qidiruvga ta'sir qiluvchi yozuv farqlari
 
 **Faktlar:**
 - Kirill → lotin (1995 imlosi): ў→oʻ, ғ→gʻ, қ→q, ҳ→h, ш→sh, ч→ch, ё→yo, ю→yu, я→ya; **е** so'z boshida va unlidan keyin **ye**, aks holda e;
-  **ц** unlidan keyin ts, aks holda s; ь tushib qoladi; ъ → ʼ (tutuq belgisi) [S12].
-- Apostroflar: oʻ/gʻ uchun to'g'ri belgi **ʻ (U+02BB)**, tutuq belgisi **ʼ (U+02BC)**; lekin ko'p saytlar, hatto davlat saytlari ham
-  ‘ (U+2018), ’ (U+2019) yoki oddiy ' ishlatadi [S12]. Demak, bitta so'z kamida 5 xil apostrof bilan yozilishi mumkin.
-- 2027-yildan Ş, Ç, Ö, Ğ rasmiy (0-bo'lim) [S8][S9][S10].
-- PostgreSQL `unaccent` Neon'da bor, lekin uning qoidalar faylini Neon'da **o'zgartirib bo'lmaydi**; qoidalar asosan Yevropa tillari uchun;
-  `unaccent()` IMMUTABLE emas, indeks uchun o'ram funksiya kerak [S6].
-- `pg_trgm` (o'xshashlik, xato yozuvni topish) Neon'da bor [S7][S27].
+  **ц** unlidan keyin ts, aks holda s; ь tushib qoladi; ъ → ʼ [S12].
+- Apostroflar: oʻ/gʻ uchun to'g'ri belgi **ʻ (U+02BB)**, tutuq belgisi **ʼ (U+02BC)**, lekin ko'p saytlar (davlat saytlari ham) ‘, ’ yoki
+  oddiy ' ishlatadi [S12]. Bitta so'z kamida 5 xil apostrof bilan yozilishi mumkin.
+- PostgreSQL `unaccent` qoidalarini Neon'da o'zgartirib bo'lmaydi va ular asosan Yevropa tillari uchun [S6]; `pg_trgm` (xato yozuvni
+  topish) mavjud [S7][S27]. Bu faktlar baza tanlovidan qat'i nazar qidiruvni ilova kodida qilish foydasiga dalil.
 
-**Variantlar:**
+### 2.3 Usul (dasturchi tasdiqlagan)
 
-| Variant | Qanday | Afzallik | Kamchilik |
-|---|---|---|---|
-| 1. Ilova kodida bitta `normalize()` funksiyasi + bazada `search_key` ustuni | Admin saqlaganda `search_key` hisoblanadi; qidiruvda so'rov ham shu funksiyadan o'tadi | Sayt, bot va Mini App **bitta** funksiyadan foydalanadi, natijalar bir xil; unit test oson; kirill→lotin qoidalarini to'liq boshqaramiz | Funksiyani o'zimiz yozamiz va test qilamiz |
-| 2. Faqat PostgreSQL (`unaccent` + `translate()`) | SQL funksiya | Kod kam | Kirill qoidalari (е→ye, ц) SQL da noqulay; Neon'da `unaccent` qoidalarini o'zgartirib bo'lmaydi [S6]; test qilish qiyinroq |
-| 3. Tashqi qidiruv servisi (Algolia, Meilisearch) | Alohida indeks | Xato yozuvni ham topadi | 12 do'kon uchun ortiqcha; yana bir servis va kalit |
+| Variant | Afzallik | Kamchilik |
+|---|---|---|
+| **1. Ilova kodida bitta `normalize()` + bazada `searchKey` maydoni (tanlandi)** | Sayt, bot va Mini App bitta funksiyadan foydalanadi, natijalar bir xil; unit test oson; harf qoidalarini to'liq boshqaramiz | Funksiyani o'zimiz yozib test qilamiz |
+| 2. Faqat baza funksiyalari (`unaccent` va b.) | Kod kam | Kirill qoidalari (е→ye, ц) noqulay; qoidalarni o'zgartirib bo'lmaydi [S6] |
+| 3. Tashqi qidiruv servisi (Algolia, Meilisearch) | Xato yozuvni ham topadi | 12 do'kon uchun ortiqcha; yana bir servis va kalit |
 
-**Tartiblash (dasturchi talabi):** 1-daraja: aynan mos (registr va apostrof turini tenglashtirgandan keyin); 2-daraja: faqat
-normallashtirish orqali topilgan (masalan "dokon" → "do'kon").
-
-**Fikr:** 1-variant. Yagona shakl taklifi: kichik harf → kirill lotinga → ş/ç/ğ/ö/õ → sh/ch/g/o → barcha apostrof turlari olib tashlanadi.
-Rus nomlari ham shu funksiyadan o'tadi (ikki tomon bir xil o'girilgani uchun "обувь" baribir "обувь" ni topadi); щ, ы kabi rus harflari uchun qoida qo'shiladi.
-12 do'kon uchun `pg_trgm` va tashqi servis kerak emas; xato yozuv (typo) qidiruvi P2.
-Test ro'yxati (Build'da): do'kon / dokon / doʻkon / do‘kon / дўкон / dökon; sharf / şarf / шарф; nomida aynan "dokon" bo'lgan do'kon birinchi turadi.
-
-### 2.4 Telegram bot va umumiy backend
-
-**Faktlar:**
-- TZ: rasmiy Bot API, webhook, Mini App uchun HTTPS va serverda avtorizatsiya tekshiruvi (TZ 5-bo'lim).
-- grammY (TypeScript) Vercel serverless funksiyasida webhook bilan ishlaydi: `webhookCallback(bot, "https")`; webhook
-  `https://<app>.vercel.app/api/bot` ga `setWebhook` bilan o'rnatiladi [S5].
-- aiogram 3 (Python) webhook uchun FastAPI bilan ham ishlatiladi [S26].
-
-**Fikr:** bot alohida server emas, portalning bitta API marshruti bo'lsin: bitta repo, bitta deploy, bitta baza.
-Shunda admin o'zgarishi sayt, bot va Mini App'da darhol bir xil ko'rinadi (PRD F12).
-
-### 2.5 Admin autentifikatsiyasi (Express + JWT)
-
-**Faktlar:**
-- Parol xeshlash: OWASP birinchi navbatda **Argon2id** (kamida m=19 MiB, t=2, p=1) ni tavsiya qiladi; bcrypt faqat "legacy" tizimlar uchun, work factor ≥10 va parol uzunligi 72 bayt bilan cheklanadi [S43].
-- JWT: `alg: none` rad etilishi, qabul qilinadigan algoritm **aniq** ko'rsatilishi (masalan faqat HS256), muddat qisqa bo'lishi; bekor qilish uchun `jti` bo'yicha denylist [S44].
-- `rate-limiter-flexible` hisoblagichlarni MongoDB kolleksiyasida saqlay oladi (mongoose bilan ishlaydi, TTL indeks eski yozuvlarni o'zi o'chiradi) [S45].
-
-**Fikr (MVP uchun):**
-- Vercel'da Express bitta funksiya, lekin bir vaqtda bir nechta instansiya ishlashi mumkin; xotiradagi (memory) rate limit hisoblagichi ular o'rtasida umumiy emas. Shuning uchun hisoblagich MongoDB'da saqlanadi (IP + login bo'yicha, masalan 15 daqiqada 5 urinish).
-- Admin parol xeshi: Argon2id (`argon2` paketi); bitta admin akkaunti seed skript bilan yaratiladi, bazada faqat xesh.
-- Login → JWT (HS256, 8 soat), `httpOnly; Secure; SameSite=Lax` cookie; chiqishda cookie o'chiriladi. Bitta admin uchun denylist P1.
-- Admin formalarida CSRF himoyasi: `SameSite` cookie + POST formalar; aniq usul Planning'da tanlanadi.
-- AGENTS.md 7-bo'lim: auth kodi ship qilinishidan oldin alohida sessiyada mustaqil review qilinadi.
-
-### 2.6 Rasmlarni saqlash
-
-**Faktlar:**
-- Vercel Hobby'da funksiyaga keladigan so'rov tanasi **4.5 MB** bilan cheklangan; 20 MiB faqat Pro/Enterprise uchun (beta) [S46][S47].
-- Vercel Blob Hobby'da bepul: **1 GB** saqlash, 10 000 oddiy va 2 000 "advanced" (yuklash) operatsiya, 10 GB trafik oyiga; limitdan oshsa Blob 30 kunga yopiladi, pul olinmaydi [S48].
-- Katta fayllar uchun tavsiya: brauzerdan to'g'ridan-to'g'ri Blob'ga yuklash (client upload), server faqat ruxsat tokeni beradi [S47].
-- MongoDB Atlas M0 jami 0.5 GB [S39].
-
-**Fikr:** rasmlar Vercel Blob'da (public store), bazada faqat URL (rasmni bazaga yozish 0.5 GB ni tez tugatadi). Admin yuklashdan oldin brauzerda
-rasm kichraytiriladi (masalan 1600 px, WebP), server tomonda tur (jpeg/png/webp) va hajm (≤ 2 MB) tekshiriladi. 12 do'kon + aksiyalar uchun
-~100 rasm 1 GB ga bemalol sig'adi. Muqobil: Cloudinary (rasm transformatsiyasi bor) — yana bir servis va kalit; limitlari bu tadqiqotda tekshirilmadi.
-
-### 2.7 Audit log
-
-**Faktlar (OWASP Logging Cheat Sheet [S49]):**
-- Har yozuvda "qachon, qayerda, kim, nima": vaqt, ilova/endpoint, foydalanuvchi va manba (IP), hodisa turi va tavsifi.
-- Logga **yozilmaydi**: parollar, tokenlar, session ID, baza ulanish satri, kalitlar.
-- Loglar o'zgartirishdan himoyalanadi: kirish cheklanadi, o'zgartirish aniqlanadi.
-
-**Fikr (MVP, decisions.md dagi "oddiy audit log" bilan mos):** alohida `auditLogs` kolleksiyasi: `adminId`, `action` (create/update/delete/deactivate/login),
-`entityType`, `entityId`, `entityName`, `createdAt`. Ilovada faqat **qo'shish** va **o'qish** bor, tahrir va o'chirish yo'q.
-Yozuv o'zgarish bilan bir xil service funksiyasida yoziladi (bitta joyda, unutilmasin). Eski/yangi qiymat (diff) P1.
-
-### 2.8 Telegram webhook xavfsizligi
-
-**Faktlar (Bot API [S50]):**
-- Webhook URL faqat HTTPS; portlar 443, 80, 88, 8443.
-- `setWebhook` da `secret_token` (1–256 belgi: A–Z, a–z, 0–9, `_`, `-`) berilsa, Telegram har so'rovda uni `X-Telegram-Bot-Api-Secret-Token` sarlavhasida yuboradi: so'rov haqiqatan Telegram'dan kelganini shu orqali tekshirish mumkin.
-- 2XX bo'lmagan javobda Telegram qayta yuboradi, keyin to'xtaydi; `drop_pending_updates` bilan navbatni tozalash mumkin.
-- grammY `webhookCallback` Express adapteriga ega [S37].
-
-**Fikr:** `secret_token` `.env` dan olinadi, sarlavha mos kelmasa 401; bot tokeni va secret faqat `.env` da (`.env.example` da bo'sh);
-javob tez qaytariladi; bir xil `update_id` ikki marta kelsa zarar qilmaydigan handlerlar. Mini App so'rovlari uchun `initData` HMAC tekshiruvi (2.1).
+**Qoidalar (fikr, Build'da testlar bilan):**
+- Yagona shakl: kichik harf → kirill lotinga → ş/ç/ğ/ö/õ → sh/ch/g/o → barcha apostrof turlari olib tashlanadi.
+- Rus nomlari ham shu funksiyadan o'tadi (ikki tomon bir xil o'giriladi); щ, ы kabi rus harflari uchun qoida qo'shiladi.
+- **Tartib:** 1) aynan mos (registr va apostrof turi tenglashtirilgandan keyin), 2) faqat normallashtirish orqali topilgan.
+- Test misollari: do'kon / dokon / doʻkon / do‘kon / дўкон / dökon; sharf / şarf / шарф; nomida aynan "dokon" bor do'kon birinchi.
+- Xato yozuv (typo) qidiruvi: P2.
 
 ---
 
-## 3. Stack va vositalar
+## 3. Telegram: Mini App, bot va webhook xavfsizligi
 
-| Variant | Afzalligi | Kamchiligi | Narx / bepul limit (2026-12-20) | Manba |
-|---|---|---|---|---|
-| **A. Next.js (full-stack) + PostgreSQL (Neon) + grammY, Vercel'da** | TZ taklifiga mos (Next.js, SSR/SEO, PostgreSQL, webhook); bitta til (TypeScript), bitta repo; HTTPS avtomatik; bot ham shu deployda | Serverless "sovuq start"; Neon 5 daqiqa harakatsizlikdan keyin uxlaydi, birinchi so'rov sekinroq | Vercel Hobby: bepul, 1M funksiya chaqiruvi, 100 GB trafik, funksiya maks. 300 s [S3]. Neon Free: loyiha uchun 1 GB, 100 CU-soat/oy [S4] | [S3][S4][S5] |
-| B. Python: FastAPI + aiogram + frontend, Render'da | Python o'rganish uchun yaxshi; aiogram mashhur | Ikki til (frontend JS + backend Python); Render Free 15 daqiqada uxlaydi, uyg'onishi ~1 daqiqa (bot javobi kechikadi); bepul Postgres **30 kundan keyin o'chadi** [S13] | Render Free: 750 soat/oy, Postgres 1 GB, 30 kun [S13] | [S13][S26] |
-| C. Next.js + Supabase (baza, auth, storage) | Tayyor auth va fayl saqlash | Bepul loyiha bir hafta faolsiz bo'lsa **pauza** qilinadi [S28]; backend "sehri" ko'p, o'rganish kamroq | Supabase Free (aniq limitlarni qo'lda tekshirish) | [S28] |
+### 3.1 Mini App
 
-### 3.1 Express.js varianti va Next.js bilan solishtirish (dasturchi so'rovi, 2026-12-20)
+**Faktlar** [S1][S2]:
+- Mini App oddiy veb-sahifa: `telegram-web-app.js` ulanganda `window.Telegram.WebApp` paydo bo'ladi.
+- Ochish yo'llari: bot profilidagi "Main Mini App", menyu tugmasi, inline/klaviatura tugmasi, havola `t.me/<bot>/<app>?startapp=...`
+  (`startapp` bilan masalan kerakli do'kon sahifasini ochish mumkin).
+- Telegram tema ranglarini CSS o'zgaruvchilar (`var(--tg-theme-bg-color)` va b.) sifatida beradi; light/dark rejim; telefon chekkalari
+  uchun `safeAreaInset`; sarlavhada `BackButton`; `openLink` (tashqi brauzer), `openTelegramLink` (Telegram havolasi).
+- `initDataUnsafe` ga ishonib bo'lmaydi. Server `initData` ni tekshiradi: bot tokenidan `WebAppData` kaliti bilan HMAC-SHA256, natija
+  `hash` bilan solishtiriladi, eski `auth_date` rad etiladi [S1][S2]. Bot tokenisiz Ed25519 imzo tekshiruvi ham bor [S2].
 
-Dasturchi Node.js, Express.js va TypeScript ni o'rgangan; React/Next.js tajribasi hali aniqlanmagan.
+**Fikr:** bitta adaptiv sayt Telegram ichida ham ishlaydi; Telegram'da ochilganda tema, BackButton va safe-area qo'shiladi.
+Xaridor ma'lumotlari ochiq, shuning uchun `initData` tekshiruvi foydalanuvchiga bog'liq so'rovlar paydo bo'lganda (P1: analitika,
+ijarachi kabineti) o'sha kod bilan birga yoziladi.
 
-**Faktlar:**
-- Vercel Express ilovasini sozlamasiz (zero-config) aniqlaydi: `src/index.ts` da `export default app`; butun ilova **bitta Vercel Function** bo'lib ishlaydi; statik fayllar `public/` dan CDN orqali beriladi, `express.static()` e'tiborga olinmaydi [S36].
-- grammY `webhookCallback(bot, "express")` adapteriga ega (standart adapter) [S37], ya'ni bot Express ichida bitta marshrut bo'ladi.
-- Express 5.1 npm'da standart (`latest`) versiya [S38].
-- TZ: "Next.js/React **yoki teng quvvatli texnologiya**; mobile-first, SEO uchun serverda render" (TZ 5-bo'lim). Express + server shablonlar ham serverda render qiladi.
+### 3.2 Bot
 
-| Mezon | D. Express + TypeScript + EJS (server shablonlar) + oz vanilla TS | D2. Express API + React (Vite) SPA | A. Next.js (full-stack) |
+**Faktlar:** TZ rasmiy Bot API, webhook va HTTPS ni talab qiladi (TZ 5-bo'lim). grammY `webhookCallback(bot, "express")` adapteriga ega [S37]
+va Vercel'da webhook bilan ishlaydi [S5]. (Muqobil Python kutubxonasi aiogram 3 FastAPI bilan ishlatiladi [S26]; tanlanmadi.)
+
+**Fikr:** bot alohida server emas, Express ilovasining bitta marshruti: bitta repo, bitta deploy, bitta baza.
+
+### 3.3 Webhook xavfsizligi
+
+**Faktlar (Bot API [S50]):**
+- Webhook faqat HTTPS; portlar 443, 80, 88, 8443.
+- `setWebhook` da `secret_token` (1–256 belgi: A–Z, a–z, 0–9, `_`, `-`) berilsa, Telegram uni har so'rovda
+  `X-Telegram-Bot-Api-Secret-Token` sarlavhasida yuboradi.
+- 2XX bo'lmagan javobda Telegram qayta yuboradi, keyin to'xtaydi; `drop_pending_updates` navbatni tozalaydi.
+
+**Fikr:** `secret_token` va bot tokeni faqat `.env` da (`.env.example` da bo'sh); sarlavha mos kelmasa 401; javob tez qaytariladi;
+bir xil `update_id` ikki marta kelsa zarar qilmaydigan handlerlar.
+
+---
+
+## 4. Interaktiv SVG qavat xaritasi
+
+**Faktlar:** TZ: "qavat rejasidan SVG poligonlar, har zona `store_id` bilan bog'lanadi" (TZ 5-bo'lim).
+
+| Usul | Afzallik | Kamchilik | Manba |
 |---|---|---|---|
-| Dasturchi biladimi | Ha (Express, TS); EJS 1–2 soatda o'rganiladi | Express ha, React ? | App Router, Server Components, Server Actions: yangi tushunchalar |
-| Loyiha qismlari | 1 ilova: sahifalar, admin, API, bot | 2 qism: API + frontend, ikki build | 1 ilova |
-| SEO (TZ talabi) | Yaxshi: HTML serverda | Zaif: sahifa brauzerda yig'iladi | Yaxshi (SSR) |
-| Interaktivlik (xarita zoom, jonli qidiruv) | Vanilla TS + `svg-pan-zoom`; ko'proq qo'lda DOM ishi | Qulay (React) | Qulay (React komponentlar) |
-| Admin panel (CRUD formalar) | Oddiy HTML formalar + server validatsiya: tez | Formalar + API + holat boshqaruvi | Server Actions bilan tez, lekin yangi tushuncha |
-| Bot va Mini App | grammY express adapteri; Mini App = o'sha sahifalar | Xuddi shunday | grammY route handler |
-| Bepul hosting | Vercel Hobby (bitta funksiya) [S36] | Vercel (ikkita loyiha yoki bitta) | Vercel Hobby |
-| 7 kunlik xavf | **Past**: tanish asbob, kam "sehr" | O'rta: ikki qism, SEO ishi | O'rta–yuqori, agar React/Next tanish bo'lmasa |
-| Portfolio va bozor | Backend asoslarini ko'rsatadi; frontend "oddiyroq" ko'rinadi | Zamonaviy frontend | Zamonaviy, ish e'lonlarida ko'p uchraydi (fikr, manba yo'q) |
+| **A. Inline SVG + zoom kutubxonasi (tanlandi)** | Har zona DOM elementi: bosish, rang berish, CSS bilan belgilash oson; fayl kichik | Zonalarni qo'lda chizish | [S20][S24] |
+| B. Leaflet `CRS.Simple` (rejani "xarita" sifatida) | Tayyor zoom/pan | Geografik xarita kutubxonasi, bizga ortiqcha | [S25] |
+| C. Mappedin kabi SaaS | 3D, yo'l ko'rsatish | Pullik, vendorga bog'lanish, kam o'rgatadi | [S19] |
+| D. Canvas | Juda ko'p zonada tez | Bosishni aniqlash va accessibility qo'lda | fikr |
 
-**Fikr:** agar React ni bilmasangiz, **D varianti (Express + EJS)** 7 kunda ishlaydigan MVP uchun eng xavfsiz yo'l: yangi narsa faqat EJS va Telegram,
-qolgani tanish. Agar React ni ishonch bilan bilsangiz, A (Next.js) bir xil vaqtda chiroyliroq interaktiv UI beradi. D2 tavsiya qilinmaydi:
-SEO talabi va ikki qismli build 7 kunga og'ir. Har ikki holatda baza (Neon Postgres), bot (grammY) va hosting (Vercel) bir xil qoladi.
+Zoom kutubxonalari: `svg-pan-zoom` (BSD-2; sensorli pan bor, pinch uchun qo'shimcha handler kerak) [S24]; `react-zoom-pan-pinch`
+(MIT, faqat React uchun) [S23] — React ishlatmaganimiz uchun tanlanmadi.
 
-### 3.2 Dasturchi biladigan stack: Handlebars va MongoDB (dasturchi so'rovi, 2026-12-20)
+**Fikr:** 2 qavat uchun SVG Figma yoki Inkscape da chiziladi, har zonaga `id`; bazada do'kon ↔ zona bog'lanadi; SVG Handlebars partial
+sifatida serverda sahifaga qo'yiladi, zoom va bosish `svg-pan-zoom` + oz TypeScript. Admin zonani ro'yxatdan tanlaydi (brauzerda chizish P2).
 
-Dasturchi tajribasi: Node.js, Express.js, TypeScript, MongoDB, Mongoose, JWT, Handlebars; React asoslari (unutilgan).
+---
+
+## 5. Stack tanlovi: solishtirish
+
+Dasturchi tajribasi: Node.js, Express.js, TypeScript, MongoDB, Mongoose, JWT, Handlebars; React asoslari (ancha unutilgan); SQL yo'q.
+
+### 5.1 Ilova arxitekturasi
+
+| Mezon | **Express + TS + Handlebars (tanlandi)** | Express API + React SPA | Next.js (full-stack) | Python: FastAPI + aiogram (Render'da) |
+|---|---|---|---|---|
+| Dasturchi biladimi | Ha, hammasi | Express ha, React unutilgan | Yo'q (App Router, Server Components — yangi) | Yo'q |
+| Loyiha qismlari | 1 ilova: sahifalar, admin, API, bot | 2 qism, ikki build | 1 ilova | 2 til (JS + Python) |
+| SEO (TZ talabi) | Yaxshi (server render) | Zaif (sahifa brauzerda yig'iladi) | Yaxshi (SSR) | Qo'shimcha ish |
+| Interaktivlik (xarita, jonli qidiruv) | Vanilla TS, ko'proq qo'lda ish | Qulay | Qulay | — |
+| Hosting | Vercel, sozlamasiz [S36] | Vercel | Vercel [S3] | Render Free: 15 daqiqada uxlaydi, ~1 daqiqada uyg'onadi; bepul Postgres 30 kunda o'chadi [S13] |
+| 7 kunlik xavf | **Past** | O'rta | O'rta–yuqori | Yuqori |
+
+Qo'shimcha faktlar: Express 5.1 npm'da standart versiya [S38]. TZ "Next.js/React **yoki teng quvvatli** texnologiya, SEO uchun serverda
+render" deydi — Handlebars server render bu talabni bajaradi. Next.js tanlanganda 2026-12-15 dagi xavfsizlik tuzatishlari sababli kamida
+16.5.2 versiya kerak bo'lardi [S29]. Supabase (baza + auth) ham ko'rildi: bepul loyiha bir hafta faolsiz bo'lsa pauza qilinadi [S28].
+
+**Handlebars va EJS:** talablar uchun farqi yo'q, ikkalasi ham serverda render qiladi; Handlebars "logikasiz" shablon. Tanish bo'lgani uchun Handlebars.
+
+### 5.2 Baza: MongoDB yoki PostgreSQL
+
+| Mezon | **MongoDB Atlas + Mongoose (tanlandi)** | PostgreSQL (Neon) |
+|---|---|---|
+| Dasturchi biladimi | Ha | Yo'q |
+| Bizning ma'lumot (do'kon → kategoriya, qavat, zona; aksiya → do'kon; audit log) | `ref` + `populate` bilan yetarli | Jadval va foreign key bilan tabiiy |
+| Qidiruv | Ilova kodidagi `normalize()` (2.3) — bazaga bog'liq emas | Xuddi shunday |
+| Bepul reja | 0.5 GB (8-bo'lim) [S39] | 1 GB, 100 CU-soat/oy, 5 daqiqada uxlaydi [S4] |
+| Kelajak (marketplace, buyurtma, to'lov) | Ishlaydi, sxema intizomi Mongoose orqali (fikr) | Ko'p bog'langan ma'lumot uchun kuchliroq (fikr) |
+
+**Fikr:** 12 do'kon, 2 qavat va 7 kun uchun MongoDB yetadi va vaqt tejaydi. Kelajak uchun baza bilan ishlash alohida qatlamga
+(repository/service) ajratiladi. SQL — bilim bo'shlig'i, keyingi portfolio loyihasida maqsadli o'rganiladi (AGENTS.md 4-bo'lim).
+
+---
+
+## 6. Admin xavfsizligi: kirish va audit log
+
+### 6.1 Kirish (autentifikatsiya)
 
 **Faktlar:**
-- MongoDB Atlas Free (M0): 0.5 GB ma'lumot + indekslar, 500 ta ulanish, sekundiga 100 operatsiya, 7 kunda 10 GB trafik;
-  30 kun **hech qanday ulanish bo'lmasa** pauza qilinadi (qayta yoqish mumkin); bepul backup hozircha yopiq preview [S39].
-- Vercel'da baza ulanishi so'rov handler'idan **tashqarida** yaratiladi va `attachDatabasePool()` bilan ulanadi; bu MongoDB drayverini ham qo'llaydi [S40].
-- Vercel funksiyasi shablon fayllarni (views) faqat bundle'ga tushsa o'qiydi: yo'l `path.join(process.cwd(), 'views', ...)` bilan quriladi,
-  fayl tushib qolsa `vercel.json` da `includeFiles` ishlatiladi; aks holda lokalda ishlab, deploy'da `ENOENT` xatosi chiqadi [S41].
+- OWASP parolni birinchi navbatda **Argon2id** (kamida m=19 MiB, t=2, p=1) bilan xeshlashni tavsiya qiladi; bcrypt faqat eski tizimlar
+  uchun (work factor ≥10, parol 72 bayt bilan cheklanadi) [S43].
+- JWT: `alg: none` rad etiladi, algoritm aniq ko'rsatiladi, muddat qisqa; bekor qilish uchun `jti` bo'yicha denylist [S44].
+- `rate-limiter-flexible` urinishlar hisoblagichini MongoDB'da saqlay oladi (mongoose bilan, TTL indeks eski yozuvlarni o'chiradi) [S45].
+- Vercel'da baza ulanishi so'rov handler'idan tashqarida yaratiladi va `attachDatabasePool()` bilan ulanadi (MongoDB ham qo'llanadi) [S40].
 
-**Handlebars va EJS:** talablar (SEO, xarita, bot, Mini App) uchun farqi yo'q: ikkalasi ham HTML ni serverda tayyorlaydi.
-Handlebars "logikasiz" shablon (shartlar va sikllar helper orqali), EJS ichida to'liq JS yozish mumkin. **Fikr:** Handlebars, chunki tanish.
+**Fikr (MVP):**
+- Bitta Admin akkaunti seed skript bilan yaratiladi; bazada faqat Argon2id xesh.
+- Login → JWT (HS256, 8 soat) `httpOnly; Secure; SameSite=Lax` cookie'da; chiqishda cookie o'chiriladi; denylist P1.
+- Login'da rate limit (masalan 15 daqiqada 5 urinish). Hisoblagich MongoDB'da, chunki Vercel'da bir nechta nusxa ishlashi mumkin va
+  xotiradagi hisoblagich ular orasida umumiy bo'lmaydi.
+- CSRF: `SameSite` cookie + POST formalar; aniq usul Planning'da.
+- AGENTS.md 7-bo'lim: auth kodi ishga tushirilishidan oldin mustaqil review qilinadi.
 
-**MongoDB va PostgreSQL (bizning ma'lumot modeli bo'yicha):**
+### 6.2 Audit log
 
-| Mezon | MongoDB (Mongoose) | PostgreSQL |
-|---|---|---|
-| Dasturchi biladimi | Ha | Yo'q (SQL yangi mavzu) |
-| Ma'lumot modeli | do'kon → kategoriya, qavat/zona; aksiya → do'kon (ixtiyoriy); audit log → admin: `ref` + `populate` bilan yetarli | Jadval va foreign key bilan tabiiy |
-| Qidiruv normallashtirish | Ilova kodidagi `normalize()` + `searchKey` maydoni (2.3), indeks bilan; bazaga bog'liq emas | Xuddi shunday (`unaccent` baribir yetarli emas, 2.3) |
-| Audit log | Har o'zgarish bitta hujjat: tabiiy | Bitta jadval: tabiiy |
-| Bepul hosting | Atlas M0, 0.5 GB [S39] | Neon Free, 1 GB [S4] |
-| Kelajak (marketplace, buyurtma, to'lov, analitika) | Ishlaydi, lekin bog'liq ma'lumot ko'paygani sari sxema intizomini Mongoose orqali o'zimiz saqlaymiz (fikr) | Bog'liq ma'lumot va hisobotlar uchun kuchliroq (fikr) |
-| TZ | Taklif PostgreSQL edi, majburiy emas (TZ boshida: "stack tavsiyalari majburiy emas") | TZ taklifi |
+**Faktlar (OWASP Logging Cheat Sheet [S49]):** har yozuvda qachon, qayerda, kim, nima; parol, token, session ID, ulanish satri va kalitlar
+logga yozilmaydi; loglar o'zgartirishdan himoyalanadi.
 
-**Fikr:** 12 do'kon, 2 qavat va 7 kun uchun MongoDB to'liq yetadi va vaqtni tejaydi. SQL — sizning bilim bo'shlig'ingiz; uni keyingi portfolio loyihasida
-maqsadli o'rganish tavsiya qilinadi (AGENTS.md: bo'shliqlarni ongli ravishda to'ldirish). Kelajakda marketplace qo'shilsa, bazani almashtirish
-yoki ikkinchi servis qo'shish qayta ko'rib chiqiladi; buning uchun ma'lumotga kirishni alohida qatlamga (repository/service) ajratamiz.
+**Fikr (decisions.md dagi "oddiy audit log" bilan mos):** alohida `auditLogs` kolleksiyasi: `adminId`, `action`
+(create/update/delete/deactivate/login), `entityType`, `entityId`, `entityName`, `createdAt`. Ilova faqat qo'shadi va o'qiydi, tahrir va
+o'chirish yo'q. Yozuv o'zgarish qilingan service funksiyasining o'zida yoziladi. Eski/yangi qiymat (diff) P1.
 
-**JWT (admin login):** token `localStorage` da emas, `httpOnly`, `Secure`, `SameSite` cookie'da saqlanadi (XSS orqali o'g'irlanmasligi uchun);
-login endpoint'ida rate limiting (AGENTS.md 7-bo'lim). Tafsilot Planning'da.
+---
 
-**Xarita va Mini App Handlebars bilan:** SVG qavat rejasi partial sifatida serverda sahifaga qo'yiladi; zoom va zona bosish oz vanilla TS + `svg-pan-zoom` [S24] bilan.
-Mini App o'sha sahifalar, Telegram ichida tema va BackButton uchun kichik skript.
+## 7. Rasmlarni saqlash
 
-**Xavfsizlik fakti:** Next.js 2026-12-15 da 8 ta "high" zaiflikni tuzatgan; tuzatilgan versiyalar **16.5.2** (Active LTS) va 15.5.31 [S29].
-Build boshlanganda 16.5.2 yoki undan yangisi olinadi.
+**Faktlar:**
+- Vercel Hobby'da funksiyaga so'rov tanasi **4.5 MB** gacha; 20 MiB faqat Pro/Enterprise (beta) [S46][S47].
+- Katta fayllar uchun tavsiya: brauzerdan to'g'ridan-to'g'ri Blob'ga yuklash, server faqat ruxsat tokeni beradi [S47].
+- Vercel Blob va Atlas limitlari: 8-bo'lim.
 
-**Hosting limitlari (rasmiy manbalardan, 2026-12-20):**
+**Fikr:** rasmlar Vercel Blob'da (public), bazada faqat URL (rasm bazada 0.5 GB ni tez tugatadi). Admin yuklashdan oldin rasm brauzerda
+kichraytiriladi (masalan 1600 px, WebP); server tur (jpeg/png/webp) va hajmni (≤ 2 MB) tekshiradi. ~100 rasm 1 GB ga bemalol sig'adi.
+Muqobil: Cloudinary — yana bir servis va kalit; limitlari tekshirilmadi.
+
+---
+
+## 8. Hosting va bepul limitlar
+
+**Tanlangan servislar (faktlar, 2026-12-20):**
 
 | Servis | Bepul reja limiti | Bizga ta'siri | Manba |
 |---|---|---|---|
-| Vercel Hobby (shartlar) | "Hobby rejasida xizmatlardan faqat **shaxsiy yoki notijorat** maqsadda foydalanasiz"; "notijorat" ta'rifi berilmagan | Portfolio demo uchun mos; haqiqiy savdo markaziga topshirilsa pullik reja kerak | [S51] |
-| Vercel Hobby (funksiyalar) | 1M chaqiruv, 4 CPU-soat, 360 GB-soat xotira, 100 GB trafik oyiga; funksiya maks. 300 s; runtime log 1 soat | 12 do'konli demo uchun yetarli | [S3] |
-| Vercel funksiya so'rov tanasi | 4.5 MB (Hobby) | Rasm yuklashda hisobga olinadi (2.6) | [S46][S47] |
-| Vercel Blob (Hobby) | 1 GB, 10K oddiy / 2K advanced operatsiya, 10 GB trafik oyiga; oshsa 30 kun blok | ~100 rasm uchun yetarli | [S48] |
-| MongoDB Atlas M0 | 0.5 GB, 500 ulanish, 100 op/s, 7 kunda 10 GB; 30 kun ulanishsiz pauza | Yetarli; ulanish handler'dan tashqarida | [S39][S40] |
+| Vercel Hobby: shartlar | "Faqat **shaxsiy yoki notijorat** foydalanish"; "notijorat" ta'rifi berilmagan | Portfolio uchun mos; real mijoz uchun pullik reja | [S51] |
+| Vercel Hobby: funksiyalar | 1M chaqiruv, 4 CPU-soat, 360 GB-soat xotira, 100 GB trafik oyiga; funksiya maks. 300 s; log 1 soat; limitdan oshsa 30 kun kutish | Demo uchun yetarli | [S3] |
+| Vercel: so'rov hajmi | 4.5 MB | Rasm yuklash (7-bo'lim) | [S46][S47] |
+| Vercel Blob | 1 GB, 10K oddiy / 2K yuklash operatsiyasi, 10 GB trafik oyiga; oshsa 30 kun blok, pul olinmaydi | ~100 rasm uchun yetarli | [S48] |
+| MongoDB Atlas M0 | 0.5 GB, 500 ulanish, 100 op/s, 7 kunda 10 GB trafik; 30 kun ulanishsiz pauza; backup yopiq preview | Yetarli | [S39] |
 | Telegram Bot API | Bepul; webhook HTTPS, port 443/80/88/8443 | Vercel HTTPS (443) mos | [S50] |
 
+**Ko'rib chiqilgan, tanlanmagan:** Neon Free (1 GB, 5 daqiqada uxlaydi) [S4]; Render Free (15 daqiqada uxlaydi, Postgres 30 kunda
+o'chadi) [S13]; Supabase Free (bir hafta faolsizlikda pauza) [S28].
+
+**Deploy bo'yicha ikki eslatma (faktlar):** Vercel Express ilovasini bitta funksiya sifatida ishga tushiradi, statik fayllar `public/` dan
+beriladi va `express.static()` e'tiborga olinmaydi [S36]; shablon fayllarga yo'l `path.join(process.cwd(), ...)` bilan quriladi, aks holda
+deploy'da `ENOENT` xatosi chiqishi mumkin [S41].
+
 ---
 
-## 4. AI modellar / API lar
+## 9. AI modellar / API lar
 
-MVP da AI funksiya yo'q (PRD). Tashqi API: faqat Telegram Bot API [S1].
+MVP da AI funksiya yo'q (PRD). Tashqi API: faqat Telegram Bot API (bepul) [S1][S50].
 
 ---
 
-## 5. Tavsiya (fikr, fakt emas)
+## 10. Tavsiya va keyingi qadamlar (fikr, fakt emas)
 
-1. **Stack (3.1–3.2, dasturchi tajribasi hisobga olingan):** Express 5 + TypeScript + **Handlebars** (server render) + **MongoDB Atlas (Mongoose)** + JWT (httpOnly cookie) + grammY (express adapter), hammasi Vercel Hobby'da.
-   Sabab: hamma qism dasturchiga tanish, 7 kunda eng kam xavf; server render SEO talabini qoplaydi; bepul HTTPS darhol (Telegram sinovi uchun);
-   bepul baza o'chib ketmaydi (faqat 30 kun ulanishsiz pauza). Muqobil: PostgreSQL (Neon) — SQL o'rganish uchun; Next.js — React yaxshi tanish bo'lsa.
-2. **Mini App:** alohida ilova emas, shu adaptiv sayt; Telegram ichida tema, BackButton va safe-area; `initData` serverda HMAC bilan tekshiriladi.
-3. **Xarita:** har qavat uchun qo'lda chizilgan inline SVG, har zona `id` bilan; zoom kutubxonasi Planning'da tanlanadi (Express variantida `svg-pan-zoom`, Next.js variantida `react-zoom-pan-pinch`).
-4. **Qidiruv (dasturchi tasdiqladi, 2026-12-20):** ilova kodida bitta `normalize()` + bazada `searchKey` maydoni; ikki darajali tartib (aynan mos birinchi); kirill, lotin, Ş Ç Ö Ğ va apostrof variantlari bir xil natija beradi; tashqi qidiruv servisi yo'q, xato yozuv qidiruvi P2.
-   Rasmiy 2027 alifbosi (Ş Ç Ö Ğ) bu talabni qulaylik emas, **zarurat** qiladi.
-5. **Deploy erta:** 1-stage oxirida oddiy sahifa va bot Vercel'da turishi kerak, shunda Telegram'da telefondan har kuni sinash mumkin.
+1. **Stack:** Express 5 + TypeScript + Handlebars + MongoDB Atlas + JWT (`httpOnly` cookie) + grammY, Vercel Hobby'da (dasturchi tanladi).
+2. **Mini App:** shu adaptiv sayt; Telegram ichida tema, BackButton, safe-area.
+3. **Xarita:** qo'lda chizilgan inline SVG + `svg-pan-zoom`.
+4. **Qidiruv:** `normalize()` + `searchKey`, aynan mos birinchi; Ş Ç Ö Ğ, kirill va apostrof variantlari testlar bilan tekshiriladi.
+5. **Xavfsizlik:** Argon2id, login rate limit, webhook `secret_token`, faqat qo'shiladigan audit log, sirlar faqat `.env` da.
+6. **Deploy erta:** 1-stage oxirida oddiy sahifa va bot Vercel'da; Telegram'da telefondan har kuni sinov.
+7. **Keyingi faza (Planning):** ARCHITECTURE (ma'lumot modeli, oqimlar), STAGES (7 kunga bo'lingan bosqichlar), README.
 
-Bu tavsiyalarni dasturchi tasdiqlaydi; yakuniy tanlov Faza 3 (Planning) da `decisions.md` ga yoziladi.
+---
+
+## Atamalar lug'ati
+
+| Atama | Qisqa tushuntirish |
+|---|---|
+| SEO | Sayt Google kabi qidiruv tizimlarida topilishi uchun qilinadigan ishlar |
+| Server render (SSR) | HTML sahifa serverda tayyorlanib yuboriladi; qidiruv tizimlari mazmunni darhol ko'radi |
+| SPA | Sahifa brauzerda JavaScript orqali yig'iladi; SEO uchun qo'shimcha ish kerak |
+| Serverless / Vercel Function | Kod doim ishlab turgan serverda emas, so'rov kelganda ishga tushadigan funksiyada ishlaydi |
+| Cold start / "uxlash" | Uzoq so'rov bo'lmasa servis to'xtaydi; keyingi so'rov uni qayta yoqguncha kechikadi |
+| Webhook | Telegram yangi xabarni o'zi bizning serverga yuboradi (biz so'rab turmaymiz) |
+| `secret_token` | Webhook so'rovi haqiqatan Telegram'dan kelganini tekshirish uchun maxfiy so'z |
+| `initData`, HMAC | Mini App foydalanuvchi ma'lumoti va uning imzosi; HMAC — bot tokeni bilan imzoni tekshirish usuli |
+| JWT | Kim kirganini bildiruvchi imzolangan token |
+| `httpOnly` cookie | Sahifadagi JavaScript o'qiy olmaydigan cookie; tokenni XSS hujumidan himoya qiladi |
+| Argon2id | Parolni xavfsiz xeshlash algoritmi (OWASP birinchi tavsiyasi) |
+| Rate limiting | Ma'lum vaqtda urinishlar sonini cheklash (masalan parolni tanlab topishga qarshi) |
+| CSRF | Foydalanuvchi bilmagan holda uning nomidan so'rov yuborish hujumi |
+| Normallashtirish, `searchKey` | Matnni yagona shaklga keltirish (dökon, do'kon, дўкон → dokon); natija bazada `searchKey` sifatida saqlanadi |
+| Inline SVG | HTML ichiga qo'yilgan vektor rasm; har bir shakli alohida bosiladigan element |
+| SaaS, vendor lock-in | Obuna bilan ishlatiladigan tayyor servis; undan chiqib ketish qiyinligi |
+| CDN | Statik fayllarni foydalanuvchiga yaqin serverlardan tez yetkazuvchi tarmoq |
+| Audit log | Kim, nima, qachon o'zgartirganini qayd etuvchi jurnal |
 
 ---
 
 ## Manbalar
+
+Barcha manbalar 2026-12-20 da tekshirilgan. Raqamlar (S1–S51) matndagi belgilarga mos.
 
 - [S1] [Telegram Mini Apps (core.telegram.org)](https://core.telegram.org/bots/webapps) — tekshirildi 2026-12-20
 - [S2] [Init data (docs.telegram-mini-apps.com)](https://docs.telegram-mini-apps.com/platform/init-data) — tekshirildi 2026-12-20

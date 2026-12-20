@@ -136,7 +136,7 @@ Bu versiyada (MVP, 0.x) **qilinmaydi**:
 
 ## 9. Texnik yo'nalish (Faza 3 da to'ldiriladi)
 
-Hali tanlanmagan. Research (Faza 2) natijalari va tavsiya: `docs/RESEARCH.md` (taklif: Express + TypeScript + Handlebars + MongoDB Atlas + grammY, Vercel'da; muqobillar: PostgreSQL, Next.js; yakuniy tanlov Faza 3 da). Research savollari:
+Stack tanlangan (2026-12-20, `decisions.md`): Express 5 + TypeScript + Handlebars (server render) + MongoDB Atlas (Mongoose) + JWT (`httpOnly` cookie) + grammY webhook, Vercel'da. Asoslash va muqobillar: `docs/RESEARCH.md` (Executive Summary, 5-bo'lim). Research savollari:
 - Bitta adaptiv veb-portalni Telegram Mini App sifatida ham ishlatish mumkinmi?
 - Sayt, bot va Mini App uchun umumiy backend va bitta baza.
 - SVG qavat xaritasi: zona ↔ do'kon bog'lanishi, mobil'da zoom.
