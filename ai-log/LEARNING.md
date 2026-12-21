@@ -198,3 +198,27 @@
 - **Muqobil:** Hujjatga ishonib, kech sinash.
 - **Tekshiruv savoli:** Nega `/health` baza uzilganda 503 qaytaradi, 200 emas?
 - **Holat:** needs review
+
+## 2026-12-21 — app.ts va dev.ts nega alohida
+- **Faza / stage:** 4 (Build), Stage 1
+- **Qaror / vaziyat:** `src/app.ts` ilovani yig'adi, lekin port ochmaydi. `src/dev.ts` uni faqat kompyuterimizda 3000-portda ishga tushiradi. 500 va 503 sahifalarini ko'rish uchun sinov manzillari (`/dev/error/...`) ham faqat `dev.ts` da.
+- **Nega:** Vercel ilovani o'zi ishga tushiradi, testlar ham uni portsiz chaqira oladi. Sinov manzillari jonli saytga chiqib qolmaydi.
+- **Muqobil:** Bitta faylda `app.listen()`: doimiy serverda (masalan, VPS) oddiyroq bo'lardi.
+- **Tekshiruv savoli:** Nega `/dev/error/500` jonli saytda 404 qaytaradi?
+- **Holat:** needs review
+
+## 2026-12-21 — Eng yangi versiya har doim ham to'g'ri kelmaydi (engines)
+- **Faza / stage:** 4 (Build), Stage 1
+- **Qaror / vaziyat:** `express-handlebars` ning eng yangi 10.x versiyasi Node 26.14+ talab qiladi, bizda Node 24. Shuning uchun 9.0.6 o'rnatildi.
+- **Nega:** Kutubxona `engines` maydonida qaysi Node bilan ishlashini aytadi. Mos kelmagan versiya o'rnatilishi mumkin, lekin ishlashiga kafolat yo'q.
+- **Muqobil:** Node ni 26 ga ko'tarish: bitta kutubxona uchun butun muhitni o'zgartirish kerak bo'lardi.
+- **Tekshiruv savoli:** `package.json` dagi `^9.0.6` yozuvi 10.0.0 ni o'rnatishga ruxsat beradimi?
+- **Holat:** needs review
+
+## 2026-12-21 — Express'da route tartibi
+- **Faza / stage:** 4 (Build), Stage 1
+- **Qaror / vaziyat:** `notFound` va `errorHandler` `app.ts` ning eng oxirida turadi.
+- **Nega:** Express so'rovni tepadan pastga tekshiradi. `notFound` tepada tursa, mavjud manzillar ham 404 qaytaradi.
+- **Muqobil:** Yo'q: "topilmadi" tekshiruvi barcha route'lardan keyin bo'lishi shart.
+- **Tekshiruv savoli:** `notFound` ni tepaga qo'ysak nima bo'ladi?
+- **Holat:** understood (dasturchi o'z so'zlari bilan to'g'ri tushuntirdi)

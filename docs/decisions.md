@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-21 — Node 24 with express-handlebars 9.x instead of the latest 10.x
+Why: npm metadata (checked 2026-12-21): express-handlebars 10.0.x requires Node >= 26.14, version 9.0.6 requires >= 22.23.5. The developer's computer runs Node 24.10, and `package.json` pins `24.x` so local, CI and Vercel use the same major version.
+Rejected: Moving the whole project to Node 26 for one template library.
+Revisit when: The project moves to Node 26 or 9.x stops getting fixes.
+
 ## 2026-12-20 — Independent security review before each risky feature goes live
 Why: The developer asked that every security-relevant feature (webhook, login/CSRF, upload, public search/bot endpoints) gets a short independent review before it is exposed to the internet, not only at the end. Stage 6 keeps a final overall review. Matches AGENTS.md section 7.
 Rejected: One review only at Stage 6 (a flaw would already be live for days).

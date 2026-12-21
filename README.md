@@ -5,7 +5,7 @@
   <sub>Version 0.0.0 · web + Telegram · Express 5, TypeScript, Handlebars, MongoDB, grammY</sub>
 </p>
 
-<p align="center"><b>Holat:</b> Faza 3 (Planning) yakunlanmoqda; kod hali yozilmagan · <a href="#part-2-for-engineers">For engineers</a></p>
+<p align="center"><b>Holat:</b> Faza 4 (Build), Stage 1: server skeleti lokalda ishlaydi, baza va do'konlar hali yo'q · <a href="#part-2-for-engineers">For engineers</a></p>
 
 > Jonli demo va skrinshotlar 1-stage'dan (0.1.0) keyin shu yerga qo'shiladi. Bu README loyihaning **hozirgi** holatini aytadi.
 
@@ -57,11 +57,18 @@ Bitta Express ilovasi, bitta deploy (Vercel), bitta baza (MongoDB Atlas). Batafs
 - **Bot** (`src/bot/`, `POST /bot/webhook`): grammY, webhook `secret_token` bilan.
 - **Xarita** (`views/partials/floors/`, `src/client/map.ts`): inline SVG + @panzoom/panzoom (telefonda pinch-zoom).
 
-> Bu papkalar Stage 1 da yaratiladi; hozir repoda faqat hujjatlar bor.
+> Hozir faqat server skeleti bor: `/health`, `/uz`, `/ru` va xato sahifalari. Qolgan qismlar `docs/STAGES.md` bo'yicha qo'shiladi.
 
 ## Run it locally
 
-Stage 1 (0.1.0) dan keyin shu yerda bo'ladi: clone, `npm install`, `.env.example` → `.env`, `npm run seed`, `npm run dev`.
+Node.js 24 kerak.
+
+```bash
+npm install
+npm run dev
+```
+
+Keyin <http://localhost:3000> ni oching. Baza hali ulanmagani uchun `/health` hozircha 503 qaytaradi.
 
 ## Deploy
 

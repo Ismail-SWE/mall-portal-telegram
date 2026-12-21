@@ -4,7 +4,7 @@
 > Stakeholder hal qilishi kerak bo'lgan savollar → `OPEN_QUESTIONS.md`. Taxminlar **ASSUMPTION** deb belgilanadi.
 
 - **Loyiha:** Mohir Mall — savdo markazi uchun veb-portal, admin panel, Telegram bot va Mini App
-- **Versiya:** 0.3 (Planning, mustaqil audit bo'yicha yangilangan) · **Sana:** 2026-12-20 · **Holat:** dasturchi qarorlari kiritilgan (2026-12-20), commit tasdig'ini kutmoqda
+- **Versiya:** 0.3 (Planning, mustaqil audit bo'yicha yangilangan) · **Sana:** 2026-12-20 · **Holat:** dasturchi tasdiqlagan (2026-12-20)
 - **Manbalar:** `projects/mall-portal/inputs/` (3 ta ovozli xabar + TZ), `docs/brainstorm/01–04`, `docs/RESEARCH.md`
 - **Texnik hujjatlar:** `docs/ARCHITECTURE.md` (qanday quriladi), `docs/STAGES.md` (qachon va qaysi tartibda)
 - **Muddat:** 2026-12-27, 23:59 (Toshkent vaqti), 7 kun, bitta dasturchi

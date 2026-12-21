@@ -1,6 +1,6 @@
 ## Now
-Phase 3 (Planning): documents approved by the developer on 2026-12-20 and committed. Phase 4 (Build) gets its own thread.
-Next step: Stage 1 (0.1.0) on 2026-12-21; independent security review before each risky feature goes live. Deadline: 2026-12-27 23:59 Tashkent.
+Phase 4 (Build), Stage 1 (0.1.0): step 1 (server skeleton) is reviewed, understood and committed.
+Next step: database connection and models; independent security review before each risky feature goes live. Deadline: 2026-12-27 23:59 Tashkent.
 
 ## Open
 - [ ] Stage 1: package.json, TypeScript strict, folders, npm scripts; src/app.ts and src/dev.ts; route order and 404/503 pages

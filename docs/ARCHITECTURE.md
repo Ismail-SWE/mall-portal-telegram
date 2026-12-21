@@ -4,7 +4,7 @@
 |---|---|
 | **Faza** | 3 — Planning |
 | **Sana** | 2026-12-20 (v2: mustaqil audit bo'yicha yangilandi) |
-| **Holat** | Dasturchi qarorlari kiritilgan (2026-12-20), commit tasdig'ini kutmoqda |
+| **Holat** | Dasturchi tasdiqlagan (2026-12-20) |
 | **Asos** | `docs/PRD.md` v0.3, `docs/RESEARCH.md`, `docs/decisions.md` |
 
 **Qanday o'qish kerak.** 1-bo'lim butun arxitekturani bir sahifada beradi. Qolgan bo'limlar Build paytida ma'lumotnoma.

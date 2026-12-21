@@ -5,7 +5,7 @@
 | **Faza** | 3 — Planning (Build fazasida shu reja bo'yicha ishlanadi) |
 | **Sana** | 2026-12-20 (v2: mustaqil audit bo'yicha yangilandi) |
 | **Muddat** | 2026-12-27, 23:59 (Toshkent vaqti) |
-| **Holat** | Dasturchi qarorlari kiritilgan (2026-12-20), commit tasdig'ini kutmoqda |
+| **Holat** | Dasturchi tasdiqlagan (2026-12-20) |
 
 **Qisqacha.** 6 bosqich, 7 kun, `0.1.0` dan `1.0.0` gacha (`0.x` ishlab chiqish versiyalari, `v1.0.0` MVP relizi).
 Tartib xavflarga qarab: **1-kuni server, baza, sahifa va Telegram birgalikda ishlashini isbotlaymiz**, keyin xaridor portali
