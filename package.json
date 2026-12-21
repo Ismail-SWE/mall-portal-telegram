@@ -12,11 +12,13 @@
     "test": "vitest run",
     "test:unit": "vitest run tests/unit",
     "seed": "tsx scripts/seed.ts",
+    "bot:dev": "tsx src/bot/polling.ts",
     "check:transaction": "tsx scripts/check-transaction.ts"
   },
   "dependencies": {
     "express": "^5.3.0",
     "express-handlebars": "^9.0.6",
+    "grammy": "^1.48.0",
     "mongoose": "^9.13.6",
     "zod": "^4.6.7"
   },

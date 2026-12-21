@@ -15,3 +15,23 @@ export function databaseUri(): string | null {
   console.warn("MONGODB_URI is missing or has no database name (see .env.example)");
   return null;
 }
+
+const botSchema = z.object({
+  // Given by @BotFather.
+  BOT_TOKEN: z.string().regex(/^\d+:[\w-]{30,}$/),
+  // Must be the public HTTPS address: Telegram opens Mini Apps only over HTTPS.
+  PUBLIC_BASE_URL: z.url({ protocol: /^https$/ }).transform((url) => url.replace(/\/+$/, "")),
+});
+
+// Telegram allows only these characters; at least 32 of them so it cannot be guessed.
+const webhookSecretSchema = z.string().regex(/^[\w-]{32,256}$/);
+
+export function botConfig(): { token: string; baseUrl: string } | null {
+  const result = botSchema.safeParse(process.env);
+  return result.success ? { token: result.data.BOT_TOKEN, baseUrl: result.data.PUBLIC_BASE_URL } : null;
+}
+
+export function webhookSecret(): string | null {
+  const result = webhookSecretSchema.safeParse(process.env.BOT_WEBHOOK_SECRET);
+  return result.success ? result.data : null;
+}
