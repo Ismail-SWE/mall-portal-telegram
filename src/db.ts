@@ -1,0 +1,32 @@
+import mongoose from "mongoose";
+import { databaseUri } from "./config/env.js";
+
+// One connection attempt is shared by all requests.
+let connection: Promise<typeof mongoose> | null = null;
+
+export function connectDb(): Promise<typeof mongoose> {
+  if (!connection) {
+    const uri = databaseUri();
+    if (!uri) return Promise.reject(new Error("Database is not configured"));
+    connection = mongoose.connect(uri, { serverSelectionTimeoutMS: 5000 }).catch((error: unknown) => {
+      // Forget the failed attempt, so the next request tries again.
+      connection = null;
+      throw error;
+    });
+  }
+  return connection;
+}
+
+// "Connected once" is not enough: ask the database whether it answers now.
+export async function isDbUp(): Promise<boolean> {
+  try {
+    const { connection: current } = await connectDb();
+    if (!current.db) return false;
+    await current.db.admin().command({ ping: 1 }, { timeoutMS: 5000 });
+    return true;
+  } catch (error) {
+    // Only the error type: the full message could contain connection details.
+    console.error("Database check failed:", error instanceof Error ? error.name : "unknown error");
+    return false;
+  }
+}

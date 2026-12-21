@@ -1,8 +1,12 @@
+import { existsSync } from "node:fs";
 import { Router } from "express";
 import { createApp } from "./app.js";
 import { HttpError } from "./lib/httpError.js";
 
 // Local start only. Vercel never runs this file, so the test routes below cannot go live.
+// Read local secrets from .env. On Vercel they come from the project settings instead.
+if (existsSync(".env")) process.loadEnvFile(".env");
+
 const errorPreview = Router();
 
 errorPreview.get("/dev/error/500", () => {

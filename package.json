@@ -8,11 +8,15 @@
   },
   "scripts": {
     "dev": "tsx watch src/dev.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "seed": "tsx scripts/seed.ts",
+    "check:transaction": "tsx scripts/check-transaction.ts"
   },
   "dependencies": {
     "express": "^5.3.0",
-    "express-handlebars": "^9.0.6"
+    "express-handlebars": "^9.0.6",
+    "mongoose": "^9.13.6",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
