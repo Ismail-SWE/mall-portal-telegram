@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-22 — The 0.0.0.0/0 Atlas entry is temporary and expires after one week (narrows the 2026-12-20 network entry)
+Why: The developer added it with a one-week lifetime, so it ends around 2026-12-29. The live site loses the database when it expires.
+Rejected: A permanent entry for now.
+Revisit when: Before 2026-12-29, or earlier if the project has to stay live for review after the 2026-12-27 deadline.
+
 ## 2026-12-21 — Atlas Free transactions verified; "change + journal in one transaction" stays
 Why: `npm run check:transaction` on the developer's cluster (2026-12-21): both writes saved together, and a deliberately failing journal write rolled the store change back.
 Rejected: The fallback (write the journal first and mark the change as pending).
