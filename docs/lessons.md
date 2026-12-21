@@ -8,6 +8,9 @@ that prevents it next time. Newest first.
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
 
+- 2026-12-21 — Terminalda Node 18 faol edi va loyiha ishlamadi (mongoose Node 20.19+ talab qiladi, loyiha 24) → Rule: yangi terminalda avval `nvm use` (versiya `.nvmrc` faylida), `node -v` 24 bo'lishi kerak.
+- 2026-12-21 — Atlas ulanmadi: `.env` dagi satr noto'g'ri yozilgan edi (o'zgaruvchi nomi `MONGODB_URI` bo'lishi shart, server manzili o'rnida `<cluster-host>` namunasi qolgan) → Rule: satr Atlas'dagi Connect → Drivers'dan nusxalanadi, `<...>` ko'rinishidagi hamma joy almashtiriladi, keyin server qayta yoqiladi va `/health` tekshiriladi.
+- 2026-12-21 — Diagnostika skripti `new URL()` xatosida ulanish satrini parol bilan AI sessiyasi chiqishiga yozib yubordi (repoga tushmadi) → Rule: sirli qiymat bilan ishlaydigan kod xatolarni ushlaydi va faqat ha/yo'q natijani chiqaradi; chiqib ketgan parol almashtiriladi.
 - 2026-12-20 — Claude ilovasi orqali yuborilgan promptlar `ai-log/raw/` ga avtomatik tushmadi (hook faqat terminalda ishlaydi) → Rule: bunday sessiyalarda promptlar `ai-log/sessions/` jurnaliga so'zma-so'z yoziladi; topshirishdan oldin raw va sessions solishtiriladi (`baho`).
 - 2026-12-20 — Planning draft claimed tests "need no internet" (mongodb-memory-server downloads a MongoDB binary on first use) and planned a 60-second in-memory cache (wrong on Vercel, which can run several instances) → Rule: every claim about a tool or hosting limit is checked in its official docs before it goes into ARCHITECTURE.md, and an independent audit runs before Planning is approved.
 - 2026-12-20 — Draft F5 test only checked that a zone had `is-selected`, and its expected values would have come from the code under test → Rule: expected values for tests are written by hand in a fixture, never taken from the function being tested.

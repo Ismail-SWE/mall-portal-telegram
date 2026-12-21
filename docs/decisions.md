@@ -11,6 +11,16 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-21 — Atlas Free transactions verified; "change + journal in one transaction" stays
+Why: `npm run check:transaction` on the developer's cluster (2026-12-21): both writes saved together, and a deliberately failing journal write rolled the store change back.
+Rejected: The fallback (write the journal first and mark the change as pending).
+Revisit when: The check fails after a cluster or tier change.
+
+## 2026-12-21 — Atlas and Vercel stay in US East (N. Virginia)
+Why: The developer's choice. The Atlas Free cluster was created in AWS US_EAST_1 and Vercel functions run in `iad1` (Washington, D.C.) by default, so server and database are next to each other. `vercel.json` will set `iad1` explicitly at the deploy step.
+Rejected: Frankfurt for both (closer to users in Tashkent, so likely faster pages) — the developer prefers to keep the existing cluster.
+Revisit when: Pages feel slow from Uzbekistan in real-phone testing.
+
 ## 2026-12-21 — Node 24 with express-handlebars 9.x instead of the latest 10.x
 Why: npm metadata (checked 2026-12-21): express-handlebars 10.0.x requires Node >= 26.14, version 9.0.6 requires >= 22.23.5. The developer's computer runs Node 24.10, and `package.json` pins `24.x` so local, CI and Vercel use the same major version.
 Rejected: Moving the whole project to Node 26 for one template library.

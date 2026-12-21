@@ -5,7 +5,7 @@
   <sub>Version 0.0.0 · web + Telegram · Express 5, TypeScript, Handlebars, MongoDB, grammY</sub>
 </p>
 
-<p align="center"><b>Holat:</b> Faza 4 (Build), Stage 1: server skeleti lokalda ishlaydi, baza va do'konlar hali yo'q · <a href="#part-2-for-engineers">For engineers</a></p>
+<p align="center"><b>Holat:</b> Faza 4 (Build), Stage 1: server va baza lokalda ishlaydi, demo do'konlar bazada, do'kon sahifalari hali yo'q · <a href="#part-2-for-engineers">For engineers</a></p>
 
 > Jonli demo va skrinshotlar 1-stage'dan (0.1.0) keyin shu yerga qo'shiladi. Bu README loyihaning **hozirgi** holatini aytadi.
 
@@ -57,18 +57,20 @@ Bitta Express ilovasi, bitta deploy (Vercel), bitta baza (MongoDB Atlas). Batafs
 - **Bot** (`src/bot/`, `POST /bot/webhook`): grammY, webhook `secret_token` bilan.
 - **Xarita** (`views/partials/floors/`, `src/client/map.ts`): inline SVG + @panzoom/panzoom (telefonda pinch-zoom).
 
-> Hozir faqat server skeleti bor: `/health`, `/uz`, `/ru` va xato sahifalari. Qolgan qismlar `docs/STAGES.md` bo'yicha qo'shiladi.
+> Hozir server skeleti, baza ulanishi, modellar va demo ma'lumot bor: `/health`, `/uz`, `/ru` va xato sahifalari. Qolgan qismlar `docs/STAGES.md` bo'yicha qo'shiladi.
 
 ## Run it locally
 
-Node.js 24 kerak.
+Node.js 24 kerak (`nvm use`).
 
 ```bash
 npm install
+npm run seed
+npm run check:transaction   # ixtiyoriy: Atlas tranzaksiyasini tekshiradi
 npm run dev
 ```
 
-Keyin <http://localhost:3000> ni oching. Baza hali ulanmagani uchun `/health` hozircha 503 qaytaradi.
+Keyin <http://localhost:3000> ni oching. Baza uchun `.env.example` dan `.env` yarating va `MONGODB_URI` ni yozing; usiz sahifalar ochiladi, `/health` esa 503 qaytaradi.
 
 ## Deploy
 

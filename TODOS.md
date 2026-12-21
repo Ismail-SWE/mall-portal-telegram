@@ -1,6 +1,6 @@
 ## Now
-Phase 4 (Build), Stage 1 (0.1.0): step 1 (server skeleton) is reviewed, understood and committed.
-Next step: database connection and models; independent security review before each risky feature goes live. Deadline: 2026-12-27 23:59 Tashkent.
+Phase 4 (Build), Stage 1 (0.1.0): step 1 is committed; database, models, demo seed and the Atlas transaction check are done and committed.
+Next step: demo store page and tests; independent security review before each risky feature goes live. Deadline: 2026-12-27 23:59 Tashkent.
 
 ## Open
 - [ ] Stage 1: package.json, TypeScript strict, folders, npm scripts; src/app.ts and src/dev.ts; route order and 404/503 pages

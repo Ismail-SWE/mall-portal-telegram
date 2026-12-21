@@ -222,3 +222,27 @@
 - **Muqobil:** Yo'q: "topilmadi" tekshiruvi barcha route'lardan keyin bo'lishi shart.
 - **Tekshiruv savoli:** `notFound` ni tepaga qo'ysak nima bo'ladi?
 - **Holat:** understood (dasturchi o'z so'zlari bilan to'g'ri tushuntirdi)
+
+## 2026-12-21 — Bitta umumiy baza ulanishi va haqiqiy /health
+- **Faza / stage:** 4 (Build), Stage 1
+- **Qaror / vaziyat:** `db.ts` ulanishni bir marta ochib, hamma so'rovga beradi. Ulanish yiqilsa, eslab qolingan urinish o'chiriladi va keyingi so'rov qayta urinadi. `/health` bazaga `ping` yuboradi, 5 soniyada javob bo'lmasa 503.
+- **Nega:** Har so'rovda yangi ulanish ochish sekin va Atlas limitini to'ldiradi. "Bir marta ulangandim" degani hozir ham ishlayapti degani emas.
+- **Muqobil:** Server yonganda bir marta ulanish: doimiy serverda qulay, lekin Vercel funksiyasi istalgan payt qayta yonishi mumkin.
+- **Tekshiruv savoli:** Ulanish xatosidan keyin saqlangan urinishni o'chirmasak nima bo'ladi?
+- **Holat:** needs review
+
+## 2026-12-21 — Model, seed va qayta ishga tushirsa zarar qilmaydigan skript
+- **Faza / stage:** 4 (Build), Stage 1
+- **Qaror / vaziyat:** Har bir ma'lumot turi uchun Mongoose modeli (qanday maydonlar, qaysilari majburiy). `npm run seed` yetishmagan demo yozuvlarni qo'shadi (`upsert` + `$setOnInsert`), borini o'zgartirmaydi. `_dev` bilan tugamagan bazaga `--live` siz yozmaydi.
+- **Nega:** Skript ikki marta ishlasa do'konlar ko'payib ketmaydi va admin tahriri yo'qolmaydi. Tekshirildi: 2-marta 0 ta yozuv qo'shildi.
+- **Muqobil:** Bazani tozalab qayta yozish: sodda, lekin haqiqiy ma'lumotni o'chirib yuboradi.
+- **Tekshiruv savoli:** Admin do'kon telefonini o'zgartirsa va seed qayta ishlasa, telefon qaysi bo'lib qoladi?
+- **Holat:** understood (dasturchi: seed faqat yo'q yozuvni qo'shadi, o'zgartirilgan telefon saqlanib qoladi)
+
+## 2026-12-21 — Tranzaksiyani amalda isbotlash
+- **Faza / stage:** 4 (Build), Stage 1
+- **Qaror / vaziyat:** `npm run check:transaction` do'kon telefoni va jurnal yozuvini bitta tranzaksiyada saqlaydi, ikkinchi urinishda jurnalni ataylab yiqitadi. Telefon o'zgarmay qoldi.
+- **Nega:** Admin va audit log shu kafolatga tayanadi, shuning uchun uni 1-bosqichda haqiqiy Atlas'da tekshirdik.
+- **Muqobil:** Hujjatga ishonib, 4-bosqichda bilib qolish.
+- **Tekshiruv savoli:** Tranzaksiya bo'lmasa, jurnal yozuvi yiqilganda telefon qanday holatda qolardi?
+- **Holat:** needs review
