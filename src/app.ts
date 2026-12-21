@@ -1,0 +1,40 @@
+import path from "node:path";
+import express, { type Router } from "express";
+import { engine } from "express-handlebars";
+import { errorHandler, notFound } from "./middleware/errors.js";
+import { setLanguage } from "./middleware/language.js";
+import { healthRouter } from "./routes/health.js";
+import { publicRouter } from "./routes/public.js";
+
+// Builds the application. It does not open a port: dev.ts does that locally, Vercel does it live.
+export function createApp(extraRoutes?: Router) {
+  const app = express();
+
+  // Do not tell visitors which framework we use.
+  app.disable("x-powered-by");
+
+  app.engine("hbs", engine({ extname: ".hbs", defaultLayout: "main" }));
+  app.set("view engine", "hbs");
+  app.set("views", path.join(process.cwd(), "views"));
+
+  app.use(express.static(path.join(process.cwd(), "public")));
+  app.use(setLanguage);
+
+  // Order matters (docs/ARCHITECTURE.md, section 4): special routes, languages, then errors.
+  app.use(healthRouter);
+  if (extraRoutes) app.use(extraRoutes);
+
+  app.get("/", (req, res) => {
+    const lang = req.acceptsLanguages("uz", "ru") || "uz";
+    res.vary("Accept-Language").redirect(302, `/${lang}`);
+  });
+  app.use("/uz", publicRouter);
+  app.use("/ru", publicRouter);
+
+  app.use(notFound);
+  app.use(errorHandler);
+
+  return app;
+}
+
+export default createApp();

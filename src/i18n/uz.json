@@ -1,0 +1,25 @@
+{
+  "home": {
+    "title": "Mohir Mall",
+    "text": "Server ishlayapti. Do'konlar katalogi keyingi qadamlarda shu yerda paydo bo'ladi."
+  },
+  "errors": {
+    "backHome": "Bosh sahifaga qaytish",
+    "badRequest": {
+      "title": "So'rov noto'g'ri",
+      "text": "Havolani tekshirib, qayta urinib ko'ring."
+    },
+    "notFound": {
+      "title": "Sahifa topilmadi",
+      "text": "Bunday sahifa yo'q yoki uning manzili o'zgargan."
+    },
+    "server": {
+      "title": "Xatolik yuz berdi",
+      "text": "Bu bizning tomonimizdagi xato. Birozdan keyin qayta urinib ko'ring."
+    },
+    "unavailable": {
+      "title": "Xizmat vaqtincha ishlamayapti",
+      "text": "Bir necha daqiqadan keyin qayta urinib ko'ring."
+    }
+  }
+}
