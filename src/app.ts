@@ -14,6 +14,10 @@ export function createApp(extraRoutes?: Router) {
   // Do not tell visitors which framework we use.
   app.disable("x-powered-by");
 
+  // On Vercel one proxy stands in front of us and writes the visitor's address into X-Forwarded-For.
+  // Anywhere else the header is whatever the client typed, so it is ignored.
+  app.set("trust proxy", process.env.VERCEL ? 1 : false);
+
   app.engine("hbs", engine({ extname: ".hbs", defaultLayout: "main" }));
   app.set("view engine", "hbs");
   app.set("views", path.join(process.cwd(), "views"));
