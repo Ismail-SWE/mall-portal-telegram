@@ -9,6 +9,8 @@
   "scripts": {
     "dev": "tsx watch src/dev.ts",
     "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
     "seed": "tsx scripts/seed.ts",
     "check:transaction": "tsx scripts/check-transaction.ts"
   },
@@ -21,7 +23,11 @@
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^24.19.5",
+    "@types/supertest": "^7.2.1",
+    "mongodb-memory-server": "^12.1.0",
+    "supertest": "^7.3.2",
     "tsx": "^4.23.16",
-    "typescript": "^7.1.2"
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   }
 }
