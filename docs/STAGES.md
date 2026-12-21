@@ -37,31 +37,33 @@ Bitta odam ishlayotgani uchun 25-dekabr ikki to'liq kun emas: ertalab admin yaku
 tugma orqali shu sahifa Telegram ichida ochiladi. Bu bitta sinov server, baza, shablonlar va Telegram ulanishini birga tekshiradi.
 
 **Vazifalar (shu tartibda):**
-- [ ] `package.json` (`engines.node`, `"type": "module"`), TypeScript strict, papkalar (ARCHITECTURE 8), skriptlar: `dev`, `build`, `typecheck`, `test`, `test:unit`
-- [ ] `src/app.ts` (`export default app`) va `src/dev.ts`; marshrut tartibi (ARCHITECTURE 4): `/health`, `/uz`, `/ru`, `/` → yo'naltirish, 404, xato sahifasi (503 "xizmat vaqtincha ishlamayapti")
-- [ ] `config/env.ts` (har imkoniyat o'z o'zgaruvchilari), `.env.example` (bo'sh qiymatlar)
-- [ ] `db.ts`: qayta ishlatiladigan ulanish, xatoda qayta urinish, 5 s timeout; `/health`: baza ishlasa 200 `{status:"ok",version,commit,db:"ok"}`, bo'lmasa 503 `{status:"degraded",...,db:"down"}` (`commit` = `VERCEL_GIT_COMMIT_SHA`)
-- [ ] Atlas: alohida loyiha, `mohirmall` va `mohirmall_dev` bazalari, har biri uchun alohida foydalanuvchi (faqat o'z bazasida `readWrite`); jonli env haqiqiy Atlas akkauntiga ulanganini tekshirish; tarmoq ruxsati `0.0.0.0/0` vaqtinchalik demo sozlamasi sifatida (ARCHITECTURE 9.1)
-- [ ] Barcha Mongoose modellari, indekslar (shu jumladan `{floorId, zoneId}` partial unique)
-- [ ] Barqaror ID lar: 2 qavat × 7 zona (`z-1-01`…`z-2-07`), 12 do'kon, 5 kategoriya
-- [ ] `scripts/seed.ts`: upsert, `$setOnInsert`, hech narsani o'chirmaydi; jonli bazaga avtomatik seed yo'q, qo'lda seed oldidan `mongodump`; zaxiradan tiklash sinab ko'riladi va DEPLOY.md ga yoziladi; `searchText`/`searchKey` hozircha oddiy kichik harf bilan (Stage 2 da `search:reindex`)
-- [ ] Bitta oddiy sahifa: `/uz/stores/:slug` (nom va rasm), `vercel.json` `includeFiles`; ma'lumot bazadan kelishini isbotlash: Atlas'da test yozuvni tahrirlab, jonli sahifada o'zgarishni ko'rish
-- [ ] Vitest + Supertest + `MongoMemoryReplSet`; testlar: `/health`, marshrut tartibi (`/health` ≠ til, `/xx` → 404), seed ikki marta ishlatilganda 12/5/2 qoladi
-- [ ] **Atlas tranzaksiya testi (1-kun):** demo do'kon telefoni va sinov jurnal yozuvi bitta tranzaksiyada; ikkinchi urinishda jurnal yozuvi ataylab yiqitiladi; telefon o'zgarmay qolishi va ortiqcha jurnal yozuvi bo'lmasligi kerak (Atlas Free'da ishlamasa, Stage 4 dan oldin qaror: ARCHITECTURE 5.2)
-- [ ] GitHub Actions `test.yml`; Vercel loyihasi, production env, Deployment Checks; **amalda tekshirish:** ataylab yiqiladigan test bilan push qilish: production URL oldingi versiyada qolishi kerak (Vercel Git commit ID ni `/health` `commit` bilan solishtirish). Ishlamasa zaxira yo'l: production domenlarni avtomatik biriktirishni o'chirish va CI yashil bo'lgach qo'lda "Promote" (ARCHITECTURE 9.2, `decisions.md` ga)
-- [ ] Ikki bot (BotFather): production va dev; `POST /bot/webhook` (secret tekshiruvi); `/start` → `web_app` tugmasi bilan demo do'kon sahifasi; `scripts/set-webhook.ts` (`getWebhookInfo` bilan)
-- [ ] Webhook internetga chiqishidan oldin qisqa mustaqil review
-- [ ] `trust proxy` sozlamasi: Vercel'da haqiqiy IP to'g'ri o'qilishini tekshirish
-- [ ] `docs/DEPLOY.md` birinchi versiyasi: deploy, env ro'yxati, webhook, rollback va uning chegaralari (ARCHITECTURE 9.4)
+- [x] `package.json` (`engines.node`, `"type": "module"`), TypeScript strict, papkalar (ARCHITECTURE 8), skriptlar: `dev`, `build`, `typecheck`, `test`, `test:unit`
+- [x] `src/app.ts` (`export default app`) va `src/dev.ts`; marshrut tartibi (ARCHITECTURE 4): `/health`, `/uz`, `/ru`, `/` → yo'naltirish, 404, xato sahifasi (503 "xizmat vaqtincha ishlamayapti")
+- [x] `config/env.ts` (har imkoniyat o'z o'zgaruvchilari), `.env.example` (bo'sh qiymatlar)
+- [x] `db.ts`: qayta ishlatiladigan ulanish, xatoda qayta urinish, 5 s timeout; `/health`: baza ishlasa 200 `{status:"ok",version,commit,db:"ok"}`, bo'lmasa 503 `{status:"degraded",...,db:"down"}` (`commit` = `VERCEL_GIT_COMMIT_SHA`)
+- [x] Atlas: alohida loyiha, `mohirmall` va `mohirmall_dev` bazalari, har biri uchun alohida foydalanuvchi (faqat o'z bazasida `readWrite`); jonli env haqiqiy Atlas akkauntiga ulanganini tekshirish; tarmoq ruxsati `0.0.0.0/0` vaqtinchalik demo sozlamasi sifatida (ARCHITECTURE 9.1)
+- [x] Barcha Mongoose modellari, indekslar (shu jumladan `{floorId, zoneId}` partial unique)
+- [x] Barqaror ID lar: 2 qavat × 7 zona (`z-1-01`…`z-2-07`), 12 do'kon, 5 kategoriya
+- [x] `scripts/seed.ts`: upsert, `$setOnInsert`, hech narsani o'chirmaydi; jonli bazaga avtomatik seed yo'q, qo'lda seed oldidan `mongodump`; zaxiradan tiklash sinab ko'riladi va DEPLOY.md ga yoziladi; `searchText`/`searchKey` hozircha oddiy kichik harf bilan (Stage 2 da `search:reindex`)
+- [x] Bitta oddiy sahifa: `/uz/stores/:slug` (nom va rasm), `vercel.json` `includeFiles`; ma'lumot bazadan kelishini isbotlash: Atlas'da test yozuvni tahrirlab, jonli sahifada o'zgarishni ko'rish
+- [x] Vitest + Supertest + `MongoMemoryReplSet`; testlar: `/health`, marshrut tartibi (`/health` ≠ til, `/xx` → 404), seed ikki marta ishlatilganda 12/5/2 qoladi
+- [x] **Atlas tranzaksiya testi (1-kun):** demo do'kon telefoni va sinov jurnal yozuvi bitta tranzaksiyada; ikkinchi urinishda jurnal yozuvi ataylab yiqitiladi; telefon o'zgarmay qolishi va ortiqcha jurnal yozuvi bo'lmasligi kerak (Atlas Free'da ishlamasa, Stage 4 dan oldin qaror: ARCHITECTURE 5.2)
+- [x] GitHub Actions `test.yml`; Vercel loyihasi, production env, Deployment Checks; **amalda tekshirish:** ataylab yiqiladigan test bilan push qilish: production URL oldingi versiyada qolishi kerak (Vercel Git commit ID ni `/health` `commit` bilan solishtirish). Ishlamasa zaxira yo'l: production domenlarni avtomatik biriktirishni o'chirish va CI yashil bo'lgach qo'lda "Promote" (ARCHITECTURE 9.2, `decisions.md` ga)
+- [x] Ikki bot (BotFather): production va dev; `POST /bot/webhook` (secret tekshiruvi); `/start` → `web_app` tugmasi bilan demo do'kon sahifasi; `scripts/set-webhook.ts` (`getWebhookInfo` bilan)
+- [x] Webhook internetga chiqishidan oldin qisqa mustaqil review
+- [x] `trust proxy` sozlamasi: Vercel'da haqiqiy IP to'g'ri o'qilishini tekshirish
+- [x] `docs/DEPLOY.md` birinchi versiyasi: deploy, env ro'yxati, webhook, rollback va uning chegaralari (ARCHITECTURE 9.4)
 
 **Tayyor (Definition of Done):**
-- [ ] Jonli `/health` 200, `version: 0.1.0`, `commit`, `db: ok`; baza uzilganda 503 (test)
-- [ ] Atlas tranzaksiya testi o'tdi (yoki qaror yozildi)
-- [ ] Jonli havolada Atlas'dan o'qilgan demo do'kon nomi va rasmi ko'rinadi; CSS va JS fayllari alohida so'rovda 200
-- [ ] Telefonda `/start` → tugma → shu sahifa Telegram ichida ochiladi
-- [ ] Secret'siz webhook so'rovi 401 (test)
-- [ ] Repoda sir yo'q, `.env.example` to'liq
-- [ ] VERSION = 0.1.0, CHANGELOG, `git tag -a v0.1.0`
+- [x] Jonli `/health` 200, `version: 0.1.0`, `commit`, `db: ok`; baza uzilganda 503 (test)
+- [x] Atlas tranzaksiya testi o'tdi (yoki qaror yozildi)
+- [x] Jonli havolada Atlas'dan o'qilgan demo do'kon nomi va rasmi ko'rinadi; CSS va JS fayllari alohida so'rovda 200
+- [x] Telefonda `/start` → tugma → shu sahifa Telegram ichida ochiladi
+- [x] Secret'siz webhook so'rovi 401 (test)
+- [x] Repoda sir yo'q, `.env.example` to'liq
+- [x] VERSION = 0.1.0, CHANGELOG, `git tag -a v0.1.0`
+
+**Izoh (0.1.0):** `build` skripti qo'shilmadi (`decisions.md`, 2026-12-22); bu bosqichda JS fayli yo'q, faqat CSS va rasm tekshirildi.
 
 **Kechikish belgisi:** kun oxirida Atlas'dan o'qiydigan jonli sahifa ishlamasa, dizayn kutadi: ertasi kuni avval ulanish va deploy
 tuzatiladi (ARCHITECTURE 9 dagi "qayerda uzildi" tartibi bilan).

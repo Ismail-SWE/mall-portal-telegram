@@ -2,12 +2,17 @@
 
 <p align="center">
   Savdo markazi uchun veb-portal, interaktiv qavat xaritasi, admin panel, Telegram bot va Mini App: xaridor kerakli do'konni 2–3 bosishda topadi.<br>
-  <sub>Version 0.0.0 · web + Telegram · Express 5, TypeScript, Handlebars, MongoDB, grammY</sub>
+  <sub>Version 0.1.0 · web + Telegram · Express 5, TypeScript, Handlebars, MongoDB, grammY</sub>
 </p>
 
-<p align="center"><b>Holat:</b> Faza 4 (Build), Stage 1: server va baza lokalda ishlaydi, demo do'konlar bazada, oddiy do'kon sahifasi lokalda ishlaydi · <a href="#part-2-for-engineers">For engineers</a></p>
+<p align="center"><b>Holat:</b> 0.1.0 (Stage 1) jonli: demo do'kon sahifasi bazadan o'qiladi va Telegram bot orqali ochiladi · <a href="#part-2-for-engineers">For engineers</a></p>
 
-> Jonli demo va skrinshotlar 1-stage'dan (0.1.0) keyin shu yerga qo'shiladi. Bu README loyihaning **hozirgi** holatini aytadi.
+<p align="center">
+  <a href="https://mall-portal-telegram.vercel.app/uz/stores/sarbon"><b>Jonli demo</b></a> · Telegram: <a href="https://t.me/MohirMall_bot">@MohirMall_bot</a> (<code>/start</code>)<br><br>
+  <img src="docs/screenshots/store-0.1.0.png" alt="Sarbon demo do'koni sahifasi" width="300">
+</p>
+
+> Bu README loyihaning **hozirgi** holatini aytadi; "(reja)" belgili bo'limlar hali qilinmagan.
 
 ---
 
@@ -57,7 +62,7 @@ Bitta Express ilovasi, bitta deploy (Vercel), bitta baza (MongoDB Atlas). Batafs
 - **Bot** (`src/bot/`, `POST /bot/webhook`): grammY, webhook `secret_token` bilan.
 - **Xarita** (`views/partials/floors/`, `src/client/map.ts`): inline SVG + @panzoom/panzoom (telefonda pinch-zoom).
 
-> Hozir server skeleti, baza ulanishi, modellar va demo ma'lumot bor: `/health`, `/uz`, `/ru` va xato sahifalari. Qolgan qismlar `docs/STAGES.md` bo'yicha qo'shiladi.
+> Hozir bor: `/health`, `/uz`, `/ru`, xato sahifalari, bitta demo do'kon sahifasi va botning `/start` buyrug'i. Qidiruv, xarita va admin `docs/STAGES.md` bo'yicha qo'shiladi.
 
 ## Run it locally
 
@@ -69,13 +74,14 @@ npm run seed
 npm run check:transaction   # ixtiyoriy: Atlas tranzaksiyasini tekshiradi
 npm test                    # avtomatik testlar (Atlas'ga tegmaydi)
 npm run dev
+npm run bot:dev             # sinov bot (boshqa terminalda)
 ```
 
 Keyin <http://localhost:3000> ni oching. Baza uchun `.env.example` dan `.env` yarating va `MONGODB_URI` ni yozing; usiz sahifalar ochiladi, `/health` esa 503 qaytaradi.
 
 ## Deploy
 
-`docs/DEPLOY.md` Stage 1 da yoziladi (rollback qadamlari bilan).
+[docs/DEPLOY.md](docs/DEPLOY.md): noldan o'rnatish, rollback, zaxira va tiklash.
 
 ## Reja va cheklovlar
 
