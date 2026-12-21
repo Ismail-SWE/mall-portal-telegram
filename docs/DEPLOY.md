@@ -24,5 +24,17 @@ Himoya choralari: `docs/ARCHITECTURE.md` 9.1.
 (Settings → Deployment Checks → GitHub → `test`, muhit: Production). Deploy'dan keyin `/health` dagi `commit` ni
 oxirgi commit bilan solishtiring. Test yiqilsa sayt eski versiyada qoladi; tuzating yoki `git revert` qiling.
 
+## Telegram webhook (jonli bot, o'rnatilgan 2026-12-22)
+
+Vercel (Production) o'zgaruvchilari: `MONGODB_URI`, `BOT_TOKEN`, `BOT_WEBHOOK_SECRET` (32+ belgi), `PUBLIC_BASE_URL`
+(`https://mall-portal-telegram.vercel.app`). Shu qiymatlar lokal `.env.live` da ham bo'ladi (Git'ga tushmaydi).
+
+```bash
+npx tsx --env-file=.env.live scripts/set-webhook.ts
+```
+
+Skript `getWebhookInfo` natijasini chiqaradi (`Last error: none` bo'lishi kerak). Manzil yoki sir o'zgarsa qayta ishga tushiring.
+Sinov bot (`npm run bot:dev`) faqat lokal `.env` tokeni bilan ishlaydi.
+
 ## Qadamlar
 1.
