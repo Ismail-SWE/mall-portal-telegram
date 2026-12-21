@@ -21,3 +21,6 @@ Thumbs.db
 
 # local AI tool state (keep shared config)
 .claude/settings.local.json
+
+# Database backups (may hold user data)
+backups/
