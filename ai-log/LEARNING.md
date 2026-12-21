@@ -254,3 +254,11 @@
 - **Muqobil:** Atlas'dagi alohida test bazasi: internet kerak, sekinroq va ma'lumot aralashib ketishi mumkin.
 - **Tekshiruv savoli:** `/health` testi nega avval 503, keyin 200 kutadi?
 - **Holat:** needs review
+
+## 2026-12-21 — CI: GitHub Actions
+- **Faza / stage:** 4 (Build), Stage 1
+- **Qaror / vaziyat:** `.github/workflows/test.yml` har push'da GitHub'ning toza kompyuterida `npm ci`, `typecheck` va `npm test` ni ishga tushiradi.
+- **Nega:** "Mening kompyuterimda ishlayapti" yetarli emas. Testlarni unutib qo'ysak ham, GitHub unutmaydi. Keyin Vercel yashil natijani kutib, shundan so'ng saytni yangilaydi.
+- **Muqobil:** Faqat qo'lda `npm test`: bir marta unutilsa, buzuq kod saytga chiqadi.
+- **Tekshiruv savoli:** CI da `npm install` emas, `npm ci` ishlatilishi nima beradi?
+- **Holat:** needs review
