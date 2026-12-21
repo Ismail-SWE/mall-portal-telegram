@@ -285,4 +285,5 @@
 - **Nega:** Tiklanmaydigan nusxa foyda bermaydi. Login cheklovi IP bo'yicha ishlaydi, shuning uchun IP soxtalashtirilmasligi kerak.
 - **Muqobil:** Faqat nusxa olib qo'yish; `trust proxy: true`.
 - **Tekshiruv savoli:** Nega zaxirani jonli bazaning o'ziga emas, vaqtinchalik serverga tiklab sinadik?
-- **Holat:** needs review
+- **Javob (2026-12-22):** Jonli bazaga tiklash jarayonida bor ma'lumotlarga zarar yetishi mumkin, shuning uchun avval vaqtinchalik bazada sinaldi.
+- **Holat:** understood
