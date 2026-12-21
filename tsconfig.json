@@ -4,6 +4,8 @@
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "lib": ["ES2024"],
+    // Resolved from this file's folder, also when Vercel extends it from a temporary folder.
+    "typeRoots": ["./node_modules/@types"],
     "types": ["node"],
     "strict": true,
     "noUncheckedIndexedAccess": true,
