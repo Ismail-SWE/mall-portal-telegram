@@ -5,7 +5,7 @@
   <sub>Version 0.0.0 · web + Telegram · Express 5, TypeScript, Handlebars, MongoDB, grammY</sub>
 </p>
 
-<p align="center"><b>Holat:</b> Faza 4 (Build), Stage 1: server va baza lokalda ishlaydi, demo do'konlar bazada, do'kon sahifalari hali yo'q · <a href="#part-2-for-engineers">For engineers</a></p>
+<p align="center"><b>Holat:</b> Faza 4 (Build), Stage 1: server va baza lokalda ishlaydi, demo do'konlar bazada, oddiy do'kon sahifasi lokalda ishlaydi · <a href="#part-2-for-engineers">For engineers</a></p>
 
 > Jonli demo va skrinshotlar 1-stage'dan (0.1.0) keyin shu yerga qo'shiladi. Bu README loyihaning **hozirgi** holatini aytadi.
 
@@ -67,6 +67,7 @@ Node.js 24 kerak (`nvm use`).
 npm install
 npm run seed
 npm run check:transaction   # ixtiyoriy: Atlas tranzaksiyasini tekshiradi
+npm test                    # avtomatik testlar (Atlas'ga tegmaydi)
 npm run dev
 ```
 

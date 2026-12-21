@@ -246,3 +246,11 @@
 - **Muqobil:** Hujjatga ishonib, 4-bosqichda bilib qolish.
 - **Tekshiruv savoli:** Tranzaksiya bo'lmasa, jurnal yozuvi yiqilganda telefon qanday holatda qolardi?
 - **Holat:** needs review
+
+## 2026-12-21 — Avtomatik testlar: Vitest, Supertest, memory server
+- **Faza / stage:** 4 (Build), Stage 1
+- **Qaror / vaziyat:** Vitest testlarni ishga tushiradi, Supertest ilovaga port ochmasdan so'rov yuboradi, mongodb-memory-server kompyuterda vaqtinchalik baza yaratadi.
+- **Nega:** Har o'zgarishdan keyin hammasini qo'lda tekshirmaymiz, testlar Atlas'dagi ma'lumotga tegmaydi.
+- **Muqobil:** Atlas'dagi alohida test bazasi: internet kerak, sekinroq va ma'lumot aralashib ketishi mumkin.
+- **Tekshiruv savoli:** `/health` testi nega avval 503, keyin 200 kutadi?
+- **Holat:** needs review
