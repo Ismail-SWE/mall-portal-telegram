@@ -270,3 +270,11 @@
 - **Muqobil:** Testdan o'tgan versiyani qo'lda "Promote" qilish.
 - **Tekshiruv savoli:** Nega `git reset` emas, `git revert` ishlatdik?
 - **Holat:** needs review
+
+## 2026-12-22 — Telegram webhook va mustaqil xavfsizlik tekshiruvi
+- **Faza / stage:** 4 (Build), Stage 1
+- **Qaror / vaziyat:** Jonli bot webhook bilan (Telegram bizga so'rov yuboradi), sinov bot polling bilan (bot o'zi so'raydi) ishlaydi. Webhook `secret_token` ni tekshiradi. Kodni yangi agent mustaqil ko'rib chiqdi va 4 ta past darajali kamchilik topdi.
+- **Nega:** Webhook manzili ochiq internetda: sirsiz so'rov rad etilishi kerak. Muallif o'z xatosini ko'rmay qolishi mumkin.
+- **Muqobil:** Jonli botda ham polling: Vercel funksiyasi doim yonib turmaydi, shuning uchun ishlamaydi.
+- **Tekshiruv savoli:** Nega lokal sinovda jonli bot tokenini ishlatmaymiz?
+- **Holat:** needs review

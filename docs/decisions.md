@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-22 — No rate limit on /bot/webhook beyond the secret check (exception to AGENTS.md section 7)
+Why: Independent review on 2026-12-22 (a fresh agent, code only) found no blocker. A request without the 32+ character secret is rejected before the body is read, so a stranger costs one hash comparison; an in-memory limiter is weak on serverless. The other three findings (unbounded init retry, token could reach the local terminal, slow reply causing a resend) were fixed.
+Rejected: In-memory limiter; a MongoDB limiter on every Telegram message.
+Revisit when: Stage 6 review, or unwanted traffic appears in the logs (then a Vercel Firewall rule).
+
 ## 2026-12-22 — Release gate proven: Vercel Deployment Checks hold production until the GitHub "test" check passes
 Why: Drill on the live project. Baseline `25fde90` was live. `f7e0023` (one test failing on purpose): GitHub Actions failed, Vercel reported "Checks for Deployment have failed", and `/health` kept returning `25fde90` in 16 requests over about four minutes. After `git revert` (`35e1fad`) CI passed and `/health` returned `35e1fad`.
 Rejected: The fallback (manual promotion) — not needed.
