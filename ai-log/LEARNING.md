@@ -278,3 +278,11 @@
 - **Muqobil:** Jonli botda ham polling: Vercel funksiyasi doim yonib turmaydi, shuning uchun ishlamaydi.
 - **Tekshiruv savoli:** Nega lokal sinovda jonli bot tokenini ishlatmaymiz?
 - **Holat:** needs review
+
+## 2026-12-22 — Zaxira faqat tiklab ko'rilganda ishonchli; trust proxy
+- **Faza / stage:** 4 (Build), Stage 1
+- **Qaror / vaziyat:** Jonli bazadan `mongodump` nusxasi vaqtinchalik lokal serverga tiklanib, hujjat va indekslar solishtirildi. Vercel'da bitta proxy'ga ishonildi (`trust proxy` = 1).
+- **Nega:** Tiklanmaydigan nusxa foyda bermaydi. Login cheklovi IP bo'yicha ishlaydi, shuning uchun IP soxtalashtirilmasligi kerak.
+- **Muqobil:** Faqat nusxa olib qo'yish; `trust proxy: true`.
+- **Tekshiruv savoli:** Nega zaxirani jonli bazaning o'ziga emas, vaqtinchalik serverga tiklab sinadik?
+- **Holat:** needs review

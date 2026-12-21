@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-22 — Stage 1 release choices: one trusted proxy on Vercel, local restore test, no build script
+Why: On the live site the visitor address equals Vercel's x-real-ip and a forged X-Forwarded-For is ignored. The database users only have readWrite on their own database, so the restore test used a throwaway local server and left Atlas unchanged (8 collections identical). Vercel compiles the TypeScript itself and `npm run typecheck` runs in CI, so the `build` script listed in STAGES.md is not needed.
+Rejected: A temporary Atlas database (needs wider rights); `trust proxy: true` (accepts forged entries elsewhere); a `build` script (would add an untested Vercel build step).
+Revisit when: A CDN or another proxy is put in front of Vercel, or frontend code needs bundling (Stage 3 map).
+
 ## 2026-12-22 — No rate limit on /bot/webhook beyond the secret check (exception to AGENTS.md section 7)
 Why: Independent review on 2026-12-22 (a fresh agent, code only) found no blocker. A request without the 32+ character secret is rejected before the body is read, so a stranger costs one hash comparison; an in-memory limiter is weak on serverless. The other three findings (unbounded init retry, token could reach the local terminal, slow reply causing a resend) were fixed.
 Rejected: In-memory limiter; a MongoDB limiter on every Telegram message.

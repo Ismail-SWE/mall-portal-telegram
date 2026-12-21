@@ -1,10 +1,72 @@
 # Deploy
 
-> Faza 5. Boshqa odam shu fayl bo'yicha loyihani noldan ishga tushira olishi kerak.
-
 - **Jonli havola:** https://mall-portal-telegram.vercel.app
-- **Hosting:** Vercel Hobby (`iad1`), baza: MongoDB Atlas Free
-- **Kerakli environment o'zgaruvchilar:** (`.env.example` ga qarang, haqiqiy qiymatlarni yozmang)
+- **Hosting:** Vercel Hobby (`iad1`), baza: MongoDB Atlas Free (AWS US East, N. Virginia)
+- **Bot:** [@MohirMall_bot](https://t.me/MohirMall_bot) (jonli), @MohirMall_dev_bot (sinov)
+
+## Environment o'zgaruvchilari
+
+| Nomi | Nima | Qayerda |
+|---|---|---|
+| `MONGODB_URI` | Atlas satri, host'dan keyin baza nomi bilan | Vercel, `.env.live` (`mohirmall`); `.env` (`mohirmall_dev`) |
+| `BOT_TOKEN` | @BotFather tokeni | Vercel, `.env.live` (jonli bot); `.env` (sinov bot) |
+| `BOT_WEBHOOK_SECRET` | 32+ tasodifiy belgi (`openssl rand -hex 32`) | Vercel, `.env.live` |
+| `PUBLIC_BASE_URL` | Saytning `https://` manzili | Vercel, `.env.live`, `.env` |
+
+Haqiqiy qiymatlar faqat Vercel'da va Git'ga tushmaydigan `.env*` fayllarida. Namuna: `.env.example`.
+
+## Noldan o'rnatish
+
+1. Node.js 24 (`nvm use`), `npm install`, `npm test`.
+2. Atlas: Free klaster, `mohirmall` va `mohirmall_dev` bazalari, har biriga alohida foydalanuvchi (faqat o'z bazasida `readWrite`), Network Access (pastda).
+3. `.env` va `.env.live` ni yarating. Demo ma'lumot: `npm run seed` (dev); jonli bazaga faqat qo'lda va zaxiradan keyin:
+   `npx tsx --env-file=.env.live scripts/seed.ts --live`.
+4. Vercel: GitHub repo'ni import qiling (Express preset), to'rtta o'zgaruvchini **Production** ga kiriting. Sozlamalar `vercel.json` da.
+5. Release gate va webhook'ni sozlang (pastda). `/health` 200 va `db: ok` ekanini tekshiring.
+
+## Release gate (tekshirilgan 2026-12-22)
+
+`main` ga push → GitHub Actions `test` → faqat u yashil bo'lsa Vercel yangi versiyani asosiy domenga ulaydi
+(Settings → Deployment Checks → GitHub → `test`, muhit: Production). Deploy'dan keyin `/health` dagi `commit` ni
+oxirgi commit bilan solishtiring. Test yiqilsa sayt eski versiyada qoladi; tuzating yoki `git revert` qiling.
+
+Reliz tartibi: VERSION va CHANGELOG → testlar → push → jonli `/health` yangi versiyani ko'rsatadi → o'sha commitga `git tag -a vX.Y.Z` → `git push origin vX.Y.Z`.
+
+## Telegram webhook
+
+```bash
+npx tsx --env-file=.env.live scripts/set-webhook.ts
+```
+
+`Last error: none` bo'lishi kerak. Manzil yoki sir o'zgarsa qayta ishga tushiring. Sinov bot (`npm run bot:dev`) faqat `.env` tokeni bilan ishlaydi.
+
+## Rollback
+
+1. **Tez yo'l:** Vercel → Deployments → oldingi production deploy → **Instant Rollback**. Keyin yangi push avtomatik chiqmaydi: tuzatgach **Promote** bosing.
+2. **Kod tarixida:** `git revert <commit>` va push; release gate'dan o'tib chiqadi.
+
+**Chegaralari** ([Vercel Instant Rollback](https://vercel.com/docs/instant-rollback)): Hobby rejada faqat bevosita oldingi deploy'ga qaytadi.
+Rollback baza ma'lumotini, environment o'zgaruvchilarini va webhook sozlamasini qaytarmaydi.
+
+## Zaxira va tiklash
+
+Kerak: `mongodump`, `mongorestore` (`brew install mongodb/brew/mongodb-database-tools`).
+
+```bash
+npx tsx --env-file=.env.live scripts/backup.ts
+```
+
+Skript manba bazani faqat o'qiydi, nusxani `backups/<vaqt>/` ga yozadi (Git'ga tushmaydi), uni vaqtinchalik lokal
+serverga tiklab, har bir hujjat va indeksni solishtiradi. 2026-12-22 da jonli bazada tekshirildi: 8 kolleksiya bir xil.
+
+**Haqiqiy tiklash** (ma'lumot buzilganda, ehtiyot bo'ling): `--drop` mavjud kolleksiyalarni nusxadagisi bilan almashtiradi,
+shuning uchun avval hozirgi holatdan ham zaxira oling.
+
+```bash
+mongorestore --uri "<MONGODB_URI>" --drop --nsInclude "mohirmall.*" backups/<vaqt>
+```
+
+Bu buyruqni haqiqiy bazada hali hech kim ishlatmagan; sinovda faqat lokal vaqtinchalik server ishlatilgan.
 
 ## Atlas tarmoq ruxsati (vaqtinchalik)
 
@@ -15,26 +77,4 @@
 | Amal qilish muddati | 1 hafta, taxminan **2026-12-29** gacha (aniq vaqt Atlas → Network Access da) |
 
 Muddat tugasa Atlas yozuvni o'zi o'chiradi va jonli sayt bazaga ulana olmaydi (`/health` 503). Loyiha 2026-12-27 dan keyin
-ham ko'rsatilishi kerak bo'lsa, muddatdan oldin ruxsatni qayta qo'shish yoki muddatsiz qilish kerak.
-Himoya choralari: `docs/ARCHITECTURE.md` 9.1.
-
-## Release gate (tekshirilgan 2026-12-22)
-
-`main` ga push → GitHub Actions `test` → faqat u yashil bo'lsa Vercel yangi versiyani asosiy domenga ulaydi
-(Settings → Deployment Checks → GitHub → `test`, muhit: Production). Deploy'dan keyin `/health` dagi `commit` ni
-oxirgi commit bilan solishtiring. Test yiqilsa sayt eski versiyada qoladi; tuzating yoki `git revert` qiling.
-
-## Telegram webhook (jonli bot, o'rnatilgan 2026-12-22)
-
-Vercel (Production) o'zgaruvchilari: `MONGODB_URI`, `BOT_TOKEN`, `BOT_WEBHOOK_SECRET` (32+ belgi), `PUBLIC_BASE_URL`
-(`https://mall-portal-telegram.vercel.app`). Shu qiymatlar lokal `.env.live` da ham bo'ladi (Git'ga tushmaydi).
-
-```bash
-npx tsx --env-file=.env.live scripts/set-webhook.ts
-```
-
-Skript `getWebhookInfo` natijasini chiqaradi (`Last error: none` bo'lishi kerak). Manzil yoki sir o'zgarsa qayta ishga tushiring.
-Sinov bot (`npm run bot:dev`) faqat lokal `.env` tokeni bilan ishlaydi.
-
-## Qadamlar
-1.
+ham ko'rsatilishi kerak bo'lsa, muddatdan oldin ruxsatni qayta qo'shish kerak. Himoya choralari: `docs/ARCHITECTURE.md` 9.1.
