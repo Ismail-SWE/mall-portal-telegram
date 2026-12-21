@@ -27,6 +27,10 @@ export function createApp(extraRoutes?: Router) {
 
   // Order matters (docs/ARCHITECTURE.md, section 4): special routes, languages, then errors.
   app.use(healthRouter);
+  // TEMPORARY: checks the trust proxy setting on Vercel. Returns only yes/no, no addresses.
+  app.get("/debug/ip", (req, res) => {
+    res.json({ matchesRealIp: !!req.ip && req.ip === req.get("x-real-ip"), forgedAccepted: req.ip === "203.0.113.9" });
+  });
   app.use(botRouter());
   if (extraRoutes) app.use(extraRoutes);
 
