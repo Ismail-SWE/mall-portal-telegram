@@ -25,6 +25,10 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, next) => {
 };
 
 function statusOf(error: unknown): number {
+  // The connection dropped in the middle of a query.
+  const name = (error as { name?: unknown } | null)?.name;
+  if (name === "MongoNetworkError" || name === "MongooseServerSelectionError") return 503;
+
   const status = (error as { status?: unknown } | null)?.status;
   return typeof status === "number" && status >= 400 && status < 600 ? status : 500;
 }

@@ -1,0 +1,6 @@
+<h1>{{name}}</h1>
+{{#if imageUrl}}<img class="store-image" src="{{imageUrl}}" alt="{{name}}" width="400" height="300">{{/if}}
+<p>{{description}}</p>
+<p>{{category}} · {{floor}}</p>
+{{#if phone}}<p><a href="tel:{{phone}}">{{phone}}</a></p>{{/if}}
+<p><a href="/{{lang}}">{{t.errors.backHome}}</a></p>
