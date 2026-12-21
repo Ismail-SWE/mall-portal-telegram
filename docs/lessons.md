@@ -8,6 +8,7 @@ that prevents it next time. Newest first.
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
 
+- 2026-12-22 — Vercel build `TS2688: Cannot find type definition file for 'node'` bilan yiqildi, lokalda va CI'da esa o'tgan edi. Sabab: TypeScript 7 da Vercel (`@vercel/node`) vaqtinchalik papkada bizning tsconfig'ni `extends` qiladigan yangi tsconfig yozadi va `types: ["node"]` o'sha papkadan qidiriladi → Rule: `tsconfig.json` da `typeRoots` yozilgan bo'ladi; `tests/unit/vercelBuild.test.ts` Vercel yo'lini takrorlaydi; CI yashil bo'lishi Vercel build o'tishini kafolatlamaydi, har safar deploy logi tekshiriladi.
 - 2026-12-21 — Vitest ishga tushmadi: `package-lock.json` ga rolldown'ning platforma fayllari yozilmagan (npm xatosi, npm/cli#4828) → Rule: "Cannot find native binding" chiqsa `node_modules` va `package-lock.json` o'chirilib, `npm install` qayta qilinadi va testlar yana ishga tushiriladi.
 - 2026-12-21 — Terminalda Node 18 faol edi va loyiha ishlamadi (mongoose Node 20.19+ talab qiladi, loyiha 24) → Rule: yangi terminalda avval `nvm use` (versiya `.nvmrc` faylida), `node -v` 24 bo'lishi kerak.
 - 2026-12-21 — Atlas ulanmadi: `.env` dagi satr noto'g'ri yozilgan edi (o'zgaruvchi nomi `MONGODB_URI` bo'lishi shart, server manzili o'rnida `<cluster-host>` namunasi qolgan) → Rule: satr Atlas'dagi Connect → Drivers'dan nusxalanadi, `<...>` ko'rinishidagi hamma joy almashtiriladi, keyin server qayta yoqiladi va `/health` tekshiriladi.
