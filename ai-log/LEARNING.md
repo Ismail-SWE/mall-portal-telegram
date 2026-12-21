@@ -262,3 +262,11 @@
 - **Muqobil:** Faqat qo'lda `npm test`: bir marta unutilsa, buzuq kod saytga chiqadi.
 - **Tekshiruv savoli:** CI da `npm install` emas, `npm ci` ishlatilishi nima beradi?
 - **Holat:** needs review
+
+## 2026-12-22 — Release gate'ni ataylab yiqilgan test bilan isbotlash
+- **Faza / stage:** 4 (Build), Stage 1
+- **Qaror / vaziyat:** Bitta test ataylab yiqitildi: CI qizil bo'ldi, Vercel yangi versiyani chiqarmadi, jonli `/health` eski commitni ko'rsatdi. `git revert` dan keyin yangi commit chiqdi.
+- **Nega:** Sozlangan himoya sinab ko'rilmasa, ishlashiga ishonib bo'lmaydi.
+- **Muqobil:** Testdan o'tgan versiyani qo'lda "Promote" qilish.
+- **Tekshiruv savoli:** Nega `git reset` emas, `git revert` ishlatdik?
+- **Holat:** needs review

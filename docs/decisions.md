@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-22 — Release gate proven: Vercel Deployment Checks hold production until the GitHub "test" check passes
+Why: Drill on the live project. Baseline `25fde90` was live. `f7e0023` (one test failing on purpose): GitHub Actions failed, Vercel reported "Checks for Deployment have failed", and `/health` kept returning `25fde90` in 16 requests over about four minutes. After `git revert` (`35e1fad`) CI passed and `/health` returned `35e1fad`.
+Rejected: The fallback (manual promotion) — not needed.
+Revisit when: The workflow or job name `test` changes (the check must be selected again in Vercel), or the project settings change.
+
 ## 2026-12-22 — The 0.0.0.0/0 Atlas entry is temporary and expires after one week (narrows the 2026-12-20 network entry)
 Why: The developer added it with a one-week lifetime, so it ends around 2026-12-29. The live site loses the database when it expires.
 Rejected: A permanent entry for now.

@@ -18,5 +18,11 @@ Muddat tugasa Atlas yozuvni o'zi o'chiradi va jonli sayt bazaga ulana olmaydi (`
 ham ko'rsatilishi kerak bo'lsa, muddatdan oldin ruxsatni qayta qo'shish yoki muddatsiz qilish kerak.
 Himoya choralari: `docs/ARCHITECTURE.md` 9.1.
 
+## Release gate (tekshirilgan 2026-12-22)
+
+`main` ga push → GitHub Actions `test` → faqat u yashil bo'lsa Vercel yangi versiyani asosiy domenga ulaydi
+(Settings → Deployment Checks → GitHub → `test`, muhit: Production). Deploy'dan keyin `/health` dagi `commit` ni
+oxirgi commit bilan solishtiring. Test yiqilsa sayt eski versiyada qoladi; tuzating yoki `git revert` qiling.
+
 ## Qadamlar
 1.
