@@ -31,16 +31,19 @@ export const stores = [
   ["zilola", "Zilola", "Зилола", "cosmetics", 2, 6, "Tabiiy kosmetika", "Натуральная косметика", ["sovun", "shampun"]],
 ] as const;
 
-// One record. The address, phone and texts are invented and say so.
+// The developer gave this number for the mall and for every demo store.
+export const PHONE = "+998555000507";
+
+// One record. The mall itself is invented, and its text says so.
 export const mallSettings = {
   name: { uz: "Mohir Mall", ru: "Mohir Mall" },
   about: {
     uz: "Mohir Mall — o'quv loyihasi uchun o'ylab topilgan savdo markazi: 2 qavat, 12 do'kon, kiyim, oyoq kiyim va kosmetika.",
     ru: "Mohir Mall — вымышленный торговый центр для учебного проекта: 2 этажа, 12 магазинов, одежда, обувь и косметика.",
   },
-  address: { uz: "Toshkent, Namuna ko'chasi, 1 (demo manzil)", ru: "Ташкент, улица Намуна, 1 (демо-адрес)" },
+  address: { uz: "Toshkent, Maxtumquli ko'chasi, 112", ru: "Ташкент, улица Махтумкули, 112" },
   workingHours: { uz: "Har kuni 10:00–22:00", ru: "Ежедневно 10:00–22:00" },
-  phone: "+998900000000",
+  phone: PHONE,
   telegramUrl: "https://t.me/MohirMall_bot",
   heroImageUrl: "/img/3d/mall.webp",
 };

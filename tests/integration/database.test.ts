@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import mongoose from "mongoose";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { updateContacts } from "../../scripts/contacts-lib.js";
 import { updatePictures } from "../../scripts/pictures-lib.js";
 import { seedDemo } from "../../scripts/seed-lib.js";
 import { connectDb } from "../../src/db.js";
@@ -46,6 +47,25 @@ describe("seed", () => {
     expect(await typesOn("2027-01-10T18:59:59Z")).toEqual(["mall", "mall", "store", "store"]);
     expect(await Promotion.countDocuments({ startsAt: { $gt: new Date("2027-01-10T19:00:00Z") } })).toBe(1);
     expect(await Promotion.countDocuments({ endsAt: { $lte: new Date("2026-12-23T12:00:00Z") } })).toBe(1);
+  });
+});
+
+describe("demo contacts", () => {
+  it("replace only the invented phones and address, once", async () => {
+    const nafis = { slug: "nafis" };
+    const before = (await Store.findOne({ slug: "sarbon" }).orFail()).phone;
+    await Store.updateOne(nafis, { phone: "+998900000004" });
+    await MallSettings.updateOne({}, { phone: "+998900000000", "address.uz": "Toshkent, Namuna ko'chasi, 1 (demo manzil)" });
+
+    expect(await updateContacts()).toBe(3);
+    expect((await Store.findOne(nafis).orFail()).phone).toBe("+998555000507");
+    // This number was edited by hand in the first test.
+    expect((await Store.findOne({ slug: "sarbon" }).orFail()).phone).toBe(before);
+    const mall = await MallSettings.findOne().orFail();
+    expect(mall.phone).toBe("+998555000507");
+    expect(mall.address.uz).toBe("Toshkent, Maxtumquli ko'chasi, 112");
+    expect(mall.address.ru).toBe("Ташкент, улица Махтумкули, 112");
+    expect(await updateContacts()).toBe(0);
   });
 });
 

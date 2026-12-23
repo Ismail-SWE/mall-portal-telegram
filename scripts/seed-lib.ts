@@ -2,7 +2,7 @@ import type mongoose from "mongoose";
 import { addDays, startOfDay, tashkentDay } from "../src/lib/tashkentTime.js";
 import * as models from "../src/models/index.js";
 import { searchFields } from "../src/services/searchFields.js";
-import { categories, floors, mallSettings, promotions, stores } from "./seed-data.js";
+import { categories, floors, mallSettings, PHONE, promotions, stores } from "./seed-data.js";
 
 // $setOnInsert writes only when the record is new; timestamps are set by hand for the same reason.
 async function addIfMissing(model: mongoose.Model<any>, key: object, data: object): Promise<number> {
@@ -25,7 +25,7 @@ export async function seedDemo(now = new Date()): Promise<number> {
   for (const category of categories) added += await addIfMissing(Category, { slug: category.slug }, category);
   for (const floor of floors) added += await addIfMissing(Floor, { number: floor.number }, floor);
 
-  for (const [index, row] of stores.entries()) {
+  for (const row of stores) {
     const [slug, uz, ru, categorySlug, floorNumber, zone, descriptionUz, descriptionRu, keywords] = row;
     const category = await Category.findOne({ slug: categorySlug }).orFail();
     const floor = await Floor.findOne({ number: floorNumber }).orFail();
@@ -38,7 +38,7 @@ export async function seedDemo(now = new Date()): Promise<number> {
       floorId: floor._id,
       zoneId: `z-${floorNumber}-0${zone}`,
       keywords: [...keywords],
-      phone: `+9989000000${String(index + 1).padStart(2, "0")}`,
+      phone: PHONE,
       imageUrl: `/img/3d/${slug}.webp`,
       isActive: true,
       ...searchFields({ name, keywords: [...keywords] }),

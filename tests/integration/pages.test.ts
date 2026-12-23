@@ -101,7 +101,7 @@ describe("store page", () => {
   it("shows its own hours, contacts and promotions", async () => {
     const html = await page("/uz/stores/sarbon");
     expect(html).toContain("09:00–18:00");
-    expect(html).toContain('href="tel:+998900000001"');
+    expect(html).toContain('href="tel:+998555000507"');
     expect(html).toContain('href="https://t.me/example"');
     expect(html).toContain("Qo&#x27;ng&#x27;iroq qilish");
     expect(await page("/uz/stores/nafis")).toContain("Sharflarga 20% chegirma");
@@ -112,7 +112,7 @@ describe("store page", () => {
     expect(html).toContain("Позвонить");
     expect(html).not.toContain("https://t.me/");
     expect(html).toContain('<p class="badge badge-large">−20%</p>');
-    expect(html).toContain("+998\u00A090\u00A0000\u00A000\u00A002");
+    expect(html).toContain("+998\u00A055\u00A0500\u00A005\u00A007");
   });
 
   it("falls back to the hours of the mall and hides a promotion that has not started", async () => {
@@ -169,8 +169,8 @@ describe("home and about", () => {
     expect(html).toContain('action="/uz/stores"');
     expect(html).toContain('href="/uz/stores?category=shoes"');
     expect(html).toContain("Yangi yil bayrami");
-    expect(html).toContain("Namuna ko&#x27;chasi");
-    expect(html).toContain('href="tel:+998900000000"');
+    expect(html).toContain("Maxtumquli ko&#x27;chasi");
+    expect(html).toContain('href="tel:+998555000507"');
   });
 
   it("home shows eight active stores, the ones with a promotion first", async () => {
@@ -206,13 +206,13 @@ describe("home and about", () => {
 
   it("about shows the address and hours", async () => {
     const html = await page("/ru/about");
-    expect(html).toContain("улица Намуна");
+    expect(html).toContain("улица Махтумкули");
     expect(html).toContain("Ежедневно 10:00–22:00");
   });
 
   it("about has call and Telegram buttons", async () => {
     const html = await page("/uz/about");
-    expect(html).toContain('href="tel:+998900000000"');
+    expect(html).toContain('href="tel:+998555000507"');
     expect(html).toContain('href="https://t.me/MohirMall_bot"');
     expect(html).toContain("@MohirMall_bot");
   });
