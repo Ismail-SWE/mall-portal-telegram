@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-23 — Category name search stays and the search limit stays at 60 a minute (closes OPEN_QUESTIONS #19 and #20)
+Why: The developer tried the pages locally and confirmed both. This confirms the category tier entry of the same day, which was waiting for an answer.
+Rejected: 300 searches a minute, proposed by the AI because shoppers on one Wi-Fi share an address.
+Revisit when: Shoppers on a shared network get "too many requests" answers.
+
 ## 2026-12-23 — Independent review of the public pages and search: fixes, and a second, looser limit of 300 visits a minute
 Why: A fresh agent that saw only the code (AGENTS.md section 7) found one high, one medium and three low problems. Fixed, each with a test: a path of 14,000 slashes kept the server busy for about 0.5 s (a quadratic regular expression); only text search was limited although other pages cost the database about the same, so every address now gets 300 visits a minute, counted in memory; an error from a static file crashed the error page; a database lost after connecting gave a slow 500 instead of 503. Mall links are now checked in the model. It found no XSS, injection, open redirect or leaked field.
 Rejected: A shared MongoDB counter for page visits (one more database write for each view); security headers now (`helmet` with a CSP stays in Stage 5, where the Telegram and Blob addresses are known).

@@ -1,6 +1,6 @@
 ## Now
 Phase 4 (Build), Stage 2: all tasks are done locally and independently reviewed; nothing pushed or released.
-Next: the developer checks the pages and approves the 0.2.0 release, then a check on a real phone. Deadline: 2026-12-27 23:59 Tashkent.
+Next: agree on a design improvement plan with the developer; the 0.2.0 release is on hold until then. Deadline: 2026-12-27 23:59 Tashkent.
 Before 2026-12-29: renew the temporary Atlas network access. At the 0.2.0 release: backup, seed and reindex the live database (docs/DEPLOY.md).
 
 ## Open
