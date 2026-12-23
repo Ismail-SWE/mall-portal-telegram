@@ -60,17 +60,25 @@ describe("demo pictures", () => {
   it("replace only the old drawings, once", async () => {
     await Store.updateMany({}, { imageUrl: "/img/demo/men.svg" });
     await Store.updateOne({ slug: "nur" }, { imageUrl: "https://example.com/own.webp" });
-    await Promotion.updateMany({}, { imageUrl: "/img/demo/women.svg" });
+    await Promotion.updateMany({}, { imageUrl: "/img/demo/women.svg", $unset: { discountPercent: 1 } });
     await MallSettings.updateOne({}, { heroImageUrl: "/img/demo/mall.svg" });
 
     expect(await updatePictures()).toBe(11 + 6 + 1);
     expect(await updatePictures()).toBe(0);
     expect((await Store.findOne({ slug: "polvon" }).orFail()).imageUrl).toBe("/img/photos/polvon.webp");
     expect((await Store.findOne({ slug: "nur" }).orFail()).imageUrl).toBe("https://example.com/own.webp");
+    expect((await Promotion.findOne({ "title.ru": "Скидка 20% на шарфы" }).orFail()).discountPercent).toBe(20);
+    expect(await Promotion.countDocuments({ discountPercent: { $exists: true } })).toBe(2);
   });
 });
 
 describe("database rules", () => {
+  it("accepts a discount from 1 to 90 percent, whole numbers only", async () => {
+    const check = (discountPercent?: number) => new Promotion({ discountPercent }).validate(["discountPercent"]);
+    for (const good of [1, 90, undefined]) await check(good);
+    for (const bad of [0, 91, 12.5, -20]) await expect(check(bad)).rejects.toThrow("discountPercent");
+  });
+
   it("does not allow two active stores in one zone", async () => {
     const taken = await Store.findOne({ slug: "sarbon" }).lean().orFail();
     const copy = Store.create({ ...taken, _id: undefined, slug: "second" });

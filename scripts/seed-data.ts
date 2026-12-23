@@ -45,9 +45,20 @@ export const mallSettings = {
   heroImageUrl: "/img/photos/mall.webp",
 };
 
+type DemoPromotion = {
+  id: string;
+  store: string | null;
+  firstDay: number;
+  lastDay: number;
+  image: string;
+  discountPercent?: number;
+  title: { uz: string; ru: string };
+  terms: { uz: string; ru: string };
+};
+
 // The fixed id is how the seed finds a promotion again, even after its title was edited.
 // firstDay and lastDay are counted from the day the seed runs; lastDay is still included.
-export const promotions = [
+export const promotions: DemoPromotion[] = [
   {
     id: "de3000000000000000000001", store: null, firstDay: -3, lastDay: 30, image: "promo-gift",
     title: { uz: "Yangi yil bayrami", ru: "Новогодний праздник" },
@@ -59,7 +70,7 @@ export const promotions = [
     terms: { uz: "Shanba va yakshanba kunlari bolalar uchun bepul mahorat darslari", ru: "Бесплатные мастер-классы для детей по субботам и воскресеньям" },
   },
   {
-    id: "de3000000000000000000003", store: "nafis", firstDay: -3, lastDay: 30, image: "promo-scarf",
+    id: "de3000000000000000000003", store: "nafis", firstDay: -3, lastDay: 30, image: "promo-scarf", discountPercent: 20,
     title: { uz: "Sharflarga 20% chegirma", ru: "Скидка 20% на шарфы" },
     terms: { uz: "Barcha qishki sharflar uchun amal qiladi", ru: "Действует на все зимние шарфы" },
   },
@@ -69,7 +80,7 @@ export const promotions = [
     terms: { uz: "Chegirma arzonroq juftga beriladi", ru: "Скидка действует на более дешёвую пару" },
   },
   {
-    id: "de3000000000000000000005", store: "nur", firstDay: 25, lastDay: 45, image: "promo-cosmetics",
+    id: "de3000000000000000000005", store: "nur", firstDay: 25, lastDay: 45, image: "promo-cosmetics", discountPercent: 15,
     title: { uz: "Kosmetikaga 15% chegirma", ru: "Скидка 15% на косметику" },
     terms: { uz: "Dekorativ kosmetika uchun amal qiladi", ru: "Действует на декоративную косметику" },
   },

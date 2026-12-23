@@ -49,7 +49,7 @@ export async function seedDemo(now = new Date()): Promise<number> {
   added += await addIfMissing(MallSettings, {}, mallSettings);
 
   const today = tashkentDay(now);
-  for (const { id, store, firstDay, lastDay, image, title, terms } of promotions) {
+  for (const { id, store, firstDay, lastDay, image, discountPercent, title, terms } of promotions) {
     const owner = store ? { storeId: (await Store.findOne({ slug: store }).orFail())._id } : {};
     added += await addIfMissing(Promotion, { _id: id }, {
       type: store ? "store" : "mall",
@@ -57,6 +57,7 @@ export async function seedDemo(now = new Date()): Promise<number> {
       title,
       terms,
       imageUrl: `/img/photos/${image}.webp`,
+      ...(discountPercent && { discountPercent }),
       startsAt: startOfDay(addDays(today, firstDay)),
       // The day after the last day, because endsAt itself is not included.
       endsAt: startOfDay(addDays(today, lastDay + 1)),

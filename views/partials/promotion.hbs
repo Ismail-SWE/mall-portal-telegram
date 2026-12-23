@@ -1,9 +1,13 @@
 <li class="promotion">
-  {{#if imageUrl}}<img src="{{imageUrl}}" alt="" width="400" height="300" loading="lazy">{{else}}<span></span>{{/if}}
+  <div class="picture">
+    {{#if imageUrl}}<img src="{{imageUrl}}" alt="" width="640" height="480" loading="lazy">{{/if}}
+    {{#if discount}}<p class="badge">{{discount}}</p>{{/if}}
+  </div>
   <div class="promotion-text">
     <h3>{{title}}</h3>
     {{#if store}}<p><a href="{{store.url}}">{{store.name}}</a></p>{{/if}}
     <p>{{terms}}</p>
+    <p class="time-left">{{> icon id="clock"}}{{timeLeft}}</p>
     <p class="dates muted">{{@root.t.promotions.dates}} {{dates}}</p>
   </div>
 </li>

@@ -15,6 +15,11 @@ export function tashkentDay(moment: Date): string {
   return new Date(moment.getTime() + OFFSET_MS).toISOString().slice(0, 10);
 }
 
+// Tashkent midnights between two moments: 0 on the same day, 1 when the second is tomorrow.
+export function daysBetween(from: Date, to: Date): number {
+  return (startOfDay(tashkentDay(to)).getTime() - startOfDay(tashkentDay(from)).getTime()) / DAY_MS;
+}
+
 export function addDays(day: string, days: number): string {
   return tashkentDay(new Date(startOfDay(day).getTime() + days * DAY_MS));
 }

@@ -1,4 +1,4 @@
-// Replaces the old demo drawings with photos in records that were seeded before.
+// Replaces the old demo drawings with photos, and adds the discount badge, in records that were seeded before.
 // Usage: npm run demo:pictures            (only a database whose name ends with _dev)
 //        npm run demo:pictures -- --live  (the live database; make a mongodump copy first)
 import { existsSync } from "node:fs";

@@ -2,7 +2,7 @@ import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { seedDemo } from "../../scripts/seed-lib.js";
 import { createApp } from "../../src/app.js";
-import { promotionDates } from "../../src/controllers/present.js";
+import { promotionDates, timeLeft } from "../../src/controllers/present.js";
 import { connectDb } from "../../src/db.js";
 import { MallSettings, Promotion, Store } from "../../src/models/index.js";
 import { startTestDb } from "../helpers/db.js";
@@ -119,6 +119,28 @@ describe("promotions page", () => {
   it("shows the last included Tashkent day", () => {
     const dates = promotionDates(new Date("2026-12-19T19:00:00Z"), new Date("2026-12-27T19:00:00Z"), "ru");
     expect(dates).toMatch(/^20\s?–\s?27\sдекабря\s2026/);
+  });
+});
+
+describe("time left", () => {
+  // The last day is 27 December in Tashkent.
+  const endsAt = new Date("2026-12-27T19:00:00Z");
+  const left = (now: string, lang: "uz" | "ru" = "uz") => timeLeft(new Date(now), endsAt, lang);
+
+  it("changes at Tashkent midnight, not at UTC midnight", () => {
+    expect(left("2026-12-26T18:59:59.999Z")).toBe("1 kun qoldi");
+    expect(left("2026-12-26T19:00:00.000Z")).toBe("Bugun oxirgi kun");
+    expect(left("2026-12-27T18:59:59.999Z")).toBe("Bugun oxirgi kun");
+  });
+
+  it.each([
+    [1, "Остался 1 день"],
+    [3, "Осталось 3 дня"],
+    [5, "Осталось 5 дней"],
+    [11, "Осталось 11 дней"],
+    [21, "Остался 21 день"],
+  ])("uses the right Russian form for %i", (days, text) => {
+    expect(timeLeft(new Date(endsAt.getTime() - 1 - days * 86_400_000), endsAt, "ru")).toBe(text);
   });
 });
 

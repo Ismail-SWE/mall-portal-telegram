@@ -52,6 +52,8 @@
     "mall": "Savdo markazi aksiyalari",
     "store": "Do'kon aksiyalari",
     "dates": "Muddati:",
+    "lastDay": "Bugun oxirgi kun",
+    "daysLeft": { "one": "{n} kun qoldi", "few": "{n} kun qoldi", "many": "{n} kun qoldi" },
     "empty": "Hozircha faol aksiya yo'q."
   },
   "about": {
