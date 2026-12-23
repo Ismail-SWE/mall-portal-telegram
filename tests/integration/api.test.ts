@@ -54,7 +54,7 @@ describe("/api/search", () => {
         name: "Нафис",
         category: "Женская одежда",
         floor: "1 этаж",
-        imageUrl: "/img/photos/nafis.webp",
+        imageUrl: "/img/3d/nafis.webp",
         promotion: "Скидка 20% на шарфы",
         discount: "−20%",
       },

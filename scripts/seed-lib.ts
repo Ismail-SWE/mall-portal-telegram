@@ -39,7 +39,7 @@ export async function seedDemo(now = new Date()): Promise<number> {
       zoneId: `z-${floorNumber}-0${zone}`,
       keywords: [...keywords],
       phone: `+9989000000${String(index + 1).padStart(2, "0")}`,
-      imageUrl: `/img/photos/${slug}.webp`,
+      imageUrl: `/img/3d/${slug}.webp`,
       isActive: true,
       ...searchFields({ name, keywords: [...keywords] }),
     });

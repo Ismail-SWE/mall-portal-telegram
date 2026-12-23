@@ -57,15 +57,17 @@ describe("demo pictures", () => {
     expect(pictures.filter((picture) => !existsSync(`public${picture}`))).toEqual([]);
   });
 
-  it("replace only the old drawings, once", async () => {
+  it("replace only the old drawings and store photos, once", async () => {
     await Store.updateMany({}, { imageUrl: "/img/demo/men.svg" });
+    await Store.updateOne({ slug: "zilola" }, { imageUrl: "/img/photos/zilola.webp" });
     await Store.updateOne({ slug: "nur" }, { imageUrl: "https://example.com/own.webp" });
     await Promotion.updateMany({}, { imageUrl: "/img/demo/women.svg", $unset: { discountPercent: 1 } });
     await MallSettings.updateOne({}, { heroImageUrl: "/img/demo/mall.svg" });
 
     expect(await updatePictures()).toBe(11 + 6 + 1);
     expect(await updatePictures()).toBe(0);
-    expect((await Store.findOne({ slug: "polvon" }).orFail()).imageUrl).toBe("/img/photos/polvon.webp");
+    expect((await Store.findOne({ slug: "polvon" }).orFail()).imageUrl).toBe("/img/3d/polvon.webp");
+    expect((await Store.findOne({ slug: "zilola" }).orFail()).imageUrl).toBe("/img/3d/zilola.webp");
     expect((await Store.findOne({ slug: "nur" }).orFail()).imageUrl).toBe("https://example.com/own.webp");
     expect((await Promotion.findOne({ "title.ru": "Скидка 20% на шарфы" }).orFail()).discountPercent).toBe(20);
     expect(await Promotion.countDocuments({ discountPercent: { $exists: true } })).toBe(2);
