@@ -63,7 +63,7 @@ aksiya ko'rishlar. Sayt ko'rishlari savdo markaziga **real tashrif** deb hisobla
 ## 5. Funksional talablar
 
 Muhimlik: **Must** = P0 (MVP), **Should** = P1 (vaqt yetsa), **Could** = P2 (keyingi versiyalar).
-Buyurtmachi tasdiqlamagan, o'zimiz taxmin qilgan joylar **ASSUMPTION** deb belgilangan (A1–A14, 10-bo'lim); belgi yo'q joylar buyurtmachi materiallari (ovozli xabar, TZ) yoki dasturchining aniq qaroridan olingan.
+Buyurtmachi tasdiqlamagan, o'zimiz taxmin qilgan joylar **ASSUMPTION** deb belgilangan (A1–A15, 10-bo'lim); belgi yo'q joylar buyurtmachi materiallari (ovozli xabar, TZ) yoki dasturchining aniq qaroridan olingan.
 
 | ID | Talab | Muhimlik |
 |---|---|---|
@@ -204,6 +204,7 @@ Har bir P0 talab qaysi stage'da qilinadi va qachon "tayyor" hisoblanadi (`STAGES
 - A12. Bot tilni eslab qolishi uchun faqat Telegram chat ID, tanlangan til va oxirgi faollik vaqti saqlanadi (dasturchi tasdiqladi 2026-12-20); ism, telefon va xabarlar saqlanmaydi. 180 kun faol bo'lmasa avtomatik o'chadi; foydalanuvchi so'rasa ("Ma'lumotimni o'chirish", `/delete`) o'chiriladi; bloklansa o'chiriladi. Bu A6 ga aniqlik kiritadi (`OPEN_QUESTIONS.md` #17).
 - A13. Admin panel interfeysi faqat o'zbek tilida; F13 xaridor interfeysi uchun (admin bitta, savdo markazi xodimi).
 - A14. Yuklama maqsadi: 1 demo admin va bir vaqtda ~10 sinovchi; pullik servis xarajati 0 (bu buyurtmachining trafik bashorati emas).
+- A15. Demo aksiyalar (6 ta: 4 faol, 1 boshlanmagan, 1 tugagan) va savdo markazi ma'lumotlari (tavsif, "Namuna ko'chasi, 1", `+998900000000`, ish vaqti 10:00–22:00) o'ylab topilgan (A8 ning davomi); chegirma va shartlar hech qaysi haqiqiy do'konga tegishli emas.
 
 **Xavflar:**
 - **Hajm:** P0 da uchta mahsulot (portal, admin, bot + Mini App) 7 kunda. Choralar: `STAGES.md` dagi tartib (1-kun deploy va webhook, keyin portal va xarita) va kechikilsa soddalashtirish ro'yxati.

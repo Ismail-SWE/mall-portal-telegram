@@ -1,13 +1,9 @@
 ## Now
-Phase 4 (Build): Stage 1 released as 0.1.0 (live site, database, bot, release gate, backup and restore test).
-Next: Stage 2, the shopper portal and search (docs/STAGES.md). Deadline: 2026-12-27 23:59 Tashkent.
-Before 2026-12-29: renew the temporary Atlas network access. Independent security review before each risky feature goes live.
+Phase 4 (Build), Stage 2: search rules, promotion dates and demo data are done and committed, not pushed or released.
+Next: portal pages with the plain search form, then live search with its rate limit. Deadline: 2026-12-27 23:59 Tashkent.
+Before 2026-12-29: renew the temporary Atlas network access. At the 0.2.0 release: backup, seed and reindex the live database (docs/DEPLOY.md).
 
 ## Open
-- [ ] Stage 2: `lib/normalize.ts` (`simplify`, `normalize`) + **avval testlar** (ARCHITECTURE 10), keyin `npm run search:reindex`
-- [ ] Stage 2: `searchService`: kategoriya va qavat filtri bilan; aynan mos birinchi, takrorsiz
-- [ ] Stage 2: Tartib darajalari: to'liq nom aynan → nom/so'z boshi → ichida; har darajada aynan mos oldin. "Nur" so'rovida "Nur" "Nuron" dan oldin (test); 12 do'kon `search:reindex` dan keyin tekshiriladi
-- [ ] Stage 2: `lib/tashkentTime.ts` va `promotionService.activeFilter()` + chegara testlari (ARCHITECTURE 3.6)
 - [ ] Stage 2: Bosh sahifa (F1), katalog + filtrlar URL'da (F2), kartochka (F6), aksiyalar (F7, F8), Biz haqimizda
 - [ ] Stage 2: Avval oddiy qidiruv formasi bilan to'liq ssenariy; keyin jonli qidiruv (`/api/search`, bir xil filtrlar, debounce, `AbortController`)
 - [ ] Stage 2: Rate limit: `/api/search` (60/daq IP) va katalog qidiruvi
@@ -39,3 +35,7 @@ Before 2026-12-29: renew the temporary Atlas network access. Independent securit
 - [x] Stage 1: GitHub Actions test workflow and Vercel Deployment Checks, proven with a deliberately failing test and a commit-ID check (else manual promotion fallback) (0.1.0)
 - [x] Stage 1: two bots, webhook with secret check, /start with web_app button, set-webhook script, review (0.1.0)
 - [x] Stage 1: trust proxy check and first docs/DEPLOY.md with rollback limits (0.1.0)
+- [x] Stage 2: normalize.ts with tests first, npm run search:reindex (0.2.0)
+- [x] Stage 2: searchService with category and floor filters, three rank tiers, exact spelling first, no repeats (0.2.0)
+- [x] Stage 2: tashkentTime.ts and promotionService.activeFilter() with boundary tests (0.2.0)
+- [x] Stage 2: demo mall details and 6 demo promotions in the seed (0.2.0)

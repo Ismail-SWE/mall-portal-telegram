@@ -11,6 +11,16 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-23 — Demo promotions are found by a fixed `_id`, with dates relative to the seed day
+Why: Promotions have no slug, and an admin may edit the title, so neither can prove that a record already exists. A fixed `_id` needs no extra field and is unique by itself: the second seed run on the dev database added 0 records. The active demo promotions end 20 to 30 days after the seed day, so seeded on 2026-12-23 they stay visible past 2027-01-10.
+Rejected: Matching by title (an edited promotion would be added again); an extra `seedKey` field used only by demo data; fixed calendar dates (a later seed would create only expired promotions).
+Revisit when: The demo must stay live longer than about three weeks after seeding.
+
+## 2026-12-23 — Search compares text in server memory; a name match outranks a keyword match
+Why: The three tiers cannot be expressed as one simple MongoDB query, and with 12 stores loading the filtered list is cheap. The shopper's text never enters a database query, so it cannot act as a regular expression or an operator. ARCHITECTURE 5.1 defines tiers for names only, so a keyword match always goes to the third tier: a store called "Şarf uyi" comes before a store that only has the keyword "sharf". An empty query lists all stores that pass the filters, because the catalog page needs that.
+Rejected: `$regex` with escaping (one forgotten escape is a security hole); Atlas Search (another service to set up for 12 stores).
+Revisit when: The mall has several hundred stores, or search shows up as slow.
+
 ## 2026-12-22 — Stage 1 release choices: one trusted proxy on Vercel, local restore test, no build script
 Why: On the live site the visitor address equals Vercel's x-real-ip and a forged X-Forwarded-For is ignored. The database users only have readWrite on their own database, so the restore test used a throwaway local server and left Atlas unchanged (8 collections identical). Vercel compiles the TypeScript itself and `npm run typecheck` runs in CI, so the `build` script listed in STAGES.md is not needed.
 Rejected: A temporary Atlas database (needs wider rights); `trust proxy: true` (accepts forged entries elsewhere); a `build` script (would add an untested Vercel build step).

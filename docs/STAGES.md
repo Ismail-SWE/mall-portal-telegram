@@ -75,10 +75,10 @@ tuzatiladi (ARCHITECTURE 9 dagi "qayerda uzildi" tartibi bilan).
 **Maqsad:** xaridor saytda do'konni topadi, kartochkasini va aksiyalarni ko'radi; o'zbek va rus tilida.
 
 **Vazifalar:**
-- [ ] `lib/normalize.ts` (`simplify`, `normalize`) + **avval testlar** (ARCHITECTURE 10), keyin `npm run search:reindex`
-- [ ] `searchService`: kategoriya va qavat filtri bilan; aynan mos birinchi, takrorsiz
-- [ ] Tartib darajalari: to'liq nom aynan → nom/so'z boshi → ichida; har darajada aynan mos oldin. "Nur" so'rovida "Nur" "Nuron" dan oldin (test); 12 do'kon `search:reindex` dan keyin tekshiriladi
-- [ ] `lib/tashkentTime.ts` va `promotionService.activeFilter()` + chegara testlari (ARCHITECTURE 3.6)
+- [x] `lib/normalize.ts` (`simplify`, `normalize`) + **avval testlar** (ARCHITECTURE 10), keyin `npm run search:reindex`
+- [x] `searchService`: kategoriya va qavat filtri bilan; aynan mos birinchi, takrorsiz
+- [x] Tartib darajalari: to'liq nom aynan → nom/so'z boshi → ichida; har darajada aynan mos oldin. "Nur" so'rovida "Nur" "Nuron" dan oldin (test); 12 do'kon `search:reindex` dan keyin tekshiriladi
+- [x] `lib/tashkentTime.ts` va `promotionService.activeFilter()` + chegara testlari (ARCHITECTURE 3.6)
 - [ ] Bosh sahifa (F1), katalog + filtrlar URL'da (F2), kartochka (F6), aksiyalar (F7, F8), Biz haqimizda
 - [ ] Avval oddiy qidiruv formasi bilan to'liq ssenariy; keyin jonli qidiruv (`/api/search`, bir xil filtrlar, debounce, `AbortController`)
 - [ ] Rate limit: `/api/search` (60/daq IP) va katalog qidiruvi
@@ -88,9 +88,9 @@ tuzatiladi (ARCHITECTURE 9 dagi "qayerda uzildi" tartibi bilan).
 - [ ] Telefon `tel:` va Telegram havolalari bir bosishda; bo'sh natija holati va "filtrni tozalash"
 
 **Tayyor:**
-- [ ] PRD 9.1 dagi F3 qidiruv misollari va "Nur"/"Nuron" tartibi testda o'tadi, aynan mos birinchi
+- [x] PRD 9.1 dagi F3 qidiruv misollari va "Nur"/"Nuron" tartibi testda o'tadi, aynan mos birinchi
 - [ ] Bosh sahifadan istalgan do'kon kartochkasiga ≤ 3 bosish (qo'lda)
-- [ ] Aksiya chegara testlari o'tadi
+- [x] Aksiya chegara testlari o'tadi
 - [ ] 360 px telefonda barcha sahifalar qulay, yon tomonga chiqmaydi (jonli havola, haqiqiy telefon)
 - [ ] VERSION = 0.2.0, CHANGELOG, README skrinshotlari, `git tag -a v0.2.0`
 

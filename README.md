@@ -71,6 +71,7 @@ Node.js 24 kerak (`nvm use`).
 ```bash
 npm install
 npm run seed
+npm run search:reindex      # qidiruv qoidalari o'zgarganda
 npm run check:transaction   # ixtiyoriy: Atlas tranzaksiyasini tekshiradi
 npm test                    # avtomatik testlar (Atlas'ga tegmaydi)
 npm run dev

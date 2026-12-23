@@ -21,6 +21,8 @@ Haqiqiy qiymatlar faqat Vercel'da va Git'ga tushmaydigan `.env*` fayllarida. Nam
 2. Atlas: Free klaster, `mohirmall` va `mohirmall_dev` bazalari, har biriga alohida foydalanuvchi (faqat o'z bazasida `readWrite`), Network Access (pastda).
 3. `.env` va `.env.live` ni yarating. Demo ma'lumot: `npm run seed` (dev); jonli bazaga faqat qo'lda va zaxiradan keyin:
    `npx tsx --env-file=.env.live scripts/seed.ts --live`.
+   Qidiruv qoidalari o'zgargan relizdan keyin (birinchisi 0.2.0) xuddi shunday, zaxiradan keyin:
+   `npx tsx --env-file=.env.live scripts/search-reindex.ts --live`.
 4. Vercel: GitHub repo'ni import qiling (Express preset), to'rtta o'zgaruvchini **Production** ga kiriting. Sozlamalar `vercel.json` da.
 5. Release gate va webhook'ni sozlang (pastda). `/health` 200 va `db: ok` ekanini tekshiring.
 

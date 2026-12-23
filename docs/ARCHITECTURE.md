@@ -252,6 +252,8 @@ sequenceDiagram
   S-->>U: [aynan moslar..., qolganlari...]
 ```
 - **Natijalar tartibi** (har daraja ichida avval aynan mos, keyin faqat normallashtirish orqali topilganlar): 1) to'liq nom teng ("Nur" → "Nur"), 2) so'z yoki nom boshi mos ("Nur" → "Nur Optika", "Nuron"), 3) nom ichida bor. Shunda "Nur" so'rovida "Nur" do'koni "Nuron" dan oldin chiqadi. Daraja bir xil bo'lsa nom bo'yicha alifbo.
+  1- va 2-daraja faqat nomga qaraydi; kalit so'z orqali topilgan do'kon 3-darajada turadi. Bo'sh so'rov filtrdan o'tgan barcha do'konlarni alifbo bo'yicha beradi.
+- Matn server xotirasida solishtiriladi va baza so'roviga hech qachon kirmaydi (regex yoki operator bo'la olmaydi).
 - `simplify()`: Unicode NFC, kichik harf, barcha apostrof turlari (' ʻ ʼ ‘ ’ `) bitta belgiga.
 - `normalize()` tartibi muhim: NFC → kichik harf → **ş→sh, ç→ch, ğ→g, ö/õ→o** → kirill→lotin (е so'z boshida va unlidan keyin
   ye, ц unlidan keyin ts aks holda s, щ→sh, ы→i) → apostroflar olib tashlanadi → qolgan diakritikalar (NFD) olib tashlanadi.
@@ -448,6 +450,7 @@ To'liq qadamlar Stage 1 da `docs/DEPLOY.md` da.
 ### 9.5 Seed (demo ma'lumot)
 - Barqaror kalitlar bo'yicha **upsert**: qayta ishga tushirilganda nusxa yaratmaydi; mavjud yozuvni **o'zgartirmaydi**
   (`$setOnInsert`), shuning uchun admin tahriri saqlanadi; hech narsani o'chirmaydi.
+- Kalitlar: `slug` (kategoriya, do'kon), `number` (qavat), o'zgarmas `_id` (demo aksiya); `mallSettings` faqat bitta ham yozuv bo'lmasa qo'shiladi.
 - Aksiya sanalari seed ishga tushgan kunga nisbatan (masalan, bugundan −3 / +30 kun), bittasi tugagan, bittasi boshlanmagan.
 - Deploy seed'ni ishga tushirmaydi va bazani tozalamaydi; **jonli bazada seed avtomatik ishlamaydi**, faqat qo'lda. Seed faqat yetishmagan yozuvlarni qo'shadi: admin o'chirgan do'kon qayta paydo bo'lishi yoki uning joyi band bo'lishi mumkin, shuning uchun jonli bazada seed ishga tushirishdan oldin `mongodump` nusxasi olinadi.
 - Tiklash (`mongorestore` yoki seed) Stage 1 da sinab ko'riladi va `docs/DEPLOY.md` ga yoziladi.
