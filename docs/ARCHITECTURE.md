@@ -16,7 +16,7 @@ Atamalar `RESEARCH.md` dagi lug'atda va shu hujjat oxirida (12-bo'lim).
 
 - **Bitta ilova, bitta deploy, bitta baza.** Bitta Express 5 + TypeScript ilovasi: veb-portal, Mini App (o'sha sahifalar
   Telegram ichida), admin panel, Telegram bot webhook'i va `GET /health`.
-- **Sahifalar serverda tayyorlanadi** (Handlebars). Brauzerda faqat kichik TypeScript: xarita, jonli qidiruv, Telegram sozlamalari.
+- **Sahifalar serverda tayyorlanadi** (Handlebars). Brauzerda faqat kichik skriptlar: jonli qidiruv, xarita, Telegram sozlamalari.
 - **Ma'lumot MongoDB Atlas'da**, rasmlar Vercel Blob'da (bazada faqat URL). **Kesh yo'q**: har so'rov bazadan o'qiydi, shuning
   uchun admin o'zgarishi keyingi so'rovdayoq sayt, bot va Mini App'da bir xil (F12).
 - **Qatlamlar:** `routes → controllers → services → models`. Qidiruv, aksiya muddati va audit log faqat `services/` da.
@@ -61,7 +61,7 @@ Bu buyurtmachining trafik bashorati emas. Haqiqiy savdo markaziga topshirishda t
 | Til va runtime | Node.js LTS + TypeScript (strict), `"type": "module"` | MVP stack |
 | Web framework | Express 5 | MVP stack |
 | Sahifalar | Handlebars (`express-handlebars`), layout + partials | MVP stack |
-| Brauzer JS | Vanilla TypeScript → esbuild → `public/js/` | Planning |
+| Brauzer JS | Jonli qidiruv: oddiy JavaScript, `public/js/search.js`, build'siz (`decisions.md`, 2026-12-23). Xarita: TypeScript + esbuild kerakligi Stage 3 da hal qilinadi | Planning |
 | Xarita | Inline SVG + **`@panzoom/panzoom`** (pinch-zoom o'zida bor, MIT, ~3.7 kB) | **Audit'dan keyin o'zgardi** (6-bo'lim) |
 | Baza | MongoDB Atlas Free + Mongoose; tranzaksiyalar | MVP stack + audit |
 | Validatsiya | `zod` | Planning |
@@ -186,7 +186,8 @@ JWT ichida `sv` bor; har himoyalangan so'rovda admin faol va `sv === sessionVers
 - Foydalanuvchi botni bloklasa (`my_chat_member` → `kicked`) yozuv ham o'chiriladi.
 
 ### 3.10 `rateLimits`
-`rate-limiter-flexible` boshqaradi.
+`rate-limiter-flexible` boshqaradi: `key` (unique), `points`, `expire` (TTL indeks). `key` da IP manzilning o'zi emas, SHA-256 izi turadi
+(IPv6 da /64 tarmoq bitta tashrifchi). Yozuv oynasi tugagach MongoDB uni o'zi o'chiradi (TTL ishi odatda daqiqada bir marta ishlaydi).
 
 ---
 
@@ -263,7 +264,7 @@ sequenceDiagram
   Agar diakritikalar avval olib tashlansa, ş oddiy s ga aylanib "sharf" bilan mos kelmay qoladi.
 - Testlar NFC va NFD (ajratilgan belgilar) shakllarini, ruscha asl nomni (masalan, "Детский мир") ham tekshiradi.
 - Jonli qidiruv: 300 ms kutish (debounce), eski so'rov `AbortController` bilan bekor qilinadi, shunda eski javob yangisini bosmaydi.
-  JS ishlamasa oddiy forma ishlaydi.
+  JS ishlamasa yoki API xato/429 bersa oddiy forma ishlaydi. Javobdan keyin URL va til havolasi filtrlarga moslanadi; kartalar `textContent` bilan to'ldiriladi.
 
 ### 5.2 Admin o'zgarishi va audit (F11, F12, F17)
 1. `requireAdmin`: JWT, admin faol, `sv` mos.
@@ -353,7 +354,7 @@ Batafsil: `docs/decisions.md`. Bu yerda faqat qisqa sabab.
 | Soxta Telegram update | `secret_token` sarlavhasi | `/bot/webhook` |
 | Zararli fayl | Rasm haqiqatan ochiladi (`sharp`), o'lcham ≤ 4000 px, 1 fayl ≤ 2 MB, nomni server beradi, avval auth/Origin | `uploadService` |
 | Begona havolalar | Telefon E.164; Telegram → `https://t.me/...`; xarita va rasm URL'lari ruxsat etilgan domenlardan | `validators/` |
-| Ochiq endpoint'lar | `/api/search` va katalog qidiruvi: IP bo'yicha 60/daqiqa | `middleware/rateLimit.ts` |
+| Ochiq endpoint'lar | `/api/search` va matnli katalog qidiruvi birgalikda: IP bo'yicha 60/daqiqa, keyin 429 va `Retry-After`; umumiy hisoblagich ishlamasa har server nusxasi xotirada sanaydi. Barcha sahifalar va `/health`: IP bo'yicha 300/daqiqa, xotirada; bot webhook'i bundan mustasno | `middleware/rateLimit.ts` |
 | Baza tarmoqda ochiq | 9-bo'lim | Atlas |
 | Sirlar repoga tushishi | `.env`, `.env.example` bo'sh; `security_check.py` hook; sirlar xato matniga, logga va ai-log'ga yozilmaydi | ildiz |
 
@@ -389,9 +390,9 @@ mall-portal-telegram/
 │   ├── lib/tashkentTime.ts   # Toshkent kunlari ↔ UTC
 │   ├── bot/                  # grammY
 │   ├── i18n/                 # uz.json, ru.json
-│   └── client/               # map.ts, search.ts, telegram.ts (brauzer)
+│   └── client/               # map.ts, telegram.ts (brauzer, Stage 3 va 5)
 ├── views/  layouts/  partials/floors/floor-1.hbs, floor-2.hbs  public/  admin/
-├── public/                   # css/, js/ (esbuild), img/demo/
+├── public/                   # css/, js/search.js, img/demo/
 ├── scripts/                  # seed.ts, seed-admin.ts, set-webhook.ts, search-reindex.ts (+ shablon skriptlari)
 ├── tests/                    # unit/, integration/, fixtures/map-zones.ts
 ├── .github/workflows/test.yml

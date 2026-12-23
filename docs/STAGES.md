@@ -80,9 +80,9 @@ tuzatiladi (ARCHITECTURE 9 dagi "qayerda uzildi" tartibi bilan).
 - [x] Tartib darajalari: to'liq nom aynan → nom/so'z boshi → ichida; har darajada aynan mos oldin. "Nur" so'rovida "Nur" "Nuron" dan oldin (test); 12 do'kon `search:reindex` dan keyin tekshiriladi
 - [x] `lib/tashkentTime.ts` va `promotionService.activeFilter()` + chegara testlari (ARCHITECTURE 3.6)
 - [x] Bosh sahifa (F1), katalog + filtrlar URL'da (F2), kartochka (F6), aksiyalar (F7, F8), Biz haqimizda
-- [ ] Avval oddiy qidiruv formasi bilan to'liq ssenariy; keyin jonli qidiruv (`/api/search`, bir xil filtrlar, debounce, `AbortController`)
-- [ ] Rate limit: `/api/search` (60/daq IP) va katalog qidiruvi
-- [ ] `/api/search` jonli chiqishidan oldin qisqa mustaqil review (kirish tekshiruvi, rate limit, so'rov parametrlari)
+- [x] Avval oddiy qidiruv formasi bilan to'liq ssenariy; keyin jonli qidiruv (`/api/search`, bir xil filtrlar, debounce, `AbortController`)
+- [x] Rate limit: `/api/search` (60/daq IP) va katalog qidiruvi
+- [x] `/api/search` jonli chiqishidan oldin qisqa mustaqil review (kirish tekshiruvi, rate limit, so'rov parametrlari)
 - [x] `i18n/uz.json`, `ru.json`; til almashtirgich shu sahifa va filtrlarni saqlaydi (F13)
 - [x] Mobil-birinchi CSS (360 px), `<title>`, meta description, `hreflang`
 - [x] Telefon `tel:` va Telegram havolalari bir bosishda; bo'sh natija holati va "filtrni tozalash"

@@ -11,6 +11,26 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-23 — Independent review of the public pages and search: fixes, and a second, looser limit of 300 visits a minute
+Why: A fresh agent that saw only the code (AGENTS.md section 7) found one high, one medium and three low problems. Fixed, each with a test: a path of 14,000 slashes kept the server busy for about 0.5 s (a quadratic regular expression); only text search was limited although other pages cost the database about the same, so every address now gets 300 visits a minute, counted in memory; an error from a static file crashed the error page; a database lost after connecting gave a slow 500 instead of 503. Mall links are now checked in the model. It found no XSS, injection, open redirect or leaked field.
+Rejected: A shared MongoDB counter for page visits (one more database write for each view); security headers now (`helmet` with a CSP stays in Stage 5, where the Telegram and Blob addresses are known).
+Revisit when: Real traffic shows shared addresses reaching a limit (OPEN_QUESTIONS #19), or pages are cached.
+
+## 2026-12-23 — When the shared rate limit counter fails, each server counts in its own memory
+Why: Refusing every search because a counter failed would hurt real shoppers, and letting everything through would remove the protection exactly when the database is in trouble. Memory counting is weaker (each Vercel copy counts alone) but still stops one busy visitor. When the whole database is down the request ends with 503 before it is counted. Each failure is logged. The API and the catalogue text search share one counter of 60 per minute; browsing without a text is not counted.
+Rejected: Failing closed (429 or 503 for everyone); failing open without any limit; an in-memory limiter only (weak on serverless).
+Revisit when: The log shows the fallback in use, or the login limit is built (Stage 4), where failing closed may be the better choice.
+
+## 2026-12-23 — Rate limit keys are hashes of the address and expire with the window
+Why: The counter only needs to recognise the same visitor for one minute. The SHA-256 key keeps addresses out of the collection and out of backups at a glance, and a TTL index deletes it. This is not anonymity: all IPv4 addresses can be tried against a hash. An IPv6 visitor usually owns a whole /64 network, so it counts as one visitor.
+Rejected: Storing the raw address; a keyed hash (one more secret to manage for data that lives about a minute).
+Revisit when: Counters must live longer than minutes.
+
+## 2026-12-23 — Live search is one plain JavaScript file without a build step (changes the esbuild line of the architecture)
+Why: The script is about 70 lines and uses only browser features. Vercel serves `public/` as it is, so there is no build output that can be outdated. The developer was told about this change in the Stage 2 plan before the work started.
+Rejected: TypeScript with esbuild for one file (a new build step for Vercel and CI).
+Revisit when: The map needs the `@panzoom/panzoom` package (Stage 3).
+
 ## 2026-12-23 — Invalid catalogue filters are ignored; canonical links come only from `PUBLIC_BASE_URL`
 Why: A shopper with a damaged or hand-edited link should still see the catalogue, and the form shows which filters really apply. A repeated parameter arrives as a list, so it counts as invalid. The Host header is written by the visitor, so it is never used to build addresses for search engines.
 Rejected: A 400 page for a bad filter; `req.host` as the base of canonical links.

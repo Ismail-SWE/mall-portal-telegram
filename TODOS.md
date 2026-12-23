@@ -1,12 +1,11 @@
 ## Now
-Phase 4 (Build), Stage 2: search and all portal pages work locally with a plain search form; nothing pushed or released.
-Next: the developer looks at the pages, then live search with its rate limit and review. Deadline: 2026-12-27 23:59 Tashkent.
+Phase 4 (Build), Stage 2: all tasks are done locally and independently reviewed; nothing pushed or released.
+Next: the developer checks the pages and approves the 0.2.0 release, then a check on a real phone. Deadline: 2026-12-27 23:59 Tashkent.
 Before 2026-12-29: renew the temporary Atlas network access. At the 0.2.0 release: backup, seed and reindex the live database (docs/DEPLOY.md).
 
 ## Open
-- [ ] Stage 2: Avval oddiy qidiruv formasi bilan to'liq ssenariy; keyin jonli qidiruv (`/api/search`, bir xil filtrlar, debounce, `AbortController`)
-- [ ] Stage 2: Rate limit: `/api/search` (60/daq IP) va katalog qidiruvi
-- [ ] Stage 2: `/api/search` jonli chiqishidan oldin qisqa mustaqil review (kirish tekshiruvi, rate limit, so'rov parametrlari)
+- [ ] Stage 2: release 0.2.0 (VERSION, CHANGELOG, README screenshots, tag) after the developer approves
+- [ ] Stage 2: on the live link and a real phone: 360 px pages, store page within 3 taps from home
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
@@ -38,3 +37,5 @@ Before 2026-12-29: renew the temporary Atlas network access. At the 0.2.0 releas
 - [x] Stage 2: home, catalogue with URL filters, store, promotions and about pages in Uzbek and Russian (0.2.0)
 - [x] Stage 2: language switch keeps the page and filters; mobile-first CSS, title, description, hreflang (0.2.0)
 - [x] Stage 2: one-tap phone and Telegram links, empty state with a clear-filters link (0.2.0)
+- [x] Stage 2: live search with the same results as the plain form, 60 searches a minute per address (0.2.0)
+- [x] Stage 2: independent security review of the public pages and /api/search, findings fixed (0.2.0)
