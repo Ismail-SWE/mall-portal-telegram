@@ -1,5 +1,6 @@
 import type { ErrorRequestHandler, RequestHandler } from "express";
 import type { messages } from "../i18n/index.js";
+import { isDbOutage } from "../db.js";
 import { HttpError } from "../lib/httpError.js";
 
 // Reached only when no route answered the request.
@@ -13,7 +14,9 @@ export const errorHandler: ErrorRequestHandler = (error, req, res, next) => {
 
   const status = statusOf(error);
   // Details go to our log only; the visitor sees a general text.
-  if (status >= 500) console.error(error);
+  // A database error can contain the server address, so only its type is logged.
+  if (status === 503) console.error("Unavailable:", error instanceof Error ? error.name : "unknown error");
+  else if (status >= 500) console.error(error);
 
   // Scripts call /api and need a short code, not a page.
   if (/^\/api(\/|$)/i.test(req.path)) {
@@ -39,9 +42,7 @@ export const errorHandler: ErrorRequestHandler = (error, req, res, next) => {
 };
 
 function statusOf(error: unknown): number {
-  // The connection dropped in the middle of a query.
-  const name = (error as { name?: unknown } | null)?.name;
-  if (name === "MongoNetworkError" || name === "MongooseServerSelectionError") return 503;
+  if (isDbOutage(error)) return 503;
 
   const status = (error as { status?: unknown } | null)?.status;
   return typeof status === "number" && status >= 400 && status < 600 ? status : 500;

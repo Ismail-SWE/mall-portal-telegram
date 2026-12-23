@@ -38,3 +38,15 @@ export async function isDbUp(): Promise<boolean> {
     return false;
   }
 }
+
+// The database was reachable before and is not now, for example the connection dropped in the middle of a query.
+const OUTAGE_ERRORS = [
+  "MongoNetworkError",
+  "MongoNetworkTimeoutError",
+  "MongoServerSelectionError",
+  "MongooseServerSelectionError",
+];
+
+export function isDbOutage(error: unknown): boolean {
+  return error instanceof Error && OUTAGE_ERRORS.includes(error.name);
+}

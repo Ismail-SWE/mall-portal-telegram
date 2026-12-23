@@ -1,7 +1,7 @@
-import type { RequestHandler } from "express";
+import type { RequestHandler, Response } from "express";
 import mongoose from "mongoose";
 import { RateLimiterMemory, RateLimiterMongo, RateLimiterRes } from "rate-limiter-flexible";
-import { requireDb } from "../db.js";
+import { isDbOutage, requireDb } from "../db.js";
 import { addressKey } from "../lib/addressKey.js";
 import { HttpError } from "../lib/httpError.js";
 import { searchQuery } from "../validators/searchQuery.js";
@@ -39,7 +39,8 @@ async function count(key: string): Promise<void> {
   try {
     await (await sharedLimiter()).consume(key);
   } catch (error) {
-    if (error instanceof RateLimiterRes) throw error;
+    // Without a database the search cannot work either, so do not wait for it a second time.
+    if (error instanceof RateLimiterRes || isDbOutage(error)) throw error;
     console.error("Rate limit store failed, counting in memory:", error instanceof Error ? error.name : "unknown error");
     await backup.consume(key);
   }
@@ -48,15 +49,24 @@ async function count(key: string): Promise<void> {
 // 60 searches a minute for one address, the API and the catalogue together.
 export const limitSearch: RequestHandler = async (req, res, next) => {
   await requireDb();
-  try {
-    await count(addressKey(req.ip ?? "unknown"));
-  } catch (error) {
-    if (!(error instanceof RateLimiterRes)) throw error;
-    res.set("Retry-After", String(Math.max(1, Math.ceil(error.msBeforeNext / 1000))));
-    throw new HttpError(429, "Too many searches");
-  }
+  await count(addressKey(req.ip ?? "unknown")).catch((error: unknown) => refuse(res, error));
   next();
 };
+
+// Every page reads the database, so one address cannot open them without end. Counted in memory:
+// a shared counter would add a database write to each page view.
+const visits = new RateLimiterMemory({ points: 300, duration: 60, keyPrefix: "visit" });
+
+export const limitVisits: RequestHandler = async (req, res, next) => {
+  await visits.consume(addressKey(req.ip ?? "unknown")).catch((error: unknown) => refuse(res, error));
+  next();
+};
+
+function refuse(res: Response, error: unknown): never {
+  if (!(error instanceof RateLimiterRes)) throw error;
+  res.set("Retry-After", String(Math.max(1, Math.ceil(error.msBeforeNext / 1000))));
+  throw new HttpError(429, "Too many requests");
+}
 
 // Opening the catalogue without a search text is ordinary browsing and is not counted.
 export const limitCatalogSearch: RequestHandler = (req, res, next) =>

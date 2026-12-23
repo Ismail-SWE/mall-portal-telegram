@@ -5,6 +5,7 @@ import { apiRouter } from "./routes/api.js";
 import { botRouter } from "./routes/bot.js";
 import { errorHandler, notFound } from "./middleware/errors.js";
 import { setLanguage } from "./middleware/language.js";
+import { limitVisits } from "./middleware/rateLimit.js";
 import { healthRouter } from "./routes/health.js";
 import { publicRouter } from "./routes/public.js";
 
@@ -23,12 +24,15 @@ export function createApp(extraRoutes?: Router) {
   app.set("view engine", "hbs");
   app.set("views", path.join(process.cwd(), "views"));
 
-  app.use(express.static(path.join(process.cwd(), "public")));
+  // Before the static files: their errors need a language for the error page too.
   app.use(setLanguage);
+  app.use(express.static(path.join(process.cwd(), "public")));
 
   // Order matters (docs/ARCHITECTURE.md, section 4): special routes, languages, then errors.
-  app.use(healthRouter);
+  // The bot comes before the visitor limit: all Telegram messages arrive from a few shared addresses.
   app.use(botRouter());
+  app.use(limitVisits);
+  app.use(healthRouter);
   app.use("/api", apiRouter);
   if (extraRoutes) app.use(extraRoutes);
 

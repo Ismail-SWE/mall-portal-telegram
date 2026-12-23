@@ -8,8 +8,9 @@ const mallSettingsSchema = new Schema(
     address: { type: i18n, required: true },
     workingHours: { type: i18n, required: true },
     phone: { type: String, match: /^\+998\d{9}$/ },
-    telegramUrl: String,
-    mapUrl: String,
+    telegramUrl: { type: String, match: /^https:\/\/t\.me\/\w+$/ },
+    // These links go into the page, so an address like "javascript:..." must not be saved.
+    mapUrl: { type: String, match: /^https:\/\/(yandex\.(uz|ru)|maps\.google\.com|(www\.)?google\.com\/maps)([/?]|$)/ },
     heroImageUrl: String,
   },
   { timestamps: true },

@@ -18,7 +18,8 @@ export const setLanguage: RequestHandler = (req, res, next) => {
     : `/${otherLang}`;
 
   if (inLanguage.test(req.path)) {
-    const page = req.path.replace(inLanguage, "").replace(/\/+$/, "");
+    // Without the look-behind a path of thousands of slashes would keep the server busy (quadratic search).
+    const page = req.path.replace(inLanguage, "").replace(/(?<!\/)\/+$/, "");
     res.locals.section = { [page.split("/")[1] ?? "home"]: true };
 
     // For search engines: one address per page, without filters. Never built from the Host header, which a visitor can fake.

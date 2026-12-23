@@ -88,6 +88,23 @@ describe("rate limit", () => {
     expect((await get("/api/search?q=a", `10.9.9.9, ${ip}`)).status).toBe(429);
   });
 
+  it("allows 300 visits a minute on pages without a search, but never limits the bot", async () => {
+    const statuses = await sendMany(300, "/uz/nothing");
+    expect(new Set(statuses)).toEqual(new Set([404]));
+    expect((await get("/uz/stores?category=women")).status).toBe(429);
+    expect((await get("/health")).status).toBe(429);
+    expect((await request(app).post("/bot/webhook").set("X-Forwarded-For", ip)).status).not.toBe(429);
+  });
+
+  it("answers 503 at once when the database is gone", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const gone = Object.assign(new Error("secret-host:27017"), { name: "MongoServerSelectionError" });
+    vi.spyOn(mongoose.connection.collection("rateLimits"), "findOneAndUpdate").mockRejectedValue(gone);
+    const response = await get("/api/search?q=nur");
+    expect(response.status).toBe(503);
+    expect(response.text).not.toContain("secret-host");
+  });
+
   it("stores no address and lets MongoDB delete the counters", async () => {
     await get("/api/search?q=nur");
     const collection = mongoose.connection.collection("rateLimits");

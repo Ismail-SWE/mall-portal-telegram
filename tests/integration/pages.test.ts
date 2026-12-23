@@ -165,6 +165,27 @@ describe("shared layout", () => {
     expect(await page("/ru/stores/none", 404)).not.toContain("canonical");
   });
 
+  it("answers a path of thousands of slashes quickly", async () => {
+    const start = performance.now();
+    await page(`/uz/${"/".repeat(14_000)}x`, 404);
+    // It took over 500 ms before the fix.
+    expect(performance.now() - start).toBeLessThan(300);
+  });
+
+  it("shows an error page for a bad request to a static file", async () => {
+    const response = await request(app).get("/css/main.css").set("Range", "bytes=99999999-");
+    expect(response.status).toBe(416);
+    expect(response.text).not.toContain("node_modules");
+  });
+
+  it("does not accept a script as a mall link", async () => {
+    const mall = await MallSettings.findOne().orFail();
+    for (const mapUrl of ["javascript:alert(1)", "https://google.com.evil.example/maps", "https://yandex.uz.evil.example"]) {
+      await expect(mall.set({ mapUrl }).validate()).rejects.toThrow("mapUrl");
+    }
+    await mall.set({ mapUrl: "https://yandex.uz/maps/?text=mall" }).validate();
+  });
+
   it("has no link to the map before Stage 3", async () => {
     expect(await page("/uz")).not.toContain('href="/uz/map');
   });
