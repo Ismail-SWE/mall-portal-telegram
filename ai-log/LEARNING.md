@@ -327,3 +327,19 @@
 - **Muqobil:** Alohida `seedKey` maydoni: ishlaydi, lekin faqat demo uchun ortiqcha maydon.
 - **Tekshiruv savoli:** Aksiyani sarlavhasi bo'yicha qidirsak, admin sarlavhani tahrirlagandan keyingi seed nima qiladi?
 - **Holat:** needs review
+
+## 2026-12-23 — Oddiy GET forma: qidiruv holati URL'da
+- **Faza / stage:** 4 (Build), Stage 2
+- **Qaror / vaziyat:** Katalog filtrlari `method` siz oddiy forma bilan yuboriladi, natija `/uz/stores?q=nur&floor=1` manzilida turadi. JavaScript kerak emas.
+- **Nega:** Havolani ulashish, "orqaga" tugmasi va til almashtirish o'zi ishlaydi. Jonli qidiruv keyin shuning ustiga qo'shiladi, buzilsa forma qoladi.
+- **Muqobil:** Filtrlarni brauzer xotirasida saqlash: sahifa yangilansa yo'qoladi.
+- **Tekshiruv savoli:** Nega qidiruv formasi GET, login formasi esa POST bo'ladi?
+- **Holat:** needs review
+
+## 2026-12-23 — XSS: foydalanuvchi matnini sahifaga chiqarish
+- **Faza / stage:** 4 (Build), Stage 2
+- **Qaror / vaziyat:** Shablonlarda `{{q}}` ishlatiladi, u `<script>` ni oddiy matnga aylantiradi. Test buni tekshiradi.
+- **Nega:** Escape qilinmasa, yomon niyatli havola boshqa odamning brauzerida o'z kodini ishga tushiradi. `{{{ }}}` escape qilmaydi, biz uni faqat layout'dagi `body` uchun ishlatamiz.
+- **Muqobil:** Kirishda "yomon" belgilarni o'chirish: ishonchsiz va oddiy matnni ham buzadi.
+- **Tekshiruv savoli:** `{{q}}` o'rniga `{{{q}}}` yozsak nima bo'ladi?
+- **Holat:** needs review
