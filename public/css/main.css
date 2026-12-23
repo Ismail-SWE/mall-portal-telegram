@@ -794,11 +794,6 @@ button:hover {
     gap: 1rem;
   }
 
-  .promotions-large {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-  }
-
   h1 {
     font-size: 2.5rem;
   }
