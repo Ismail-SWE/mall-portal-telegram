@@ -1,10 +1,9 @@
 ## Now
-Phase 4 (Build): 0.2.0 is live; 0.2.1 waits for the developer's approval. Then Stage 3, the interactive floor map (0.3.0). Deadline: 2026-12-27 23:59 Tashkent.
+Phase 4 (Build): 0.2.1 is live. Next: Stage 3, the interactive floor map (0.3.0). Deadline: 2026-12-27 23:59 Tashkent.
 A 3D model of the building for Three.js is ready outside the repo (~/Desktop/mohir-mall-3d), not on the site.
 Before 2026-12-29: renew the temporary Atlas network access.
 
 ## Open
-- [ ] Release 0.2.1 after approval: live backup, scripts/demo-contacts.ts --live, push, live check, tag
 - [ ] After the live pictures are updated: delete public/img/demo/
 - [ ] Stage 2: on the live link and a real phone: 360 px pages, store page within 3 taps from home
 - [ ] Decide with the developer whether and where the 3D building model goes on the site
