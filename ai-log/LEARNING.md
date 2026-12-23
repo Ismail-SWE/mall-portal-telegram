@@ -310,7 +310,7 @@
 - **Nega:** MongoDB'da `.*` regex sifatida hamma narsaga mos keladi, `{ $ne: ... }` esa filtrni aylanib o'tadi (NoSQL injection). Matn so'rovga kirmasa, bu xavf umuman yo'q. 12 ta do'konni solishtirish juda tez.
 - **Muqobil:** `$regex` yoki Atlas Search: yuzlab va minglab do'konda kerak bo'ladi.
 - **Tekshiruv savoli:** Qidiruvga `.*` yozilsa nima chiqishi kerak va nega?
-- **Javob (2026-12-23):** Hech qanday do'kon chiqmasligi kerak: regex `.*` ni istalgan matnga mos deb tushunadi, shuning uchun foydalanuvchi yozgani oddiy matn sifatida qabul qilinadi.
+- **Javob (2026-12-23, so'zma-so'z):** "Yuqoridagi savolingga javob, menimcha, .* deb yozilganda hech qanday do‘kon chiqmasligi kerak. Chunki Regex bu belgilarni istalgan matnga mos keladi deb tushunadi. Shuning uchun foydalanuvchi yozgan narsani oddiy matn sifatida qabul qilishimiz kerak."
 - **Holat:** understood
 
 ## 2026-12-23 — Tugash vaqti chegaraga kirmaydi (`endsAt`)
