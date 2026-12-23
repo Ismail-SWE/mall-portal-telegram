@@ -343,3 +343,27 @@
 - **Muqobil:** Kirishda "yomon" belgilarni o'chirish: ishonchsiz va oddiy matnni ham buzadi.
 - **Tekshiruv savoli:** `{{q}}` o'rniga `{{{q}}}` yozsak nima bo'ladi?
 - **Holat:** needs review
+
+## 2026-12-23 — Debounce va AbortController: eski javob yangisini bosmasligi
+- **Faza / stage:** 4 (Build), Stage 2
+- **Qaror / vaziyat:** Jonli qidiruv yozish to'xtagach 300 ms kutadi, yangi harf yozilsa oldingi so'rovni bekor qiladi.
+- **Nega:** Kutishsiz "sharf" uchun 5 ta so'rov ketadi. Javoblar esa yuborilgan tartibda kelishi shart emas: sekin kelgan eski javob yangi natijani bosib qo'yishi mumkin (race condition).
+- **Muqobil:** Faqat tugma bosilganda qidirish: sodda, biz uni zaxira sifatida qoldirdik.
+- **Tekshiruv savoli:** Debounce bor bo'lsa ham AbortController nega kerak?
+- **Holat:** needs review
+
+## 2026-12-23 — Rate limit va himoya ishlamay qolgandagi tanlov (fail open / fail closed)
+- **Faza / stage:** 4 (Build), Stage 2
+- **Qaror / vaziyat:** Bir IP dan daqiqasiga 60 ta qidiruv. Hisoblagich MongoDB'da, u ishlamasa server xotirasida sanaladi.
+- **Nega:** Vercel bir nechta server nusxasini ishlatishi mumkin, shuning uchun sanoq umumiy joyda turadi. Himoya buzilganda "hammani o'tkazish" yoki "hammani to'xtatish" ni oldindan tanlash kerak: qidiruv uchun yumshoqrog'i, login uchun qattiqrog'i to'g'ri.
+- **Muqobil:** Faqat xotirada sanash: har nusxa alohida sanaydi, cheklov zaiflashadi.
+- **Tekshiruv savoli:** Login sahifasida hisoblagich ishlamay qolsa, nega qidiruvdagidek yo'l tutish xavfliroq?
+- **Holat:** needs review
+
+## 2026-12-23 — ReDoS: sekin regex bilan serverni to'xtatish
+- **Faza / stage:** 4 (Build), Stage 2
+- **Qaror / vaziyat:** Mustaqil review `/\/+$/` regex'i 14 000 ta `/` li manzilda ~0,5 soniya ishlashini topdi. Tuzatildi va test yozildi.
+- **Nega:** Node bitta oqimda ishlaydi: bitta sekin regex paytida boshqa hamma so'rov kutadi. Regex har bir `/` dan boshlab qayta urinadi, shuning uchun vaqt uzunlikning kvadratiga o'sadi.
+- **Muqobil:** Regex o'rniga oddiy sikl bilan oxiridan kesish.
+- **Tekshiruv savoli:** Nega bu xatoni rate limit to'liq yopmaydi?
+- **Holat:** needs review
