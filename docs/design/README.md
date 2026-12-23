@@ -18,7 +18,7 @@
 - Karusel (`public/js/carousel.js`): surishni brauzerning o'zi bajaradi. 2 soniyada bitta kartochkaga yuradi; ustiga borilganda, barmoq tekkanda, Tab bilan yurilganda va ekrandan chiqqanda to'xtaydi. Bir vaqtda bitta qator yuradi.
 - Pauza tugmasi hamma harakatni to'xtatadi va tab yopilguncha eslab qoladi.
 - Telefonda "harakatni kamaytirish" yoqilgan bo'lsa, kuchsiz telefonda va trafik tejash rejimida hech narsa o'zi yurmaydi. Skriptsiz ham sahifa to'liq ko'rinadi.
-- Bosh sahifa videosi (`public/video/mall.mp4`, 8 soniya, 1,3 MB, ovozsiz): sahifa yuklanib bo'lgach olinadi va o'sha rasm ustida silliq ochiladi (`public/js/hero.js`). Juda sekin tarmoqda (2G), trafik tejashda va kuchsiz telefonda yuklanmaydi, rasm qoladi.
+- Bosh sahifa videosi (`public/video/mall.mp4`, 8 soniya, 1,3 MB, ovozsiz): sahifa yuklanib bo'lgach olinadi va o'sha rasm ustida silliq ochiladi (`public/js/hero.js`). Juda sekin tarmoqda (2G), trafik tejashda va kuchsiz telefonda yuklanmaydi, rasm qoladi. Brauzer videoni o'zi boshlashga ruxsat bermasa (masalan, Low Power Mode), o'rniga shu videodan olingan harakatli rasm chiqadi (`public/video/mall.webp`, 640 px, 1,9 MB), birinchi teginishda esa video boshlanadi. Video almashsa, bu rasm ham qayta tayyorlanadi.
 
 ## Lighthouse (mobil), oldin va keyin
 
