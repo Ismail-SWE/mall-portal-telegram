@@ -15,11 +15,14 @@ function startsWord(text: string, query: string): boolean {
   return false;
 }
 
-// 1 = full name, 2 = start of the name or of a word in it, 3 = anywhere in a name or keyword, null = no match.
-function tier(names: string[], indexed: string, query: string): number | null {
+// 1 = full name, 2 = start of the name or of a word in it, 3 = inside the name, 4 = keyword, 5 = category, null = no match.
+function tier(names: string[], indexed: string, categories: string[], query: string): number | null {
   if (names.includes(query)) return 1;
   if (names.some((name) => startsWord(name, query))) return 2;
-  return indexed.split("|").some((part) => part.includes(query)) ? 3 : null;
+  const inside = (parts: string[]) => parts.some((part) => part.includes(query));
+  if (inside(names)) return 3;
+  if (inside(indexed.split("|"))) return 4;
+  return inside(categories) ? 5 : null;
 }
 
 // Active stores, best match first. An empty query lists all stores that pass the filters.
@@ -63,8 +66,10 @@ export async function searchStores({ q, category, floor, lang }: Search) {
   return stores
     .flatMap((store) => {
       const names = [store.name.uz, store.name.ru];
-      const exactTier = tier(names.map(simplify), store.searchText, exact);
-      const keyTier = tier(names.map(normalize), store.searchKey, key);
+      // Read from the category itself, not from a copy in the store, so a renamed category is never outdated.
+      const categories = [store.categoryId.name.uz, store.categoryId.name.ru];
+      const exactTier = tier(names.map(simplify), store.searchText, categories.map(simplify), exact);
+      const keyTier = tier(names.map(normalize), store.searchKey, categories.map(normalize), key);
       if (exactTier === null && keyTier === null) return [];
       const best = Math.min(exactTier ?? 9, keyTier ?? 9);
       // Inside one tier the spelling the shopper typed comes first.

@@ -251,8 +251,8 @@ sequenceDiagram
   S->>S: 2) searchKey ichida key (faqat normallashtirish orqali), takrorlar olib tashlanadi
   S-->>U: [aynan moslar..., qolganlari...]
 ```
-- **Natijalar tartibi** (har daraja ichida avval aynan mos, keyin faqat normallashtirish orqali topilganlar): 1) to'liq nom teng ("Nur" → "Nur"), 2) so'z yoki nom boshi mos ("Nur" → "Nur Optika", "Nuron"), 3) nom ichida bor. Shunda "Nur" so'rovida "Nur" do'koni "Nuron" dan oldin chiqadi. Daraja bir xil bo'lsa nom bo'yicha alifbo.
-  1- va 2-daraja faqat nomga qaraydi; kalit so'z orqali topilgan do'kon 3-darajada turadi. Bo'sh so'rov filtrdan o'tgan barcha do'konlarni alifbo bo'yicha beradi.
+- **Natijalar tartibi** (har daraja ichida avval aynan mos, keyin faqat normallashtirish orqali topilganlar): 1) to'liq nom teng ("Nur" → "Nur"), 2) so'z yoki nom boshi mos ("Nur" → "Nur Optika", "Nuron"), 3) nom ichida bor, 4) kalit so'z, 5) kategoriya nomi. Shunda "Nur" so'rovida "Nur" do'koni "Nuron" dan oldin chiqadi. Daraja bir xil bo'lsa nom bo'yicha alifbo.
+  Kategoriya nomi do'konga nusxalanmaydi, qidiruv paytida kategoriyaning o'zidan o'qiladi: nomi o'zgarsa `search:reindex` kerak emas. Bo'sh so'rov filtrdan o'tgan barcha do'konlarni alifbo bo'yicha beradi.
 - Matn server xotirasida solishtiriladi va baza so'roviga hech qachon kirmaydi (regex yoki operator bo'la olmaydi).
 - `simplify()`: Unicode NFC, kichik harf, barcha apostrof turlari (' ʻ ʼ ‘ ’ `) bitta belgiga.
 - `normalize()` tartibi muhim: NFC → kichik harf → **ş→sh, ç→ch, ğ→g, ö/õ→o** → kirill→lotin (е so'z boshida va unlidan keyin

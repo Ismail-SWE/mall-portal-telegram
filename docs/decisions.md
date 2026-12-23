@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-23 — Search also matches the category name, as the last of five tiers (narrows the tier entry of the same day)
+Why: "kiyim" and "обувь" found nothing, although shoppers think in product groups. Order: full name, name or word start, inside the name, keyword, category. The name is read from the category at query time, so renaming a category can never leave outdated search data. Proposed by the AI; the developer has not confirmed it yet, so it is one separate commit that can be reverted alone.
+Rejected: Copying the category name into `searchText` (every rename would need a reindex of its stores).
+Revisit when: The developer prefers names and keywords only, or broad words return too many stores.
+
 ## 2026-12-23 — Demo promotions are found by a fixed `_id`, with dates relative to the seed day
 Why: Promotions have no slug, and an admin may edit the title, so neither can prove that a record already exists. A fixed `_id` needs no extra field and is unique by itself: the second seed run on the dev database added 0 records. The active demo promotions end 20 to 30 days after the seed day, so seeded on 2026-12-23 they stay visible past 2027-01-10.
 Rejected: Matching by title (an edited promotion would be added again); an extra `seedKey` field used only by demo data; fixed calendar dates (a later seed would create only expired promotions).

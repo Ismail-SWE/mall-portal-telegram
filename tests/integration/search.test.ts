@@ -20,6 +20,11 @@ const fixtures: [string, string, string, string, number, string[], boolean][] = 
   ["sharf-uyi", "Şarf uyi", "Дом шарфов", "women", 2, [], true],
   ["nafis", "Nafis", "Нафис", "women", 1, ["sharf"], true],
   ["kids-world", "Bolalar olami", "Детский мир", "men", 2, [], true],
+  ["shoe-shop", "Qadam", "Кадам", "shoes", 3, [], true],
+  // Alphabetical order is the opposite of the expected order.
+  ["kiyim-uyi", "Yangi Kiyim", "Янги", "women", 3, [], true],
+  ["kiyim-keyword", "Oydin", "Ойдин", "women", 3, ["kiyim"], true],
+  ["kiyim-category", "Aziza", "Азиза", "clothes", 3, [], true],
   ["tog", "Tog' Çevar", "Гора", "men", 1, [], true],
 ];
 
@@ -27,13 +32,18 @@ beforeAll(async () => {
   stop = await startTestDb();
   await connectDb();
   const categories = await Category.create(
-    ["men", "women"].map((slug, order) => ({ slug, order, name: { uz: slug, ru: slug } })),
+    [
+      ["men", "men", "men"],
+      ["women", "women", "women"],
+      ["shoes", "Poyabzal", "Обувь"],
+      ["clothes", "Bolalar kiyimi", "Детская одежда"],
+    ].map(([slug, uz, ru], order) => ({ slug, order, name: { uz, ru } })),
   );
   const floors = await Floor.create(
-    ([1, 2] as const).map((number) => ({
+    ([1, 2, 3] as const).map((number) => ({
       number,
       name: { uz: `${number}`, ru: `${number}` },
-      svgKey: `floor-${number}` as const,
+      svgKey: "floor-1" as const,
       zones: [{ zoneId: "z", label: "z" }],
     })),
   );
@@ -86,6 +96,22 @@ describe("searchStores: order", () => {
   it("puts the exact spelling first inside one tier", async () => {
     expect(await slugs("dokon")).toEqual(["dokon-plain", "dokon-apostrophe"]);
     expect(await slugs("do'kon")).toEqual(["dokon-apostrophe", "dokon-plain"]);
+  });
+});
+
+describe("searchStores: category name", () => {
+  it.each(["poyabzal", "обувь", "ОБУВ", "поябзал"])("%s finds the stores of the category", async (q) => {
+    expect(await slugs(q)).toEqual(["shoe-shop"]);
+  });
+
+  it("comes after a name match and a keyword match", async () => {
+    expect(await slugs("kiyim")).toEqual(["kiyim-uyi", "kiyim-keyword", "kiyim-category"]);
+  });
+
+  it("follows a renamed category without a reindex", async () => {
+    await Category.updateOne({ slug: "shoes" }, { name: { uz: "Tufli", ru: "Туфли" } });
+    expect(await slugs("poyabzal")).toEqual([]);
+    expect(await slugs("tufli")).toEqual(["shoe-shop"]);
   });
 });
 
