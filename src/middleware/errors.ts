@@ -21,7 +21,14 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, next) => {
   else if (status === 503) page = errors.unavailable;
   else if (status < 500) page = errors.badRequest;
 
-  res.status(status).render("error", { status, title: page.title, text: page.text });
+  res.status(status).render("error", {
+    status,
+    title: `${page.title} | Mohir Mall`,
+    heading: page.title,
+    text: page.text,
+    // An error page has no address worth showing in search results.
+    links: null,
+  });
 };
 
 function statusOf(error: unknown): number {

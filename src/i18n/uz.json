@@ -1,7 +1,67 @@
 {
+  "site": {
+    "name": "Mohir Mall",
+    "description": "Mohir Mall savdo markazi: do'konlar, aksiyalar, manzil va ish vaqti.",
+    "skip": "Asosiy qismga o'tish",
+    "nav": "Asosiy menyu",
+    "footer": "Demo loyiha: do'konlar, aksiyalar va aloqa ma'lumotlari o'ylab topilgan."
+  },
+  "nav": {
+    "stores": "Do'konlar",
+    "promotions": "Aksiyalar",
+    "about": "Biz haqimizda"
+  },
+  "language": {
+    "switch": "Русский"
+  },
   "home": {
-    "title": "Mohir Mall",
-    "text": "Server ishlayapti. Do'konlar katalogi keyingi qadamlarda shu yerda paydo bo'ladi."
+    "title": "Mohir Mall savdo markazi",
+    "lead": "Kerakli do'konni toping, aksiyalarni ko'ring.",
+    "categories": "Kategoriyalar",
+    "promotions": "Hozirgi aksiyalar",
+    "allPromotions": "Barcha aksiyalar",
+    "allStores": "Barcha do'konlar"
+  },
+  "catalog": {
+    "title": "Do'konlar",
+    "description": "Mohir Mall do'konlari: nomi, kategoriyasi va qavati bo'yicha qidiring.",
+    "search": "Do'kon yoki mahsulot turi",
+    "placeholder": "Masalan: sharf",
+    "category": "Kategoriya",
+    "allCategories": "Barcha kategoriyalar",
+    "floor": "Qavat",
+    "allFloors": "Barcha qavatlar",
+    "submit": "Topish",
+    "found": "Topilgan do'konlar:",
+    "clear": "Filtrni tozalash",
+    "empty": "Mos do'kon topilmadi",
+    "emptyHint": "Boshqa so'z yozib ko'ring yoki filtrni tozalang."
+  },
+  "store": {
+    "hours": "Ish vaqti",
+    "phone": "Telefon",
+    "telegram": "Telegram orqali yozish",
+    "promotions": "Do'kon aksiyalari",
+    "back": "Barcha do'konlar"
+  },
+  "promotions": {
+    "title": "Aksiyalar",
+    "description": "Mohir Mall savdo markazi va do'konlarining hozirgi aksiyalari.",
+    "mall": "Savdo markazi aksiyalari",
+    "store": "Do'kon aksiyalari",
+    "dates": "Muddati:",
+    "empty": "Hozircha faol aksiya yo'q."
+  },
+  "about": {
+    "title": "Biz haqimizda",
+    "contact": "Manzil va aloqa",
+    "address": "Manzil",
+    "hours": "Ish vaqti",
+    "phone": "Telefon",
+    "telegram": "Telegram",
+    "openTelegram": "Telegramda ochish",
+    "openMap": "Xaritada ochish",
+    "empty": "Ma'lumot tez orada qo'shiladi."
   },
   "bot": {
     "welcome": "Assalomu alaykum! Mohir Mall botiga xush kelibsiz. Demo do'kon sahifasini quyidagi tugma bilan oching.",

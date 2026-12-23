@@ -4,11 +4,31 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{title}}</title>
+    <meta name="description" content="{{#if description}}{{description}}{{else}}{{t.site.description}}{{/if}}">
+    {{#if links}}
+    <link rel="canonical" href="{{links.canonical}}">
+    <link rel="alternate" hreflang="uz" href="{{links.uz}}">
+    <link rel="alternate" hreflang="ru" href="{{links.ru}}">
+    <link rel="alternate" hreflang="x-default" href="{{links.uz}}">
+    {{/if}}
     <link rel="stylesheet" href="/css/main.css">
   </head>
   <body>
-    <main>
+    <a class="skip" href="#content">{{t.site.skip}}</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/{{lang}}">{{t.site.name}}</a>
+        <nav class="site-nav" aria-label="{{t.site.nav}}">
+          <a href="/{{lang}}/stores"{{#if section.stores}} aria-current="true"{{/if}}>{{t.nav.stores}}</a>
+          <a href="/{{lang}}/promotions"{{#if section.promotions}} aria-current="true"{{/if}}>{{t.nav.promotions}}</a>
+          <a href="/{{lang}}/about"{{#if section.about}} aria-current="true"{{/if}}>{{t.nav.about}}</a>
+        </nav>
+        <a href="{{switchUrl}}" lang="{{otherLang}}" hreflang="{{otherLang}}">{{t.language.switch}}</a>
+      </div>
+    </header>
+    <main class="wrap" id="content">
       {{{body}}}
     </main>
+    <footer class="site-footer"><p class="wrap">{{t.site.footer}}</p></footer>
   </body>
 </html>

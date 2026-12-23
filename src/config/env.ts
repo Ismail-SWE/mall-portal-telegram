@@ -16,11 +16,18 @@ export function databaseUri(): string | null {
   return null;
 }
 
+// Must be the public HTTPS address: Telegram opens Mini Apps only over HTTPS.
+const baseUrlSchema = z.url({ protocol: /^https$/ }).transform((url) => url.replace(/\/+$/, ""));
+
+// Null when it is not configured.
+export function publicBaseUrl(): string | null {
+  return baseUrlSchema.safeParse(process.env.PUBLIC_BASE_URL).data ?? null;
+}
+
 const botSchema = z.object({
   // Given by @BotFather.
   BOT_TOKEN: z.string().regex(/^\d+:[\w-]{30,}$/),
-  // Must be the public HTTPS address: Telegram opens Mini Apps only over HTTPS.
-  PUBLIC_BASE_URL: z.url({ protocol: /^https$/ }).transform((url) => url.replace(/\/+$/, "")),
+  PUBLIC_BASE_URL: baseUrlSchema,
 });
 
 // Telegram allows only these characters; at least 32 of them so it cannot be guessed.

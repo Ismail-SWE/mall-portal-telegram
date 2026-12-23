@@ -1,23 +1,417 @@
+:root {
+  --ink: #1f2a2a;
+  --muted: #55625f;
+  --accent: #1f5f5b;
+  --accent-dark: #174a47;
+  --surface: #ffffff;
+  --page: #f7f6f2;
+  --line: #d9ddd7;
+  --tint: #e6f0ee;
+  --radius: 0.75rem;
+  --gap: 0.75rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
   line-height: 1.5;
-  color: #1f2328;
-  background: #fff;
+  color: var(--ink);
+  background: var(--page);
+  overflow-wrap: break-word;
 }
 
-main {
-  max-width: 40rem;
-  margin: 0 auto;
-  padding: 3rem 1rem;
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
-.status {
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3 {
   margin: 0;
-  color: #59636e;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: 1.625rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+p {
+  margin: 0;
+}
+
+.wrap {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.skip {
+  position: absolute;
+  left: -100rem;
+}
+
+.skip:focus {
+  left: 1rem;
+  top: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--surface);
+}
+
+/* Header and footer */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1.5rem;
+}
+
+.site-header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+.brand {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.site-nav {
+  order: 3;
+  display: flex;
+  flex-basis: 100%;
+  gap: 1.25rem;
+}
+
+.site-nav a {
+  color: var(--ink);
+  border-bottom: 3px solid transparent;
+}
+
+.site-nav a[aria-current] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.site-footer {
+  margin-top: 2.5rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+main.wrap {
+  display: grid;
+  /* minmax(0, ...) stops wide content from stretching the page sideways. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  padding-top: 1.25rem;
+}
+
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+/* Home banner */
+.hero {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.hero img {
+  width: 100%;
+  height: 9rem;
+  object-fit: cover;
+}
+
+.hero-text {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+/* Forms */
+.filters {
+  display: grid;
+  gap: var(--gap);
+}
+
+.field {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* 16px text: iPhones zoom the page in when a field uses a smaller size. */
+input,
+select,
+button {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid #7d8a86;
+  border-radius: 0.5rem;
+}
+
+button {
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--accent-dark);
+}
+
+/* Lists */
+.chips,
+.cards,
+.promotions {
+  display: grid;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 2rem;
+  background: var(--tint);
+  text-decoration: none;
+}
+
+.cards {
+  grid-template-columns: repeat(auto-fill, minmax(9.25rem, 1fr));
+}
+
+.card,
+.promotion,
+.panel {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.card {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.card:hover {
+  border-color: var(--accent);
+}
+
+.card img {
+  width: 100%;
+}
+
+.card-text,
+.promotion-text,
+.panel {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  padding: 0.75rem;
+}
+
+.card-text .muted,
+.dates {
+  font-size: 0.875rem;
+}
+
+.promotion {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+}
+
+.promotion img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.panel {
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.facts {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.facts dt {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.facts dd a,
+.promotion a,
+.section-head a,
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+/* Store page */
+.store {
+  display: grid;
+  gap: 1rem;
 }
 
 .store-image {
-  max-width: 100%;
-  height: auto;
+  width: 100%;
+  border-radius: var(--radius);
+}
+
+.store-text {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+
+.actions {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button-main {
+  color: #fff;
+  background: var(--accent);
+}
+
+@media (min-width: 40rem) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  .site-nav {
+    order: 0;
+    flex-basis: auto;
+    margin-right: auto;
+  }
+
+  .hero img {
+    height: 15rem;
+  }
+
+  .hero-text {
+    padding: 1.5rem;
+  }
+
+  .search {
+    grid-template-columns: minmax(0, 1fr) 9rem;
+    align-items: end;
+  }
+
+  .filters-full {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) minmax(0, 1fr) 7rem;
+    align-items: end;
+  }
+
+  .cards {
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  }
+
+  .promotions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .store {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .actions {
+    display: flex;
+  }
 }
