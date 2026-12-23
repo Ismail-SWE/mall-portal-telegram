@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-23 — The 0.2.0 release is on hold until the developer approves a design plan
+Why: The developer likes the layout and the menu, but finds the look too plain for a real mall. The live site keeps running 0.1.0 meanwhile.
+Rejected: Releasing now and improving the design in a later version.
+Revisit when: The developer approves the plan, or the 2026-12-27 deadline is at risk.
+
 ## 2026-12-23 — Category name search stays and the search limit stays at 60 a minute (closes OPEN_QUESTIONS #19 and #20)
 Why: The developer tried the pages locally and confirmed both. This confirms the category tier entry of the same day, which was waiting for an answer.
 Rejected: 300 searches a minute, proposed by the AI because shoppers on one Wi-Fi share an address.
