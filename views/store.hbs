@@ -21,7 +21,7 @@
 {{#if promotions}}
 <section class="section">
   <h2>{{t.store.promotions}}</h2>
-  <ul class="promotions">{{#each promotions}}{{> promotion}}{{/each}}</ul>
+  <ul class="promotions">{{#each promotions}}<li>{{> promotion}}</li>{{/each}}</ul>
 </section>
 {{/if}}
 

@@ -556,6 +556,7 @@ button:hover {
 
 .promotion {
   display: grid;
+  height: 100%;
   grid-template-columns: 7.5rem minmax(0, 1fr);
 }
 
@@ -653,6 +654,11 @@ button:hover {
   height: 100%;
 }
 
+/* A promotion has more to read. */
+.carousel-wide {
+  --item: min(78vw, 25rem);
+}
+
 .carousel .card-text {
   padding: 1rem;
 }
@@ -661,7 +667,7 @@ button:hover {
   font-size: 1.25rem;
 }
 
-.carousel [data-centre] .card {
+.carousel [data-centre] > * {
   border-color: transparent;
   box-shadow: var(--lift);
 }
@@ -691,10 +697,6 @@ button:hover {
   color: var(--muted);
   border-color: var(--line);
   cursor: default;
-}
-
-.carousel-buttons button:first-child .icon {
-  rotate: 180deg;
 }
 
 /* A large picture with the text beside it: store and about pages */
@@ -846,7 +848,7 @@ button:hover {
 
   /* The outer cards fade away instead of being cut. */
   .carousel-track {
-    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
   }
 
   .intro {

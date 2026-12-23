@@ -26,7 +26,7 @@
     <h2>{{t.home.stores}}</h2>
     <a href="/{{lang}}/stores">{{t.home.allStores}}</a>
   </div>
-  <div class="carousel" id="carousel" data-reveal>
+  <div class="carousel" data-start="2" data-reveal>
     <ul class="carousel-track">
       {{#each stores}}
       <li>
@@ -43,14 +43,9 @@
       </li>
       {{/each}}
     </ul>
-    {{!-- carousel.js shows the buttons: without it they would do nothing. --}}
-    <div class="carousel-buttons" hidden>
-      <button type="button" aria-label="{{t.home.previousStore}}">{{> icon id="next"}}</button>
-      <button type="button" aria-label="{{t.home.nextStore}}">{{> icon id="next"}}</button>
-    </div>
+    {{> carousel-buttons}}
   </div>
 </section>
-<script src="/js/carousel.js" type="module"></script>
 {{/if}}
 
 {{#if promotions}}
@@ -59,7 +54,10 @@
     <h2>{{t.home.promotions}}</h2>
     <a href="/{{lang}}/promotions">{{t.home.allPromotions}}</a>
   </div>
-  <ul class="promotions" data-reveal>{{#each promotions}}{{> promotion}}{{/each}}</ul>
+  <div class="carousel carousel-wide promotions-large" data-start="1" data-reveal>
+    <ul class="carousel-track">{{#each promotions}}<li>{{> promotion}}</li>{{/each}}</ul>
+    {{> carousel-buttons}}
+  </div>
 </section>
 {{/if}}
 
@@ -73,4 +71,5 @@
 </section>
 {{/if}}
 
+<script src="/js/carousel.js" type="module" fetchpriority="low"></script>
 {{> motion}}

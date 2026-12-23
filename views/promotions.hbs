@@ -2,13 +2,13 @@
 {{#if mallPromotions}}
 <section class="section">
   <h2>{{t.promotions.mall}}</h2>
-  <ul class="promotions promotions-large">{{#each mallPromotions}}{{> promotion}}{{/each}}</ul>
+  <ul class="promotions promotions-large">{{#each mallPromotions}}<li>{{> promotion}}</li>{{/each}}</ul>
 </section>
 {{/if}}
 {{#if storePromotions}}
 <section class="section">
   <h2>{{t.promotions.store}}</h2>
-  <ul class="promotions promotions-large">{{#each storePromotions}}{{> promotion}}{{/each}}</ul>
+  <ul class="promotions promotions-large">{{#each storePromotions}}<li>{{> promotion}}</li>{{/each}}</ul>
 </section>
 {{/if}}
 {{#if empty}}<p>{{t.promotions.empty}}</p>{{/if}}

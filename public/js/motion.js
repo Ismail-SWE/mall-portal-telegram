@@ -1,10 +1,8 @@
 // Smooth entrances. The page is complete without this file: it hides only what the visitor has not seen yet,
 // and shows it when it comes into view. Elements to animate are the children of [data-reveal].
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-// Weak phones and data saving mode get the page at once. A browser that does not tell counts as strong.
-const weak = navigator.deviceMemory <= 2 || navigator.hardwareConcurrency <= 2 || navigator.connection?.saveData;
+import { mayMove } from "./live.js";
 
-if (window.gsap && !calm && !weak) {
+if (window.gsap && mayMove) {
   const hidden = { opacity: 0, y: 28 };
   // clearProps removes the inline styles afterwards, so the hover effects in main.css work as before.
   const shown = { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: 0.07, clearProps: "opacity,transform" };
