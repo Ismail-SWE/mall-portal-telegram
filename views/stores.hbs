@@ -25,7 +25,7 @@
     <a href="/{{lang}}/stores" data-clear{{#unless filtered}} hidden{{/unless}}>{{t.catalog.clear}}</a>
   </div>
   <p data-error role="alert"></p>
-  <ul class="cards">{{#each stores}}{{> store-card}}{{/each}}</ul>
+  <ul class="cards" data-reveal>{{#each stores}}{{> store-card}}{{/each}}</ul>
   <div class="panel" data-empty{{#if stores}} hidden{{/if}}>
     <h2>{{t.catalog.empty}}</h2>
     <p>{{t.catalog.emptyHint}}</p>
@@ -33,3 +33,4 @@
   <template>{{> store-card blankCard}}</template>
 </section>
 <script src="/js/search.js" defer></script>
+{{> motion}}

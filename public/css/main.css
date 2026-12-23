@@ -893,6 +893,39 @@ button:hover {
   }
 }
 
+/* Pages change with a short fade. A browser that does not know this rule opens them as before. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.2s;
+  }
+
+  /* The banner is the first thing on the screen, so it moves without waiting for a script. */
+  .hero img {
+    animation: settle 1.2s var(--ease);
+  }
+
+  .hero-text > * {
+    animation: rise 0.6s var(--ease);
+  }
+}
+
+@keyframes settle {
+  from {
+    scale: 1.08;
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 1rem;
+  }
+}
+
 /* Movement. "translate" and "scale" are used instead of "transform", which GSAP writes in motion.js. */
 @media (prefers-reduced-motion: no-preference) {
   .card,

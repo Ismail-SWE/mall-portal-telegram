@@ -46,6 +46,7 @@ async function search() {
 function show(stores, filters) {
   errorText.textContent = "";
   list.replaceChildren(...stores.map(makeCard));
+  list.dispatchEvent(new CustomEvent("stores:shown", { bubbles: true }));
   count.textContent = stores.length;
   results.querySelector("[data-empty]").hidden = stores.length > 0;
   results.querySelector("[data-clear]").hidden = filters.size === 0;
