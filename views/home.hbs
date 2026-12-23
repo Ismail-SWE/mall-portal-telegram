@@ -14,12 +14,44 @@
 <section class="section">
   <div class="section-head">
     <h2>{{t.home.categories}}</h2>
-    <a href="/{{lang}}/stores">{{t.home.allStores}}</a>
   </div>
   <ul class="tiles">
     {{#each categories}}<li><a class="tile" href="/{{@root.lang}}/stores?category={{slug}}">{{> icon id=icon}}{{name}}</a></li>{{/each}}
   </ul>
 </section>
+
+{{#if stores}}
+<section class="section">
+  <div class="section-head">
+    <h2>{{t.home.stores}}</h2>
+    <a href="/{{lang}}/stores">{{t.home.allStores}}</a>
+  </div>
+  <div class="carousel" id="carousel">
+    <ul class="carousel-track">
+      {{#each stores}}
+      <li>
+        <article class="card">
+          <div class="picture">
+            {{#if imageUrl}}<img src="{{imageUrl}}" alt="" width="800" height="600" loading="lazy">{{/if}}
+            {{#if discount}}<p class="badge">{{discount}}</p>{{/if}}
+          </div>
+          <div class="card-text">
+            <h3><a class="card-link" href="{{url}}">{{name}}</a></h3>
+            <p class="muted">{{category}}, {{floor}}</p>
+          </div>
+        </article>
+      </li>
+      {{/each}}
+    </ul>
+    {{!-- carousel.js shows the buttons: without it they would do nothing. --}}
+    <div class="carousel-buttons" hidden>
+      <button type="button" aria-label="{{t.home.previousStore}}">{{> icon id="next"}}</button>
+      <button type="button" aria-label="{{t.home.nextStore}}">{{> icon id="next"}}</button>
+    </div>
+  </div>
+</section>
+<script src="/js/carousel.js" type="module"></script>
+{{/if}}
 
 {{#if promotions}}
 <section class="section">

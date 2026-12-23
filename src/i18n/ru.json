@@ -22,7 +22,10 @@
     "promotions": "Текущие акции",
     "allPromotions": "Все акции",
     "visit": "Приходите к нам",
-    "allStores": "Все магазины"
+    "allStores": "Все магазины",
+    "stores": "Загляните в магазины",
+    "previousStore": "Предыдущий магазин",
+    "nextStore": "Следующий магазин"
   },
   "catalog": {
     "title": "Магазины",

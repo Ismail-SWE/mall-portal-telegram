@@ -2,15 +2,24 @@ import type { RequestHandler } from "express";
 import type { Lang, messages } from "../i18n/index.js";
 import { findMall, listCategories } from "../services/mallService.js";
 import { findActivePromotions } from "../services/promotionService.js";
+import { searchStores } from "../services/searchService.js";
 import { MAX_QUERY } from "../validators/searchQuery.js";
-import { categoryIcon, mallView, promotionCard } from "./present.js";
+import { categoryIcon, mallView, promotionCard, storeCards } from "./present.js";
 
 const HOME_PROMOTIONS = 4;
+const HOME_STORES = 8;
 const MALL_PICTURE = "/img/3d/mall.webp";
 
 export const showHome: RequestHandler = async (_req, res) => {
   const lang = res.locals.lang as Lang;
-  const [mall, categories, promotions] = await Promise.all([findMall(), listCategories(), findActivePromotions()]);
+  const [mall, categories, promotions, stores] = await Promise.all([
+    findMall(),
+    listCategories(),
+    findActivePromotions(),
+    searchStores({ q: "", lang }),
+  ]);
+  // Stores with a promotion come first; the sort keeps the alphabet inside both groups.
+  const cards = storeCards(stores, promotions, lang).sort((a, b) => Number(Boolean(b.promotion)) - Number(Boolean(a.promotion)));
 
   res.render("home", {
     title: res.locals.t.home.title,
@@ -18,6 +27,7 @@ export const showHome: RequestHandler = async (_req, res) => {
     heroImageUrl: mall?.heroImageUrl ?? MALL_PICTURE,
     mall: mall && mallView(mall, lang),
     categories: categories.map((category) => ({ slug: category.slug, icon: categoryIcon(category.slug), name: category.name[lang] })),
+    stores: cards.slice(0, HOME_STORES),
     promotions: promotions.slice(0, HOME_PROMOTIONS).map((promotion) => promotionCard(promotion, lang)),
   });
 };

@@ -173,6 +173,22 @@ describe("home and about", () => {
     expect(html).toContain('href="tel:+998900000000"');
   });
 
+  it("home shows eight active stores, the ones with a promotion first", async () => {
+    const html = await page("/uz");
+    const found = cards(html);
+    expect(found).toHaveLength(8);
+    expect(found).not.toContain("polvon");
+
+    const all = await page("/uz/stores");
+    const promoted = [...all.matchAll(/<li class="card">.*?<\/li>/gs)]
+      .filter(([card]) => !/data-optional="promotion" hidden/.test(card))
+      .flatMap(([card]) => cards(card));
+    expect(promoted.length).toBeGreaterThan(0);
+    expect(found.slice(0, promoted.length)).toEqual(promoted);
+    // The buttons need the script, so the page itself keeps them hidden.
+    expect(html).toContain('<div class="carousel-buttons" hidden>');
+  });
+
   it("about shows the address and hours", async () => {
     const html = await page("/ru/about");
     expect(html).toContain("улица Намуна");

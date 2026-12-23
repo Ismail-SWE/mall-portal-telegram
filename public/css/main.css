@@ -623,6 +623,80 @@ button:hover {
   min-height: 2.75rem;
 }
 
+/* Store carousel. Without carousel.js it is a plain row that scrolls sideways; the script adds the sizes. */
+.carousel {
+  --item: min(68vw, 21rem);
+  position: relative;
+  margin: 0 calc(var(--edge) * -1);
+}
+
+.carousel-track {
+  display: flex;
+  margin: 0;
+  /* Room at both ends, so the first and the last card can stand in the centre too. */
+  padding: 1rem calc(50% - var(--item) / 2) 2.75rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.carousel-track > li {
+  flex: none;
+  width: var(--item);
+  padding: 0 0.375rem;
+  scroll-snap-align: center;
+}
+
+.carousel .card {
+  height: 100%;
+}
+
+.carousel .card-text {
+  padding: 1rem;
+}
+
+.carousel h3 {
+  font-size: 1.25rem;
+}
+
+.carousel [data-centre] .card {
+  border-color: transparent;
+  box-shadow: var(--lift);
+}
+
+.carousel-buttons {
+  /* The room under the cards is for their shadow. */
+  position: relative;
+  display: flex;
+  margin-top: -1.25rem;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.carousel-buttons button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  color: var(--accent);
+  background: var(--surface);
+  border-color: var(--accent);
+  border-radius: 50%;
+}
+
+.carousel-buttons button:disabled {
+  color: var(--muted);
+  border-color: var(--line);
+  cursor: default;
+}
+
+.carousel-buttons button:first-child .icon {
+  rotate: 180deg;
+}
+
 /* A large picture with the text beside it: store and about pages */
 .intro {
   display: grid;
@@ -768,6 +842,11 @@ button:hover {
 
   .promotions {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* The outer cards fade away instead of being cut. */
+  .carousel-track {
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
   }
 
   .intro {

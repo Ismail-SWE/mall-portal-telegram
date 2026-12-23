@@ -22,7 +22,10 @@
     "promotions": "Hozirgi aksiyalar",
     "allPromotions": "Barcha aksiyalar",
     "visit": "Bizga tashrif buyuring",
-    "allStores": "Barcha do'konlar"
+    "allStores": "Barcha do'konlar",
+    "stores": "Do'konlar bilan tanishing",
+    "previousStore": "Oldingi do'kon",
+    "nextStore": "Keyingi do'kon"
   },
   "catalog": {
     "title": "Do'konlar",
