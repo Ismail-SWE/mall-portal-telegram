@@ -2,9 +2,9 @@
 // swipe; this file sets the sizes, runs the buttons and moves the row by itself while nobody is using it.
 import { mayMove, paused } from "./live.js";
 
-const FIRST_MOVE = 1500;
-const NEXT_MOVE = 3000;
-const AFTER_TOUCH = 6000;
+const FIRST_MOVE = 1000;
+const NEXT_MOVE = 2000;
+const AFTER_TOUCH = 5000;
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const canHover = matchMedia("(hover: hover)").matches;
