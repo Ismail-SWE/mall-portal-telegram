@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-23 — Pre-rendered isometric 3D pictures replace the store and building photos
+Why: the developer wants an own 3D look and approved the concept ("Ajoyib! davom et."). A finished picture weighs about as much as the photo it replaces and needs no script, so search, no-JavaScript use and the Mini App stay as they are. Release 0.2.0 gets the building and one picture per store.
+Rejected: live 3D models (three.js: more script and work for the phone, no gain in finding a store); front and interior views in 0.2.0 (the map, admin panel and bot are mandatory and come first); store numbers on the signs (an admin can move a store later). Photos of the real malls used as references are not in the repo.
+Revisit when: the mandatory stages are done and there is time for three views per store.
+
 ## 2026-12-23 — The design is done inside Stage 2, first the home page and the catalogue
 Why: The developer approved the design plan. The map, admin panel and Mini App reuse these styles, so doing them first avoids restyling later. Target for the release: 24 December 12:00; decoration that is not ready moves to Stage 6.
 Rejected: A separate design stage (Stages 3 to 5 hold the mandatory work and we are about a day behind); video, sliders, a CSS framework, a ticking countdown.

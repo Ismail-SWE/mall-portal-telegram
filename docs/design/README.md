@@ -1,7 +1,7 @@
 # Dizayn
 
 - `before/`: dizayndan oldingi ko'rinish (telefon, 360 px, 2026-12-23).
-- `2026-12-23/`: 1-qism, bosh sahifa va katalog (telefon 360 px va kompyuter, o'zbekcha va ruscha).
+- `2026-12-23/`: bosh sahifa va katalog, keyin do'kon, Aksiyalar va Biz haqimizda sahifalari (telefon 360 px va kompyuter, o'zbekcha va ruscha).
 - [CREDITS.md](CREDITS.md): rasmlar va shrift manbasi, litsenziyasi.
 
 ## Uslub
@@ -20,5 +20,8 @@ Lokal server, uchta o'lchovning o'rtasi. Jonli saytda natija boshqacha bo'ladi: 
 | Bosh sahifa, keyin | 99 | 100 | 100 | 100 | 1,8 s | 203 KiB |
 | Katalog, oldin | 100 | 100 | 96 | 100 | 0,9 s | 21 KiB |
 | Katalog, keyin | 100 | 100 | 100 | 100 | 1,5 s | 357 KiB |
+| Do'kon (Nafis), keyin | 100 | 100 | 100 | 100 | 1,3 s | 106 KiB |
+| Aksiyalar, keyin | 100 | 100 | 100 | 100 | 1,4 s | 130 KiB |
+| Biz haqimizda, keyin | 100 | 100 | 100 | 100 | 1,6 s | 126 KiB |
 
 Hajm haqiqiy rasmlar va shrift hisobiga oshdi. Best Practices'dagi oldingi xato favicon yo'qligi edi.
