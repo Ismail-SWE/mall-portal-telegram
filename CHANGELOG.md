@@ -24,7 +24,7 @@ Source: Khusniddin, 2026-12-24 (review of the live 0.2.0)
 - scripts/demo-contacts.ts puts the new phone and address into a database that was seeded before.
 ### Changed
 - The carousels move every 2 seconds instead of 4.5.
-- Categories are solid emerald with a thin brass edge, and the catalogue filters have clearer borders.
+- Categories have a light background, an emerald edge and a solid emerald icon, and the catalogue filters have clearer borders.
 - The mall and all 12 stores show the phone +998 55 500 05 07; the mall address is Maxtumquli ko'chasi, 112.
 ### Fixed
 - The bot button opens the home page. It still opened the Sarbon demo store, left over from 0.1.0.
