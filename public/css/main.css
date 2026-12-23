@@ -19,6 +19,8 @@
   --field-line: #7d8a86;
   --tint: #e4efe9;
   --radius: 1rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --lift: 0 0.75rem 1.75rem rgb(10 66 54 / 0.16);
   --gap: 0.75rem;
   --edge: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
 }
@@ -477,6 +479,7 @@ button:hover {
 
 .picture {
   position: relative;
+  overflow: hidden;
   background: var(--tint);
 }
 
@@ -808,5 +811,51 @@ button:hover {
   main.wrap {
     gap: 3rem;
     padding-top: 1.75rem;
+  }
+}
+
+/* Movement. "translate" and "scale" are used instead of "transform", which GSAP writes in motion.js. */
+@media (prefers-reduced-motion: no-preference) {
+  .card,
+  .tile,
+  .promotion {
+    transition:
+      translate 0.3s var(--ease),
+      scale 0.3s var(--ease),
+      box-shadow 0.3s var(--ease),
+      border-color 0.3s;
+  }
+
+  .card img,
+  .promotion img {
+    transition: scale 0.6s var(--ease);
+  }
+
+  .tile .icon {
+    transition: scale 0.3s var(--ease);
+  }
+
+  /* A finger has no hover: there the card answers the press. */
+  .card:active,
+  .tile:active {
+    scale: 0.98;
+  }
+
+  @media (hover: hover) {
+    .card:hover,
+    .promotion:hover,
+    .tile:hover {
+      translate: 0 -0.25rem;
+      box-shadow: var(--lift);
+    }
+
+    .card:hover img,
+    .promotion:hover img {
+      scale: 1.05;
+    }
+
+    .tile:hover .icon {
+      scale: 1.15;
+    }
   }
 }
