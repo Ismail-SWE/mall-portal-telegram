@@ -9,8 +9,8 @@ import { categoryIcon, mallView, promotionCard, storeCards } from "./present.js"
 const HOME_PROMOTIONS = 4;
 const HOME_STORES = 8;
 const MALL_PICTURE = "/img/3d/mall.webp";
-// The video of the same building, for example "/video/mall.mp4". "" = not ready yet, the banner shows the picture.
-const MALL_VIDEO: string = "";
+// The same building from a moving camera. Its first frame is MALL_PICTURE, so the change is not visible.
+const MALL_VIDEO = "/video/mall.mp4";
 
 export const showHome: RequestHandler = async (_req, res) => {
   const lang = res.locals.lang as Lang;

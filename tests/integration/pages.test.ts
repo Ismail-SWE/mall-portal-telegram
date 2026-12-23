@@ -189,6 +189,21 @@ describe("home and about", () => {
     expect(html).toContain('<div class="carousel-buttons" hidden>');
   });
 
+  it("home has the building video, but not for a mall with its own picture", async () => {
+    expect(await page("/uz")).toContain('data-video="/video/mall.mp4"');
+    const video = await request(app).get("/video/mall.mp4").set("Range", "bytes=0-99");
+    // iPhones play a video only from a server that can send a part of it.
+    expect(video.status).toBe(206);
+
+    const { heroImageUrl } = (await MallSettings.findOne().lean())!;
+    await MallSettings.updateOne({}, { heroImageUrl: "/img/own.webp" });
+    try {
+      expect(await page("/uz")).not.toContain("data-video");
+    } finally {
+      await MallSettings.updateOne({}, { heroImageUrl });
+    }
+  });
+
   it("about shows the address and hours", async () => {
     const html = await page("/ru/about");
     expect(html).toContain("улица Намуна");
