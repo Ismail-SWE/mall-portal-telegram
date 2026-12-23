@@ -392,3 +392,11 @@
 - **Muqobil:** three.js: foydalanuvchi modelni aylantira oladi. Mahsulotni har tomondan ko'rish muhim bo'lsa foydali.
 - **Tekshiruv savoli:** Qanday sahifada jonli 3D model tayyor rasmdan afzal bo'lardi?
 - **Holat:** needs review
+
+## 2026-12-23 — 3D modelni sayt uchun yengillashtirish (draw call, Draco)
+- **Faza / stage:** 4 (Stage 2)
+- **Qaror / vaziyat:** Blender'da bino 23 ta obyektdan iborat, GLB'da esa bir xil materialli qismlar bitta mesh'ga birlashtirildi: 28 ta mesh. Fayl Draco bilan siqildi: 129 KB, taxminan 15 ming uchburchak, rasm (tekstura) yo'q.
+- **Nega:** Brauzer har bir mesh va material juftini alohida buyruq bilan chizadi (draw call). Buyruq kam bo'lsa, telefon kamroq ishlaydi. Draco esa yuklab olinadigan hajmni kamaytiradi.
+- **Muqobil:** Siqilmagan GLB: fayl kattaroq, lekin saytga Draco dekoderi kerak bo'lmaydi. Alohida obyektlar esa har biriga bosish yoki uni harakatlantirish kerak bo'lsa yaxshiroq.
+- **Tekshiruv savoli:** Nega bir xil materialli 10 ta ustunni bitta mesh qilish telefonda tezroq ishlaydi?
+- **Holat:** needs review
