@@ -85,7 +85,9 @@ export function mallView(mall: MallRecord, lang: Lang) {
     address: mall.address[lang],
     workingHours: mall.workingHours[lang],
     phone: mall.phone,
+    phoneText: phoneText(mall.phone),
     telegramUrl: mall.telegramUrl,
+    telegramName: mall.telegramUrl?.replace("https://t.me/", "@"),
     mapUrl: mall.mapUrl,
   };
 }

@@ -179,6 +179,13 @@ describe("home and about", () => {
     expect(html).toContain("Ежедневно 10:00–22:00");
   });
 
+  it("about has call and Telegram buttons", async () => {
+    const html = await page("/uz/about");
+    expect(html).toContain('href="tel:+998900000000"');
+    expect(html).toContain('href="https://t.me/MohirMall_bot"');
+    expect(html).toContain("@MohirMall_bot");
+  });
+
   it("work before the mall details and promotions are filled in", async () => {
     await MallSettings.deleteMany();
     await Promotion.deleteMany();

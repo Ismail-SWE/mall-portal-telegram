@@ -6,6 +6,7 @@ import { MAX_QUERY } from "../validators/searchQuery.js";
 import { categoryIcon, mallView, promotionCard } from "./present.js";
 
 const HOME_PROMOTIONS = 4;
+const MALL_PICTURE = "/img/photos/mall.webp";
 
 export const showHome: RequestHandler = async (_req, res) => {
   const lang = res.locals.lang as Lang;
@@ -14,7 +15,7 @@ export const showHome: RequestHandler = async (_req, res) => {
   res.render("home", {
     title: res.locals.t.home.title,
     maxQuery: MAX_QUERY,
-    heroImageUrl: mall?.heroImageUrl ?? "/img/photos/mall.webp",
+    heroImageUrl: mall?.heroImageUrl ?? MALL_PICTURE,
     mall: mall && mallView(mall, lang),
     categories: categories.map((category) => ({ slug: category.slug, icon: categoryIcon(category.slug), name: category.name[lang] })),
     promotions: promotions.slice(0, HOME_PROMOTIONS).map((promotion) => promotionCard(promotion, lang)),
@@ -44,6 +45,7 @@ export const showAbout: RequestHandler = async (_req, res) => {
   res.render("about", {
     title: `${t.about.title} | ${t.site.name}`,
     description: mall?.about[lang],
+    heroImageUrl: mall?.heroImageUrl ?? MALL_PICTURE,
     mall: mall && mallView(mall, lang),
   });
 };

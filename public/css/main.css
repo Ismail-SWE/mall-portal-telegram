@@ -612,22 +612,7 @@ button:hover {
   padding: 1rem;
 }
 
-.facts {
-  display: grid;
-  gap: 0.75rem;
-  margin: 0;
-}
-
-.facts dt {
-  font-size: 0.875rem;
-  color: var(--muted);
-}
-
-.facts dd {
-  margin: 0;
-}
-
-.facts dd a,
+.contacts dd a,
 .promotion a,
 .section-head a,
 .back {
@@ -775,8 +760,9 @@ button:hover {
     grid-column: auto;
   }
 
-  .facts {
-    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  .panel .contacts {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1rem;
   }
 
   .cards {
