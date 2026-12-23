@@ -18,6 +18,8 @@
   --line: #e4dfd4;
   --field-line: #7d8a86;
   --tint: #e4efe9;
+  --tint-deep: #cfe3d9;
+  --accent-line: #5a9280;
   --radius: 1rem;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --lift: 0 0.75rem 1.75rem rgb(10 66 54 / 0.16);
@@ -336,7 +338,7 @@ main.wrap {
   font-size: 0.9375rem;
   font-weight: 600;
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--accent-line);
   border-radius: 2rem;
   cursor: pointer;
 }
@@ -453,9 +455,9 @@ button:hover {
   font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.25;
-  color: var(--ink);
-  background: var(--surface);
-  border: 1px solid var(--line);
+  color: var(--accent-dark);
+  background: var(--tint-deep);
+  border: 1.5px solid var(--accent-line);
   border-radius: var(--radius);
   text-decoration: none;
 }
