@@ -8,7 +8,7 @@ Rasmlar faqat namuna: ular haqiqiy "Mohir Mall" yoki do'konlarni ko'rsatmaydi. Y
 
 | Fayl | Qayerda | Muallif | Manba |
 |---|---|---|---|
-| `mall.webp` | Bosh sahifa | [SONG Archer](https://unsplash.com/@pilipiligo) | [sahifa](https://unsplash.com/photos/gray-hanging-decor-4Ja6pQcisZ4) |
+| `mall.webp` | Bosh sahifa | [Ricardo Gomez Angel](https://unsplash.com/@rgaleriacom) | [sahifa](https://unsplash.com/photos/two-grey-escalator-U_riwEM5piM) |
 | `sarbon.webp` | Sarbon do'koni | [Alexander Naglestad](https://unsplash.com/@alexandernaglestad) | [sahifa](https://unsplash.com/photos/man-in-black-suit-jacket-RFhq0SrrgEg) |
 | `nafis.webp` | Nafis do'koni | [Sou Jest](https://unsplash.com/@soujest) | [sahifa](https://unsplash.com/photos/clothes-and-straw-hat-on-a-clothing-rack-kEbuLsP6hVE) |
 | `bolajon.webp` | Bolajon do'koni | [jackson kondili](https://unsplash.com/@jax969) | [sahifa](https://unsplash.com/photos/baby-clothes-hanging-on-a-rack-with-shoes-below-shoes-x5VhI538fII) |
