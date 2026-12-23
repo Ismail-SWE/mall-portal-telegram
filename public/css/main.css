@@ -563,6 +563,40 @@ button:hover {
   inset: 0;
 }
 
+/* The promotions page has room for a large picture above the text. */
+.promotions-large .promotion {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+}
+
+.promotions-large .picture {
+  aspect-ratio: 16 / 10;
+}
+
+.promotions-large .badge {
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.25rem 0.875rem;
+  font-size: 1.75rem;
+}
+
+.promotions-large .promotion-text {
+  padding: 1rem;
+}
+
+.promotions-large h3 {
+  font-size: 1.1875rem;
+}
+
+.promotions-large .time-left {
+  justify-self: start;
+  align-items: center;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.9375rem;
+  background: var(--tint);
+  border-radius: 2rem;
+}
+
 .promotion-text {
   gap: 0.375rem;
   font-size: 0.9375rem;
@@ -771,6 +805,11 @@ button:hover {
   /* Twelve stores make three full rows. */
   .cards {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .promotions-large {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
   }
 

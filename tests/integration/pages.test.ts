@@ -125,7 +125,7 @@ describe("store page", () => {
 describe("promotions page", () => {
   it("shows active promotions of both types with the store name", async () => {
     const html = await page("/ru/promotions");
-    for (const text of ["Новогодний праздник", "Скидка 20% на шарфы", "Нафис"]) expect(html).toContain(text);
+    for (const text of ["Новогодний праздник", "Скидка 20% на шарфы", "Нафис", "−20%", "Осталось"]) expect(html).toContain(text);
     for (const text of ["Осенние скидки", "Скидка 15% на косметику"]) expect(html).not.toContain(text);
   });
 
