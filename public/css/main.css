@@ -502,6 +502,17 @@ button:hover {
   border-radius: 2rem;
 }
 
+/* Store pictures have the name of the store at the top, so the badge stands at the bottom. */
+.card .badge {
+  top: auto;
+  bottom: 0.5rem;
+}
+
+.intro .badge {
+  top: auto;
+  bottom: 0.75rem;
+}
+
 .card-text,
 .promotion-text,
 .panel {
