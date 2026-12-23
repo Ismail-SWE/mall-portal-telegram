@@ -21,6 +21,7 @@
     "categories": "Категории",
     "promotions": "Текущие акции",
     "allPromotions": "Все акции",
+    "visit": "Приходите к нам",
     "allStores": "Все магазины"
   },
   "catalog": {
@@ -29,9 +30,9 @@
     "search": "Магазин или вид товара",
     "placeholder": "Например: шарф",
     "category": "Категория",
-    "allCategories": "Все категории",
+    "allCategories": "Все",
     "floor": "Этаж",
-    "allFloors": "Все этажи",
+    "allFloors": "Все",
     "submit": "Найти",
     "found": "Найдено магазинов:",
     "clear": "Сбросить фильтры",

@@ -42,14 +42,22 @@ describe("/api/search", () => {
     async (query) => {
       const lang = query.includes("lang=ru") ? "ru" : "uz";
       const html = (await get(`/${lang}/stores?${query}`)).text;
-      const onPage = [...html.matchAll(/class="card" href="(\/\w\w\/stores\/[^"]+)"/g)].map((match) => match[1]);
+      const onPage = [...html.matchAll(/class="card-link" href="(\/\w\w\/stores\/[^"]+)"/g)].map((match) => match[1]);
       expect((await api(query)).map((store) => store.url)).toEqual(onPage);
     },
   );
 
   it("returns public fields only", async () => {
     expect(await api("q=nafis&lang=ru")).toEqual([
-      { url: "/ru/stores/nafis", name: "Нафис", category: "Женская одежда", floor: "1 этаж", imageUrl: "/img/photos/nafis.webp" },
+      {
+        url: "/ru/stores/nafis",
+        name: "Нафис",
+        category: "Женская одежда",
+        floor: "1 этаж",
+        imageUrl: "/img/photos/nafis.webp",
+        promotion: "Скидка 20% на шарфы",
+        discount: "−20%",
+      },
     ]);
   });
 

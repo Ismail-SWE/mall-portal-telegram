@@ -9,14 +9,31 @@ type StoreRecord = Awaited<ReturnType<typeof searchStores>>[number];
 type PromotionRecord = Awaited<ReturnType<typeof findActivePromotions>>[number];
 type MallRecord = NonNullable<Awaited<ReturnType<typeof findMall>>>;
 
-export function storeCard(store: StoreRecord, lang: Lang) {
+// Categories that have their own icon in public/img/icons.svg; a category added later gets the general one.
+const CATEGORY_ICONS = ["men", "women", "kids", "shoes", "cosmetics"];
+export const categoryIcon = (slug: string) => (CATEGORY_ICONS.includes(slug) ? slug : "stores");
+
+// Every field is a plain text ("" = nothing to show): public/js/search.js copies them into the same markup.
+export function storeCard(store: StoreRecord, lang: Lang, promotion?: PromotionRecord) {
   return {
     url: `/${lang}/stores/${store.slug}`,
     name: store.name[lang],
     category: store.categoryId.name[lang],
     floor: store.floorId.name[lang],
     imageUrl: store.imageUrl,
+    promotion: promotion?.title[lang] ?? "",
+    discount: discount(promotion),
   };
+}
+
+// Cards with the promotion each store has now. The promotions arrive sorted, so the one that ends first is shown.
+export function storeCards(stores: StoreRecord[], promotions: PromotionRecord[], lang: Lang) {
+  const byStore = new Map<string, PromotionRecord>();
+  for (const promotion of promotions) {
+    const id = promotion.storeId?._id.toString();
+    if (id && !byStore.has(id)) byStore.set(id, promotion);
+  }
+  return stores.map((store) => storeCard(store, lang, byStore.get(store._id.toString())));
 }
 
 // endsAt is the first moment after the promotion, so the last day shown is one millisecond earlier.

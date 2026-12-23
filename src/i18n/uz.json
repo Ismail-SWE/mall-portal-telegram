@@ -21,6 +21,7 @@
     "categories": "Kategoriyalar",
     "promotions": "Hozirgi aksiyalar",
     "allPromotions": "Barcha aksiyalar",
+    "visit": "Bizga tashrif buyuring",
     "allStores": "Barcha do'konlar"
   },
   "catalog": {
@@ -29,9 +30,9 @@
     "search": "Do'kon yoki mahsulot turi",
     "placeholder": "Masalan: sharf",
     "category": "Kategoriya",
-    "allCategories": "Barcha kategoriyalar",
+    "allCategories": "Hammasi",
     "floor": "Qavat",
-    "allFloors": "Barcha qavatlar",
+    "allFloors": "Hammasi",
     "submit": "Topish",
     "found": "Topilgan do'konlar:",
     "clear": "Filtrni tozalash",

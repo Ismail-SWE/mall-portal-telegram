@@ -3,7 +3,7 @@ import type { Lang, messages } from "../i18n/index.js";
 import { findMall, listCategories } from "../services/mallService.js";
 import { findActivePromotions } from "../services/promotionService.js";
 import { MAX_QUERY } from "../validators/searchQuery.js";
-import { mallView, promotionCard } from "./present.js";
+import { categoryIcon, mallView, promotionCard } from "./present.js";
 
 const HOME_PROMOTIONS = 4;
 
@@ -16,7 +16,7 @@ export const showHome: RequestHandler = async (_req, res) => {
     maxQuery: MAX_QUERY,
     heroImageUrl: mall?.heroImageUrl ?? "/img/photos/mall.webp",
     mall: mall && mallView(mall, lang),
-    categories: categories.map((category) => ({ slug: category.slug, name: category.name[lang] })),
+    categories: categories.map((category) => ({ slug: category.slug, icon: categoryIcon(category.slug), name: category.name[lang] })),
     promotions: promotions.slice(0, HOME_PROMOTIONS).map((promotion) => promotionCard(promotion, lang)),
   });
 };

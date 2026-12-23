@@ -6,15 +6,16 @@ import { findActivePromotions } from "../services/promotionService.js";
 import { searchStores } from "../services/searchService.js";
 import { findActiveStore } from "../services/storeService.js";
 import { MAX_QUERY, searchQuery } from "../validators/searchQuery.js";
-import { promotionCard, storeCard } from "./present.js";
+import { categoryIcon, promotionCard, storeCard, storeCards } from "./present.js";
 
 // Reads the address, asks the services for data, passes plain texts of one language to the template.
 export const showStores: RequestHandler = async (req, res) => {
   const lang = res.locals.lang as Lang;
   const t = res.locals.t as (typeof messages)["uz"];
   const { q, category, floor } = searchQuery.parse(req.query);
-  const [stores, categories, floors] = await Promise.all([
+  const [stores, promotions, categories, floors] = await Promise.all([
     searchStores({ q, category, floor, lang }),
+    findActivePromotions(),
     listCategories(),
     listFloors(),
   ]);
@@ -24,20 +25,22 @@ export const showStores: RequestHandler = async (req, res) => {
     description: t.catalog.description,
     q,
     maxQuery: MAX_QUERY,
+    allCategories: !category,
+    allFloors: floor === undefined,
     filtered: Boolean(q || category || floor !== undefined),
-    categories: categories.map((item) => ({ value: item.slug, name: item.name[lang], selected: item.slug === category })),
+    categories: categories.map((item) => ({ value: item.slug, icon: categoryIcon(item.slug), name: item.name[lang], selected: item.slug === category })),
     floors: floors.map((item) => ({ value: item.number, name: item.name[lang], selected: item.number === floor })),
-    stores: stores.map((store) => storeCard(store, lang)),
+    stores: storeCards(stores, promotions, lang),
     // An empty card that search.js copies and fills in, so the card markup exists only once.
-    blankCard: { url: "/", imageUrl: "/", name: " ", category: " ", floor: " " },
+    blankCard: { url: "/", imageUrl: "/", name: " ", category: " ", floor: " ", promotion: "", discount: "" },
   });
 };
 
 // The same search as the catalogue page, as JSON for public/js/search.js.
 export const searchApi: RequestHandler = async (req, res) => {
   const { q, category, floor, lang } = searchQuery.parse(req.query);
-  const stores = await searchStores({ q, category, floor, lang });
-  res.set("Cache-Control", "no-store").json({ stores: stores.map((store) => storeCard(store, lang)) });
+  const [stores, promotions] = await Promise.all([searchStores({ q, category, floor, lang }), findActivePromotions()]);
+  res.set("Cache-Control", "no-store").json({ stores: storeCards(stores, promotions, lang) });
 };
 
 export const showStore: RequestHandler<{ slug: string }> = async (req, res) => {

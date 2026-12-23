@@ -60,6 +60,7 @@ function makeCard(store) {
   const item = card.cloneNode(true);
   item.querySelector("a").href = store.url;
   for (const field of item.querySelectorAll("[data-field]")) field.textContent = store[field.dataset.field];
+  for (const box of item.querySelectorAll("[data-optional]")) box.hidden = !store[box.dataset.optional];
   const image = item.querySelector("img");
   if (store.imageUrl) image.src = store.imageUrl;
   else image.remove();

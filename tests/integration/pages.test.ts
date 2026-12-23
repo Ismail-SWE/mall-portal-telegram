@@ -33,7 +33,7 @@ async function page(path: string, status = 200) {
 }
 
 // The stores on the page, in order.
-const cards = (html: string) => [...html.matchAll(/class="card" href="\/\w\w\/stores\/([^"]+)"/g)].map((match) => match[1]);
+const cards = (html: string) => [...html.matchAll(/class="card-link" href="\/\w\w\/stores\/([^"]+)"/g)].map((match) => match[1]);
 
 describe("catalogue", () => {
   it("lists active stores only", async () => {
@@ -46,9 +46,19 @@ describe("catalogue", () => {
     const html = await page("/uz/stores?q=nur&category=cosmetics&floor=1");
     expect(cards(html)).toEqual(["nur"]);
     expect(html).toContain('name="q" value="nur"');
-    expect(html).toContain('<option value="cosmetics" selected>');
-    expect(html).toContain('<option value="1" selected>');
+    expect(html).toContain('name="category" value="cosmetics" checked>');
+    expect(html).toContain('name="floor" value="1" checked>');
     expect(cards(await page("/ru/stores?q=nur&category=&floor="))).toEqual(["nur", "nuron"]);
+  });
+
+  it("shows the store's current promotion on its card, and nothing on the others", async () => {
+    const html = await page("/uz/stores?q=sharf");
+    expect(cards(html)).toEqual(["nafis"]);
+    expect(html).toContain('<p class="badge" data-optional="discount"><span data-field="discount">−20%</span></p>');
+    expect(html).toContain('data-field="promotion">Sharflarga 20% chegirma</span>');
+    // Nur's promotion has not started yet.
+    expect(await page("/uz/stores?q=nur&floor=1")).toContain('data-optional="discount" hidden>');
+    expect(await page("/uz/stores?q=nur&floor=1")).not.toContain("Kosmetikaga");
   });
 
   it("shows an empty state with a link that clears the filters", async () => {

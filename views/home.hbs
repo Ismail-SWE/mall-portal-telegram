@@ -1,13 +1,12 @@
 <section class="hero">
-  <img src="{{heroImageUrl}}" alt="" width="960" height="360">
+  <img src="{{heroImageUrl}}" alt="" width="1280" height="800" fetchpriority="high">
   <div class="hero-text">
     <h1>{{t.home.title}}</h1>
     <p>{{t.home.lead}}</p>
-    <form class="filters search" action="/{{lang}}/stores" role="search">
-      <label class="field">{{t.catalog.search}}
-        <input type="search" name="q" maxlength="{{maxQuery}}" placeholder="{{t.catalog.placeholder}}">
-      </label>
-      <button>{{t.catalog.submit}}</button>
+    <form class="search-bar" action="/{{lang}}/stores" role="search">
+      <label class="visually-hidden" for="q">{{t.catalog.search}}</label>
+      <input type="search" id="q" name="q" maxlength="{{maxQuery}}" placeholder="{{t.catalog.placeholder}}">
+      <button>{{> icon id="search"}}<span>{{t.catalog.submit}}</span></button>
     </form>
   </div>
 </section>
@@ -17,8 +16,8 @@
     <h2>{{t.home.categories}}</h2>
     <a href="/{{lang}}/stores">{{t.home.allStores}}</a>
   </div>
-  <ul class="chips">
-    {{#each categories}}<li><a class="chip" href="/{{@root.lang}}/stores?category={{slug}}">{{name}}</a></li>{{/each}}
+  <ul class="tiles">
+    {{#each categories}}<li><a class="tile" href="/{{@root.lang}}/stores?category={{slug}}">{{> icon id=icon}}{{name}}</a></li>{{/each}}
   </ul>
 </section>
 
@@ -34,7 +33,7 @@
 
 {{#if mall}}
 <section class="section">
-  <h2>{{t.about.title}}</h2>
+  <h2>{{t.home.visit}}</h2>
   <div class="panel">
     <p>{{mall.about}}</p>
     {{> contact}}

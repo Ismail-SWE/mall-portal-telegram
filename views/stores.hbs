@@ -1,22 +1,21 @@
 <section class="section">
   <h1>{{t.catalog.title}}</h1>
-  <form class="filters filters-full" id="filters" action="/{{lang}}/stores" role="search">
-    <label class="field">{{t.catalog.search}}
-      <input type="search" name="q" value="{{q}}" maxlength="{{maxQuery}}" placeholder="{{t.catalog.placeholder}}">
-    </label>
-    <label class="field">{{t.catalog.category}}
-      <select name="category">
-        <option value="">{{t.catalog.allCategories}}</option>
-        {{#each categories}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{name}}</option>{{/each}}
-      </select>
-    </label>
-    <label class="field">{{t.catalog.floor}}
-      <select name="floor">
-        <option value="">{{t.catalog.allFloors}}</option>
-        {{#each floors}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{name}}</option>{{/each}}
-      </select>
-    </label>
-    <button>{{t.catalog.submit}}</button>
+  <form class="filters" id="filters" action="/{{lang}}/stores" role="search">
+    <div class="search-bar">
+      <label class="visually-hidden" for="q">{{t.catalog.search}}</label>
+      <input type="search" id="q" name="q" value="{{q}}" maxlength="{{maxQuery}}" placeholder="{{t.catalog.placeholder}}">
+      <button>{{> icon id="search"}}<span>{{t.catalog.submit}}</span></button>
+    </div>
+    <fieldset class="options">
+      <legend class="visually-hidden">{{t.catalog.category}}</legend>
+      <label class="option"><input type="radio" name="category" value=""{{#if allCategories}} checked{{/if}}>{{> icon id="all"}}{{t.catalog.allCategories}}</label>
+      {{#each categories}}<label class="option"><input type="radio" name="category" value="{{value}}"{{#if selected}} checked{{/if}}>{{> icon id=icon}}{{name}}</label>{{/each}}
+    </fieldset>
+    <fieldset class="options">
+      <legend>{{t.catalog.floor}}</legend>
+      <label class="option"><input type="radio" name="floor" value=""{{#if allFloors}} checked{{/if}}>{{t.catalog.allFloors}}</label>
+      {{#each floors}}<label class="option"><input type="radio" name="floor" value="{{value}}"{{#if selected}} checked{{/if}}>{{name}}</label>{{/each}}
+    </fieldset>
   </form>
 </section>
 

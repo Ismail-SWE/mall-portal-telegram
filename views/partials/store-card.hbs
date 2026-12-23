@@ -1,10 +1,13 @@
-<li>
-  <a class="card" href="{{url}}">
-    {{#if imageUrl}}<img src="{{imageUrl}}" alt="" width="400" height="300" loading="lazy">{{/if}}
-    <div class="card-text">
-      <h2 data-field="name">{{name}}</h2>
-      <p class="muted" data-field="category">{{category}}</p>
-      <p class="muted" data-field="floor">{{floor}}</p>
-    </div>
-  </a>
+<li class="card">
+  <div class="picture">
+    {{#if imageUrl}}<img src="{{imageUrl}}" alt="" width="640" height="480" loading="lazy">{{/if}}
+    <p class="badge" data-optional="discount"{{#unless discount}} hidden{{/unless}}><span data-field="discount">{{discount}}</span></p>
+  </div>
+  <div class="card-text">
+    {{!-- The link covers the whole card in CSS. It is not wrapped around the card, so another button (the map) can stand beside it. --}}
+    <h2><a class="card-link" href="{{url}}" data-field="name">{{name}}</a></h2>
+    <p class="muted" data-field="category">{{category}}</p>
+    <p class="muted" data-field="floor">{{floor}}</p>
+    <p class="card-promotion" data-optional="promotion"{{#unless promotion}} hidden{{/unless}}>{{> icon id="promotions"}}<span data-field="promotion">{{promotion}}</span></p>
+  </div>
 </li>
