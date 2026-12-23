@@ -28,7 +28,16 @@ export const showStores: RequestHandler = async (req, res) => {
     categories: categories.map((item) => ({ value: item.slug, name: item.name[lang], selected: item.slug === category })),
     floors: floors.map((item) => ({ value: item.number, name: item.name[lang], selected: item.number === floor })),
     stores: stores.map((store) => storeCard(store, lang)),
+    // An empty card that search.js copies and fills in, so the card markup exists only once.
+    blankCard: { url: "/", imageUrl: "/", name: " ", category: " ", floor: " " },
   });
+};
+
+// The same search as the catalogue page, as JSON for public/js/search.js.
+export const searchApi: RequestHandler = async (req, res) => {
+  const { q, category, floor, lang } = searchQuery.parse(req.query);
+  const stores = await searchStores({ q, category, floor, lang });
+  res.set("Cache-Control", "no-store").json({ stores: stores.map((store) => storeCard(store, lang)) });
 };
 
 export const showStore: RequestHandler<{ slug: string }> = async (req, res) => {

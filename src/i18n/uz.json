@@ -35,7 +35,8 @@
     "found": "Topilgan do'konlar:",
     "clear": "Filtrni tozalash",
     "empty": "Mos do'kon topilmadi",
-    "emptyHint": "Boshqa so'z yozib ko'ring yoki filtrni tozalang."
+    "emptyHint": "Boshqa so'z yozib ko'ring yoki filtrni tozalang.",
+    "failed": "Natijalar yangilanmadi. Birozdan keyin «Topish» tugmasini bosing."
   },
   "store": {
     "hours": "Ish vaqti",
@@ -84,6 +85,10 @@
     "unavailable": {
       "title": "Xizmat vaqtincha ishlamayapti",
       "text": "Bir necha daqiqadan keyin qayta urinib ko'ring."
+    },
+    "tooMany": {
+      "title": "So'rovlar juda ko'p",
+      "text": "Bir daqiqadan keyin qayta urinib ko'ring."
     }
   }
 }

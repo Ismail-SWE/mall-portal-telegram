@@ -8,17 +8,24 @@ export const notFound: RequestHandler = (_req, _res, next) => {
 };
 
 // Express recognises an error handler by its four parameters.
-export const errorHandler: ErrorRequestHandler = (error, _req, res, next) => {
+export const errorHandler: ErrorRequestHandler = (error, req, res, next) => {
   if (res.headersSent) return next(error);
 
   const status = statusOf(error);
   // Details go to our log only; the visitor sees a general text.
   if (status >= 500) console.error(error);
 
+  // Scripts call /api and need a short code, not a page.
+  if (/^\/api(\/|$)/i.test(req.path)) {
+    res.status(status).json({ error: status });
+    return;
+  }
+
   const errors = (res.locals.t as (typeof messages)["uz"]).errors;
   let page = errors.server;
   if (status === 404) page = errors.notFound;
   else if (status === 503) page = errors.unavailable;
+  else if (status === 429) page = errors.tooMany;
   else if (status < 500) page = errors.badRequest;
 
   res.status(status).render("error", {

@@ -6,11 +6,14 @@ it("every page says 503 while the database is down", async () => {
   process.env.MONGODB_URI = "mongodb://127.0.0.1:1/mohirmall_dev";
   const app = createApp();
   // Together, so all pages wait for the same 5 second connection attempt.
-  await Promise.all(
-    ["", "/stores", "/stores/nur", "/promotions", "/about"].map(async (path) => {
+  await Promise.all([
+    request(app)
+      .get("/api/search?q=nur")
+      .expect(503, { error: 503 }),
+    ...["", "/stores", "/stores?q=nur", "/stores/nur", "/promotions", "/about"].map(async (path) => {
       const response = await request(app).get(`/uz${path}`);
       expect(response.status, path).toBe(503);
       expect(response.text).toContain("Xizmat vaqtincha ishlamayapti");
     }),
-  );
+  ]);
 });

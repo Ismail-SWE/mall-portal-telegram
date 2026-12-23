@@ -1,6 +1,7 @@
 import path from "node:path";
 import express, { type Router } from "express";
 import { engine } from "express-handlebars";
+import { apiRouter } from "./routes/api.js";
 import { botRouter } from "./routes/bot.js";
 import { errorHandler, notFound } from "./middleware/errors.js";
 import { setLanguage } from "./middleware/language.js";
@@ -28,6 +29,7 @@ export function createApp(extraRoutes?: Router) {
   // Order matters (docs/ARCHITECTURE.md, section 4): special routes, languages, then errors.
   app.use(healthRouter);
   app.use(botRouter());
+  app.use("/api", apiRouter);
   if (extraRoutes) app.use(extraRoutes);
 
   app.get("/", (req, res) => {
