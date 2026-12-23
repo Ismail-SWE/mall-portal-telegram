@@ -1,10 +1,11 @@
 // The banner video. The picture stays under it, so a visitor sees the building at once, and still sees it if
-// the video is not loaded: reduced motion, data saving, a weak phone, a slow network or an error.
+// the video is not loaded: reduced motion, data saving, a weak phone, a very slow network or an error.
 import { mayMove, paused } from "./live.js";
 
 const box = document.querySelector("[data-video]");
 const button = box.querySelector("[data-pause]");
-const slow = /2g|3g/.test(navigator.connection?.effectiveType ?? "");
+// "3g" is not here: Chrome also says it about ordinary home internet with a long delay.
+const slow = /2g/.test(navigator.connection?.effectiveType ?? "");
 
 function addVideo() {
   const video = document.createElement("video");
