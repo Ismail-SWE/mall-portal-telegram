@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-24 — Autoplay siyosati: brauzer videoni rad etishi mumkin
+- **Faza / stage:** 4 (Stage 2 tuzatishi)
+- **Qaror / vaziyat:** `play()` rad etilsa, kod qayta urinadi va shu orada harakatli WebP rasm ko'rsatadi.
+- **Nega:** `play()` buyruq emas, so'rov: u Promise qaytaradi va brauzer uni `NotAllowedError` bilan rad etishi mumkin. Low Power Mode'da WebKit ovozsiz videoni ham o'zi boshlamaydi. Rasmga esa ruxsat kerak emas.
+- **Muqobil:** Rasmni CSS bilan sekin kattalashtirish: og'irligi yo'q, lekin kamera harakati ko'rinmaydi.
+- **Tekshiruv savoli:** Nega `AbortError` bo'lganda zaxira rasmni ko'rsatmaymiz, `NotAllowedError` bo'lganda esa ko'rsatamiz?
+- **Holat:** needs review
+
 ## 2026-12-20 — MVP hajmini ustuvorliklar (P0/P1/P2) bilan kesish
 - **Faza / stage:** 1 (Brainstorm)
 - **Qaror / vaziyat:** TZ 8–13 haftalik ish, bizda 7 kun. Dasturchi funksiyalarni P0 (shart), P1 (vaqt yetsa), P2 (keyin) ga ajratdi; AI shu qarorni `docs/decisions.md` ga yozdi va TZ dan nimalar surilganini jadvalga soldi.

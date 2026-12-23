@@ -17,6 +17,12 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-24 — The banner moves without pressing play (0.2.2)
+Source: Khusniddin, 2026-12-24 ("kimdir playni bosishi kerak emas").
+
+### Fixed
+- The home banner moves by itself also where the phone or the in-app browser refuses to start a video, for example in Low Power Mode: an animated picture is shown there, and the video starts at the first touch.
+
 ## 2026-12-24 — Bot opens the home page, faster carousels, contacts (0.2.1)
 Source: Khusniddin, 2026-12-24 (review of the live 0.2.0)
 

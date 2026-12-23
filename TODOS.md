@@ -1,9 +1,10 @@
 ## Now
-Phase 4 (Build): 0.2.1 is live. Next: Stage 3, the interactive floor map (0.3.0). Deadline: 2026-12-27 23:59 Tashkent.
+Phase 4 (Build): 0.2.2 is live. Next: Stage 3, the interactive floor map (0.3.0). Deadline: 2026-12-27 23:59 Tashkent.
 A 3D model of the building for Three.js is ready outside the repo (~/Desktop/mohir-mall-3d), not on the site.
 Before 2026-12-29: renew the temporary Atlas network access.
 
 ## Open
+- [ ] 0.2.2: check in Telegram on a real phone that the banner moves by itself, with Low Power Mode on and off
 - [ ] After the live pictures are updated: delete public/img/demo/
 - [ ] Stage 2: on the live link and a real phone: 360 px pages, store page within 3 taps from home
 - [ ] Decide with the developer whether and where the 3D building model goes on the site
@@ -43,3 +44,4 @@ Before 2026-12-29: renew the temporary Atlas network access.
 - [x] Stage 2: carousels, entrances, hover effects and the banner video with one pause button (0.2.0)
 - [x] Stage 2: release 0.2.0 (VERSION, CHANGELOG, README screenshots, tag) (0.2.0)
 - [x] Bot button opens the home page; faster carousels; clearer categories; new phone and address (0.2.1)
+- [x] The banner moves by itself also when the browser refuses the video (0.2.2)

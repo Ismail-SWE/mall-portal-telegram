@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-24 — If a video may not start by itself, the banner shows an animated WebP
+Why: WebKit with Low Power Mode on refused the silent video even in a view that allows autoplay (measured on the developer's Mac: NotAllowedError, 0 seconds played). An image needs no permission. 640 px, 12 frames a second, 1.9 MB, downloaded only after a refusal or a broken video.
+Rejected: a slow CSS zoom of the still picture (no weight, but it is not our moving camera); the animated picture for everyone (heavier than the video and less sharp).
+Revisit when: the banner video changes (the WebP has to be made from it again), or real phones are slow with it.
+
 ## 2026-12-24 — One real phone number and street address for the mall and all demo stores
 Why: the developer asked for +998 55 500 05 07 and Maxtumquli ko'chasi, 112 instead of the invented contacts. Written once in scripts/seed-data.ts (PHONE).
 Rejected: keeping the invented +998 90 000 00 xx numbers (nobody can call them), and showing the number only for the mall (the request said phone numbers, in the plural).
