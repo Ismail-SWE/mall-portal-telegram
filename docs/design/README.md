@@ -18,7 +18,7 @@
 - Karusel (`public/js/carousel.js`): surishni brauzerning o'zi bajaradi. 4,5 soniyada bitta kartochkaga yuradi; ustiga borilganda, barmoq tekkanda, Tab bilan yurilganda va ekrandan chiqqanda to'xtaydi. Bir vaqtda bitta qator yuradi.
 - Pauza tugmasi hamma harakatni to'xtatadi va tab yopilguncha eslab qoladi.
 - Telefonda "harakatni kamaytirish" yoqilgan bo'lsa, kuchsiz telefonda va trafik tejash rejimida hech narsa o'zi yurmaydi. Skriptsiz ham sahifa to'liq ko'rinadi.
-- Bosh sahifa videosi uchun joy tayyor (`public/js/hero.js`, `MALL_VIDEO`), fayl hali yo'q.
+- Bosh sahifa videosi (`public/video/mall.mp4`, 8 soniya, 1,3 MB, ovozsiz): sahifa yuklanib bo'lgach olinadi va o'sha rasm ustida silliq ochiladi (`public/js/hero.js`). Sekin tarmoqda, trafik tejashda va kuchsiz telefonda yuklanmaydi, rasm qoladi.
 
 ## Lighthouse (mobil), oldin va keyin
 
@@ -29,6 +29,7 @@ Lokal server, uchta o'lchovning o'rtasi. Jonli saytda natija boshqacha bo'ladi: 
 | Bosh sahifa, oldin | 100 | 100 | 96 | 100 | 0,9 s | 15 KiB |
 | Bosh sahifa, keyin (3D bino) | 99 | 100 | 100 | 100 | 1,7 s | 201 KiB |
 | Bosh sahifa, harakat bilan | 98 | 100 | 100 | 100 | 2,3 s | 544 KiB |
+| Bosh sahifa, video bilan | 98 | 100 | 100 | 100 | 2,3 s | 1792 KiB |
 | Katalog, oldin | 100 | 100 | 96 | 100 | 0,9 s | 21 KiB |
 | Katalog, keyin (vitrinalar) | 100 | 100 | 100 | 100 | 1,5 s | 448 KiB |
 | Katalog, harakat bilan | 98 | 100 | 100 | 100 | 2,2 s | 528 KiB |
