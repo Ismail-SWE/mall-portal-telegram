@@ -1,0 +1,67 @@
+// Live search on the catalogue page. Without this file the form still works: it opens the same address.
+const form = document.getElementById("filters");
+const results = document.getElementById("results");
+const list = results.querySelector(".cards");
+const card = results.querySelector("template").content.firstElementChild;
+const count = results.querySelector("[data-count]");
+const errorText = results.querySelector("[data-error]");
+const languageSwitch = document.getElementById("switch");
+const lang = document.documentElement.lang;
+
+let timer;
+let request;
+
+form.addEventListener("input", () => {
+  clearTimeout(timer);
+  // An answer to the older text must not replace the newer one.
+  request?.abort();
+  timer = setTimeout(search, 300);
+});
+
+// The filters that are filled in, as they appear in the address.
+function currentFilters() {
+  const filters = new URLSearchParams();
+  for (const [name, value] of new FormData(form)) {
+    if (value.trim()) filters.set(name, value.trim());
+  }
+  return filters;
+}
+
+async function search() {
+  request = new AbortController();
+  const { signal } = request;
+  const filters = currentFilters();
+  try {
+    const response = await fetch(`/api/search?${new URLSearchParams([...filters, ["lang", lang]])}`, { signal });
+    if (!response.ok) throw new Error(`Search failed: ${response.status}`);
+    const { stores } = await response.json();
+    if (signal.aborted) return;
+    show(stores, filters);
+  } catch {
+    // The old results stay, and the button still sends the plain form.
+    if (!signal.aborted) errorText.textContent = results.dataset.failed;
+  }
+}
+
+function show(stores, filters) {
+  errorText.textContent = "";
+  list.replaceChildren(...stores.map(makeCard));
+  count.textContent = stores.length;
+  results.querySelector("[data-empty]").hidden = stores.length > 0;
+  results.querySelector("[data-clear]").hidden = filters.size === 0;
+
+  const query = filters.size ? `?${filters}` : "";
+  history.replaceState(null, "", location.pathname + query);
+  languageSwitch.href = languageSwitch.pathname + query;
+}
+
+// textContent never runs HTML, so a store name cannot inject code.
+function makeCard(store) {
+  const item = card.cloneNode(true);
+  item.querySelector("a").href = store.url;
+  for (const field of item.querySelectorAll("[data-field]")) field.textContent = store[field.dataset.field];
+  const image = item.querySelector("img");
+  if (store.imageUrl) image.src = store.imageUrl;
+  else image.remove();
+  return item;
+}

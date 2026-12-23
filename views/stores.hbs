@@ -1,6 +1,6 @@
 <section class="section">
   <h1>{{t.catalog.title}}</h1>
-  <form class="filters filters-full" action="/{{lang}}/stores" role="search">
+  <form class="filters filters-full" id="filters" action="/{{lang}}/stores" role="search">
     <label class="field">{{t.catalog.search}}
       <input type="search" name="q" value="{{q}}" maxlength="{{maxQuery}}" placeholder="{{t.catalog.placeholder}}">
     </label>
@@ -20,18 +20,17 @@
   </form>
 </section>
 
-<section class="section">
-  {{#if stores}}
+<section class="section" id="results" data-failed="{{t.catalog.failed}}">
   <div class="section-head">
-    <p class="muted">{{t.catalog.found}} {{stores.length}}</p>
-    {{#if filtered}}<a href="/{{lang}}/stores">{{t.catalog.clear}}</a>{{/if}}
+    <p class="muted" role="status">{{t.catalog.found}} <span data-count>{{stores.length}}</span></p>
+    <a href="/{{lang}}/stores" data-clear{{#unless filtered}} hidden{{/unless}}>{{t.catalog.clear}}</a>
   </div>
+  <p data-error role="alert"></p>
   <ul class="cards">{{#each stores}}{{> store-card}}{{/each}}</ul>
-  {{else}}
-  <div class="panel">
+  <div class="panel" data-empty{{#if stores}} hidden{{/if}}>
     <h2>{{t.catalog.empty}}</h2>
     <p>{{t.catalog.emptyHint}}</p>
-    <p><a class="back" href="/{{lang}}/stores">{{t.catalog.clear}}</a></p>
   </div>
-  {{/if}}
+  <template>{{> store-card blankCard}}</template>
 </section>
+<script src="/js/search.js" defer></script>

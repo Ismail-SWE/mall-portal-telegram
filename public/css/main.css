@@ -17,6 +17,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
@@ -219,6 +223,10 @@ button {
 
 button:hover {
   background: var(--accent-dark);
+}
+
+[data-error]:empty {
+  display: none;
 }
 
 /* Lists */

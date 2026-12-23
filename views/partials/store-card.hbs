@@ -2,9 +2,9 @@
   <a class="card" href="{{url}}">
     {{#if imageUrl}}<img src="{{imageUrl}}" alt="" width="400" height="300" loading="lazy">{{/if}}
     <div class="card-text">
-      <h2>{{name}}</h2>
-      <p class="muted">{{category}}</p>
-      <p class="muted">{{floor}}</p>
+      <h2 data-field="name">{{name}}</h2>
+      <p class="muted" data-field="category">{{category}}</p>
+      <p class="muted" data-field="floor">{{floor}}</p>
     </div>
   </a>
 </li>

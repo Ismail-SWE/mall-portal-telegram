@@ -54,13 +54,16 @@ describe("catalogue", () => {
   it("shows an empty state with a link that clears the filters", async () => {
     const html = await page("/uz/stores?q=yoqdokon");
     expect(cards(html)).toEqual([]);
-    expect(html).toContain("Mos do&#x27;kon topilmadi");
-    expect(html).toContain('href="/uz/stores">Filtrni tozalash');
+    expect(html).toContain('data-empty>');
+    expect(html).toContain('href="/uz/stores" data-clear>Filtrni tozalash');
+    const all = await page("/uz/stores");
+    expect(all).toContain("data-empty hidden>");
+    expect(all).toContain("data-clear hidden>");
   });
 
   it("shows the visitor's text as text, never as HTML", async () => {
     const html = await page(`/uz/stores?q=${encodeURIComponent('"><script>alert(1)</script>')}`);
-    expect(html).not.toContain("<script>");
+    expect(html).not.toContain("<script>alert");
     expect(html).toContain("&lt;script&gt;");
   });
 
