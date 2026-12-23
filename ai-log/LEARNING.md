@@ -400,3 +400,19 @@
 - **Muqobil:** Siqilmagan GLB: fayl kattaroq, lekin saytga Draco dekoderi kerak bo'lmaydi. Alohida obyektlar esa har biriga bosish yoki uni harakatlantirish kerak bo'lsa yaxshiroq.
 - **Tekshiruv savoli:** Nega bir xil materialli 10 ta ustunni bitta mesh qilish telefonda tezroq ishlaydi?
 - **Holat:** needs review
+
+## 2026-12-23 — Animatsiya vositasini tanlash: CSS, GSAP yoki Three.js
+- **Faza / stage:** 4 (Stage 2)
+- **Qaror / vaziyat:** Hover va karusel o'lchamlari CSS transform bilan, paydo bo'lish GSAP bilan qilindi. Three.js hozircha hech bir sahifaga ulanmadi.
+- **Nega:** `transform` va `opacity` sahifa joylashuvini qayta hisoblatmaydi, shuning uchun telefonda ham silliq. GSAP navbat bilan (stagger) chiqarishni osonlashtiradi. Three.js esa ancha og'ir, uni faqat 3D model ko'rinadigan joyda yuklash kerak.
+- **Muqobil:** Tayyor karusel kutubxonasi (masalan Swiper): tezroq ulanadi, lekin brauzer o'zi qila oladigan ish uchun ortiqcha kod yuklanadi.
+- **Tekshiruv savoli:** Nega kartochkani kattalashtirishda `width` emas, `scale` ishlatamiz?
+- **Holat:** needs review
+
+## 2026-12-23 — O'zi yuradigan kontent va pauza tugmasi
+- **Faza / stage:** 4 (Stage 2)
+- **Qaror / vaziyat:** Karusellar o'zi yuradi, lekin ko'rinadigan pauza tugmasi bor va `prefers-reduced-motion` yoqilgan bo'lsa umuman yurmaydi.
+- **Nega:** Harakat ba'zi odamlarning boshini aylantiradi yoki o'qishga xalaqit beradi. WCAG 2.2.2 qoidasi 5 soniyadan uzoq o'zi yuradigan narsani to'xtatish imkonini talab qiladi.
+- **Muqobil:** Faqat foydalanuvchi surganda yuradigan karusel: eng tinch variant, lekin sahifa kamroq jonli ko'rinadi.
+- **Tekshiruv savoli:** Karusel qaysi holatlarda o'zi to'xtaydi va nega?
+- **Holat:** needs review

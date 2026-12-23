@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-23 — Movement: GSAP for entrances, CSS for hover, native scrolling for carousels
+Why: the developer asked for a more premium, interactive site (entrances, hover, a carousel with the centre card large, later live 3D) that stays fast on weak phones. GSAP is one file (28 KB compressed) served from our site, only on the home page and the catalogue. CSS transforms and scroll snapping cost almost nothing and work without a script. Mobile Lighthouse, localhost: home 99 to 98, catalogue 100 to 98; accessibility stays 100. Movement is off with reduced motion, on a weak phone and in data saving mode; one button pauses all of it. Supersedes "no sliders" and "no video" in "The design is done inside Stage 2" and the rejection of three.js in "Pre-rendered isometric 3D pictures": three.js is allowed later, loaded only where a model is shown, with the picture as the fallback.
+Rejected: a carousel library (the browser already swipes and snaps); ScrollTrigger (18 KB more; IntersectionObserver does the same here); three.js on every page (no model is shown yet); the video of tcmall.uz (20 MB, and it belongs to that mall).
+Revisit when: the 3D model goes on the site, or Performance on the live site falls below 80.
+
 ## 2026-12-23 — Store pictures are lit storefronts, not isometric rooms
 Why: the developer found the isometric catalogue dull. All 12 rooms had the same angle and shape, and the goods were too small to recognise on a card. The storefronts fill the card, show the goods large, and mobile Lighthouse for the catalogue stays at 100 (448 KiB instead of 371 KiB). Supersedes the picture style in "Pre-rendered isometric 3D pictures replace the store and building photos"; the rest of that entry stands.
 Rejected: the same isometric pictures on a dark background in three columns (faster, but the rooms still look alike).

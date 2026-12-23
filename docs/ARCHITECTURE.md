@@ -61,7 +61,7 @@ Bu buyurtmachining trafik bashorati emas. Haqiqiy savdo markaziga topshirishda t
 | Til va runtime | Node.js LTS + TypeScript (strict), `"type": "module"` | MVP stack |
 | Web framework | Express 5 | MVP stack |
 | Sahifalar | Handlebars (`express-handlebars`), layout + partials | MVP stack |
-| Brauzer JS | Jonli qidiruv: oddiy JavaScript, `public/js/search.js`, build'siz (`decisions.md`, 2026-12-23). Xarita: TypeScript + esbuild kerakligi Stage 3 da hal qilinadi | Planning |
+| Brauzer JS | Jonli qidiruv: oddiy JavaScript, `public/js/search.js`, build'siz (`decisions.md`, 2026-12-23). Harakat: `motion.js` (GSAP, `public/vendor/`), `carousel.js`, `hero.js`, umumiy pauza `live.js`. Xarita: TypeScript + esbuild kerakligi Stage 3 da hal qilinadi | Planning |
 | Xarita | Inline SVG + **`@panzoom/panzoom`** (pinch-zoom o'zida bor, MIT, ~3.7 kB) | **Audit'dan keyin o'zgardi** (6-bo'lim) |
 | Baza | MongoDB Atlas Free + Mongoose; tranzaksiyalar | MVP stack + audit |
 | Validatsiya | `zod` | Planning |

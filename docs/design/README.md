@@ -11,6 +11,15 @@
 - 3D rasmlar: `public/img/3d/` (bino 1280×842, do'kon vitrinalari 800×600). Oddiy WebP fayllar, qo'shimcha skript kerak emas.
 - Ikonkalar: bitta `public/img/icons.svg` fayli, kutubxonasiz.
 
+## Harakat
+
+- Hover, bosish va kattalashish: faqat CSS (`translate`, `scale`).
+- Bo'limlar va kartochkalarning paydo bo'lishi: GSAP (`public/js/motion.js`), faqat bosh sahifa va katalogda.
+- Karusel (`public/js/carousel.js`): surishni brauzerning o'zi bajaradi. 4,5 soniyada bitta kartochkaga yuradi; ustiga borilganda, barmoq tekkanda, Tab bilan yurilganda va ekrandan chiqqanda to'xtaydi. Bir vaqtda bitta qator yuradi.
+- Pauza tugmasi hamma harakatni to'xtatadi va tab yopilguncha eslab qoladi.
+- Telefonda "harakatni kamaytirish" yoqilgan bo'lsa, kuchsiz telefonda va trafik tejash rejimida hech narsa o'zi yurmaydi. Skriptsiz ham sahifa to'liq ko'rinadi.
+- Bosh sahifa videosi uchun joy tayyor (`public/js/hero.js`, `MALL_VIDEO`), fayl hali yo'q.
+
 ## Lighthouse (mobil), oldin va keyin
 
 Lokal server, uchta o'lchovning o'rtasi. Jonli saytda natija boshqacha bo'ladi: u yerda tarmoq ham qatnashadi. Maqsad: Performance 80 dan yuqori.
@@ -19,10 +28,12 @@ Lokal server, uchta o'lchovning o'rtasi. Jonli saytda natija boshqacha bo'ladi: 
 |---|---|---|---|---|---|---|
 | Bosh sahifa, oldin | 100 | 100 | 96 | 100 | 0,9 s | 15 KiB |
 | Bosh sahifa, keyin (3D bino) | 99 | 100 | 100 | 100 | 1,7 s | 201 KiB |
+| Bosh sahifa, harakat bilan | 98 | 100 | 100 | 100 | 2,3 s | 544 KiB |
 | Katalog, oldin | 100 | 100 | 96 | 100 | 0,9 s | 21 KiB |
 | Katalog, keyin (vitrinalar) | 100 | 100 | 100 | 100 | 1,5 s | 448 KiB |
+| Katalog, harakat bilan | 98 | 100 | 100 | 100 | 2,2 s | 528 KiB |
 | Do'kon (Nafis), keyin (vitrina) | 100 | 100 | 100 | 100 | 1,3 s | 110 KiB |
 | Aksiyalar, keyin | 100 | 100 | 100 | 100 | 1,4 s | 130 KiB |
 | Biz haqimizda, keyin | 100 | 100 | 100 | 100 | 1,6 s | 126 KiB |
 
-Bosh sahifaning uchta o'lchovi 84, 99 va 100 chiqdi (o'rtasi 99). Hajm rasmlar va shrift hisobiga oshdi. Best Practices'dagi oldingi xato favicon yo'qligi edi.
+Bosh sahifaning uchta o'lchovi 84, 99 va 100 chiqdi (o'rtasi 99). Hajm rasmlar va shrift hisobiga oshdi. "Harakat bilan" qatorlarida lokal server fayllarni siqmaydi: GSAP 72 KB hisoblangan, siqilganda 28 KB. Bosh sahifadagi qolgan o'sish karuseldagi 8 ta vitrina rasmidan. Best Practices'dagi oldingi xato favicon yo'qligi edi.
