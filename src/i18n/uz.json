@@ -78,8 +78,8 @@
     "empty": "Ma'lumot tez orada qo'shiladi."
   },
   "bot": {
-    "welcome": "Assalomu alaykum! Mohir Mall botiga xush kelibsiz. Demo do'kon sahifasini quyidagi tugma bilan oching.",
-    "openStore": "Do'konni ochish"
+    "welcome": "Assalomu alaykum! Mohir Mall botiga xush kelibsiz. Do'konlar, qidiruv va aksiyalar quyidagi tugmada.",
+    "openSite": "Mohir Mall'ni ochish"
   },
   "errors": {
     "backHome": "Bosh sahifaga qaytish",

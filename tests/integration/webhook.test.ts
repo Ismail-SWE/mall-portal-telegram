@@ -69,12 +69,12 @@ describe("/bot/webhook", () => {
     expect((await request(createApp()).post("/bot/webhook").send({})).status).toBe(503);
   });
 
-  it("answers /start with a button that opens the store page in the user's language", async () => {
+  it("answers /start with a button that opens the home page in the user's language", async () => {
     const { status, sent } = await send(startUpdate("ru"));
     expect(status).toBe(200);
     expect(sent[0]?.method).toBe("sendMessage");
     expect(sent[0]?.payload.reply_markup.inline_keyboard[0][0].web_app.url).toBe(
-      "https://mall.example/ru/stores/sarbon",
+      "https://mall.example/ru",
     );
   });
 

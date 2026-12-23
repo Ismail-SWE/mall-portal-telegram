@@ -17,7 +17,7 @@ export function createBot(token: string, baseUrl: string, config?: BotConfig<Con
     const lang = ctx.from.language_code === "ru" ? "ru" : "uz";
     const text = messages[lang].bot;
     await ctx.reply(text.welcome, {
-      reply_markup: new InlineKeyboard().webApp(text.openStore, `${baseUrl}/${lang}/stores/sarbon`),
+      reply_markup: new InlineKeyboard().webApp(text.openSite, `${baseUrl}/${lang}`),
     });
   });
 
