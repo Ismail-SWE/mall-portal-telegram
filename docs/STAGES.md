@@ -88,6 +88,7 @@ tuzatiladi (ARCHITECTURE 9 dagi "qayerda uzildi" tartibi bilan).
 - [x] Dizayn, 1-qism (`decisions.md`, 2026-12-23): logo, to'q zumrad rang, Manrope shrifti, telefonda pastki menyu, har do'konga alohida rasm, bosh sahifa va katalog, natijada do'kon aksiyasi, chegirma belgisi va qolgan kun, Open Graph
 - [x] Dizayn, 2-qism: do'kon, aksiyalar va Biz haqimizda sahifalari
 - [x] 3D rasmlar: bosh sahifada Mohir Mall binosi, 12 do'konning har biriga bittadan vitrina rasmi (`decisions.md`, 2026-12-23)
+- [x] Harakat: karusellar, GSAP bilan paydo bo'lish, bosh sahifa videosi, pauza tugmasi (`decisions.md`, 2026-12-23)
 - [x] Telefon `tel:` va Telegram havolalari bir bosishda; bo'sh natija holati va "filtrni tozalash"
 
 **Tayyor:**
@@ -95,7 +96,7 @@ tuzatiladi (ARCHITECTURE 9 dagi "qayerda uzildi" tartibi bilan).
 - [ ] Bosh sahifadan istalgan do'kon kartochkasiga ≤ 3 bosish (qo'lda)
 - [x] Aksiya chegara testlari o'tadi
 - [ ] 360 px telefonda barcha sahifalar qulay, yon tomonga chiqmaydi (jonli havola, haqiqiy telefon)
-- [ ] VERSION = 0.2.0, CHANGELOG, README skrinshotlari, `git tag -a v0.2.0`
+- [x] VERSION = 0.2.0, CHANGELOG, README skrinshotlari, `git tag -a v0.2.0`
 
 ---
 

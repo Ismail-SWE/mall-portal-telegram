@@ -24,7 +24,7 @@ Haqiqiy qiymatlar faqat Vercel'da va Git'ga tushmaydigan `.env*` fayllarida. Nam
    Qidiruv qoidalari o'zgargan relizdan keyin (birinchisi 0.2.0) xuddi shunday, zaxiradan keyin:
    `npx tsx --env-file=.env.live scripts/search-reindex.ts --live`.
    0.2.0 gacha to'ldirilgan bazada rasmlar ham bir marta yangilanadi (faqat eski `/img/demo/` rasmlarini almashtiradi):
-   `npx tsx --env-file=.env.live scripts/demo-pictures.ts --live`. Tartib: zaxira, seed, reindex, rasmlar.
+   `npx tsx --env-file=.env.live scripts/demo-pictures.ts --live`. Tartib: zaxira, seed, reindex, push, rasmlar. Rasmlar deploy'dan keyin, chunki yangi rasm fayllari jonli saytga o'shanda chiqadi.
 4. Vercel: GitHub repo'ni import qiling (Express preset), to'rtta o'zgaruvchini **Production** ga kiriting. Sozlamalar `vercel.json` da.
 5. Release gate va webhook'ni sozlang (pastda). `/health` 200 va `db: ok` ekanini tekshiring.
 

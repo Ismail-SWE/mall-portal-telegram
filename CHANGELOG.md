@@ -17,6 +17,21 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-23 — Shopper portal, search and the new design (0.2.0)
+Source: docs/STAGES.md, Stage 2; Khusniddin, 2026-12-23 ("reliz qil")
+
+### Added
+- Home, store catalogue, store, promotions and "About us" pages in Uzbek and Russian; the language switch keeps the page and the filters.
+- Search that finds a store in any spelling (do'kon, dokon, дўкон, sharf, şarf), with the exact match first, plus category and floor filters.
+- Live search while typing, limited to 60 searches a minute per address; the plain form works without JavaScript.
+- Discount badges, days left, and the store's current promotion on its card.
+- Own design: logo, emerald colours, Manrope font, a phone menu at the bottom, link previews, and our own 3D pictures of the building and 12 storefronts.
+- Movement: a building video in the banner, store and promotion carousels, smooth entrances and hover effects, with one pause button. Off with reduced motion, data saving or a weak phone.
+- Scripts for a live database that was filled before: search:reindex and demo:pictures.
+### Fixed
+- An address with thousands of slashes no longer keeps the server busy.
+- A database that drops the connection later gives the 503 page instead of a 500 error.
+
 ## 2026-12-22 — Skeleton, database, live deploy and Telegram bot (0.1.0)
 Source: docs/STAGES.md, Stage 1
 

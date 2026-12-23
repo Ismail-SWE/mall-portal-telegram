@@ -2,14 +2,16 @@
 
 <p align="center">
   Savdo markazi uchun veb-portal, interaktiv qavat xaritasi, admin panel, Telegram bot va Mini App: xaridor kerakli do'konni 2–3 bosishda topadi.<br>
-  <sub>Version 0.1.0 · web + Telegram · Express 5, TypeScript, Handlebars, MongoDB, grammY</sub>
+  <sub>Version 0.2.0 · web + Telegram · Express 5, TypeScript, Handlebars, MongoDB, grammY</sub>
 </p>
 
-<p align="center"><b>Holat:</b> 0.1.0 (Stage 1) jonli: demo do'kon sahifasi bazadan o'qiladi va Telegram bot orqali ochiladi · <a href="#part-2-for-engineers">For engineers</a></p>
+<p align="center"><b>Holat:</b> 0.2.0 (Stage 2) jonli: do'konlar katalogi, qidiruv va aksiyalar, o'zbek va rus tilida; Telegram bot saytni ochadi · <a href="#part-2-for-engineers">For engineers</a></p>
 
 <p align="center">
-  <a href="https://mall-portal-telegram.vercel.app/uz/stores/sarbon"><b>Jonli demo</b></a> · Telegram: <a href="https://t.me/MohirMall_bot">@MohirMall_bot</a> (<code>/start</code>)<br><br>
-  <img src="docs/screenshots/store-0.1.0.png" alt="Sarbon demo do'koni sahifasi" width="300">
+  <a href="https://mall-portal-telegram.vercel.app/uz"><b>Jonli demo</b></a> · Telegram: <a href="https://t.me/MohirMall_bot">@MohirMall_bot</a> (<code>/start</code>)<br><br>
+  <img src="docs/screenshots/home-0.2.0.webp" alt="Bosh sahifa: Mohir Mall binosi, qidiruv, kategoriyalar" width="720"><br>
+  <img src="docs/screenshots/stores-0.2.0.webp" alt="Telefonda do'konlar katalogi va filtrlar" width="240">
+  <img src="docs/screenshots/carousel-0.2.0.webp" alt="Telefonda do'konlar karuseli" width="240">
 </p>
 
 > Bu README loyihaning **hozirgi** holatini aytadi; "(reja)" belgili bo'limlar hali qilinmagan.
@@ -28,7 +30,7 @@ Mohir Mall (demo savdo markazi) shu muammoni bitta joyda hal qiladi: do'konlar k
 to'g'ri qavatda ochiladigan xarita va aksiyalar. Xuddi shu ma'lumot saytda, Telegram botda va Mini App'da bir xil ko'rinadi,
 ma'muriyat esa hammasini bitta admin paneldan boshqaradi.
 
-## Qanday yozsangiz ham topadi (reja)
+## Qanday yozsangiz ham topadi
 
 "do'kon", "dokon", "дўкон" yoki yangi alifbodagi "dökon", "sharf" yoki "şarf": qidiruv hammasini bir xil tushunadi va
 aynan mos natijani birinchi qo'yadi. 2027-yil aprelidan eski lotin, yangi lotin (Ş, Ç, Ö, Ğ) va kirill yozuvlari birga
