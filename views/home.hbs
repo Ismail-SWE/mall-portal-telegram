@@ -1,5 +1,8 @@
 <section class="hero">
-  <img src="{{heroImageUrl}}" alt="" width="1280" height="842" fetchpriority="high">
+  <div class="hero-picture"{{#if heroVideoUrl}} data-video="{{heroVideoUrl}}"{{/if}}>
+    <img src="{{heroImageUrl}}" alt="" width="1280" height="842" fetchpriority="high">
+    {{#if heroVideoUrl}}{{> pause}}{{/if}}
+  </div>
   <div class="hero-text">
     <h1>{{t.home.title}}</h1>
     <p>{{t.home.lead}}</p>
@@ -71,5 +74,6 @@
 </section>
 {{/if}}
 
+{{#if heroVideoUrl}}<script src="/js/hero.js" type="module" fetchpriority="low"></script>{{/if}}
 <script src="/js/carousel.js" type="module" fetchpriority="low"></script>
 {{> motion}}

@@ -9,6 +9,8 @@ import { categoryIcon, mallView, promotionCard, storeCards } from "./present.js"
 const HOME_PROMOTIONS = 4;
 const HOME_STORES = 8;
 const MALL_PICTURE = "/img/3d/mall.webp";
+// The video of the same building, for example "/video/mall.mp4". "" = not ready yet, the banner shows the picture.
+const MALL_VIDEO: string = "";
 
 export const showHome: RequestHandler = async (_req, res) => {
   const lang = res.locals.lang as Lang;
@@ -21,10 +23,14 @@ export const showHome: RequestHandler = async (_req, res) => {
   // Stores with a promotion come first; the sort keeps the alphabet inside both groups.
   const cards = storeCards(stores, promotions, lang).sort((a, b) => Number(Boolean(b.promotion)) - Number(Boolean(a.promotion)));
 
+  const heroImageUrl = mall?.heroImageUrl ?? MALL_PICTURE;
+
   res.render("home", {
     title: res.locals.t.home.title,
     maxQuery: MAX_QUERY,
-    heroImageUrl: mall?.heroImageUrl ?? MALL_PICTURE,
+    heroImageUrl,
+    // A mall with its own picture must not get the video of our building.
+    heroVideoUrl: heroImageUrl === MALL_PICTURE ? MALL_VIDEO : "",
     mall: mall && mallView(mall, lang),
     categories: categories.map((category) => ({ slug: category.slug, icon: categoryIcon(category.slug), name: category.name[lang] })),
     stores: cards.slice(0, HOME_STORES),
