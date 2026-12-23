@@ -1,6 +1,6 @@
 ## Now
 Phase 4 (Build), Stage 2: features are done; the new design is ready on all pages, locally only. The 3D pictures are next.
-Next: the developer reviews these two pages, then the store, promotions and about pages; release target 24 December 12:00. Deadline: 2026-12-27 23:59 Tashkent.
+Next: the 3D files reach this Mac and go on the site, then the developer reviews everything; release target 24 December 12:00. Deadline: 2026-12-27 23:59 Tashkent.
 Before 2026-12-29: renew the temporary Atlas network access. At the 0.2.0 release: backup, seed, reindex and update the pictures of the live database (docs/DEPLOY.md).
 
 ## Open

@@ -384,3 +384,11 @@
 - **Muqobil:** Asl rasmni qo'yib, CSS bilan kichraytirish: ko'rinishi bir xil, lekin telefon megabaytlab ortiqcha yuklaydi.
 - **Tekshiruv savoli:** Nega bosh sahifadagi katta rasmga `loading="lazy"` qo'ymadik?
 - **Holat:** needs review
+
+## 2026-12-23 — Tayyor 3D render va jonli 3D model
+- **Faza / stage:** 4 (Build), Stage 2
+- **Qaror / vaziyat:** Bino va do'konlar saytda aylantiriladigan model emas, oldindan tayyorlangan 3D rasm bo'ladi.
+- **Nega:** Render oddiy rasm fayli: telefon uni darhol ko'rsatadi, JavaScript kerak emas. Jonli modelni esa telefonning o'zi har kadrda chizadi, kutubxona va model ham yuklanadi.
+- **Muqobil:** three.js: foydalanuvchi modelni aylantira oladi. Mahsulotni har tomondan ko'rish muhim bo'lsa foydali.
+- **Tekshiruv savoli:** Qanday sahifada jonli 3D model tayyor rasmdan afzal bo'lardi?
+- **Holat:** needs review
