@@ -103,7 +103,16 @@ describe("store page", () => {
     expect(html).toContain("09:00–18:00");
     expect(html).toContain('href="tel:+998900000001"');
     expect(html).toContain('href="https://t.me/example"');
+    expect(html).toContain("Qo&#x27;ng&#x27;iroq qilish");
     expect(await page("/uz/stores/nafis")).toContain("Sharflarga 20% chegirma");
+  });
+
+  it("shows no Telegram button for a store without a link, and the discount on the picture", async () => {
+    const html = await page("/ru/stores/nafis");
+    expect(html).toContain("Позвонить");
+    expect(html).not.toContain("https://t.me/");
+    expect(html).toContain('<p class="badge badge-large">−20%</p>');
+    expect(html).toContain("+998\u00A090\u00A0000\u00A000\u00A002");
   });
 
   it("falls back to the hours of the mall and hides a promotion that has not started", async () => {

@@ -40,10 +40,13 @@
     "emptyHint": "Boshqa so'z yozib ko'ring yoki filtrni tozalang.",
     "failed": "Natijalar yangilanmadi. Birozdan keyin «Topish» tugmasini bosing."
   },
+  "actions": {
+    "call": "Qo'ng'iroq qilish",
+    "telegram": "Telegram"
+  },
   "store": {
     "hours": "Ish vaqti",
     "phone": "Telefon",
-    "telegram": "Telegram orqali yozish",
     "promotions": "Do'kon aksiyalari",
     "back": "Barcha do'konlar"
   },

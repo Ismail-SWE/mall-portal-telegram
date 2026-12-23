@@ -6,7 +6,7 @@ import { findActivePromotions } from "../services/promotionService.js";
 import { searchStores } from "../services/searchService.js";
 import { findActiveStore } from "../services/storeService.js";
 import { MAX_QUERY, searchQuery } from "../validators/searchQuery.js";
-import { categoryIcon, promotionCard, storeCard, storeCards } from "./present.js";
+import { categoryIcon, phoneText, promotionCard, storeCard, storeCards } from "./present.js";
 
 // Reads the address, asks the services for data, passes plain texts of one language to the template.
 export const showStores: RequestHandler = async (req, res) => {
@@ -58,11 +58,13 @@ export const showStore: RequestHandler<{ slug: string }> = async (req, res) => {
   res.render("store", {
     title: `${store.name[lang]} | ${t.site.name}`,
     description: store.description[lang],
-    store: storeCard(store, lang),
+    store: storeCard(store, lang, promotions[0]),
+    categoryIcon: categoryIcon(store.categoryId.slug),
     categorySlug: store.categoryId.slug,
     floorNumber: store.floorId.number,
     workingHours: (store.workingHours ?? mall?.workingHours)?.[lang],
     phone: store.phone,
+    phoneText: phoneText(store.phone),
     telegramUrl: store.telegramUrl,
     promotions: promotions.map((promotion) => ({ ...promotionCard(promotion, lang), store: undefined })),
   });

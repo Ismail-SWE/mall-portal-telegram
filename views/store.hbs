@@ -1,17 +1,20 @@
-<article class="store">
-  {{#if store.imageUrl}}<img class="store-image" src="{{store.imageUrl}}" alt="" width="400" height="300">{{/if}}
-  <div class="store-text">
+<article class="intro">
+  <div class="picture">
+    {{#if store.imageUrl}}<img src="{{store.imageUrl}}" alt="" width="640" height="480" fetchpriority="high">{{/if}}
+    {{#if store.discount}}<p class="badge badge-large">{{store.discount}}</p>{{/if}}
+  </div>
+  <div class="intro-text">
     <h1>{{store.name}}</h1>
-    <p>{{description}}</p>
     <ul class="chips">
-      <li><a class="chip" href="/{{lang}}/stores?category={{categorySlug}}">{{store.category}}</a></li>
+      <li><a class="chip" href="/{{lang}}/stores?category={{categorySlug}}">{{> icon id=categoryIcon}}{{store.category}}</a></li>
       <li><a class="chip" href="/{{lang}}/stores?floor={{floorNumber}}">{{store.floor}}</a></li>
     </ul>
-    <dl class="facts">
-      {{#if workingHours}}<div><dt>{{t.store.hours}}</dt><dd>{{workingHours}}</dd></div>{{/if}}
-      {{#if phone}}<div><dt>{{t.store.phone}}</dt><dd><a href="tel:{{phone}}">{{phone}}</a></dd></div>{{/if}}
+    <p>{{description}}</p>
+    <dl class="contacts">
+      {{#if workingHours}}<div><dt>{{> icon id="clock"}}{{t.store.hours}}</dt><dd>{{workingHours}}</dd></div>{{/if}}
+      {{#if phone}}<div><dt>{{> icon id="phone"}}{{t.store.phone}}</dt><dd>{{phoneText}}</dd></div>{{/if}}
     </dl>
-    {{#if telegramUrl}}<p class="actions"><a class="button button-main" href="{{telegramUrl}}" rel="noopener">{{t.store.telegram}}</a></p>{{/if}}
+    {{> actions}}
   </div>
 </article>
 

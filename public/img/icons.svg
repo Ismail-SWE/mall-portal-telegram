@@ -11,4 +11,6 @@
 <symbol id="kids" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4L4 6.5l1.5 4L7.5 10v5.5c0 2 2 2.5 2.5 5h4c.5-2.5 2.5-3 2.5-5V10l2 .5 1.5-4L15.5 4a3.5 3 0 0 1-7 0z"/><path d="M12 17.5v.01"/></symbol>
 <symbol id="shoes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10.5h18V16c0-2-1.5-2.700-4-3.2-2.5-.6-4-2.3-5-4.800L9.5 9C7 9.5 5 9 3 7zM3 14.5h18M12.5 11l1.700-1"/></symbol>
 <symbol id="cosmetics" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12V6.5L15 3v9M7.5 12h9v8.5h-9zM7.5 15.5h9"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5a1.500 1.500 0 0 0-1.500 1.600A16 16 0 0 0 18.400 20.500 1.500 1.500 0 0 0 20 19v-3.500l-4.500-1.500-2 2a12 12 0 0 1-5.500-5.500l2-2z"/></symbol>
+<symbol id="telegram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.500 4L3.500 10.800l5.500 2L18 7l-6.500 7 6 4.500zM9 12.800V19l2.700-3.500"/></symbol>
 </svg>

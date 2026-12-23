@@ -75,6 +75,10 @@ export function promotionCard(promotion: PromotionRecord, lang: Lang, now = new 
   };
 }
 
+// "+998901234567" is easier to read as "+998 90 123 45 67".
+export const phoneText = (phone: string | null | undefined) =>
+  phone?.replace(/^(\+998)(\d{2})(\d{3})(\d{2})(\d{2})$/, "$1\u00A0$2\u00A0$3\u00A0$4\u00A0$5");
+
 export function mallView(mall: MallRecord, lang: Lang) {
   return {
     about: mall.about[lang],

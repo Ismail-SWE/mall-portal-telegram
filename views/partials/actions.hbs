@@ -1,0 +1,4 @@
+<p class="actions">
+  {{#if phone}}<a class="button button-main" href="tel:{{phone}}">{{> icon id="phone"}}{{@root.t.actions.call}}</a>{{/if}}
+  {{#if telegramUrl}}<a class="button" href="{{telegramUrl}}" rel="noopener">{{> icon id="telegram"}}{{@root.t.actions.telegram}}</a>{{/if}}
+</p>
