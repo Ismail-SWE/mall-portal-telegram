@@ -1,2 +1,43 @@
-<h1>{{t.home.title}}</h1>
-<p>{{t.home.text}}</p>
+<section class="hero">
+  <img src="{{heroImageUrl}}" alt="" width="960" height="360">
+  <div class="hero-text">
+    <h1>{{t.home.title}}</h1>
+    <p>{{t.home.lead}}</p>
+    <form class="filters search" action="/{{lang}}/stores" role="search">
+      <label class="field">{{t.catalog.search}}
+        <input type="search" name="q" maxlength="{{maxQuery}}" placeholder="{{t.catalog.placeholder}}">
+      </label>
+      <button>{{t.catalog.submit}}</button>
+    </form>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>{{t.home.categories}}</h2>
+    <a href="/{{lang}}/stores">{{t.home.allStores}}</a>
+  </div>
+  <ul class="chips">
+    {{#each categories}}<li><a class="chip" href="/{{@root.lang}}/stores?category={{slug}}">{{name}}</a></li>{{/each}}
+  </ul>
+</section>
+
+{{#if promotions}}
+<section class="section">
+  <div class="section-head">
+    <h2>{{t.home.promotions}}</h2>
+    <a href="/{{lang}}/promotions">{{t.home.allPromotions}}</a>
+  </div>
+  <ul class="promotions">{{#each promotions}}{{> promotion}}{{/each}}</ul>
+</section>
+{{/if}}
+
+{{#if mall}}
+<section class="section">
+  <h2>{{t.about.title}}</h2>
+  <div class="panel">
+    <p>{{mall.about}}</p>
+    {{> contact}}
+  </div>
+</section>
+{{/if}}

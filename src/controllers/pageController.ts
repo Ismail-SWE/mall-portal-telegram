@@ -1,0 +1,49 @@
+import type { RequestHandler } from "express";
+import type { Lang, messages } from "../i18n/index.js";
+import { findMall, listCategories } from "../services/mallService.js";
+import { findActivePromotions } from "../services/promotionService.js";
+import { MAX_QUERY } from "../validators/searchQuery.js";
+import { mallView, promotionCard } from "./present.js";
+
+const HOME_PROMOTIONS = 4;
+
+export const showHome: RequestHandler = async (_req, res) => {
+  const lang = res.locals.lang as Lang;
+  const [mall, categories, promotions] = await Promise.all([findMall(), listCategories(), findActivePromotions()]);
+
+  res.render("home", {
+    title: res.locals.t.home.title,
+    maxQuery: MAX_QUERY,
+    heroImageUrl: mall?.heroImageUrl ?? "/img/demo/mall.svg",
+    mall: mall && mallView(mall, lang),
+    categories: categories.map((category) => ({ slug: category.slug, name: category.name[lang] })),
+    promotions: promotions.slice(0, HOME_PROMOTIONS).map((promotion) => promotionCard(promotion, lang)),
+  });
+};
+
+export const showPromotions: RequestHandler = async (_req, res) => {
+  const lang = res.locals.lang as Lang;
+  const t = res.locals.t as (typeof messages)["uz"];
+  const promotions = await findActivePromotions();
+  const ofType = (type: string) =>
+    promotions.filter((promotion) => promotion.type === type).map((promotion) => promotionCard(promotion, lang));
+
+  res.render("promotions", {
+    title: `${t.promotions.title} | ${t.site.name}`,
+    description: t.promotions.description,
+    mallPromotions: ofType("mall"),
+    storePromotions: ofType("store"),
+    empty: promotions.length === 0,
+  });
+};
+
+export const showAbout: RequestHandler = async (_req, res) => {
+  const lang = res.locals.lang as Lang;
+  const t = res.locals.t as (typeof messages)["uz"];
+  const mall = await findMall();
+  res.render("about", {
+    title: `${t.about.title} | ${t.site.name}`,
+    description: mall?.about[lang],
+    mall: mall && mallView(mall, lang),
+  });
+};

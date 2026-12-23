@@ -1,0 +1,6 @@
+<dl class="facts">
+  <div><dt>{{t.about.address}}</dt><dd>{{mall.address}}{{#if mall.mapUrl}}<br><a href="{{mall.mapUrl}}" rel="noopener">{{t.about.openMap}}</a>{{/if}}</dd></div>
+  <div><dt>{{t.about.hours}}</dt><dd>{{mall.workingHours}}</dd></div>
+  {{#if mall.phone}}<div><dt>{{t.about.phone}}</dt><dd><a href="tel:{{mall.phone}}">{{mall.phone}}</a></dd></div>{{/if}}
+  {{#if mall.telegramUrl}}<div><dt>{{t.about.telegram}}</dt><dd><a href="{{mall.telegramUrl}}" rel="noopener">{{t.about.openTelegram}}</a></dd></div>{{/if}}
+</dl>

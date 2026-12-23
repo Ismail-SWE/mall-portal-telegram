@@ -1,0 +1,10 @@
+<h1>{{t.about.title}}</h1>
+{{#if mall}}
+<p>{{mall.about}}</p>
+<section class="section">
+  <h2>{{t.about.contact}}</h2>
+  <div class="panel">{{> contact}}</div>
+</section>
+{{else}}
+<p>{{t.about.empty}}</p>
+{{/if}}

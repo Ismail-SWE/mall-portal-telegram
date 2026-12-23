@@ -1,0 +1,168 @@
+import request from "supertest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { seedDemo } from "../../scripts/seed-lib.js";
+import { createApp } from "../../src/app.js";
+import { promotionDates } from "../../src/controllers/present.js";
+import { connectDb } from "../../src/db.js";
+import { MallSettings, Promotion, Store } from "../../src/models/index.js";
+import { startTestDb } from "../helpers/db.js";
+
+const app = createApp();
+let stop: () => Promise<void>;
+
+beforeAll(async () => {
+  process.env.PUBLIC_BASE_URL = "https://mall.example";
+  stop = await startTestDb();
+  await connectDb();
+  await seedDemo();
+  await Store.updateOne({ slug: "polvon" }, { isActive: false });
+  await Store.updateOne(
+    { slug: "sarbon" },
+    { telegramUrl: "https://t.me/example", workingHours: { uz: "09:00–18:00", ru: "09:00–18:00" } },
+  );
+});
+afterAll(async () => {
+  delete process.env.PUBLIC_BASE_URL;
+  await stop();
+});
+
+async function page(path: string, status = 200) {
+  const response = await request(app).get(path);
+  expect(response.status).toBe(status);
+  return response.text;
+}
+
+// The stores on the page, in order.
+const cards = (html: string) => [...html.matchAll(/class="card" href="\/\w\w\/stores\/([^"]+)"/g)].map((match) => match[1]);
+
+describe("catalogue", () => {
+  it("lists active stores only", async () => {
+    const found = cards(await page("/uz/stores"));
+    expect(found).toHaveLength(11);
+    expect(found).not.toContain("polvon");
+  });
+
+  it("combines text, category and floor, and keeps them in the form", async () => {
+    const html = await page("/uz/stores?q=nur&category=cosmetics&floor=1");
+    expect(cards(html)).toEqual(["nur"]);
+    expect(html).toContain('name="q" value="nur"');
+    expect(html).toContain('<option value="cosmetics" selected>');
+    expect(html).toContain('<option value="1" selected>');
+    expect(cards(await page("/ru/stores?q=nur&category=&floor="))).toEqual(["nur", "nuron"]);
+  });
+
+  it("shows an empty state with a link that clears the filters", async () => {
+    const html = await page("/uz/stores?q=yoqdokon");
+    expect(cards(html)).toEqual([]);
+    expect(html).toContain("Mos do&#x27;kon topilmadi");
+    expect(html).toContain('href="/uz/stores">Filtrni tozalash');
+  });
+
+  it("shows the visitor's text as text, never as HTML", async () => {
+    const html = await page(`/uz/stores?q=${encodeURIComponent('"><script>alert(1)</script>')}`);
+    expect(html).not.toContain("<script>");
+    expect(html).toContain("&lt;script&gt;");
+  });
+
+  it.each([
+    "q=nur&q=sharf",
+    "category=men&category=women",
+    "floor=1&floor=2",
+    "floor=abc",
+    "floor=-1",
+    "category[$ne]=men",
+    "category=$ne",
+    "%",
+  ])("ignores the invalid parameter in ?%s", async (query) => {
+    expect(cards(await page(`/uz/stores?${query}`))).toHaveLength(11);
+  });
+
+  it("finds nothing for an unknown category or floor, and cuts a very long text", async () => {
+    expect(cards(await page("/uz/stores?category=unknown"))).toEqual([]);
+    expect(cards(await page("/uz/stores?floor=9"))).toEqual([]);
+    expect(await page(`/uz/stores?q=${"a".repeat(5000)}`)).toContain(`value="${"a".repeat(100)}"`);
+  });
+});
+
+describe("store page", () => {
+  it("shows its own hours, contacts and promotions", async () => {
+    const html = await page("/uz/stores/sarbon");
+    expect(html).toContain("09:00–18:00");
+    expect(html).toContain('href="tel:+998900000001"');
+    expect(html).toContain('href="https://t.me/example"');
+    expect(await page("/uz/stores/nafis")).toContain("Sharflarga 20% chegirma");
+  });
+
+  it("falls back to the hours of the mall and hides a promotion that has not started", async () => {
+    const html = await page("/ru/stores/nur");
+    expect(html).toContain("Ежедневно 10:00–22:00");
+    expect(html).not.toContain("Скидка 15% на косметику");
+  });
+});
+
+describe("promotions page", () => {
+  it("shows active promotions of both types with the store name", async () => {
+    const html = await page("/ru/promotions");
+    for (const text of ["Новогодний праздник", "Скидка 20% на шарфы", "Нафис"]) expect(html).toContain(text);
+    for (const text of ["Осенние скидки", "Скидка 15% на косметику"]) expect(html).not.toContain(text);
+  });
+
+  it("hides the promotion of a closed store", async () => {
+    await Store.updateOne({ slug: "qadam" }, { isActive: false });
+    expect(await page("/uz/promotions")).not.toContain("Ikkinchi juft yarim narxda");
+    await Store.updateOne({ slug: "qadam" }, { isActive: true });
+  });
+
+  it("shows the last included Tashkent day", () => {
+    const dates = promotionDates(new Date("2026-12-19T19:00:00Z"), new Date("2026-12-27T19:00:00Z"), "ru");
+    expect(dates).toMatch(/^20\s?–\s?27\sдекабря\s2026/);
+  });
+});
+
+describe("home and about", () => {
+  it("home has the search form, categories, promotions and contacts", async () => {
+    const html = await page("/uz");
+    expect(html).toContain('action="/uz/stores"');
+    expect(html).toContain('href="/uz/stores?category=shoes"');
+    expect(html).toContain("Yangi yil bayrami");
+    expect(html).toContain("Namuna ko&#x27;chasi");
+    expect(html).toContain('href="tel:+998900000000"');
+  });
+
+  it("about shows the address and hours", async () => {
+    const html = await page("/ru/about");
+    expect(html).toContain("улица Намуна");
+    expect(html).toContain("Ежедневно 10:00–22:00");
+  });
+
+  it("work before the mall details and promotions are filled in", async () => {
+    await MallSettings.deleteMany();
+    await Promotion.deleteMany();
+    await page("/uz");
+    await page("/uz/about");
+    expect(await page("/uz/promotions")).toContain("faol aksiya yo&#x27;q");
+    await page("/uz/stores/nur");
+    await seedDemo();
+  });
+});
+
+describe("shared layout", () => {
+  it("switches the language on the same page and keeps the filters", async () => {
+    expect(await page("/uz/stores?q=nur&floor=1")).toMatch(/href="\/ru\/stores\?q(=|&#x3D;)nur&amp;floor(=|&#x3D;)1" lang="ru"/);
+    expect(await page("/ru/stores/nafis")).toContain('href="/uz/stores/nafis" lang="uz"');
+    expect(await page("/xx", 404)).toContain('href="/ru" lang="ru"');
+  });
+
+  it("tells search engines the main address and the other language", async () => {
+    const html = await page("/ru/stores?q=nur");
+    expect(html).toContain('<link rel="canonical" href="https://mall.example/ru/stores">');
+    expect(html).toContain('hreflang="uz" href="https://mall.example/uz/stores">');
+    expect(html).toContain("<title>Магазины | Mohir Mall</title>");
+    expect(html).toContain('<meta name="description" content="Магазины Mohir Mall');
+    expect(await page("/ru/stores/none", 404)).not.toContain("canonical");
+  });
+
+  it("has no link to the map before Stage 3", async () => {
+    expect(await page("/uz")).not.toContain('href="/uz/map');
+  });
+});
