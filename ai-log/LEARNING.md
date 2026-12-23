@@ -368,3 +368,19 @@
 - **Muqobil:** Regex o'rniga oddiy sikl bilan oxiridan kesish.
 - **Tekshiruv savoli:** Nega bu xatoni rate limit to'liq yopmaydi?
 - **Holat:** needs review
+
+## 2026-12-23 — Kartaning havolasi kartani o'rab turmaydi (stretched link)
+- **Faza / stage:** 4 (Build), Stage 2
+- **Qaror / vaziyat:** Avval butun karta bitta `<a>` ichida edi. Endi havola faqat do'kon nomida, CSS (`::after`) uni butun karta ustiga yoyadi.
+- **Nega:** HTML'da havola ichiga boshqa havola yoki tugma qo'yib bo'lmaydi. Stage 3 da shu kartaga "Xaritada" tugmasi kerak, eski tuzilmada unga joy yo'q edi. Ekran o'quvchi ham endi faqat do'kon nomini o'qiydi.
+- **Muqobil:** Butun kartani `<a>` ichida qoldirish: bitta amal bo'lsa oddiyroq.
+- **Tekshiruv savoli:** Nega "Xaritada" tugmasini avvalgi karta ichiga shunchaki qo'shib bo'lmasdi?
+- **Holat:** needs review
+
+## 2026-12-23 — Rasmlar ko'payganda sahifa tezligini saqlash
+- **Faza / stage:** 4 (Build), Stage 2
+- **Qaror / vaziyat:** Rasmlar 640×480 WebP'ga siqildi (6–61 KB), `width`/`height` yozildi, pastdagilari `loading="lazy"`, bosh rasm esa `fetchpriority="high"`.
+- **Nega:** O'lcham yozilsa brauzer joyni oldindan ajratadi va matn sakramaydi (CLS). `lazy` rasm faqat unga yaqinlashganda yuklanadi. Bosh rasm esa birinchi ko'rinadigan katta narsa (LCP), shuning uchun u navbatda oldinga chiqadi.
+- **Muqobil:** Asl rasmni qo'yib, CSS bilan kichraytirish: ko'rinishi bir xil, lekin telefon megabaytlab ortiqcha yuklaydi.
+- **Tekshiruv savoli:** Nega bosh sahifadagi katta rasmga `loading="lazy"` qo'ymadik?
+- **Holat:** needs review

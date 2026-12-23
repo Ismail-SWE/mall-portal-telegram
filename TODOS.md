@@ -1,9 +1,11 @@
 ## Now
-Phase 4 (Build), Stage 2: all tasks are done locally and independently reviewed; nothing pushed or released.
-Next: agree on a design improvement plan with the developer; the 0.2.0 release is on hold until then. Deadline: 2026-12-27 23:59 Tashkent.
-Before 2026-12-29: renew the temporary Atlas network access. At the 0.2.0 release: backup, seed and reindex the live database (docs/DEPLOY.md).
+Phase 4 (Build), Stage 2: features are done; the new design is ready on the home page and the catalogue, locally only.
+Next: the developer reviews these two pages, then the store, promotions and about pages; release target 24 December 12:00. Deadline: 2026-12-27 23:59 Tashkent.
+Before 2026-12-29: renew the temporary Atlas network access. At the 0.2.0 release: backup, seed, reindex and update the pictures of the live database (docs/DEPLOY.md).
 
 ## Open
+- [ ] Stage 2: design part 2: store, promotions and about pages (after the developer reviews part 1)
+- [ ] After the live pictures are updated: delete public/img/demo/
 - [ ] Stage 2: release 0.2.0 (VERSION, CHANGELOG, README screenshots, tag) after the developer approves
 - [ ] Stage 2: on the live link and a real phone: 360 px pages, store page within 3 taps from home
 

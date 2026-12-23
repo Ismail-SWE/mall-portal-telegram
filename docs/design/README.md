@@ -1,14 +1,24 @@
 # Dizayn
 
-Bosh sahifa va katalogning dizayndan oldingi ko'rinishi `before/` papkasida (telefon, 360 px, 2026-12-23).
+- `before/`: dizayndan oldingi ko'rinish (telefon, 360 px, 2026-12-23).
+- `2026-12-23/`: 1-qism, bosh sahifa va katalog (telefon 360 px va kompyuter, o'zbekcha va ruscha).
+- [CREDITS.md](CREDITS.md): rasmlar va shrift manbasi, litsenziyasi.
 
-## Lighthouse (mobil), oldin
+## Uslub
 
-Lokal server, uchta o'lchovning o'rtasi. Jonli saytda natija boshqacha bo'ladi: u yerda tarmoq ham qatnashadi.
+- Ranglar: iliq oq fon, to'q matn, asosiy rang to'q zumrad (`#0f5c4a`). Qizil faqat chegirma belgisida. Hammasi `public/css/main.css` boshidagi o'zgaruvchilarda.
+- Shrift: Manrope, bitta fayl (31 KB), o'z serverimizdan. Unda `ʻ` va o'zbek kirilining `қ ғ ҳ` harflari yo'q: ular qurilmaning o'z shriftida chiqadi. Sayt matnlarida bu harflar ishlatilmaydi.
+- Ikonkalar: bitta `public/img/icons.svg` fayli, kutubxonasiz.
+
+## Lighthouse (mobil), oldin va keyin
+
+Lokal server, uchta o'lchovning o'rtasi. Jonli saytda natija boshqacha bo'ladi: u yerda tarmoq ham qatnashadi. Maqsad: Performance 80 dan yuqori.
 
 | Sahifa | Performance | Accessibility | Best Practices | SEO | LCP | Hajm |
 |---|---|---|---|---|---|---|
-| Bosh sahifa | 100 | 100 | 96 | 100 | 0,9 s | 15 KiB |
-| Katalog | 100 | 100 | 96 | 100 | 0,9 s | 21 KiB |
+| Bosh sahifa, oldin | 100 | 100 | 96 | 100 | 0,9 s | 15 KiB |
+| Bosh sahifa, keyin | 99 | 100 | 100 | 100 | 1,8 s | 203 KiB |
+| Katalog, oldin | 100 | 100 | 96 | 100 | 0,9 s | 21 KiB |
+| Katalog, keyin | 100 | 100 | 100 | 100 | 1,5 s | 357 KiB |
 
-Best Practices 96: brauzer konsolida bitta xato bor edi.
+Hajm haqiqiy rasmlar va shrift hisobiga oshdi. Best Practices'dagi oldingi xato favicon yo'qligi edi.

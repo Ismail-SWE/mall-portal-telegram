@@ -85,6 +85,8 @@ tuzatiladi (ARCHITECTURE 9 dagi "qayerda uzildi" tartibi bilan).
 - [x] `/api/search` jonli chiqishidan oldin qisqa mustaqil review (kirish tekshiruvi, rate limit, so'rov parametrlari)
 - [x] `i18n/uz.json`, `ru.json`; til almashtirgich shu sahifa va filtrlarni saqlaydi (F13)
 - [x] Mobil-birinchi CSS (360 px), `<title>`, meta description, `hreflang`
+- [x] Dizayn, 1-qism (`decisions.md`, 2026-12-23): logo, to'q zumrad rang, Manrope shrifti, telefonda pastki menyu, har do'konga alohida rasm, bosh sahifa va katalog, natijada do'kon aksiyasi, chegirma belgisi va qolgan kun, Open Graph
+- [ ] Dizayn, 2-qism (1-qismni dasturchi ko'rgach): do'kon, aksiyalar va Biz haqimizda sahifalari
 - [x] Telefon `tel:` va Telegram havolalari bir bosishda; bo'sh natija holati va "filtrni tozalash"
 
 **Tayyor:**
@@ -105,7 +107,8 @@ tuzatiladi (ARCHITECTURE 9 dagi "qayerda uzildi" tartibi bilan).
 - [ ] 2 qavatning SVG rejasi, zona ID lari Stage 1 dagi ro'yxat bilan aynan bir xil; lift, eskalator, kirish belgilari
 - [ ] `/{uz,ru}/map?floor=&store=`: server to'g'ri qavat va zonani render qiladi; zid parametrlar va noma'lum do'kon qoidalari (ARCHITECTURE 4.1)
 - [ ] `client/map.ts`: panzoom, ± va "markazga" tugmalari, tanlangan zonaga yaqinlashish, zona bosilganda qisqa kartochka
-- [ ] Katalogdagi "Xaritada" tugmasi va kartochkadagi "Xaritada ko'rish" (F5)
+- [ ] Telefondagi pastki menyuga Xarita bo'limi
+- [ ] Katalogdagi "Xaritada" tugmasi (kartada joyi tayyor: havola kartani o'rab turmaydi) va kartochkadagi "Xaritada ko'rish" (F5)
 - [ ] Qavat qo'lda almashtirilganda `store` parametri olib tashlanadi (ARCHITECTURE 5.6); A11 matni (aksiya 00:00 gacha) sahifada to'g'ri
 - [ ] Accessibility: zonalar klaviatura bilan, ko'rinadigan fokus, `aria-label`; xarita ostida qavatdagi do'konlar ro'yxati
 - [ ] `tests/fixtures/map-zones.ts`: 12 juftlik qo'lda yozilgan; test har do'kon uchun aynan bitta to'g'ri zona
@@ -128,7 +131,7 @@ tuzatiladi (ARCHITECTURE 9 dagi "qayerda uzildi" tartibi bilan).
 - [ ] Login / logout: JWT cookie + `sessionVersion`, rate limit (email 5/15 daq, IP 20/15 daq), avval audit keyin cookie
 - [ ] `requireAdmin`, qat'iy `Origin` tekshiruvi (yo'q, `null` yoki begona rad etiladi; login faqat Origin bilan), CSRF middleware: noto'g'ri token 403 va ma'lumot o'zgarmaydi (test)
 - [ ] `withAudit()` tranzaksiya yordamchisi + **bitta** do'konni tahrirlash oxirigacha (forma, validatsiya, audit, test)
-- [ ] Qolgan CRUD: do'konlar (bo'sh zona tanlash), kategoriyalar, aksiyalar (ikki tur, sana tekshiruvi), qavatlar (nom va zona yorliqlari, #18), savdo markazi sozlamalari
+- [ ] Qolgan CRUD: do'konlar (bo'sh zona tanlash), kategoriyalar, aksiyalar (ikki tur, sana tekshiruvi, ixtiyoriy chegirma foizi 1–90), qavatlar (nom va zona yorliqlari, #18), savdo markazi sozlamalari
 - [ ] O'chirish qoidalari: do'koni bor kategoriyani o'chirib ham, faolsizlantirib ham bo'lmaydi; aksiyasi bor do'kon o'chirilmaydi; faolsizlantirish / qayta yoqish (zona band bo'lsa yangi zona kerak)
 - [ ] Telefon, Telegram, URL lar uchun normallashtirish va ruxsat etilgan domenlar
 - [ ] Rasm yuklash: auth → Origin → multer (1 fayl, ≤ 2 MB) → CSRF → `sharp` metadata bilan haqiqiy dekodlash (≤ 4000×4000 px) → Blob; xatoda yangi fayl o'chiriladi (`sharp` muammo qilsa: tayyor demo rasmlardan tanlash)

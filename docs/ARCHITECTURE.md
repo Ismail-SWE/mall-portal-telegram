@@ -134,7 +134,7 @@ PRD da (F11, 7 va 7.1) ochiq yozilgan.
 | `keywords` | string[] | "krossovka", "sharf" |
 | `phone` | string | E.164 ga keltiriladi |
 | `telegramUrl` | string | `@username` → `https://t.me/username` ga aylantirib saqlanadi |
-| `logoUrl`, `imageUrl` | string | Faqat Blob domeni yoki `/img/demo/...` |
+| `logoUrl`, `imageUrl` | string | Faqat Blob domeni yoki `/img/...` (demo rasmlar: `/img/photos/<slug>.webp`) |
 | `isActive` | boolean | |
 | `searchText` | string | Aynan moslik uchun: nomlar va kalit so'zlar, kichik harf, apostroflar tenglashtirilgan, `\|` bilan ajratilgan |
 | `searchKey` | string | Normallashtirilgan shakl, xuddi shunday `\|` bilan ajratilgan |
@@ -156,6 +156,7 @@ Do'konga aksiya bog'langan bo'lsa **o'chirib bo'lmaydi**: avval aksiyalarni o'ch
 | `storeId` | ObjectId | `type = "store"` da majburiy, `"mall"` da yo'q |
 | `title`, `terms` | I18n | |
 | `imageUrl` | string | |
+| `discountPercent` | number, ixtiyoriy | 1–90 butun son; faqat "−20%" belgisi uchun. Oddiy foiz bo'lmagan aksiyada bo'sh |
 | `startsAt` | Date (UTC) | Toshkent kunining boshlanishi (00:00 Toshkent) |
 | `endsAt` | Date (UTC) | **Tugash kunidan keyingi kunning boshlanishi** (00:00 Toshkent), ya'ni chegara kirmaydi |
 | `isActive` | boolean | |
@@ -392,8 +393,8 @@ mall-portal-telegram/
 │   ├── i18n/                 # uz.json, ru.json
 │   └── client/               # map.ts, telegram.ts (brauzer, Stage 3 va 5)
 ├── views/  layouts/  partials/floors/floor-1.hbs, floor-2.hbs  public/  admin/
-├── public/                   # css/, js/search.js, img/demo/
-├── scripts/                  # seed.ts, seed-admin.ts, set-webhook.ts, search-reindex.ts (+ shablon skriptlari)
+├── public/                   # css/, js/search.js, fonts/, img/photos/, img/icons.svg (img/demo/ eski, jonli baza yangilangach o'chiriladi)
+├── scripts/                  # seed.ts, seed-admin.ts, set-webhook.ts, search-reindex.ts, demo-pictures.ts (+ shablon skriptlari)
 ├── tests/                    # unit/, integration/, fixtures/map-zones.ts
 ├── .github/workflows/test.yml
 └── vercel.json               # includeFiles: views/**, src/i18n/**, VERSION

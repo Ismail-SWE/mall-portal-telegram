@@ -11,6 +11,21 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-23 — The design is done inside Stage 2, first the home page and the catalogue
+Why: The developer approved the design plan. The map, admin panel and Mini App reuse these styles, so doing them first avoids restyling later. Target for the release: 24 December 12:00; decoration that is not ready moves to Stage 6.
+Rejected: A separate design stage (Stages 3 to 5 hold the mandatory work and we are about a day behind); video, sliders, a CSS framework, a ticking countdown.
+Revisit when: The design work is not finished by 24 December 12:00.
+
+## 2026-12-23 — A store card shows the store's current promotion, whether or not the query matches it
+Why: We have no product list, so the system cannot know that a scarf itself is discounted. It can only say what promotion the store has now. If a store has several, the one that ends first is shown.
+Rejected: Showing it only when the title contains the query (a shopper who searches the store by name would miss it).
+Revisit when: Products are added (P1).
+
+## 2026-12-23 — Promotions get an optional discountPercent field
+Why: The badge needs a number, and "second pair at half price" has no single honest percentage, so the field may stay empty.
+Rejected: Reading the number out of the title: two languages, and "up to 30%" would become "−30%".
+Revisit when: The client wants fixed prices or amounts instead of percentages.
+
 ## 2026-12-23 — The 0.2.0 release is on hold until the developer approves a design plan
 Why: The developer likes the layout and the menu, but finds the look too plain for a real mall. The live site keeps running 0.1.0 meanwhile.
 Rejected: Releasing now and improving the design in a later version.
