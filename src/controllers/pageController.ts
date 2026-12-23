@@ -14,7 +14,7 @@ export const showHome: RequestHandler = async (_req, res) => {
   res.render("home", {
     title: res.locals.t.home.title,
     maxQuery: MAX_QUERY,
-    heroImageUrl: mall?.heroImageUrl ?? "/img/demo/mall.svg",
+    heroImageUrl: mall?.heroImageUrl ?? "/img/photos/mall.webp",
     mall: mall && mallView(mall, lang),
     categories: categories.map((category) => ({ slug: category.slug, name: category.name[lang] })),
     promotions: promotions.slice(0, HOME_PROMOTIONS).map((promotion) => promotionCard(promotion, lang)),

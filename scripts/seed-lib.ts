@@ -39,7 +39,7 @@ export async function seedDemo(now = new Date()): Promise<number> {
       zoneId: `z-${floorNumber}-0${zone}`,
       keywords: [...keywords],
       phone: `+9989000000${String(index + 1).padStart(2, "0")}`,
-      imageUrl: `/img/demo/${categorySlug}.svg`,
+      imageUrl: `/img/photos/${slug}.webp`,
       isActive: true,
       ...searchFields({ name, keywords: [...keywords] }),
     });
@@ -56,7 +56,7 @@ export async function seedDemo(now = new Date()): Promise<number> {
       ...owner,
       title,
       terms,
-      imageUrl: `/img/demo/${image}.svg`,
+      imageUrl: `/img/photos/${image}.webp`,
       startsAt: startOfDay(addDays(today, firstDay)),
       // The day after the last day, because endsAt itself is not included.
       endsAt: startOfDay(addDays(today, lastDay + 1)),

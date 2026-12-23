@@ -1,5 +1,7 @@
+import { existsSync } from "node:fs";
 import mongoose from "mongoose";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { updatePictures } from "../../scripts/pictures-lib.js";
 import { seedDemo } from "../../scripts/seed-lib.js";
 import { connectDb } from "../../src/db.js";
 import { AuditLog, Category, Floor, MallSettings, Promotion, Store } from "../../src/models/index.js";
@@ -44,6 +46,27 @@ describe("seed", () => {
     expect(await typesOn("2027-01-10T18:59:59Z")).toEqual(["mall", "mall", "store", "store"]);
     expect(await Promotion.countDocuments({ startsAt: { $gt: new Date("2027-01-10T19:00:00Z") } })).toBe(1);
     expect(await Promotion.countDocuments({ endsAt: { $lte: new Date("2026-12-23T12:00:00Z") } })).toBe(1);
+  });
+});
+
+describe("demo pictures", () => {
+  it("are different for every store, and every file exists", async () => {
+    const records = [...(await Store.find().lean()), ...(await Promotion.find().lean())];
+    const pictures = [...records.map((record) => record.imageUrl), (await MallSettings.findOne().orFail()).heroImageUrl];
+    expect(new Set(pictures).size).toBe(19);
+    expect(pictures.filter((picture) => !existsSync(`public${picture}`))).toEqual([]);
+  });
+
+  it("replace only the old drawings, once", async () => {
+    await Store.updateMany({}, { imageUrl: "/img/demo/men.svg" });
+    await Store.updateOne({ slug: "nur" }, { imageUrl: "https://example.com/own.webp" });
+    await Promotion.updateMany({}, { imageUrl: "/img/demo/women.svg" });
+    await MallSettings.updateOne({}, { heroImageUrl: "/img/demo/mall.svg" });
+
+    expect(await updatePictures()).toBe(11 + 6 + 1);
+    expect(await updatePictures()).toBe(0);
+    expect((await Store.findOne({ slug: "polvon" }).orFail()).imageUrl).toBe("/img/photos/polvon.webp");
+    expect((await Store.findOne({ slug: "nur" }).orFail()).imageUrl).toBe("https://example.com/own.webp");
   });
 });
 

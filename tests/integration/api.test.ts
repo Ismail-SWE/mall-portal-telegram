@@ -49,7 +49,7 @@ describe("/api/search", () => {
 
   it("returns public fields only", async () => {
     expect(await api("q=nafis&lang=ru")).toEqual([
-      { url: "/ru/stores/nafis", name: "Нафис", category: "Женская одежда", floor: "1 этаж", imageUrl: "/img/demo/women.svg" },
+      { url: "/ru/stores/nafis", name: "Нафис", category: "Женская одежда", floor: "1 этаж", imageUrl: "/img/photos/nafis.webp" },
     ]);
   });
 
