@@ -5,16 +5,14 @@ import { existsSync } from "node:fs";
 import mongoose from "mongoose";
 import { connectDb } from "../src/db.js";
 import * as models from "../src/models/index.js";
+import { guardLiveDatabase } from "./live-guard.js";
 import { seedDemo } from "./seed-lib.js";
 
 if (existsSync(".env")) process.loadEnvFile(".env");
 
 try {
   await connectDb();
-  const database = mongoose.connection.name;
-  if (!database.endsWith("_dev") && !process.argv.includes("--live")) {
-    throw new Error(`"${database}" looks like the live database. Add --live if you really mean it.`);
-  }
+  const database = guardLiveDatabase();
 
   const added = await seedDemo();
   const { Category, Floor, Store } = models;

@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import { databaseUri } from "./config/env.js";
+import { HttpError } from "./lib/httpError.js";
 
 // One connection attempt is shared by all requests.
 let connection: Promise<typeof mongoose> | null = null;
@@ -15,6 +16,13 @@ export function connectDb(): Promise<typeof mongoose> {
     });
   }
   return connection;
+}
+
+// For pages: a database that is down must say "unavailable" (503), never "not found".
+export async function requireDb(): Promise<void> {
+  await connectDb().catch(() => {
+    throw new HttpError(503, "Database is unavailable");
+  });
 }
 
 // "Connected once" is not enough: ask the database whether it answers now.

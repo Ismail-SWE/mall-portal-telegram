@@ -1,0 +1,75 @@
+import type { Types } from "mongoose";
+import { requireDb } from "../db.js";
+import type { Lang } from "../i18n/index.js";
+import { normalize, simplify } from "../lib/normalize.js";
+import { Category, Floor, Store } from "../models/index.js";
+
+type Text = { uz: string; ru: string };
+type Search = { q: string; category?: string; floor?: number; lang: Lang };
+
+// Is there a word in the text that begins with the query?
+function startsWord(text: string, query: string): boolean {
+  for (let at = text.indexOf(query); at !== -1; at = text.indexOf(query, at + 1)) {
+    if (at === 0 || !/[\p{L}\p{N}']/u.test(text[at - 1]!)) return true;
+  }
+  return false;
+}
+
+// 1 = full name, 2 = start of the name or of a word in it, 3 = anywhere in a name or keyword, null = no match.
+function tier(names: string[], indexed: string, query: string): number | null {
+  if (names.includes(query)) return 1;
+  if (names.some((name) => startsWord(name, query))) return 2;
+  return indexed.split("|").some((part) => part.includes(query)) ? 3 : null;
+}
+
+// Active stores, best match first. An empty query lists all stores that pass the filters.
+export async function searchStores({ q, category, floor, lang }: Search) {
+  await requireDb();
+
+  // $eq accepts only a plain value, so an operator object can never act as a filter.
+  const [categoryDoc, floorDoc] = await Promise.all([
+    category === undefined ? undefined : Category.findOne({ slug: { $eq: category } }).select("_id").lean(),
+    floor === undefined ? undefined : Floor.findOne({ number: { $eq: floor } }).select("_id").lean(),
+  ]);
+  if (categoryDoc === null || floorDoc === null) return [];
+
+  const stores = await Store.find({
+    isActive: true,
+    ...(categoryDoc && { categoryId: categoryDoc._id }),
+    ...(floorDoc && { floorId: floorDoc._id }),
+  })
+    .populate<{ categoryId: { _id: Types.ObjectId; slug: string; name: Text } }>({
+      path: "categoryId",
+      model: Category,
+      select: "slug name",
+    })
+    .populate<{ floorId: { _id: Types.ObjectId; number: number; name: Text } }>({
+      path: "floorId",
+      model: Floor,
+      select: "number name",
+    })
+    .lean();
+
+  const byName = new Intl.Collator(lang);
+  const text = q.trim().replace(/\s+/g, " ");
+  if (!text) return stores.sort((a, b) => byName.compare(a.name[lang], b.name[lang]));
+
+  // The text is compared here, in memory: it never becomes part of a database query.
+  const exact = simplify(text);
+  const key = normalize(text);
+  // Only apostrophes: nothing to search for.
+  if (!key) return [];
+
+  return stores
+    .flatMap((store) => {
+      const names = [store.name.uz, store.name.ru];
+      const exactTier = tier(names.map(simplify), store.searchText, exact);
+      const keyTier = tier(names.map(normalize), store.searchKey, key);
+      if (exactTier === null && keyTier === null) return [];
+      const best = Math.min(exactTier ?? 9, keyTier ?? 9);
+      // Inside one tier the spelling the shopper typed comes first.
+      return [{ store, rank: best * 2 + (exactTier === best ? 0 : 1) }];
+    })
+    .sort((a, b) => a.rank - b.rank || byName.compare(a.store.name[lang], b.store.name[lang]))
+    .map(({ store }) => store);
+}
