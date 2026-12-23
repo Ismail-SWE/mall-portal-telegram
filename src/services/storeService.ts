@@ -8,7 +8,7 @@ type Text = { uz: string; ru: string };
 export async function findActiveStore(slug: string) {
   await requireDb();
   return Store.findOne({ slug, isActive: true })
-    .populate<{ categoryId: { _id: Types.ObjectId; name: Text } }>({ path: "categoryId", model: Category, select: "name" })
-    .populate<{ floorId: { _id: Types.ObjectId; name: Text } }>({ path: "floorId", model: Floor, select: "name" })
+    .populate<{ categoryId: { _id: Types.ObjectId; slug: string; name: Text } }>({ path: "categoryId", model: Category, select: "slug name" })
+    .populate<{ floorId: { _id: Types.ObjectId; number: number; name: Text } }>({ path: "floorId", model: Floor, select: "number name" })
     .lean();
 }

@@ -1,0 +1,37 @@
+<section class="section">
+  <h1>{{t.catalog.title}}</h1>
+  <form class="filters filters-full" action="/{{lang}}/stores" role="search">
+    <label class="field">{{t.catalog.search}}
+      <input type="search" name="q" value="{{q}}" maxlength="{{maxQuery}}" placeholder="{{t.catalog.placeholder}}">
+    </label>
+    <label class="field">{{t.catalog.category}}
+      <select name="category">
+        <option value="">{{t.catalog.allCategories}}</option>
+        {{#each categories}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{name}}</option>{{/each}}
+      </select>
+    </label>
+    <label class="field">{{t.catalog.floor}}
+      <select name="floor">
+        <option value="">{{t.catalog.allFloors}}</option>
+        {{#each floors}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{name}}</option>{{/each}}
+      </select>
+    </label>
+    <button>{{t.catalog.submit}}</button>
+  </form>
+</section>
+
+<section class="section">
+  {{#if stores}}
+  <div class="section-head">
+    <p class="muted">{{t.catalog.found}} {{stores.length}}</p>
+    {{#if filtered}}<a href="/{{lang}}/stores">{{t.catalog.clear}}</a>{{/if}}
+  </div>
+  <ul class="cards">{{#each stores}}{{> store-card}}{{/each}}</ul>
+  {{else}}
+  <div class="panel">
+    <h2>{{t.catalog.empty}}</h2>
+    <p>{{t.catalog.emptyHint}}</p>
+    <p><a class="back" href="/{{lang}}/stores">{{t.catalog.clear}}</a></p>
+  </div>
+  {{/if}}
+</section>

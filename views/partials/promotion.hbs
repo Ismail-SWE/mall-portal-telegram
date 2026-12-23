@@ -1,0 +1,9 @@
+<li class="promotion">
+  {{#if imageUrl}}<img src="{{imageUrl}}" alt="" width="400" height="300" loading="lazy">{{else}}<span></span>{{/if}}
+  <div class="promotion-text">
+    <h3>{{title}}</h3>
+    {{#if store}}<p><a href="{{store.url}}">{{store.name}}</a></p>{{/if}}
+    <p>{{terms}}</p>
+    <p class="dates muted">{{@root.t.promotions.dates}} {{dates}}</p>
+  </div>
+</li>
