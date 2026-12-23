@@ -42,7 +42,7 @@ export const mallSettings = {
   workingHours: { uz: "Har kuni 10:00–22:00", ru: "Ежедневно 10:00–22:00" },
   phone: "+998900000000",
   telegramUrl: "https://t.me/MohirMall_bot",
-  heroImageUrl: "/img/photos/mall.webp",
+  heroImageUrl: "/img/3d/mall.webp",
 };
 
 type DemoPromotion = {

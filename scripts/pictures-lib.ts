@@ -3,6 +3,8 @@ import { promotions, stores } from "./seed-data.js";
 
 // The simple drawings that the first versions of the seed used.
 const OLD_PICTURE = /^\/img\/demo\/\w+\.svg$/;
+// The mall and the stores also had photos before their 3D pictures.
+const BEFORE_3D = /^\/img\/(demo\/\w+\.svg|photos\/\w+\.webp)$/;
 
 // Gives already seeded demo records their photo (and promotions their discount badge) and returns how many it changed. The database must be connected.
 // A record with any other picture is left alone, so a second run changes nothing.
@@ -20,6 +22,6 @@ export async function updatePictures(): Promise<number> {
     const result = await Promotion.updateOne({ _id: id, imageUrl: OLD_PICTURE }, { $set: { imageUrl: `/img/photos/${image}.webp` } });
     changed += result.modifiedCount;
   }
-  const mall = await MallSettings.updateOne({ heroImageUrl: OLD_PICTURE }, { $set: { heroImageUrl: "/img/photos/mall.webp" } });
+  const mall = await MallSettings.updateOne({ heroImageUrl: BEFORE_3D }, { $set: { heroImageUrl: "/img/3d/mall.webp" } });
   return changed + mall.modifiedCount;
 }

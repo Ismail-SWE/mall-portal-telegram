@@ -1,6 +1,8 @@
 # Rasmlar manbasi
 
-Hamma rasm Unsplash'dan olingan, 2026-12-23. Litsenziya: [Unsplash License](https://unsplash.com/license):
+`public/img/3d/` va `public/img/share.jpg`: shu loyiha uchun Blender'da yaratilgan o'z renderlarimiz. Bino Toshkentdagi zamonaviy savdo markazlari uslubidan ilhomlangan, lekin ularning surati, nomi yoki logosi ishlatilmagan.
+
+`public/img/photos/`: hamma rasm Unsplash'dan olingan, 2026-12-23. Litsenziya: [Unsplash License](https://unsplash.com/license):
 bepul ishlatish va o'zgartirish mumkin, muallifni ko'rsatish shart emas. Har bir rasmning sahifasida shu litsenziya
 yozilgani tekshirildi (pullik Unsplash+ emas). Rasmlar kesilgan va WebP formatiga siqilgan.
 
@@ -8,7 +10,6 @@ Rasmlar faqat namuna: ular haqiqiy "Mohir Mall" yoki do'konlarni ko'rsatmaydi. Y
 
 | Fayl | Qayerda | Muallif | Manba |
 |---|---|---|---|
-| `mall.webp` | Bosh sahifa | [Ricardo Gomez Angel](https://unsplash.com/@rgaleriacom) | [sahifa](https://unsplash.com/photos/two-grey-escalator-U_riwEM5piM) |
 | `sarbon.webp` | Sarbon do'koni | [Alexander Naglestad](https://unsplash.com/@alexandernaglestad) | [sahifa](https://unsplash.com/photos/man-in-black-suit-jacket-RFhq0SrrgEg) |
 | `nafis.webp` | Nafis do'koni | [Sou Jest](https://unsplash.com/@soujest) | [sahifa](https://unsplash.com/photos/clothes-and-straw-hat-on-a-clothing-rack-kEbuLsP6hVE) |
 | `bolajon.webp` | Bolajon do'koni | [jackson kondili](https://unsplash.com/@jax969) | [sahifa](https://unsplash.com/photos/baby-clothes-hanging-on-a-rack-with-shoes-below-shoes-x5VhI538fII) |

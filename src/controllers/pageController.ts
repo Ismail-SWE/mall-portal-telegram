@@ -6,7 +6,7 @@ import { MAX_QUERY } from "../validators/searchQuery.js";
 import { categoryIcon, mallView, promotionCard } from "./present.js";
 
 const HOME_PROMOTIONS = 4;
-const MALL_PICTURE = "/img/photos/mall.webp";
+const MALL_PICTURE = "/img/3d/mall.webp";
 
 export const showHome: RequestHandler = async (_req, res) => {
   const lang = res.locals.lang as Lang;

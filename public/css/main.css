@@ -209,13 +209,10 @@ main.wrap {
   gap: 0.25rem 1rem;
 }
 
-/* Home banner: the photo with the text on it. The dark layer keeps the text readable on any photo. */
+/* Home banner: the building in full view, the text and the search on a plain panel next to it. */
 .hero {
-  position: relative;
-  isolation: isolate;
   display: grid;
-  align-items: end;
-  min-height: 25rem;
+  grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
   border-radius: calc(var(--radius) * 1.5);
   color: #fff;
@@ -223,24 +220,15 @@ main.wrap {
 }
 
 .hero img {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
   width: 100%;
   height: 100%;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(transparent 20%, rgb(6 38 30 / 86%) 72%);
 }
 
 .hero-text {
   display: grid;
+  align-content: center;
   gap: 0.75rem;
   padding: 1.25rem;
 }
@@ -279,7 +267,7 @@ main.wrap {
   gap: 0.5rem;
 }
 
-/* On the dark photo a white button stands out more than a green one. */
+/* On the dark panel a white button stands out more than a green one. */
 .hero button,
 .hero button:hover {
   color: var(--accent-dark);
@@ -733,13 +721,8 @@ button:hover {
     border-color: var(--accent);
   }
 
-  .hero {
-    min-height: 28rem;
-  }
-
   .hero-text {
-    max-width: 40rem;
-    padding: 2.5rem;
+    padding: 2rem;
   }
 
   .filters {
@@ -788,6 +771,19 @@ button:hover {
 }
 
 @media (min-width: 60rem) {
+  .hero {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  .hero img {
+    order: 1;
+  }
+
+  .hero-text {
+    gap: 1rem;
+    padding: 2.5rem;
+  }
+
   /* Twelve stores make three full rows. */
   .cards {
     grid-template-columns: repeat(4, minmax(0, 1fr));
