@@ -4,6 +4,7 @@ A 3D model of the building for Three.js is ready outside the repo (~/Desktop/moh
 Before 2026-12-29: renew the temporary Atlas network access.
 
 ## Open
+- [ ] Release the banner fix (branch claude/project-thread-p476bi), then check it in Telegram on a real phone with Low Power Mode on and off
 - [ ] After the live pictures are updated: delete public/img/demo/
 - [ ] Stage 2: on the live link and a real phone: 360 px pages, store page within 3 taps from home
 - [ ] Decide with the developer whether and where the 3D building model goes on the site
