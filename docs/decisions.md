@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-23 — Invalid catalogue filters are ignored; canonical links come only from `PUBLIC_BASE_URL`
+Why: A shopper with a damaged or hand-edited link should still see the catalogue, and the form shows which filters really apply. A repeated parameter arrives as a list, so it counts as invalid. The Host header is written by the visitor, so it is never used to build addresses for search engines.
+Rejected: A 400 page for a bad filter; `req.host` as the base of canonical links.
+Revisit when: Another client uses the same parameters and needs to be told about its mistakes (`/api/search`).
+
 ## 2026-12-23 — Search also matches the category name, as the last of five tiers (narrows the tier entry of the same day)
 Why: "kiyim" and "обувь" found nothing, although shoppers think in product groups. Order: full name, name or word start, inside the name, keyword, category. The name is read from the category at query time, so renaming a category can never leave outdated search data. Proposed by the AI; the developer has not confirmed it yet, so it is one separate commit that can be reverted alone.
 Rejected: Copying the category name into `searchText` (every rename would need a reindex of its stores).

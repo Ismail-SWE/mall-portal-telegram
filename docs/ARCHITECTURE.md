@@ -212,6 +212,9 @@ Express 5 da `/:lang(uz|ru)` kabi regex yozuv ham yo'q. Shuning uchun:
 | `GET /api/search?q=&category=&floor=&lang=` | Jonli qidiruv JSON; **katalog bilan bir xil parametrlar** | F3 |
 | `GET /health` | Baza ishlasa 200 `{ status: "ok", version, commit, db: "ok" }`; baza sozlanmagan yoki uzilgan bo'lsa 503 `{ status: "degraded", version, commit, db: "down" }`; baza tiklanganda o'zi 200 ga qaytadi | AGENTS 5 |
 
+**Katalog parametrlari** (`validators/searchQuery.ts`): noto'g'ri yoki takrorlangan parametr e'tiborga olinmaydi (400 emas), `q` 100 belgigacha
+qisqartiriladi. `canonical` va `hreflang` filtrsiz manzilni `PUBLIC_BASE_URL` dan quradi; u sozlanmagan bo'lsa bu teglar chiqmaydi.
+
 **Til almashtirgich** shu yo'l va query'ni saqlaydi: `/uz/map?store=adidas` ↔ `/ru/map?store=adidas`.
 **Admin panel interfeysi faqat o'zbek tilida**, kontent esa ikki tilda kiritiladi (**ASSUMPTION A13**, F13 xaridor interfeysi uchun).
 

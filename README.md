@@ -62,7 +62,7 @@ Bitta Express ilovasi, bitta deploy (Vercel), bitta baza (MongoDB Atlas). Batafs
 - **Bot** (`src/bot/`, `POST /bot/webhook`): grammY, webhook `secret_token` bilan.
 - **Xarita** (`views/partials/floors/`, `src/client/map.ts`): inline SVG + @panzoom/panzoom (telefonda pinch-zoom).
 
-> Hozir bor: `/health`, `/uz`, `/ru`, xato sahifalari, bitta demo do'kon sahifasi va botning `/start` buyrug'i. Qidiruv, xarita va admin `docs/STAGES.md` bo'yicha qo'shiladi.
+> Hozir bor: bosh sahifa, qidiruvli do'konlar katalogi, do'kon, aksiyalar va "Biz haqimizda" sahifalari (uz, ru), `/health` va botning `/start` buyrug'i. Jonli qidiruv, xarita va admin `docs/STAGES.md` bo'yicha qo'shiladi.
 
 ## Run it locally
 

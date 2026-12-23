@@ -79,13 +79,13 @@ tuzatiladi (ARCHITECTURE 9 dagi "qayerda uzildi" tartibi bilan).
 - [x] `searchService`: kategoriya va qavat filtri bilan; aynan mos birinchi, takrorsiz
 - [x] Tartib darajalari: to'liq nom aynan → nom/so'z boshi → ichida; har darajada aynan mos oldin. "Nur" so'rovida "Nur" "Nuron" dan oldin (test); 12 do'kon `search:reindex` dan keyin tekshiriladi
 - [x] `lib/tashkentTime.ts` va `promotionService.activeFilter()` + chegara testlari (ARCHITECTURE 3.6)
-- [ ] Bosh sahifa (F1), katalog + filtrlar URL'da (F2), kartochka (F6), aksiyalar (F7, F8), Biz haqimizda
+- [x] Bosh sahifa (F1), katalog + filtrlar URL'da (F2), kartochka (F6), aksiyalar (F7, F8), Biz haqimizda
 - [ ] Avval oddiy qidiruv formasi bilan to'liq ssenariy; keyin jonli qidiruv (`/api/search`, bir xil filtrlar, debounce, `AbortController`)
 - [ ] Rate limit: `/api/search` (60/daq IP) va katalog qidiruvi
 - [ ] `/api/search` jonli chiqishidan oldin qisqa mustaqil review (kirish tekshiruvi, rate limit, so'rov parametrlari)
-- [ ] `i18n/uz.json`, `ru.json`; til almashtirgich shu sahifa va filtrlarni saqlaydi (F13)
-- [ ] Mobil-birinchi CSS (360 px), `<title>`, meta description, `hreflang`
-- [ ] Telefon `tel:` va Telegram havolalari bir bosishda; bo'sh natija holati va "filtrni tozalash"
+- [x] `i18n/uz.json`, `ru.json`; til almashtirgich shu sahifa va filtrlarni saqlaydi (F13)
+- [x] Mobil-birinchi CSS (360 px), `<title>`, meta description, `hreflang`
+- [x] Telefon `tel:` va Telegram havolalari bir bosishda; bo'sh natija holati va "filtrni tozalash"
 
 **Tayyor:**
 - [x] PRD 9.1 dagi F3 qidiruv misollari va "Nur"/"Nuron" tartibi testda o'tadi, aynan mos birinchi

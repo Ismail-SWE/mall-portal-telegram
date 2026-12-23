@@ -1,16 +1,12 @@
 ## Now
-Phase 4 (Build), Stage 2: search rules, promotion dates and demo data are done and committed, not pushed or released.
-Next: portal pages with the plain search form, then live search with its rate limit. Deadline: 2026-12-27 23:59 Tashkent.
+Phase 4 (Build), Stage 2: search and all portal pages work locally with a plain search form; nothing pushed or released.
+Next: the developer looks at the pages, then live search with its rate limit and review. Deadline: 2026-12-27 23:59 Tashkent.
 Before 2026-12-29: renew the temporary Atlas network access. At the 0.2.0 release: backup, seed and reindex the live database (docs/DEPLOY.md).
 
 ## Open
-- [ ] Stage 2: Bosh sahifa (F1), katalog + filtrlar URL'da (F2), kartochka (F6), aksiyalar (F7, F8), Biz haqimizda
 - [ ] Stage 2: Avval oddiy qidiruv formasi bilan to'liq ssenariy; keyin jonli qidiruv (`/api/search`, bir xil filtrlar, debounce, `AbortController`)
 - [ ] Stage 2: Rate limit: `/api/search` (60/daq IP) va katalog qidiruvi
 - [ ] Stage 2: `/api/search` jonli chiqishidan oldin qisqa mustaqil review (kirish tekshiruvi, rate limit, so'rov parametrlari)
-- [ ] Stage 2: `i18n/uz.json`, `ru.json`; til almashtirgich shu sahifa va filtrlarni saqlaydi (F13)
-- [ ] Stage 2: Mobil-birinchi CSS (360 px), `<title>`, meta description, `hreflang`
-- [ ] Stage 2: Telefon `tel:` va Telegram havolalari bir bosishda; bo'sh natija holati va "filtrni tozalash"
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
@@ -39,3 +35,6 @@ Before 2026-12-29: renew the temporary Atlas network access. At the 0.2.0 releas
 - [x] Stage 2: searchService with category and floor filters, three rank tiers, exact spelling first, no repeats (0.2.0)
 - [x] Stage 2: tashkentTime.ts and promotionService.activeFilter() with boundary tests (0.2.0)
 - [x] Stage 2: demo mall details and 6 demo promotions in the seed (0.2.0)
+- [x] Stage 2: home, catalogue with URL filters, store, promotions and about pages in Uzbek and Russian (0.2.0)
+- [x] Stage 2: language switch keeps the page and filters; mobile-first CSS, title, description, hreflang (0.2.0)
+- [x] Stage 2: one-tap phone and Telegram links, empty state with a clear-filters link (0.2.0)
