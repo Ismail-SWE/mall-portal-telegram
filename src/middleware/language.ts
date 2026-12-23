@@ -26,7 +26,7 @@ export const setLanguage: RequestHandler = (req, res, next) => {
     const base = publicBaseUrl();
     if (base) {
       const links = { uz: `${base}/uz${page}`, ru: `${base}/ru${page}` };
-      res.locals.links = { ...links, canonical: links[lang] };
+      res.locals.links = { ...links, canonical: links[lang], picture: `${base}/img/share.jpg` };
     }
   }
   next();

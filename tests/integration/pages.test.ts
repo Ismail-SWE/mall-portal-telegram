@@ -194,6 +194,9 @@ describe("shared layout", () => {
     expect(html).toContain('hreflang="uz" href="https://mall.example/uz/stores">');
     expect(html).toContain("<title>Магазины | Mohir Mall</title>");
     expect(html).toContain('<meta name="description" content="Магазины Mohir Mall');
+    expect(html).toContain('<meta property="og:title" content="Магазины | Mohir Mall">');
+    expect(html).toContain('<meta property="og:url" content="https://mall.example/ru/stores">');
+    expect(html).toContain('<meta property="og:image" content="https://mall.example/img/share.jpg">');
     expect(await page("/ru/stores/none", 404)).not.toContain("canonical");
   });
 
