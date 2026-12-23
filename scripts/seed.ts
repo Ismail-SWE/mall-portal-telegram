@@ -15,11 +15,12 @@ try {
   const database = guardLiveDatabase();
 
   const added = await seedDemo();
-  const { Category, Floor, Store } = models;
+  const { Category, Floor, MallSettings, Promotion, Store } = models;
 
   console.log(`Database: ${database}. Added now: ${added}.`);
   console.log(
-    `Total: ${await Category.countDocuments()} categories, ${await Floor.countDocuments()} floors, ${await Store.countDocuments()} stores.`,
+    `Total: ${await Category.countDocuments()} categories, ${await Floor.countDocuments()} floors, ${await Store.countDocuments()} stores, ` +
+      `${await MallSettings.countDocuments()} mall, ${await Promotion.countDocuments()} promotions.`,
   );
 } catch (error) {
   console.error("Seed failed:", error instanceof Error ? `${error.name}: ${error.message}` : "unknown error");

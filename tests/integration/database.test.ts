@@ -2,7 +2,8 @@ import mongoose from "mongoose";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { seedDemo } from "../../scripts/seed-lib.js";
 import { connectDb } from "../../src/db.js";
-import { AuditLog, Category, Floor, Store } from "../../src/models/index.js";
+import { AuditLog, Category, Floor, MallSettings, Promotion, Store } from "../../src/models/index.js";
+import { findActivePromotions } from "../../src/services/promotionService.js";
 import { startTestDb } from "../helpers/db.js";
 
 let stop: () => Promise<void>;
@@ -15,13 +16,34 @@ afterAll(async () => stop());
 
 describe("seed", () => {
   it("can run twice without copies and keeps edited data", async () => {
-    await seedDemo();
+    // 5 categories + 2 floors + 12 stores + 1 mall + 6 promotions
+    expect(await seedDemo(new Date("2026-12-23T12:00:00Z"))).toBe(26);
     await Store.updateOne({ slug: "sarbon" }, { phone: "+998901112233" });
-    expect(await seedDemo()).toBe(0);
+    await MallSettings.updateOne({}, { phone: "+998901112244" });
+    const promotion = await Promotion.findOne().orFail();
+    await Promotion.updateOne({ _id: promotion._id }, { "title.uz": "Tahrirlangan" });
+    // Another day: the dates differ, but nothing may be added or changed.
+    expect(await seedDemo(new Date("2026-12-24T12:00:00Z"))).toBe(0);
+    expect(await MallSettings.countDocuments()).toBe(1);
+    expect(await Promotion.countDocuments()).toBe(6);
+    expect((await MallSettings.findOne().orFail()).phone).toBe("+998901112244");
+    const after = await Promotion.findById(promotion._id).orFail();
+    expect(after.title.uz).toBe("Tahrirlangan");
+    expect(after.startsAt).toEqual(promotion.startsAt);
     expect(await Category.countDocuments()).toBe(5);
     expect(await Floor.countDocuments()).toBe(2);
     expect(await Store.countDocuments()).toBe(12);
     expect((await Store.findOne({ slug: "sarbon" }).orFail()).phone).toBe("+998901112233");
+  });
+
+  it("has active, future and expired promotions of both types", async () => {
+    const typesOn = async (now: string) =>
+      (await findActivePromotions({ now: new Date(now) })).map((promotion) => promotion.type).sort();
+    expect(await typesOn("2026-12-23T12:00:00Z")).toEqual(["mall", "mall", "store", "store"]);
+    // Late on 10 January 2027 in Tashkent, while the project is being reviewed.
+    expect(await typesOn("2027-01-10T18:59:59Z")).toEqual(["mall", "mall", "store", "store"]);
+    expect(await Promotion.countDocuments({ startsAt: { $gt: new Date("2027-01-10T19:00:00Z") } })).toBe(1);
+    expect(await Promotion.countDocuments({ endsAt: { $lte: new Date("2026-12-23T12:00:00Z") } })).toBe(1);
   });
 });
 

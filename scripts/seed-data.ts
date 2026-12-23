@@ -30,3 +30,52 @@ export const stores = [
   ["nuron", "Nuron", "Нурон", "men", 2, 5, "Erkaklar aksessuarlari", "Мужские аксессуары", ["kamar", "galstuk"]],
   ["zilola", "Zilola", "Зилола", "cosmetics", 2, 6, "Tabiiy kosmetika", "Натуральная косметика", ["sovun", "shampun"]],
 ] as const;
+
+// One record. The address, phone and texts are invented and say so.
+export const mallSettings = {
+  name: { uz: "Mohir Mall", ru: "Mohir Mall" },
+  about: {
+    uz: "Mohir Mall — o'quv loyihasi uchun o'ylab topilgan savdo markazi: 2 qavat, 12 do'kon, kiyim, oyoq kiyim va kosmetika.",
+    ru: "Mohir Mall — вымышленный торговый центр для учебного проекта: 2 этажа, 12 магазинов, одежда, обувь и косметика.",
+  },
+  address: { uz: "Toshkent, Namuna ko'chasi, 1 (demo manzil)", ru: "Ташкент, улица Намуна, 1 (демо-адрес)" },
+  workingHours: { uz: "Har kuni 10:00–22:00", ru: "Ежедневно 10:00–22:00" },
+  phone: "+998900000000",
+  telegramUrl: "https://t.me/MohirMall_bot",
+  heroImageUrl: "/img/demo/women.svg",
+};
+
+// The fixed id is how the seed finds a promotion again, even after its title was edited.
+// firstDay and lastDay are counted from the day the seed runs; lastDay is still included.
+export const promotions = [
+  {
+    id: "de3000000000000000000001", store: null, firstDay: -3, lastDay: 30, image: "women",
+    title: { uz: "Yangi yil bayrami", ru: "Новогодний праздник" },
+    terms: { uz: "300 000 so'mdan ortiq xarid uchun sovg'a qadoqlash bepul", ru: "Бесплатная подарочная упаковка при покупке от 300 000 сумов" },
+  },
+  {
+    id: "de3000000000000000000002", store: null, firstDay: -1, lastDay: 24, image: "kids",
+    title: { uz: "Oilaviy dam olish kunlari", ru: "Семейные выходные" },
+    terms: { uz: "Shanba va yakshanba kunlari bolalar uchun bepul mahorat darslari", ru: "Бесплатные мастер-классы для детей по субботам и воскресеньям" },
+  },
+  {
+    id: "de3000000000000000000003", store: "nafis", firstDay: -3, lastDay: 30, image: "women",
+    title: { uz: "Sharflarga 20% chegirma", ru: "Скидка 20% на шарфы" },
+    terms: { uz: "Barcha qishki sharflar uchun amal qiladi", ru: "Действует на все зимние шарфы" },
+  },
+  {
+    id: "de3000000000000000000004", store: "qadam", firstDay: -2, lastDay: 20, image: "shoes",
+    title: { uz: "Ikkinchi juft yarim narxda", ru: "Вторая пара за полцены" },
+    terms: { uz: "Chegirma arzonroq juftga beriladi", ru: "Скидка действует на более дешёвую пару" },
+  },
+  {
+    id: "de3000000000000000000005", store: "nur", firstDay: 25, lastDay: 45, image: "cosmetics",
+    title: { uz: "Kosmetikaga 15% chegirma", ru: "Скидка 15% на косметику" },
+    terms: { uz: "Dekorativ kosmetika uchun amal qiladi", ru: "Действует на декоративную косметику" },
+  },
+  {
+    id: "de3000000000000000000006", store: null, firstDay: -20, lastDay: -5, image: "men",
+    title: { uz: "Kuzgi chegirmalar", ru: "Осенние скидки" },
+    terms: { uz: "Kuzgi kiyimlarga 30% gacha chegirma", ru: "Скидки до 30% на осеннюю одежду" },
+  },
+];
