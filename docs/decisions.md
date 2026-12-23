@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-24 — One real phone number and street address for the mall and all demo stores
+Why: the developer asked for +998 55 500 05 07 and Maxtumquli ko'chasi, 112 instead of the invented contacts. Written once in scripts/seed-data.ts (PHONE).
+Rejected: keeping the invented +998 90 000 00 xx numbers (nobody can call them), and showing the number only for the mall (the request said phone numbers, in the plural).
+Revisit when: the owner of the number does not want calls from a public site, or a store gets its own number in the admin panel.
+
 ## 2026-12-23 — Movement: GSAP for entrances, CSS for hover, native scrolling for carousels
 Why: the developer asked for a more premium, interactive site (entrances, hover, a carousel with the centre card large, later live 3D) that stays fast on weak phones. GSAP is one file (28 KB compressed) served from our site, only on the home page and the catalogue. CSS transforms and scroll snapping cost almost nothing and work without a script. Mobile Lighthouse, localhost: home 99 to 98, catalogue 100 to 98; accessibility stays 100. Movement is off with reduced motion, on a weak phone and in data saving mode; one button pauses all of it. Supersedes "no sliders" and "no video" in "The design is done inside Stage 2" and the rejection of three.js in "Pre-rendered isometric 3D pictures": three.js is allowed later, loaded only where a model is shown, with the picture as the fallback.
 Rejected: a carousel library (the browser already swipes and snaps); ScrollTrigger (18 KB more; IntersectionObserver does the same here); three.js on every page (no model is shown yet); the video of tcmall.uz (20 MB, and it belongs to that mall).
