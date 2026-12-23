@@ -87,7 +87,7 @@ tuzatiladi (ARCHITECTURE 9 dagi "qayerda uzildi" tartibi bilan).
 - [x] Mobil-birinchi CSS (360 px), `<title>`, meta description, `hreflang`
 - [x] Dizayn, 1-qism (`decisions.md`, 2026-12-23): logo, to'q zumrad rang, Manrope shrifti, telefonda pastki menyu, har do'konga alohida rasm, bosh sahifa va katalog, natijada do'kon aksiyasi, chegirma belgisi va qolgan kun, Open Graph
 - [x] Dizayn, 2-qism: do'kon, aksiyalar va Biz haqimizda sahifalari
-- [ ] 3D rasmlar: bosh sahifada Mohir Mall binosi, 12 do'konning har biriga bittadan izometrik rasm (`decisions.md`, 2026-12-23)
+- [x] 3D rasmlar: bosh sahifada Mohir Mall binosi, 12 do'konning har biriga bittadan izometrik rasm (`decisions.md`, 2026-12-23)
 - [x] Telefon `tel:` va Telegram havolalari bir bosishda; bo'sh natija holati va "filtrni tozalash"
 
 **Tayyor:**
