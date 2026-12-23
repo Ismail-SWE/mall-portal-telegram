@@ -287,3 +287,43 @@
 - **Tekshiruv savoli:** Nega zaxirani jonli bazaning o'ziga emas, vaqtinchalik serverga tiklab sinadik?
 - **Javob (2026-12-22):** Jonli bazaga tiklash jarayonida bor ma'lumotlarga zarar yetishi mumkin, shuning uchun avval vaqtinchalik bazada sinaldi.
 - **Holat:** understood
+
+## 2026-12-23 — Normallashtirishda amallar tartibi
+- **Faza / stage:** 4 (Build), Stage 2
+- **Qaror / vaziyat:** `normalize()` avval ş→sh, ç→ch qiladi, keyin kirillni lotinga o'giradi va faqat oxirida qolgan belgilarni (diakritika) olib tashlaydi.
+- **Nega:** ş aslida "s + ostidagi belgi". Belgini birinchi olib tashlasak, "şarf" "sarf" bo'lib qoladi va "sharf" bilan mos kelmaydi. NFC esa bir xil ko'rinadigan, lekin kompyuterda turlicha saqlangan harflarni tenglashtiradi.
+- **Muqobil:** Tayyor transliteratsiya kutubxonasi: o'zbekcha ў, қ, ғ, ҳ va ş, ç qoidalarini baribir o'zimiz tekshirishimiz kerak bo'lardi.
+- **Tekshiruv savoli:** Diakritikalarni birinchi qadamda olib tashlasak, qaysi so'rov ishlamay qoladi va nega?
+- **Holat:** needs review
+
+## 2026-12-23 — Avval test, keyin kod (TDD)
+- **Faza / stage:** 4 (Build), Stage 2
+- **Qaror / vaziyat:** Qidiruv va aksiya testlari koddan oldin yozildi, yiqilishi ko'rildi, keyin kod yozildi. Kutilgan natijalar PRD dan qo'lda olindi.
+- **Nega:** Test yiqilganini ko'rmasak, u haqiqatan biror narsani tekshirishini bilmaymiz. Kutilgan natijani kodning o'zidan olsak, xato kod ham "to'g'ri" bo'lib chiqadi.
+- **Muqobil:** Koddan keyin test yozish: tezroq, lekin test mavjud xatoga moslashib qolishi mumkin.
+- **Tekshiruv savoli:** Nega testdagi kutilgan qiymatni `normalize()` natijasidan nusxalash yomon fikr?
+- **Holat:** needs review
+
+## 2026-12-23 — Foydalanuvchi matni baza so'roviga kirmaydi
+- **Faza / stage:** 4 (Build), Stage 2
+- **Qaror / vaziyat:** Server faol do'konlarni filtr bilan oladi, matnni esa xotirada solishtiradi. Kategoriya va qavat `$eq` bilan yuboriladi.
+- **Nega:** MongoDB'da `.*` regex sifatida hamma narsaga mos keladi, `{ $ne: ... }` esa filtrni aylanib o'tadi (NoSQL injection). Matn so'rovga kirmasa, bu xavf umuman yo'q. 12 ta do'konni solishtirish juda tez.
+- **Muqobil:** `$regex` yoki Atlas Search: yuzlab va minglab do'konda kerak bo'ladi.
+- **Tekshiruv savoli:** Qidiruvga `.*` yozilsa nima chiqishi kerak va nega?
+- **Holat:** needs review
+
+## 2026-12-23 — Tugash vaqti chegaraga kirmaydi (`endsAt`)
+- **Faza / stage:** 4 (Build), Stage 2
+- **Qaror / vaziyat:** `endsAt` oxirgi kunning 23:59 emas, keyingi kunning 00:00 vaqti (Toshkent). Qoida: `startsAt ≤ hozir < endsAt`. Bazada vaqt UTC da, Toshkent esa doim UTC+5.
+- **Nega:** 23:59 yozilsa, oxirgi daqiqada aksiya yo'qolib qoladi. Server UTC da ishlaydi, shuning uchun "bugun" Toshkent bo'yicha alohida hisoblanadi.
+- **Muqobil:** 23:59:59.999 yozish yoki sana kutubxonasi (yozgi vaqt bor davlatlarda foydali).
+- **Tekshiruv savoli:** 27-dekabr oxirigacha amal qiladigan aksiyaning `endsAt` qiymati UTC da nechta bo'ladi?
+- **Holat:** needs review
+
+## 2026-12-23 — Qayta ishga tushsa ham nusxa yaratmaydigan seed (idempotent)
+- **Faza / stage:** 4 (Build), Stage 2
+- **Qaror / vaziyat:** Demo aksiyalarga oldindan yozilgan o'zgarmas `_id` berildi.
+- **Nega:** Seed "bu yozuv bormi?" degan savolga javob topishi kerak. Sarlavhani admin o'zgartirishi mumkin, `_id` esa o'zgarmaydi.
+- **Muqobil:** Alohida `seedKey` maydoni: ishlaydi, lekin faqat demo uchun ortiqcha maydon.
+- **Tekshiruv savoli:** Aksiyani sarlavhasi bo'yicha qidirsak, admin sarlavhani tahrirlagandan keyingi seed nima qiladi?
+- **Holat:** needs review
