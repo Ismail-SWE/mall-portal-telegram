@@ -8,6 +8,7 @@ that prevents it next time. Newest first.
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
 
+- 2026-12-23 — Bosh sahifa videosi dasturchining kompyuterida ko'rinmadi: Chrome uy internetini "3g" deb baholagan (kechikish 250 ms), kod esa 3g da videoni o'tkazib yuborardi; headless Chrome'da tarmoq "4g" bo'lgani uchun sinov buni ko'rsatmadi → Rule: tarmoq yoki qurilmaga bog'liq shart har ikki holatda (shart ishlaganda va ishlamaganda) va haqiqiy brauzerda sinaladi.
 - 2026-12-23 — Mustaqil review topdi: `replace(/\/+$/, "")` minglab `/` dan iborat manzilda serverni ~0,5 soniya band qilardi (kvadratik regex) → Rule: tashrifchi matniga ishlatiladigan regex'da takrorlanuvchi qism (`+`, `*`) oxiriga `$` qo'yilsa, juda uzun matn bilan test yoziladi.
 - 2026-12-23 — Baza ulangandan keyin uzilsa 503 o'rniga 500 chiqardi: drayver xatosining nomi `MongoServerSelectionError`, biz faqat mongoose nomini kutgan edik → Rule: uzilish ikki holatda sinaladi: umuman ulanmagan va ulangandan keyin uzilgan.
 - 2026-12-23 — Jonli qidiruvni brauzerda tekshirishda 0,9 soniya kutish yetmadi va natija "yangilanmadi" ko'rindi; aslida Atlas AQShda, lokal so'rov ~1 soniya oladi → Rule: tekshiruv aniq vaqtni emas, natijaning o'zini kutadi.
