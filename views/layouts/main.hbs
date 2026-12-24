@@ -33,6 +33,7 @@
       <div class="wrap">
         <a class="brand" href="/{{lang}}"><img src="/img/logo.svg" alt="" width="36" height="36"><span>{{t.site.name}} <small>{{t.site.kind}}</small></span></a>
         <nav class="site-nav" aria-label="{{t.site.nav}}">
+          <a href="/{{lang}}"{{#if section.home}} aria-current="page"{{/if}}>{{t.nav.main}}</a>
           <a href="/{{lang}}/stores"{{#if section.stores}} aria-current="true"{{/if}}>{{t.nav.stores}}</a>
           <a href="/{{lang}}/promotions"{{#if section.promotions}} aria-current="true"{{/if}}>{{t.nav.promotions}}</a>
           <a href="/{{lang}}/about"{{#if section.about}} aria-current="true"{{/if}}>{{t.nav.about}}</a>

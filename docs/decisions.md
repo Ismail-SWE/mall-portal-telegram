@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-24 — Header menu in Cormorant, centred, with a small brass arch under the current page
+Why: the developer chose it from three drawn options; the arch repeats the logo. The menu got a first item, "Asosiy" / "Главная". Between 640 and 768 px that item is hidden, because four Uzbek labels ran into the logo there, and the logo leads home too.
+Rejected: smaller letters for that width (hard to read in a serif).
+Revisit when: the menu gets a fifth item.
+
 ## 2026-12-24 — Logo: two thin round arches on a brass line, with "Savdo markazi" under the name
 Why: the developer chose this one ("1 chisi yoqdi") from three drawn options. It replaces the thin-and-thick version below. The browser tab has its own file with thicker lines, because the thin ones disappear at 16 px.
 Rejected: a round sign with a serif M; a one-line monogram; the thin-and-thick arches.

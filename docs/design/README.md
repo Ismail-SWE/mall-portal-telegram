@@ -9,6 +9,7 @@
 - Ranglar: iliq oq fon, to'q matn, asosiy rang to'q zumrad (`#0f5c4a`). Qizil faqat chegirma belgisida. Hammasi `public/css/main.css` boshidagi o'zgaruvchilarda.
 - Sarlavha va do'kon nomlari: Cormorant (650 qalinlik), lotin 16 KB va kirill 11 KB, o'z serverimizdan. `ş` va `ğ` yo'q. Do'kon nomi to'q zumrad, kategoriya va qavat yong'oq rangida (`#7a4f2e`), kichik oraliqli bosh harflar.
 - Logotip: `public/img/logo.svg`, ikki ingichka ark va tagida jez rangli chiziq (`#b8904f`). Brauzer tabi uchun chiziqlari qalinroq nusxa: `public/favicon.svg`. Yonida "Mohir Mall" (Cormorant, zumrad), tagida "Savdo markazi" / "Торговый центр" (Manrope, 8 px, `#9a623c`).
+- Yuqori menyu (640 px dan): Cormorant 19 px, o'rtada; joriy sahifa zumrad rangda va tagida jez rangli kichik ark. 640–768 px oralig'ida "Asosiy" bandi yashirin.
 - Asosiy matn shrifti: Manrope, bitta fayl (31 KB), o'z serverimizdan. Unda `ʻ` va o'zbek kirilining `қ ғ ҳ` harflari yo'q: ular qurilmaning o'z shriftida chiqadi. Sayt matnlarida bu harflar ishlatilmaydi.
 - Do'kon rasmlari: `public/img/stores/` (800×600), bir xil uslub: iliq krem va yog'och ranglar, saytning zumrad rangi, travertin, tabiiy yorug'lik, logosiz.
 - 3D rasm: `public/img/3d/mall.webp` (bino, 1280×842). Oddiy WebP fayllar, qo'shimcha skript kerak emas.

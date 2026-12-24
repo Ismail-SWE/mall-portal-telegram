@@ -201,6 +201,10 @@ p {
   color: var(--accent);
 }
 
+.brand img {
+  flex: none;
+}
+
 /* "Savdo markazi" under the name. Russian is wider, so its letters stand closer. */
 .brand small {
   display: block;
@@ -954,21 +958,66 @@ button:hover {
     display: none;
   }
 
+  /* Equal sides keep the menu in the middle while there is room. */
+  .site-header .brand,
+  .header-end {
+    flex: 1;
+  }
+
+  .header-end {
+    justify-content: flex-end;
+  }
+
+  .site-header .wrap {
+    gap: 1rem;
+  }
+
   .site-nav {
     display: flex;
-    gap: 1.5rem;
-    margin-right: auto;
+    gap: 1rem;
   }
 
   .site-nav a {
+    position: relative;
+    font-family: var(--display);
+    font-size: 1.0625rem;
     font-weight: 600;
-    color: var(--ink);
-    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    color: #2b3430;
+  }
+
+  /* No room for four items yet; the logo leads home too. */
+  @media (max-width: 47.99rem) {
+    .site-nav a:first-child {
+      display: none;
+    }
+  }
+
+  /* A small brass arch, like the ones in the logo, under the current page. */
+  .site-nav a::after {
+    content: "";
+    position: absolute;
+    bottom: -0.125rem;
+    left: calc(50% - 9px);
+    width: 18px;
+    height: 9px;
+    border: 1.5px solid #b8904f;
+    border-bottom: 0;
+    border-radius: 9px 9px 0 0;
+    opacity: 0;
+  }
+
+  .site-nav a:hover::after,
+  .site-nav a:focus-visible::after {
+    opacity: 0.5;
   }
 
   .site-nav a[aria-current] {
     color: var(--accent);
-    border-color: var(--accent);
+  }
+
+  .site-nav a[aria-current]::after {
+    opacity: 1;
   }
 
   .hero-text {
@@ -1026,6 +1075,14 @@ button:hover {
 }
 
 @media (min-width: 60rem) {
+  .site-nav {
+    gap: 1.875rem;
+  }
+
+  .site-nav a {
+    font-size: 1.1875rem;
+  }
+
   .hero {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   }
@@ -1100,6 +1157,10 @@ button:hover {
 
 /* Movement. "translate" and "scale" are used instead of "transform", which GSAP writes in motion.js. */
 @media (prefers-reduced-motion: no-preference) {
+  .site-nav a::after {
+    transition: opacity 0.2s var(--ease);
+  }
+
   .card,
   .tile,
   .promotion {

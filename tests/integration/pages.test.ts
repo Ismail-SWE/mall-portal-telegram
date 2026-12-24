@@ -262,6 +262,15 @@ describe("shared layout", () => {
     expect(await page("/xx", 404)).toContain('href="/ru" lang="ru"');
   });
 
+  it("marks the current page in the header menu, the home page too", async () => {
+    const home = await page("/ru");
+    expect(home).toContain('<a href="/ru" aria-current="page">Главная</a>');
+    expect(home).not.toContain('<a href="/ru/stores" aria-current');
+    const stores = await page("/uz/stores");
+    expect(stores).toContain('<a href="/uz">Asosiy</a>');
+    expect(stores).toContain('<a href="/uz/stores" aria-current="true">Do&#x27;konlar</a>');
+  });
+
   it("tells search engines the main address and the other language", async () => {
     const html = await page("/ru/stores?q=chanel");
     expect(html).toContain('<link rel="canonical" href="https://mall.example/ru/stores">');
