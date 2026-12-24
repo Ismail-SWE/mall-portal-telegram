@@ -8,7 +8,7 @@
       <path d="M6 54V27a18 18 0 0 1 36 0v27M42 27a18 18 0 0 1 36 0v27"/>
       <path d="M13 54V28a11 11 0 0 1 22 0v26M49 28a11 11 0 0 1 22 0v26" opacity="0.55"/>
     </svg>
-    <h1><span>{{t.site.name}}</span> <small>{{t.site.kind}}</small></h1>
+    <h1><span>{{#if snow}}{{> winter-hat}}{{/if}}{{t.site.name}}</span> <small>{{t.site.kind}}</small></h1>
     <p>{{t.home.lead}}</p>
     <form class="search-bar" action="/{{lang}}/stores" role="search">
       <label class="visually-hidden" for="q">{{t.catalog.search}}</label>

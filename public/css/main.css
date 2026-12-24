@@ -380,10 +380,13 @@ main.wrap {
   white-space: nowrap;
 }
 
-/* The gold is the background, cut out in the shape of the letters. The space after the last letter is taken back. */
+/* The gold is the background, cut out in the shape of the letters. Half of the space after the last letter is taken back, so the name stands in the middle. */
 .hero h1 span {
+  position: relative;
+  left: 0.045em;
   display: block;
-  margin-right: -0.09em;
+  width: fit-content;
+  margin: 0 auto;
   letter-spacing: 0.09em;
   color: #e6c98b;
 }
@@ -395,6 +398,17 @@ main.wrap {
     -webkit-background-clip: text;
     background-clip: text;
   }
+}
+
+/* Sizes in em: the hat grows with the letter it sits on. */
+.winter-hat {
+  position: absolute;
+  top: -0.37em;
+  left: -0.23em;
+  width: 0.9em;
+  height: 0.72em;
+  overflow: visible;
+  rotate: -14deg;
 }
 
 .hero h1 small {
