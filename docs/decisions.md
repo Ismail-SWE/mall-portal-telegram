@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-24 — Falling snow is our own small canvas script on every page
+Why: the developer asked for snow. One canvas draws at most 70 flakes 30 times a second and needs no library. Taps go through it. It obeys the same rules as the other movement (pause button, reduced motion, weak phone, data saving), so every page now has the pause button in its header. One constant, SNOW in src/app.ts, turns it off after the winter.
+Rejected: a snow library (more to download for 100 lines of code); one HTML element per flake (the browser moves dozens of layers); switching off by date (a hidden rule that surprises in February).
+Revisit when: the winter ends, or a real phone gets hot or slow with it.
+
 ## 2026-12-24 — The demo stores carry real brand names and photo-like AI pictures
 Why: the developer found the storefront pictures cartoon-like and asked for an elegant look and for well-known names (Saber, Gucci, Tom Ford, Adidas, Nike, Safia, BlackBerry, Starbucks). Four names were added to fill the 12 places: Max Mara, Mothercare, Dior, Chanel. The pictures were made with AI in one style, without logos, with the emerald of the site in them. The footer and the about text say that the brands are only an example. Supersedes "Store pictures are lit storefronts, not isometric rooms".
 Rejected: brand logos (trademarks); free Unsplash photos (each one has another light and style); new store records (the old ones keep their id, so promotions stay attached).

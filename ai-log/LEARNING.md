@@ -432,3 +432,11 @@
 - **Muqobil:** Atlas'da qo'lda tahrirlash: tezroq tuyuladi, lekin sinab bo'lmaydi va qidiruv maydonini (`searchText`) unutish oson.
 - **Tekshiruv savoli:** Nega avval yangi kod deploy qilinadi, baza esa undan keyin yangilanadi?
 - **Holat:** needs review
+
+## 2026-12-24 — Canvas bilan animatsiya va `requestAnimationFrame`
+- **Faza / stage:** 4 (Stage 2)
+- **Qaror / vaziyat:** Qor bitta `<canvas>` ustida chiziladi. Uchqun bir marta chizilib, keyin faqat nusxalanadi. Tezlik kadrga emas, o'tgan vaqtga (soniyaga) bog'langan.
+- **Nega:** `requestAnimationFrame` brauzer ekranni yangilashidan oldin chaqiriladi, yashirin tabda esa to'xtaydi. Vaqtga bog'langan tezlik 60 Hz va 120 Hz ekranda qorni bir xil tushiradi.
+- **Muqobil:** Har bir uchqun uchun alohida HTML element va CSS animatsiya: yozish oson, lekin o'nlab qatlam telefonni qiynaydi.
+- **Tekshiruv savoli:** Agar har kadrda qor 1 pikselga tushsa, 120 Hz telefonda nima bo'lardi?
+- **Holat:** needs review
