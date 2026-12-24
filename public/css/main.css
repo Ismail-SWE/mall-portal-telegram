@@ -5,10 +5,30 @@
   font-display: swap;
 }
 
+/* Headings and store names. Two files: only a page with Cyrillic headings downloads the second. */
+@font-face {
+  font-family: Cormorant;
+  src: url("/fonts/cormorant-latin.woff2") format("woff2");
+  font-weight: 600 700;
+  font-display: swap;
+  unicode-range: U+0020-00FF, U+02BB-02BC, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2212;
+}
+
+@font-face {
+  font-family: Cormorant;
+  src: url("/fonts/cormorant-cyrillic.woff2") format("woff2");
+  font-weight: 600 700;
+  font-display: swap;
+  unicode-range: U+0400-045F;
+}
+
 /* Stage 5 replaces these colours with the ones of the visitor's Telegram theme. */
 :root {
   --ink: #1c2522;
   --muted: #5a645f;
+  --walnut: #7a4f2e;
+  --sand: #f1e7da;
+  --display: Cormorant, Georgia, serif;
   --accent: #0f5c4a;
   --accent-dark: #0a4236;
   --on-accent: #ffffff;
@@ -67,21 +87,22 @@ h1,
 h2,
 h3 {
   margin: 0;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+  font-family: var(--display);
+  font-variant-numeric: lining-nums;
+  line-height: 1.15;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: 1.625rem;
+  font-size: 2.125rem;
 }
 
 h2 {
-  font-size: 1.25rem;
+  font-size: 1.75rem;
 }
 
 h3 {
-  font-size: 1rem;
+  font-size: 1.25rem;
 }
 
 p {
@@ -602,7 +623,30 @@ button:hover {
 }
 
 .card h2 {
-  font-size: 1.0625rem;
+  font-size: 1.5rem;
+}
+
+.card h2,
+.card h3,
+.intro h1 {
+  color: var(--accent-dark);
+}
+
+/* Category and floor: small spaced capitals. The rest of the text stays as it is. */
+.carousel .card .muted,
+.card [data-field="category"],
+.card [data-field="floor"],
+.intro .chip {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--walnut);
+}
+
+.intro .chip {
+  font-size: 0.75rem;
+  background: var(--sand);
 }
 
 .card .muted,
@@ -664,7 +708,7 @@ button:hover {
 }
 
 .promotions-large h3 {
-  font-size: 1.1875rem;
+  font-size: 1.5rem;
 }
 
 .promotions-large .time-left {
@@ -740,7 +784,7 @@ button:hover {
 }
 
 .carousel h3 {
-  font-size: 1.25rem;
+  font-size: 1.625rem;
 }
 
 .carousel [data-centre] > * {
@@ -863,7 +907,7 @@ button:hover {
 
 @media (min-width: 40rem) {
   h1 {
-    font-size: 2rem;
+    font-size: 2.625rem;
   }
 
   .tab-bar {
@@ -967,7 +1011,7 @@ button:hover {
   }
 
   h1 {
-    font-size: 2.5rem;
+    font-size: 3.375rem;
   }
 
   main.wrap {
