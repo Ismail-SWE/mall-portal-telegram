@@ -11,6 +11,41 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-24 — Header menu in Cormorant, centred, with a small brass arch under the current page
+Why: the developer chose it from three drawn options; the arch repeats the logo. The menu got a first item, "Asosiy" / "Главная". Between 640 and 768 px that item is hidden, because four Uzbek labels ran into the logo there, and the logo leads home too.
+Rejected: smaller letters for that width (hard to read in a serif).
+Revisit when: the menu gets a fifth item.
+
+## 2026-12-24 — Logo: two thin round arches on a brass line, with "Savdo markazi" under the name
+Why: the developer chose this one ("1 chisi yoqdi") from three drawn options. It replaces the thin-and-thick version below. The browser tab has its own file with thicker lines, because the thin ones disappear at 16 px.
+Rejected: a round sign with a serif M; a one-line monogram; the thin-and-thick arches.
+Revisit when: the sign is needed in print or as the bot's picture (BotFather, by hand).
+
+## 2026-12-24 — The logo keeps its two arches, now with thin and thick lines, beside a spaced serif name
+Why: the developer asked for a more elegant but still minimal M and a designed name next to it. The two arches (like the doors of a mall) stay, so the sign is still recognised, and it is readable at 16 px in a browser tab. The name uses the Cormorant file that the page already loads.
+Rejected: a capital M or small m taken from the serif font (a letter that any site could have); thin lines of one width (too faint at 16 px).
+Revisit when: the developer has looked at it. The bot picture in Telegram, if it shows the old sign, is changed by hand in BotFather.
+
+## 2026-12-24 — Headings and store names use Cormorant, a serif; other text stays Manrope (on trial)
+Why: the developer asked to try another font, lettering and colours for the stores, and their reference design has such a serif. Two own files, one weight, only the needed letters: 16 KB Latin and 11 KB Cyrillic. Store names are deep emerald; category and floor are small spaced capitals in walnut (#7a4f2e, contrast check passed).
+Rejected: Google's font server (one more connection, and visitors' addresses go to a third party); the serif for all text (hard to read when small).
+Revisit when: the developer has looked at it, or store names need letters such as ş and ğ, which this file does not have.
+
+## 2026-12-24 — Falling snow is our own small canvas script on every page
+Why: the developer asked for snow. One canvas draws at most 80 flakes 30 times a second and needs no library. Taps go through it. It obeys the same rules as the other movement (pause button, reduced motion, weak phone, data saving), so every page now has the pause button in its header. One constant, SNOW in src/app.ts, turns it off after the winter.
+Rejected: a snow library (more to download for 100 lines of code); one HTML element per flake (the browser moves dozens of layers); switching off by date (a hidden rule that surprises in February).
+Revisit when: the winter ends, or a real phone gets hot or slow with it.
+
+## 2026-12-24 — The demo stores carry real brand names and photo-like AI pictures
+Why: the developer found the storefront pictures cartoon-like and asked for an elegant look and for well-known names (Saber, Gucci, Tom Ford, Adidas, Nike, Safia, BlackBerry, Starbucks). Four names were added to fill the 12 places: Max Mara, Mothercare, Dior, Chanel. The pictures were made with AI in one style, without logos, with the emerald of the site in them. The footer and the about text say that the brands are only an example. Supersedes "Store pictures are lit storefronts, not isometric rooms".
+Rejected: brand logos (trademarks); free Unsplash photos (each one has another light and style); new store records (the old ones keep their id, so promotions stay attached).
+Revisit when: the site is used for a real mall, or a brand owner objects.
+
+## 2026-12-24 — A script renames the stores in the database, slug included, in one transaction
+Why: names, texts and picture addresses live in the database, and the seed never changes an existing record. scripts/demo-brands.ts makes and checks a backup first, changes everything or nothing, and a second run changes nothing (rehearsed on a local copy of 0.2.3 data: 14 changes, then 0).
+Rejected: editing by hand in Atlas (no test, easy to miss a field); redirects from the old store addresses (the site is a few days old, the bot opens the home page).
+Revisit when: the admin panel can edit stores (Stage 4).
+
 ## 2026-12-24 — The banner video keeps the mall footage with real brand signs
 Why: the developer says the footage was made with AI and accepts it for a demo project ("bu demo loyiha bo'lgani uchun muammo bo'lmaydi").
 Rejected: free-licence footage without brand signs (the assistant's advice: signs such as BOSS or PINKO can suggest that these shops are in Mohir Mall).

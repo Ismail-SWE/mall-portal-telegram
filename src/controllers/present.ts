@@ -10,7 +10,7 @@ type PromotionRecord = Awaited<ReturnType<typeof findActivePromotions>>[number];
 type MallRecord = NonNullable<Awaited<ReturnType<typeof findMall>>>;
 
 // Categories that have their own icon in public/img/icons.svg; a category added later gets the general one.
-const CATEGORY_ICONS = ["men", "women", "kids", "shoes", "cosmetics"];
+const CATEGORY_ICONS = ["men", "women", "kids", "shoes", "cosmetics", "sweets"];
 export const categoryIcon = (slug: string) => (CATEGORY_ICONS.includes(slug) ? slug : "stores");
 
 // Every field is a plain text ("" = nothing to show): public/js/search.js copies them into the same markup.

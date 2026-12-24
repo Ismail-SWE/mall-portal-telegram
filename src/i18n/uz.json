@@ -1,13 +1,15 @@
 {
   "site": {
     "name": "Mohir Mall",
+    "kind": "Savdo markazi",
     "description": "Mohir Mall savdo markazi: do'konlar, aksiyalar, manzil va ish vaqti.",
     "skip": "Asosiy qismga o'tish",
     "nav": "Asosiy menyu",
-    "footer": "Demo loyiha: do'konlar va aksiyalar o'ylab topilgan."
+    "footer": "Demo loyiha: brendlar namuna uchun, aksiyalar o'ylab topilgan."
   },
   "nav": {
     "home": "Bosh sahifa",
+    "main": "Asosiy",
     "stores": "Do'konlar",
     "promotions": "Aksiyalar",
     "about": "Biz haqimizda"

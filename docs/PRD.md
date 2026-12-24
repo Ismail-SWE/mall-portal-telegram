@@ -190,7 +190,7 @@ Har bir P0 talab qaysi stage'da qilinadi va qachon "tayyor" hisoblanadi (`STAGES
 ## 10. Xavf va taxminlar
 
 **ASSUMPTION lar:**
-- A1. Demo savdo markazi "Mohir Mall": 2 qavat (har birida 7 zona, jami 14; 2 tasi bo'sh, yangi do'kon sinovi uchun), 12 do'kon, 5 kategoriya (erkaklar, ayollar, bolalar kiyimi, oyoq kiyim, kosmetika); reja va kontent o'ylab topilgan.
+- A1. Demo savdo markazi "Mohir Mall": 2 qavat (har birida 7 zona, jami 14; 2 tasi bo'sh, yangi do'kon sinovi uchun), 12 do'kon (nomlari namuna uchun olingan haqiqiy brendlar), 6 kategoriya (erkaklar, ayollar, bolalar kiyimi, oyoq kiyim, kosmetika, shirinliklar va kafe); reja va kontent o'ylab topilgan.
 - A2. Ovozli xabardagi "to'lov moslashgan" = "to'liq moslashgan" (adaptiv); onlayn to'lov MVP da yo'q.
 - A3. MVP bot xaridorlar uchun; ijarachilar ma'lumotni admin orqali yangilaydi (ovozli xabar 2 dan ongli farq: vaqt sababli).
 - A4. MVP da bitta Admin roli; tizim keyin rol qo'shishga tayyor bo'ladi.

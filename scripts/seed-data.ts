@@ -1,10 +1,12 @@
-// Demo content for "Mohir Mall". All brands and numbers are invented.
+// Demo content for "Mohir Mall". The brand names are real and only an example: these shops are not in a real mall.
+// The descriptions and promotions are invented.
 export const categories = [
   { slug: "men", order: 1, name: { uz: "Erkaklar kiyimi", ru: "Мужская одежда" } },
   { slug: "women", order: 2, name: { uz: "Ayollar kiyimi", ru: "Женская одежда" } },
   { slug: "kids", order: 3, name: { uz: "Bolalar kiyimi", ru: "Детская одежда" } },
   { slug: "shoes", order: 4, name: { uz: "Oyoq kiyim", ru: "Обувь" } },
   { slug: "cosmetics", order: 5, name: { uz: "Kosmetika", ru: "Косметика" } },
+  { slug: "sweets", order: 6, name: { uz: "Shirinliklar va kafe", ru: "Сладости и кафе" } },
 ];
 
 // Zone IDs never change: the SVG map in Stage 3 uses exactly these.
@@ -15,20 +17,21 @@ export const floors = [1, 2].map((number) => ({
   zones: [1, 2, 3, 4, 5, 6, 7].map((n) => ({ zoneId: `z-${number}-0${n}`, label: `${number}0${n}` })),
 }));
 
-// [slug, name uz, name ru, category, floor, zone, description uz, description ru, keywords]
+// [slug, name, category, floor, zone, description uz, description ru, keywords]
+// The keywords hold the Cyrillic spellings of the brand and other ways to write it.
 export const stores = [
-  ["sarbon", "Sarbon", "Сарбон", "men", 1, 1, "Erkaklar uchun kostyum va ko'ylaklar", "Мужские костюмы и рубашки", ["kostyum", "ko'ylak"]],
-  ["nafis", "Nafis", "Нафис", "women", 1, 2, "Ayollar liboslari va sharflar", "Женские платья и шарфы", ["libos", "sharf"]],
-  ["bolajon", "Bolajon", "Болажон", "kids", 1, 3, "Bolalar uchun kundalik kiyim", "Повседневная одежда для детей", ["bolalar", "kurtka"]],
-  ["qadam", "Qadam", "Кадам", "shoes", 1, 4, "Krossovka va tuflilar", "Кроссовки и туфли", ["krossovka", "tufli"]],
-  ["gulbahor", "Gulbahor", "Гулбахор", "cosmetics", 1, 5, "Parfyumeriya va teri parvarishi", "Парфюмерия и уход за кожей", ["atir", "krem"]],
-  ["nur", "Nur", "Нур", "cosmetics", 1, 6, "Dekorativ kosmetika", "Декоративная косметика", ["pomada", "tush"]],
-  ["bekzoda", "Bekzoda", "Бекзода", "women", 2, 1, "Milliy va zamonaviy ayollar kiyimi", "Национальная и современная женская одежда", ["atlas", "ro'mol"]],
-  ["polvon", "Polvon", "Полвон", "men", 2, 2, "Sport va kundalik erkaklar kiyimi", "Спортивная и повседневная мужская одежда", ["sport", "futbolka"]],
-  ["kamalak", "Kamalak", "Камалак", "kids", 2, 3, "Chaqaloqlar va bolalar kiyimi", "Одежда для малышей и детей", ["chaqaloq", "kombinezon"]],
-  ["yurgin", "Yurgin", "Юргин", "shoes", 2, 4, "Butun oila uchun oyoq kiyim", "Обувь для всей семьи", ["etik", "shippak"]],
-  ["nuron", "Nuron", "Нурон", "men", 2, 5, "Erkaklar aksessuarlari", "Мужские аксессуары", ["kamar", "galstuk"]],
-  ["zilola", "Zilola", "Зилола", "cosmetics", 2, 6, "Tabiiy kosmetika", "Натуральная косметика", ["sovun", "shampun"]],
+  ["tom-ford", "Tom Ford", "men", 1, 1, "Erkaklar uchun kostyum, ko'ylak va klassik tuflilar", "Мужские костюмы, рубашки и классические туфли", ["tomford", "том форд", "томфорд", "kostyum", "ko'ylak", "костюм", "рубашка"]],
+  ["gucci", "Gucci", "women", 1, 2, "Ayollar liboslari, sharflar va sumkalar", "Женские платья, шарфы и сумки", ["гуччи", "libos", "sharf", "sumka", "платье", "сумка"]],
+  ["mothercare", "Mothercare", "kids", 1, 3, "Chaqaloqlar va bolalar uchun kiyim va poyabzal", "Одежда и обувь для малышей и детей", ["мазеркеа", "мазекеа", "bolalar", "chaqaloq", "малыш", "детская обувь"]],
+  ["adidas", "Adidas", "shoes", 1, 4, "Har kuni va sport uchun krossovkalar", "Кроссовки на каждый день и для спорта", ["адидас", "krossovka", "sport", "кроссовки"]],
+  ["dior", "Dior", "cosmetics", 1, 5, "Parfyumeriya va teri parvarishi", "Парфюмерия и уход за кожей", ["диор", "atir", "krem", "духи", "крем"]],
+  ["chanel", "Chanel", "cosmetics", 1, 6, "Dekorativ kosmetika: pomada, pudra va cho'tkalar", "Декоративная косметика: помада, пудра и кисти", ["шанель", "pomada", "tush", "pudra", "помада", "тушь"]],
+  ["max-mara", "Max Mara", "women", 2, 1, "Ayollar paltolari va klassik kiyim", "Женские пальто и классическая одежда", ["maxmara", "макс мара", "максмара", "palto", "пальто"]],
+  ["nike", "Nike", "men", 2, 2, "Sport va kundalik erkaklar kiyimi", "Спортивная и повседневная мужская одежда", ["найк", "sport", "futbolka", "krossovka", "футболка", "кроссовки"]],
+  ["starbucks", "Starbucks", "sweets", 2, 3, "Qahva, latte va sovuq ichimliklar", "Кофе, латте и холодные напитки", ["старбакс", "qahva", "kofe", "latte", "кофе"]],
+  ["blackberry", "BlackBerry", "sweets", 2, 4, "Shokolad, pirojnoye va sovg'a qutilari", "Шоколад, пирожные и подарочные наборы", ["блэкберри", "блекберри", "shokolad", "pirojnoye", "qandolat", "desert", "шоколад"]],
+  ["saber", "Saber", "men", 2, 5, "Erkaklar aksessuarlari: kamar, galstuk, soat va hamyon", "Мужские аксессуары: ремни, галстуки, часы и кошельки", ["сабер", "kamar", "galstuk", "soat", "hamyon", "ремень", "галстук"]],
+  ["safia", "Safia", "sweets", 2, 6, "Yangi non, kruassan va tortlar", "Свежий хлеб, круассаны и торты", ["safiya", "сафия", "tort", "kruassan", "non", "qandolat", "торт", "круассан"]],
 ] as const;
 
 // The developer gave this number for the mall and for every demo store.
@@ -38,8 +41,8 @@ export const PHONE = "+998555000507";
 export const mallSettings = {
   name: { uz: "Mohir Mall", ru: "Mohir Mall" },
   about: {
-    uz: "Mohir Mall — o'quv loyihasi uchun o'ylab topilgan savdo markazi: 2 qavat, 12 do'kon, kiyim, oyoq kiyim va kosmetika.",
-    ru: "Mohir Mall — вымышленный торговый центр для учебного проекта: 2 этажа, 12 магазинов, одежда, обувь и косметика.",
+    uz: "Mohir Mall — o'quv loyihasi uchun o'ylab topilgan savdo markazi: 2 qavat, 12 do'kon, kiyim, oyoq kiyim, kosmetika va shirinliklar. Brendlar namuna uchun: ular bu loyihaga aloqador emas.",
+    ru: "Mohir Mall — вымышленный торговый центр для учебного проекта: 2 этажа, 12 магазинов, одежда, обувь, косметика и сладости. Бренды показаны для примера и не связаны с этим проектом.",
   },
   address: { uz: "Toshkent, Maxtumquli ko'chasi, 112", ru: "Ташкент, улица Махтумкули, 112" },
   workingHours: { uz: "Har kuni 10:00–22:00", ru: "Ежедневно 10:00–22:00" },
@@ -73,17 +76,17 @@ export const promotions: DemoPromotion[] = [
     terms: { uz: "Shanba va yakshanba kunlari bolalar uchun bepul mahorat darslari", ru: "Бесплатные мастер-классы для детей по субботам и воскресеньям" },
   },
   {
-    id: "de3000000000000000000003", store: "nafis", firstDay: -3, lastDay: 30, image: "promo-scarf", discountPercent: 20,
+    id: "de3000000000000000000003", store: "gucci", firstDay: -3, lastDay: 30, image: "promo-scarf", discountPercent: 20,
     title: { uz: "Sharflarga 20% chegirma", ru: "Скидка 20% на шарфы" },
     terms: { uz: "Barcha qishki sharflar uchun amal qiladi", ru: "Действует на все зимние шарфы" },
   },
   {
-    id: "de3000000000000000000004", store: "qadam", firstDay: -2, lastDay: 20, image: "promo-shoes",
+    id: "de3000000000000000000004", store: "adidas", firstDay: -2, lastDay: 20, image: "promo-shoes",
     title: { uz: "Ikkinchi juft yarim narxda", ru: "Вторая пара за полцены" },
     terms: { uz: "Chegirma arzonroq juftga beriladi", ru: "Скидка действует на более дешёвую пару" },
   },
   {
-    id: "de3000000000000000000005", store: "nur", firstDay: 25, lastDay: 45, image: "promo-cosmetics", discountPercent: 15,
+    id: "de3000000000000000000005", store: "chanel", firstDay: 25, lastDay: 45, image: "promo-cosmetics", discountPercent: 15,
     title: { uz: "Kosmetikaga 15% chegirma", ru: "Скидка 15% на косметику" },
     terms: { uz: "Dekorativ kosmetika uchun amal qiladi", ru: "Действует на декоративную косметику" },
   },

@@ -15,9 +15,9 @@ beforeAll(async () => {
   stop = await startTestDb();
   await connectDb();
   await seedDemo();
-  await Store.updateOne({ slug: "polvon" }, { isActive: false });
+  await Store.updateOne({ slug: "nike" }, { isActive: false });
   await Store.updateOne(
-    { slug: "sarbon" },
+    { slug: "tom-ford" },
     { telegramUrl: "https://t.me/example", workingHours: { uz: "09:00–18:00", ru: "09:00–18:00" } },
   );
 });
@@ -39,26 +39,26 @@ describe("catalogue", () => {
   it("lists active stores only", async () => {
     const found = cards(await page("/uz/stores"));
     expect(found).toHaveLength(11);
-    expect(found).not.toContain("polvon");
+    expect(found).not.toContain("nike");
   });
 
   it("combines text, category and floor, and keeps them in the form", async () => {
-    const html = await page("/uz/stores?q=nur&category=cosmetics&floor=1");
-    expect(cards(html)).toEqual(["nur"]);
-    expect(html).toContain('name="q" value="nur"');
-    expect(html).toContain('name="category" value="cosmetics" checked>');
+    const html = await page("/uz/stores?q=krossovka&category=shoes&floor=1");
+    expect(cards(html)).toEqual(["adidas"]);
+    expect(html).toContain('name="q" value="krossovka"');
+    expect(html).toContain('name="category" value="shoes" checked>');
     expect(html).toContain('name="floor" value="1" checked>');
-    expect(cards(await page("/ru/stores?q=nur&category=&floor="))).toEqual(["nur", "nuron"]);
+    expect(cards(await page("/ru/stores?q=krossovka&category=&floor="))).toEqual(["adidas"]);
   });
 
   it("shows the store's current promotion on its card, and nothing on the others", async () => {
     const html = await page("/uz/stores?q=sharf");
-    expect(cards(html)).toEqual(["nafis"]);
+    expect(cards(html)).toEqual(["gucci"]);
     expect(html).toContain('<p class="badge" data-optional="discount"><span data-field="discount">−20%</span></p>');
     expect(html).toContain('data-field="promotion">Sharflarga 20% chegirma</span>');
-    // Nur's promotion has not started yet.
-    expect(await page("/uz/stores?q=nur&floor=1")).toContain('data-optional="discount" hidden>');
-    expect(await page("/uz/stores?q=nur&floor=1")).not.toContain("Kosmetikaga");
+    // Chanel's promotion has not started yet.
+    expect(await page("/uz/stores?q=chanel&floor=1")).toContain('data-optional="discount" hidden>');
+    expect(await page("/uz/stores?q=chanel&floor=1")).not.toContain("Kosmetikaga");
   });
 
   it("shows an empty state with a link that clears the filters", async () => {
@@ -78,7 +78,7 @@ describe("catalogue", () => {
   });
 
   it.each([
-    "q=nur&q=sharf",
+    "q=chanel&q=sharf",
     "category=men&category=women",
     "floor=1&floor=2",
     "floor=abc",
@@ -97,18 +97,45 @@ describe("catalogue", () => {
   });
 });
 
+describe("brand search", () => {
+  // Shoppers write a brand in Cyrillic or without a space.
+  it.each([
+    ["гуччи", "gucci"],
+    ["Том Форд", "tom-ford"],
+    ["tomford", "tom-ford"],
+    ["адидас", "adidas"],
+    ["шанель", "chanel"],
+    ["диор", "dior"],
+    ["макс мара", "max-mara"],
+    ["старбакс", "starbucks"],
+    ["Safiya", "safia"],
+    ["Сафия", "safia"],
+    ["сабер", "saber"],
+    ["блэкберри", "blackberry"],
+  ])("%s finds %s only", async (q, slug) => {
+    expect(cards(await page(`/ru/stores?q=${encodeURIComponent(q)}`))).toEqual([slug]);
+  });
+
+  it("the sweets category has its three stores and its own icon", async () => {
+    const html = await page("/uz/stores?category=sweets");
+    expect(cards(html)).toEqual(["blackberry", "safia", "starbucks"]);
+    expect(html).toContain("icons.svg#sweets");
+    expect((await request(app).get("/img/icons.svg")).body.toString()).toContain('id="sweets"');
+  });
+});
+
 describe("store page", () => {
   it("shows its own hours, contacts and promotions", async () => {
-    const html = await page("/uz/stores/sarbon");
+    const html = await page("/uz/stores/tom-ford");
     expect(html).toContain("09:00–18:00");
     expect(html).toContain('href="tel:+998555000507"');
     expect(html).toContain('href="https://t.me/example"');
     expect(html).toContain("Qo&#x27;ng&#x27;iroq qilish");
-    expect(await page("/uz/stores/nafis")).toContain("Sharflarga 20% chegirma");
+    expect(await page("/uz/stores/gucci")).toContain("Sharflarga 20% chegirma");
   });
 
   it("shows no Telegram button for a store without a link, and the discount on the picture", async () => {
-    const html = await page("/ru/stores/nafis");
+    const html = await page("/ru/stores/gucci");
     expect(html).toContain("Позвонить");
     expect(html).not.toContain("https://t.me/");
     expect(html).toContain('<p class="badge badge-large">−20%</p>');
@@ -116,7 +143,7 @@ describe("store page", () => {
   });
 
   it("falls back to the hours of the mall and hides a promotion that has not started", async () => {
-    const html = await page("/ru/stores/nur");
+    const html = await page("/ru/stores/chanel");
     expect(html).toContain("Ежедневно 10:00–22:00");
     expect(html).not.toContain("Скидка 15% на косметику");
   });
@@ -125,14 +152,14 @@ describe("store page", () => {
 describe("promotions page", () => {
   it("shows active promotions of both types with the store name", async () => {
     const html = await page("/ru/promotions");
-    for (const text of ["Новогодний праздник", "Скидка 20% на шарфы", "Нафис", "−20%", "Осталось"]) expect(html).toContain(text);
+    for (const text of ["Новогодний праздник", "Скидка 20% на шарфы", "Gucci", "−20%", "Осталось"]) expect(html).toContain(text);
     for (const text of ["Осенние скидки", "Скидка 15% на косметику"]) expect(html).not.toContain(text);
   });
 
   it("hides the promotion of a closed store", async () => {
-    await Store.updateOne({ slug: "qadam" }, { isActive: false });
+    await Store.updateOne({ slug: "adidas" }, { isActive: false });
     expect(await page("/uz/promotions")).not.toContain("Ikkinchi juft yarim narxda");
-    await Store.updateOne({ slug: "qadam" }, { isActive: true });
+    await Store.updateOne({ slug: "adidas" }, { isActive: true });
   });
 
   it("shows the last included Tashkent day", () => {
@@ -177,7 +204,7 @@ describe("home and about", () => {
     const html = await page("/uz");
     const found = cards(html);
     expect(found).toHaveLength(8);
-    expect(found).not.toContain("polvon");
+    expect(found).not.toContain("nike");
 
     const all = await page("/uz/stores");
     const promoted = [...all.matchAll(/<li class="card">.*?<\/li>/gs)]
@@ -223,20 +250,29 @@ describe("home and about", () => {
     await page("/uz");
     await page("/uz/about");
     expect(await page("/uz/promotions")).toContain("faol aksiya yo&#x27;q");
-    await page("/uz/stores/nur");
+    await page("/uz/stores/chanel");
     await seedDemo();
   });
 });
 
 describe("shared layout", () => {
   it("switches the language on the same page and keeps the filters", async () => {
-    expect(await page("/uz/stores?q=nur&floor=1")).toMatch(/href="\/ru\/stores\?q(=|&#x3D;)nur&amp;floor(=|&#x3D;)1" lang="ru"/);
-    expect(await page("/ru/stores/nafis")).toContain('href="/uz/stores/nafis" lang="uz"');
+    expect(await page("/uz/stores?q=chanel&floor=1")).toMatch(/href="\/ru\/stores\?q(=|&#x3D;)chanel&amp;floor(=|&#x3D;)1" lang="ru"/);
+    expect(await page("/ru/stores/gucci")).toContain('href="/uz/stores/gucci" lang="uz"');
     expect(await page("/xx", 404)).toContain('href="/ru" lang="ru"');
   });
 
+  it("marks the current page in the header menu, the home page too", async () => {
+    const home = await page("/ru");
+    expect(home).toContain('<a href="/ru" aria-current="page">Главная</a>');
+    expect(home).not.toContain('<a href="/ru/stores" aria-current');
+    const stores = await page("/uz/stores");
+    expect(stores).toContain('<a href="/uz">Asosiy</a>');
+    expect(stores).toContain('<a href="/uz/stores" aria-current="true">Do&#x27;konlar</a>');
+  });
+
   it("tells search engines the main address and the other language", async () => {
-    const html = await page("/ru/stores?q=nur");
+    const html = await page("/ru/stores?q=chanel");
     expect(html).toContain('<link rel="canonical" href="https://mall.example/ru/stores">');
     expect(html).toContain('hreflang="uz" href="https://mall.example/uz/stores">');
     expect(html).toContain("<title>Магазины | Mohir Mall</title>");
@@ -245,6 +281,22 @@ describe("shared layout", () => {
     expect(html).toContain('<meta property="og:url" content="https://mall.example/ru/stores">');
     expect(html).toContain('<meta property="og:image" content="https://mall.example/img/share.jpg">');
     expect(await page("/ru/stores/none", 404)).not.toContain("canonical");
+  });
+
+  it("has snow and its pause button on every page, and neither after the season", async () => {
+    for (const path of ["/uz", "/uz/stores", "/ru/stores/gucci", "/ru/promotions", "/uz/about"]) {
+      const html = await page(path);
+      expect(html).toContain('src="/js/snow.js"');
+      expect(html).toMatch(/<div class="header-end">.*?data-pause="[^"]+"/s);
+    }
+    app.locals.snow = false;
+    try {
+      const html = await page("/uz/stores");
+      expect(html).not.toContain("snow.js");
+      expect(html).not.toContain("data-pause");
+    } finally {
+      app.locals.snow = true;
+    }
   });
 
   it("answers a path of thousands of slashes quickly", async () => {

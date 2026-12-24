@@ -8,9 +8,9 @@ it("every page says 503 while the database is down", async () => {
   // Together, so all pages wait for the same 5 second connection attempt.
   await Promise.all([
     request(app)
-      .get("/api/search?q=nur")
+      .get("/api/search?q=chanel")
       .expect(503, { error: 503 }),
-    ...["", "/stores", "/stores?q=nur", "/stores/nur", "/promotions", "/about"].map(async (path) => {
+    ...["", "/stores", "/stores?q=chanel", "/stores/chanel", "/promotions", "/about"].map(async (path) => {
       const response = await request(app).get(`/uz${path}`);
       expect(response.status, path).toBe(503);
       expect(response.text).toContain("Xizmat vaqtincha ishlamayapti");

@@ -46,7 +46,7 @@ flowchart LR
 |---|---|
 | Admin | 1 ta demo akkaunt |
 | Xaridorlar | Bir vaqtda ~10 sinovchi (ustoz, sharhlovchilar, telefon sinovlari) |
-| Ma'lumot | 2 qavat, 14 zona, 12 do'kon, 5 kategoriya, ~6 aksiya, ~30 rasm |
+| Ma'lumot | 2 qavat, 14 zona, 12 do'kon, 6 kategoriya, ~6 aksiya, ~30 rasm |
 | Pullik servislar | 0 so'm: Vercel Hobby, Atlas Free, Blob bepul limiti, Telegram bepul |
 
 Bu buyurtmachining trafik bashorati emas. Haqiqiy savdo markaziga topshirishda tarif, monitoring va backup qayta ko'riladi
@@ -471,7 +471,7 @@ To'liq qadamlar Stage 1 da `docs/DEPLOY.md` da.
 | Qidiruv tartibi va filtrlar | Daraja tartibi (5.1): "Nur" so'rovida "Nur" do'koni "Nuron" dan oldin; aynan mos birinchi, takror yo'q; `floor=2` + "sharf" 1-qavatni qaytarmaydi; tahrirdan keyin yangi nom topiladi | F2, F3 |
 | Faol aksiya | 3.6 dagi jadval, soat aniq qiymatga qo'yiladi | F8 |
 | Xarita | `tests/fixtures/map-zones.ts` dagi **qo'lda yozilgan** 12 juftlik (do'kon → qavat, zona); har sahifada aynan bitta `is-selected`; noma'lum do'konda hech biri | F5 |
-| Seed | Ikki marta: 12 do'kon, 5 kategoriya, 2 qavat; tahrirlangan nom saqlanadi; yangi bazada `searchKey` bir xil qoida bilan | Ma'lumot yaxlitligi |
+| Seed | Ikki marta: 12 do'kon, 6 kategoriya, 2 qavat; tahrirlangan nom saqlanadi; yangi bazada `searchKey` bir xil qoida bilan | Ma'lumot yaxlitligi |
 | Tranzaksiya (Atlas, Stage 1) | Alohida Atlas sinov bazasida demo do'kon telefoni va sinov jurnali bitta tranzaksiyada: 1-urinish ikkalasini saqlaydi; 2-urinishda jurnal ataylab yiqitiladi → telefon avvalgidek, ortiqcha jurnal yozuvi yo'q | F17 |
 | `/health` | Baza bor: 200 `db: ok`; baza uzilgan: 503 `db: down`; tiklanganda 200 | Ishga tushirish |
 | Do'kon almashtirish | Do'kon faolsizlantiriladi, uning zonasiga boshqa do'kon qo'yiladi; avvalgisini qayta yoqish yangi joy talab qiladi; 13-do'kon bo'sh zonaga qo'shiladi | F11 |

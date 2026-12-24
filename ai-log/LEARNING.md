@@ -424,3 +424,27 @@
 - **Muqobil:** Faqat foydalanuvchi surganda yuradigan karusel: eng tinch variant, lekin sahifa kamroq jonli ko'rinadi.
 - **Tekshiruv savoli:** Karusel qaysi holatlarda o'zi to'xtaydi va nega?
 - **Holat:** needs review
+
+## 2026-12-24 — Bazadagi ma'lumotni bir martalik skript bilan o'zgartirish
+- **Faza / stage:** 4 (Stage 2)
+- **Qaror / vaziyat:** Do'kon nomlari kodda emas, bazada turadi. Shuning uchun ularni `scripts/demo-brands.ts` almashtiradi: avval zaxira, keyin hammasi bitta tranzaksiyada.
+- **Nega:** Tranzaksiya yarim yo'lda xato bo'lsa hammasini qaytaradi, ya'ni 5 ta do'kon yangi, 7 tasi eski bo'lib qolmaydi. Ikkinchi marta ishga tushirilsa hech narsa o'zgarmaydi (idempotent), shuning uchun qayta yurgizish xavfsiz.
+- **Muqobil:** Atlas'da qo'lda tahrirlash: tezroq tuyuladi, lekin sinab bo'lmaydi va qidiruv maydonini (`searchText`) unutish oson.
+- **Tekshiruv savoli:** Nega avval yangi kod deploy qilinadi, baza esa undan keyin yangilanadi?
+- **Holat:** needs review
+
+## 2026-12-24 — Canvas bilan animatsiya va `requestAnimationFrame`
+- **Faza / stage:** 4 (Stage 2)
+- **Qaror / vaziyat:** Qor bitta `<canvas>` ustida chiziladi. Uchqun bir marta chizilib, keyin faqat nusxalanadi. Tezlik kadrga emas, o'tgan vaqtga (soniyaga) bog'langan.
+- **Nega:** `requestAnimationFrame` brauzer ekranni yangilashidan oldin chaqiriladi, yashirin tabda esa to'xtaydi. Vaqtga bog'langan tezlik 60 Hz va 120 Hz ekranda qorni bir xil tushiradi.
+- **Muqobil:** Har bir uchqun uchun alohida HTML element va CSS animatsiya: yozish oson, lekin o'nlab qatlam telefonni qiynaydi.
+- **Tekshiruv savoli:** Agar har kadrda qor 1 pikselga tushsa, 120 Hz telefonda nima bo'lardi?
+- **Holat:** needs review
+
+## 2026-12-24 — Shriftni qisqartirish (subset) va `unicode-range`
+- **Faza / stage:** 4 (Stage 2)
+- **Qaror / vaziyat:** Cormorant ikki faylga bo'lindi: lotin (16 KB) va kirill (11 KB). Faqat bitta qalinlik va kerakli harflar qoldi.
+- **Nega:** `unicode-range` brauzerga har bir faylda qaysi harflar borligini aytadi. Sarlavhasida kirill harfi yo'q sahifa kirill faylini yuklamaydi.
+- **Muqobil:** Google Fonts havolasi: ulash oson, lekin yana bitta serverga ulanish kerak va tashrif buyuruvchi manzili uchinchi tomonga boradi.
+- **Tekshiruv savoli:** O'zbekcha sahifada kirill shrift fayli nega yuklanmaydi?
+- **Holat:** needs review

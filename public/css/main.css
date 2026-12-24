@@ -5,10 +5,30 @@
   font-display: swap;
 }
 
+/* Headings and store names. Two files: only a page with Cyrillic headings downloads the second. */
+@font-face {
+  font-family: Cormorant;
+  src: url("/fonts/cormorant-latin.woff2") format("woff2");
+  font-weight: 600 700;
+  font-display: swap;
+  unicode-range: U+0020-00FF, U+02BB-02BC, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2212;
+}
+
+@font-face {
+  font-family: Cormorant;
+  src: url("/fonts/cormorant-cyrillic.woff2") format("woff2");
+  font-weight: 600 700;
+  font-display: swap;
+  unicode-range: U+0400-045F;
+}
+
 /* Stage 5 replaces these colours with the ones of the visitor's Telegram theme. */
 :root {
   --ink: #1c2522;
   --muted: #5a645f;
+  --walnut: #7a4f2e;
+  --sand: #f1e7da;
+  --display: Cormorant, Georgia, serif;
   --accent: #0f5c4a;
   --accent-dark: #0a4236;
   --on-accent: #ffffff;
@@ -67,21 +87,22 @@ h1,
 h2,
 h3 {
   margin: 0;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+  font-family: var(--display);
+  font-variant-numeric: lining-nums;
+  line-height: 1.15;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: 1.625rem;
+  font-size: 2.125rem;
 }
 
 h2 {
-  font-size: 1.25rem;
+  font-size: 1.75rem;
 }
 
 h3 {
-  font-size: 1rem;
+  font-size: 1.25rem;
 }
 
 p {
@@ -137,12 +158,89 @@ p {
   text-decoration: none;
 }
 
+.header-end {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.site-header [data-pause] {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+}
+
+.site-header [data-pause]:hover {
+  background: var(--tint);
+}
+
+/* Over the page but under the menu at the bottom. Taps go through it. */
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
 .brand {
   gap: 0.625rem;
-  font-size: 1.125rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.4375rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--accent);
+}
+
+.brand img {
+  flex: none;
+}
+
+/* "Savdo markazi" under the name. Russian is wider, so its letters stand closer. */
+.brand small {
+  display: block;
+  margin-top: 0.1875rem;
+  font: 600 0.5rem / 1 Manrope, sans-serif;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: #9a623c;
+}
+
+[lang="ru"] .brand small {
+  letter-spacing: 0.2em;
+}
+
+/* The narrowest phones: the name, the pause and the language still fit in one row. */
+@media (max-width: 22rem) {
+  .site-header .wrap {
+    gap: 0.5rem;
+  }
+
+  .header-end {
+    gap: 0.25rem;
+  }
+
+  .brand {
+    gap: 0.5rem;
+    font-size: 1.25rem;
+  }
+
+  .brand small {
+    letter-spacing: 0.2em;
+  }
+
+  [lang="ru"] .brand small {
+    letter-spacing: 0.08em;
+  }
 }
 
 .site-nav {
@@ -548,7 +646,7 @@ button:hover {
   border-radius: 2rem;
 }
 
-/* Store pictures have the name of the store at the top, so the badge stands at the bottom. */
+/* The badge stands at the bottom, so it does not cover the middle of the store picture. */
 .card .badge {
   top: auto;
   bottom: 0.5rem;
@@ -569,7 +667,30 @@ button:hover {
 }
 
 .card h2 {
-  font-size: 1.0625rem;
+  font-size: 1.5rem;
+}
+
+.card h2,
+.card h3,
+.intro h1 {
+  color: var(--accent-dark);
+}
+
+/* Category and floor: small spaced capitals. The rest of the text stays as it is. */
+.carousel .card .muted,
+.card [data-field="category"],
+.card [data-field="floor"],
+.intro .chip {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--walnut);
+}
+
+.intro .chip {
+  font-size: 0.75rem;
+  background: var(--sand);
 }
 
 .card .muted,
@@ -631,7 +752,7 @@ button:hover {
 }
 
 .promotions-large h3 {
-  font-size: 1.1875rem;
+  font-size: 1.5rem;
 }
 
 .promotions-large .time-left {
@@ -707,7 +828,7 @@ button:hover {
 }
 
 .carousel h3 {
-  font-size: 1.25rem;
+  font-size: 1.625rem;
 }
 
 .carousel [data-centre] > * {
@@ -830,28 +951,73 @@ button:hover {
 
 @media (min-width: 40rem) {
   h1 {
-    font-size: 2rem;
+    font-size: 2.625rem;
   }
 
   .tab-bar {
     display: none;
   }
 
+  /* Equal sides keep the menu in the middle while there is room. */
+  .site-header .brand,
+  .header-end {
+    flex: 1;
+  }
+
+  .header-end {
+    justify-content: flex-end;
+  }
+
+  .site-header .wrap {
+    gap: 1rem;
+  }
+
   .site-nav {
     display: flex;
-    gap: 1.5rem;
-    margin-right: auto;
+    gap: 1rem;
   }
 
   .site-nav a {
+    position: relative;
+    font-family: var(--display);
+    font-size: 1.0625rem;
     font-weight: 600;
-    color: var(--ink);
-    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    color: #2b3430;
+  }
+
+  /* No room for four items yet; the logo leads home too. */
+  @media (max-width: 47.99rem) {
+    .site-nav a:first-child {
+      display: none;
+    }
+  }
+
+  /* A small brass arch, like the ones in the logo, under the current page. */
+  .site-nav a::after {
+    content: "";
+    position: absolute;
+    bottom: -0.125rem;
+    left: calc(50% - 9px);
+    width: 18px;
+    height: 9px;
+    border: 1.5px solid #b8904f;
+    border-bottom: 0;
+    border-radius: 9px 9px 0 0;
+    opacity: 0;
+  }
+
+  .site-nav a:hover::after,
+  .site-nav a:focus-visible::after {
+    opacity: 0.5;
   }
 
   .site-nav a[aria-current] {
     color: var(--accent);
-    border-color: var(--accent);
+  }
+
+  .site-nav a[aria-current]::after {
+    opacity: 1;
   }
 
   .hero-text {
@@ -909,6 +1075,14 @@ button:hover {
 }
 
 @media (min-width: 60rem) {
+  .site-nav {
+    gap: 1.875rem;
+  }
+
+  .site-nav a {
+    font-size: 1.1875rem;
+  }
+
   .hero {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   }
@@ -922,6 +1096,11 @@ button:hover {
     padding: 2.5rem;
   }
 
+  /* Six categories in one row. */
+  .tiles {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
   /* Twelve stores make three full rows. */
   .cards {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -929,7 +1108,7 @@ button:hover {
   }
 
   h1 {
-    font-size: 2.5rem;
+    font-size: 3.375rem;
   }
 
   main.wrap {
@@ -978,6 +1157,10 @@ button:hover {
 
 /* Movement. "translate" and "scale" are used instead of "transform", which GSAP writes in motion.js. */
 @media (prefers-reduced-motion: no-preference) {
+  .site-nav a::after {
+    transition: opacity 0.2s var(--ease);
+  }
+
   .card,
   .tile,
   .promotion {

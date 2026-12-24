@@ -24,19 +24,25 @@
     {{/if}}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/main.css">
   </head>
   <body>
     <a class="skip" href="#content">{{t.site.skip}}</a>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/{{lang}}"><img src="/favicon.svg" alt="" width="32" height="32">{{t.site.name}}</a>
+        <a class="brand" href="/{{lang}}"><img src="/img/logo.svg" alt="" width="36" height="36"><span>{{t.site.name}} <small>{{t.site.kind}}</small></span></a>
         <nav class="site-nav" aria-label="{{t.site.nav}}">
+          <a href="/{{lang}}"{{#if section.home}} aria-current="page"{{/if}}>{{t.nav.main}}</a>
           <a href="/{{lang}}/stores"{{#if section.stores}} aria-current="true"{{/if}}>{{t.nav.stores}}</a>
           <a href="/{{lang}}/promotions"{{#if section.promotions}} aria-current="true"{{/if}}>{{t.nav.promotions}}</a>
           <a href="/{{lang}}/about"{{#if section.about}} aria-current="true"{{/if}}>{{t.nav.about}}</a>
         </nav>
-        <a id="switch" href="{{switchUrl}}" lang="{{otherLang}}" hreflang="{{otherLang}}">{{t.language.switch}}</a>
+        <div class="header-end">
+          {{!-- live.js shows it when something on the page may move. --}}
+          {{#if snow}}{{> pause}}{{/if}}
+          <a id="switch" href="{{switchUrl}}" lang="{{otherLang}}" hreflang="{{otherLang}}">{{t.language.switch}}</a>
+        </div>
       </div>
     </header>
     <main class="wrap" id="content">
@@ -50,5 +56,6 @@
       <a href="/{{lang}}/promotions"{{#if section.promotions}} aria-current="true"{{/if}}>{{> icon id="promotions"}}{{t.nav.promotions}}</a>
       <a href="/{{lang}}/about"{{#if section.about}} aria-current="true"{{/if}}>{{> icon id="about"}}{{t.nav.about}}</a>
     </nav>
+    {{#if snow}}<script src="/js/snow.js" type="module" fetchpriority="low"></script>{{/if}}
   </body>
 </html>

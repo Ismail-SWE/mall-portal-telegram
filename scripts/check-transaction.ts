@@ -11,7 +11,7 @@ const adminName = "transaction-check";
 
 async function changePhone(phone: string, action: string) {
   await mongoose.connection.transaction(async (session) => {
-    const store = await Store.findOneAndUpdate({ slug: "sarbon" }, { phone }, { session }).orFail();
+    const store = await Store.findOneAndUpdate({ slug: "tom-ford" }, { phone }, { session }).orFail();
     const record = new AuditLog({ adminId: new mongoose.Types.ObjectId(), adminName, action, entityType: "store", entityId: store._id });
     await record.save({ session });
   });
@@ -27,7 +27,7 @@ try {
   if (!mongoose.connection.name.endsWith("_dev")) throw new Error("Run this only on a _dev database.");
   await AuditLog.init();
 
-  const phoneNow = async () => (await Store.findOne({ slug: "sarbon" }).orFail()).phone;
+  const phoneNow = async () => (await Store.findOne({ slug: "tom-ford" }).orFail()).phone;
   const records = () => AuditLog.countDocuments({ adminName });
   const original = await phoneNow();
   if (!original) throw new Error("The demo store has no phone. Run npm run seed first.");
@@ -42,7 +42,7 @@ try {
     expect((await phoneNow()) === "+998900000099", "the phone change was rolled back");
     expect((await records()) === 1, "no extra journal record appeared");
   } finally {
-    await Store.updateOne({ slug: "sarbon" }, { phone: original });
+    await Store.updateOne({ slug: "tom-ford" }, { phone: original });
     await AuditLog.deleteMany({ adminName });
   }
 } catch (error) {
