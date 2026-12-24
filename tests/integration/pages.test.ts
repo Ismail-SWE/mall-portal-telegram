@@ -217,10 +217,12 @@ describe("home and about", () => {
   });
 
   it("home has the building video, but not for a mall with its own picture", async () => {
-    expect(await page("/uz")).toContain('data-video="/video/mall.mp4"');
-    const video = await request(app).get("/video/mall.mp4").set("Range", "bytes=0-99");
-    // iPhones play a video only from a server that can send a part of it.
-    expect(video.status).toBe(206);
+    expect(await page("/uz")).toContain('data-video="/video/mall.mp4" data-video-small="/video/mall-small.mp4"');
+    for (const file of ["mall", "mall-small"]) {
+      const video = await request(app).get(`/video/${file}.mp4`).set("Range", "bytes=0-99");
+      // iPhones play a video only from a server that can send a part of it.
+      expect(video.status).toBe(206);
+    }
 
     const { heroImageUrl } = (await MallSettings.findOne().lean())!;
     await MallSettings.updateOne({}, { heroImageUrl: "/img/own.webp" });
@@ -260,6 +262,26 @@ describe("shared layout", () => {
     expect(await page("/uz/stores?q=chanel&floor=1")).toMatch(/href="\/ru\/stores\?q(=|&#x3D;)chanel&amp;floor(=|&#x3D;)1" lang="ru"/);
     expect(await page("/ru/stores/gucci")).toContain('href="/uz/stores/gucci" lang="uz"');
     expect(await page("/xx", 404)).toContain('href="/ru" lang="ru"');
+  });
+
+  it("tells Telegram that the page is ready, without waiting for pictures or other files", async () => {
+    const html = await page("/uz");
+    const script = /<script>([\s\S]*?web_app_ready[\s\S]*?)<\/script>/.exec(html)![1]!;
+    const run = (window: object) =>
+      new Function("window", "requestAnimationFrame", script)(window, (callback: () => void) => callback());
+    const events: string[][] = [];
+    run({ TelegramWebviewProxy: { postEvent: (...event: string[]) => events.push(event) } });
+    expect(events).toEqual([["web_app_ready", '""']]);
+
+    // Telegram Web shows the site in a frame.
+    const messages: string[][] = [];
+    run({ parent: { postMessage: (...message: string[]) => messages.push(message) } });
+    expect(messages).toEqual([['{"eventType":"web_app_ready","eventData":""}', "https://web.telegram.org"]]);
+
+    // An ordinary browser: nothing happens and nothing breaks.
+    const browser: { parent?: object } = {};
+    browser.parent = browser;
+    expect(() => run(browser)).not.toThrow();
   });
 
   it("marks the current page in the header menu, the home page too", async () => {

@@ -1,5 +1,5 @@
 <section class="hero">
-  <div class="hero-picture"{{#if heroVideoUrl}} data-video="{{heroVideoUrl}}"{{/if}}>
+  <div class="hero-picture"{{#if heroVideoUrl}} data-video="{{heroVideoUrl}}" data-video-small="{{heroVideoSmallUrl}}"{{/if}}>
     <img src="{{heroImageUrl}}" alt="" width="1280" height="842" fetchpriority="high">
     {{#if heroVideoUrl}}{{> pause}}{{/if}}
   </div>

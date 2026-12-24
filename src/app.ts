@@ -27,6 +27,8 @@ export function createApp(extraRoutes?: Router) {
   app.set("view engine", "hbs");
   app.set("views", path.join(process.cwd(), "views"));
   app.locals.snow = SNOW;
+  // Part of the address of the style file. It changes with every release, so browsers may keep the file for a year (vercel.json).
+  app.locals.assets = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 8) ?? "dev";
 
   // Before the static files: their errors need a language for the error page too.
   app.use(setLanguage);
