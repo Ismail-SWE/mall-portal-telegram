@@ -291,6 +291,23 @@ describe("shared layout", () => {
     for (const picture of corners) expect(existsSync(`public${picture}`), picture).toBe(true);
   });
 
+  it("carries its styles inside the page, so nothing has to be fetched before the first drawing", async () => {
+    const html = await page("/uz");
+    expect(html).toMatch(/<style>[^<]*\.hero \{/);
+    expect(html).not.toContain('rel="stylesheet"');
+  });
+
+  it("lets Vercel keep shopper pages, but not searches, errors, the API or the health check", async () => {
+    const kept = async (path: string) => (await request(app).get(path)).headers["vercel-cdn-cache-control"];
+    for (const path of ["/uz", "/ru/stores?floor=1", "/uz/stores/gucci", "/ru/promotions", "/uz/about"]) {
+      expect(await kept(path), path).toBe("max-age=60, stale-while-revalidate=600");
+    }
+    for (const path of ["/", "/uz/stores?q=gucci", "/uz/stores/none", "/uz/nothing", "/api/search?q=gucci&lang=uz", "/health"]) {
+      expect(await kept(path), path).toBeUndefined();
+    }
+    expect((await request(app).get("/uz/stores/none")).headers["cache-control"]).toBe("no-store");
+  });
+
   it("says the full name of the mall in the title of the home page, also to screen readers", async () => {
     const title = async (path: string) =>
       /<h1>([\s\S]*?)<\/h1>/.exec(await page(path))![1]!.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
@@ -329,7 +346,7 @@ describe("shared layout", () => {
     try {
       const html = await page("/uz/stores");
       expect(html).not.toContain("snow.js");
-      expect(html).not.toContain("data-pause");
+      expect(html).not.toContain('data-pause="');
     } finally {
       app.locals.snow = true;
     }
