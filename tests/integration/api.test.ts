@@ -37,7 +37,7 @@ async function sendMany(times: number, path: string) {
 }
 
 describe("/api/search", () => {
-  it.each(["q=nur", "q=шарф&lang=ru", "q=kiyim&floor=2", "category=shoes", "", "floor=abc&q=nur&q=sharf", "category[$ne]=men", "q=.*"])(
+  it.each(["q=chanel", "q=шарф&lang=ru", "q=kiyim&floor=2", "category=shoes", "", "floor=abc&q=chanel&q=sharf", "category[$ne]=men", "q=.*"])(
     "gives the same stores in the same order as the catalogue: %s",
     async (query) => {
       const lang = query.includes("lang=ru") ? "ru" : "uz";
@@ -48,13 +48,13 @@ describe("/api/search", () => {
   );
 
   it("returns public fields only", async () => {
-    expect(await api("q=nafis&lang=ru")).toEqual([
+    expect(await api("q=gucci&lang=ru")).toEqual([
       {
-        url: "/ru/stores/nafis",
-        name: "Нафис",
+        url: "/ru/stores/gucci",
+        name: "Gucci",
         category: "Женская одежда",
         floor: "1 этаж",
-        imageUrl: "/img/3d/nafis.webp",
+        imageUrl: "/img/stores/gucci.webp",
         promotion: "Скидка 20% на шарфы",
         discount: "−20%",
       },
@@ -70,24 +70,24 @@ describe("/api/search", () => {
 
 describe("rate limit", () => {
   it("refuses request 61 of one address, also when they arrive together", async () => {
-    const statuses = await sendMany(60, "/api/search?q=nur");
+    const statuses = await sendMany(60, "/api/search?q=chanel");
     expect(new Set(statuses)).toEqual(new Set([200]));
 
-    const refused = await get("/api/search?q=nur");
+    const refused = await get("/api/search?q=chanel");
     expect(refused.status).toBe(429);
     expect(refused.body).toEqual({ error: 429 });
     expect(Number(refused.headers["retry-after"])).toBeGreaterThan(0);
     expect(Number(refused.headers["retry-after"])).toBeLessThanOrEqual(60);
 
     // The catalogue search shares the counter and answers with a page in its language.
-    const page = await get("/ru/stores?q=nur");
+    const page = await get("/ru/stores?q=chanel");
     expect(page.status).toBe(429);
     expect(page.headers["retry-after"]).toBeDefined();
     expect(page.text).toContain("Слишком много запросов");
 
     // Ordinary browsing and other visitors are not affected.
     expect((await get("/uz/stores?floor=1")).status).toBe(200);
-    expect((await get("/api/search?q=nur", "198.51.100.1")).status).toBe(200);
+    expect((await get("/api/search?q=chanel", "198.51.100.1")).status).toBe(200);
   });
 
   it("cannot be avoided with a forged forwarded address", async () => {
@@ -108,13 +108,13 @@ describe("rate limit", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     const gone = Object.assign(new Error("secret-host:27017"), { name: "MongoServerSelectionError" });
     vi.spyOn(mongoose.connection.collection("rateLimits"), "findOneAndUpdate").mockRejectedValue(gone);
-    const response = await get("/api/search?q=nur");
+    const response = await get("/api/search?q=chanel");
     expect(response.status).toBe(503);
     expect(response.text).not.toContain("secret-host");
   });
 
   it("stores no address and lets MongoDB delete the counters", async () => {
-    await get("/api/search?q=nur");
+    await get("/api/search?q=chanel");
     const collection = mongoose.connection.collection("rateLimits");
     expect(JSON.stringify(await collection.find().toArray())).not.toContain("203.0.113");
     expect(await collection.indexes()).toContainEqual(expect.objectContaining({ key: { expire: -1 }, expireAfterSeconds: 0 }));
@@ -123,8 +123,8 @@ describe("rate limit", () => {
   it("keeps counting in memory when the shared counter fails", async () => {
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
     vi.spyOn(mongoose.connection.collection("rateLimits"), "findOneAndUpdate").mockRejectedValue(new Error("store down"));
-    expect(new Set(await sendMany(60, "/api/search?q=nur"))).toEqual(new Set([200]));
-    expect((await get("/api/search?q=nur")).status).toBe(429);
+    expect(new Set(await sendMany(60, "/api/search?q=chanel"))).toEqual(new Set([200]));
+    expect((await get("/api/search?q=chanel")).status).toBe(429);
     expect(log).toHaveBeenCalledWith(expect.stringContaining("Rate limit store failed"), "Error");
   });
 });

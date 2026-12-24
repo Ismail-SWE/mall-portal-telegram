@@ -548,7 +548,7 @@ button:hover {
   border-radius: 2rem;
 }
 
-/* Store pictures have the name of the store at the top, so the badge stands at the bottom. */
+/* The badge stands at the bottom, so it does not cover the middle of the store picture. */
 .card .badge {
   top: auto;
   bottom: 0.5rem;
@@ -920,6 +920,11 @@ button:hover {
   .hero-text {
     gap: 1rem;
     padding: 2.5rem;
+  }
+
+  /* Six categories in one row. */
+  .tiles {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
   /* Twelve stores make three full rows. */

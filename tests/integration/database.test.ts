@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import mongoose from "mongoose";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { updateBrands } from "../../scripts/brands-lib.js";
 import { updateContacts } from "../../scripts/contacts-lib.js";
 import { updatePictures } from "../../scripts/pictures-lib.js";
 import { seedDemo } from "../../scripts/seed-lib.js";
@@ -19,9 +20,9 @@ afterAll(async () => stop());
 
 describe("seed", () => {
   it("can run twice without copies and keeps edited data", async () => {
-    // 5 categories + 2 floors + 12 stores + 1 mall + 6 promotions
-    expect(await seedDemo(new Date("2026-12-23T12:00:00Z"))).toBe(26);
-    await Store.updateOne({ slug: "sarbon" }, { phone: "+998901112233" });
+    // 6 categories + 2 floors + 12 stores + 1 mall + 6 promotions
+    expect(await seedDemo(new Date("2026-12-23T12:00:00Z"))).toBe(27);
+    await Store.updateOne({ slug: "tom-ford" }, { phone: "+998901112233" });
     await MallSettings.updateOne({}, { phone: "+998901112244" });
     const promotion = await Promotion.findOne().orFail();
     await Promotion.updateOne({ _id: promotion._id }, { "title.uz": "Tahrirlangan" });
@@ -33,10 +34,10 @@ describe("seed", () => {
     const after = await Promotion.findById(promotion._id).orFail();
     expect(after.title.uz).toBe("Tahrirlangan");
     expect(after.startsAt).toEqual(promotion.startsAt);
-    expect(await Category.countDocuments()).toBe(5);
+    expect(await Category.countDocuments()).toBe(6);
     expect(await Floor.countDocuments()).toBe(2);
     expect(await Store.countDocuments()).toBe(12);
-    expect((await Store.findOne({ slug: "sarbon" }).orFail()).phone).toBe("+998901112233");
+    expect((await Store.findOne({ slug: "tom-ford" }).orFail()).phone).toBe("+998901112233");
   });
 
   it("has active, future and expired promotions of both types", async () => {
@@ -52,15 +53,15 @@ describe("seed", () => {
 
 describe("demo contacts", () => {
   it("replace only the invented phones and address, once", async () => {
-    const nafis = { slug: "nafis" };
-    const before = (await Store.findOne({ slug: "sarbon" }).orFail()).phone;
-    await Store.updateOne(nafis, { phone: "+998900000004" });
+    const gucci = { slug: "gucci" };
+    const before = (await Store.findOne({ slug: "tom-ford" }).orFail()).phone;
+    await Store.updateOne(gucci, { phone: "+998900000004" });
     await MallSettings.updateOne({}, { phone: "+998900000000", "address.uz": "Toshkent, Namuna ko'chasi, 1 (demo manzil)" });
 
     expect(await updateContacts()).toBe(3);
-    expect((await Store.findOne(nafis).orFail()).phone).toBe("+998555000507");
+    expect((await Store.findOne(gucci).orFail()).phone).toBe("+998555000507");
     // This number was edited by hand in the first test.
-    expect((await Store.findOne({ slug: "sarbon" }).orFail()).phone).toBe(before);
+    expect((await Store.findOne({ slug: "tom-ford" }).orFail()).phone).toBe(before);
     const mall = await MallSettings.findOne().orFail();
     expect(mall.phone).toBe("+998555000507");
     expect(mall.address.uz).toBe("Toshkent, Maxtumquli ko'chasi, 112");
@@ -79,18 +80,47 @@ describe("demo pictures", () => {
 
   it("replace only the old drawings and store photos, once", async () => {
     await Store.updateMany({}, { imageUrl: "/img/demo/men.svg" });
-    await Store.updateOne({ slug: "zilola" }, { imageUrl: "/img/photos/zilola.webp" });
-    await Store.updateOne({ slug: "nur" }, { imageUrl: "https://example.com/own.webp" });
+    await Store.updateOne({ slug: "safia" }, { imageUrl: "/img/photos/safia.webp" });
+    await Store.updateOne({ slug: "chanel" }, { imageUrl: "https://example.com/own.webp" });
     await Promotion.updateMany({}, { imageUrl: "/img/demo/women.svg", $unset: { discountPercent: 1 } });
     await MallSettings.updateOne({}, { heroImageUrl: "/img/demo/mall.svg" });
 
     expect(await updatePictures()).toBe(11 + 6 + 1);
     expect(await updatePictures()).toBe(0);
-    expect((await Store.findOne({ slug: "polvon" }).orFail()).imageUrl).toBe("/img/3d/polvon.webp");
-    expect((await Store.findOne({ slug: "zilola" }).orFail()).imageUrl).toBe("/img/3d/zilola.webp");
-    expect((await Store.findOne({ slug: "nur" }).orFail()).imageUrl).toBe("https://example.com/own.webp");
+    expect((await Store.findOne({ slug: "nike" }).orFail()).imageUrl).toBe("/img/stores/nike.webp");
+    expect((await Store.findOne({ slug: "safia" }).orFail()).imageUrl).toBe("/img/stores/safia.webp");
+    expect((await Store.findOne({ slug: "chanel" }).orFail()).imageUrl).toBe("https://example.com/own.webp");
     expect((await Promotion.findOne({ "title.ru": "Скидка 20% на шарфы" }).orFail()).discountPercent).toBe(20);
     expect(await Promotion.countDocuments({ discountPercent: { $exists: true } })).toBe(2);
+  });
+});
+
+describe("brands", () => {
+  it("replace the invented stores once, and keep their place, phone and promotions", async () => {
+    // Back to what the live database holds now.
+    const old = ["sarbon", "nafis", "bolajon", "qadam", "gulbahor", "nur", "bekzoda", "polvon", "kamalak", "yurgin", "nuron", "zilola"];
+    const men = await Category.findOne({ slug: "men" }).orFail();
+    const before = await Store.find().sort({ zoneId: 1 }).lean();
+    expect(before).toHaveLength(12);
+    for (const [index, store] of before.entries()) {
+      await Store.collection.updateOne({ _id: store._id }, { $set: { slug: old[index], name: { uz: "Eski", ru: "Старый" }, categoryId: men._id } });
+    }
+    await Category.deleteOne({ slug: "sweets" });
+    await MallSettings.updateOne({}, { "about.uz": "Mohir Mall — o'quv loyihasi uchun o'ylab topilgan savdo markazi: 2 qavat, 12 do'kon, kiyim, oyoq kiyim va kosmetika." });
+
+    // 1 category + 12 stores + 1 mall
+    expect(await updateBrands()).toBe(14);
+    expect(await updateBrands()).toBe(0);
+
+    const after = await Store.find().sort({ zoneId: 1 }).lean();
+    const kept = (store: (typeof after)[number]) => [String(store._id), store.slug, store.zoneId, String(store.floorId), store.phone, store.isActive];
+    expect(after.map(kept)).toEqual(before.map(kept));
+    const sweets = await Category.findOne({ slug: "sweets" }).orFail();
+    const cafes = await Store.find({ categoryId: sweets._id }).sort({ slug: 1 }).lean();
+    expect(cafes.map((store) => store.name.uz)).toEqual(["BlackBerry", "Safia", "Starbucks"]);
+    const scarves = await Promotion.findOne({ "title.ru": "Скидка 20% на шарфы" }).orFail();
+    expect((await Store.findById(scarves.storeId).orFail()).slug).toBe("gucci");
+    expect((await MallSettings.findOne().orFail()).about.uz).toContain("Brendlar namuna uchun");
   });
 });
 
@@ -102,19 +132,19 @@ describe("database rules", () => {
   });
 
   it("does not allow two active stores in one zone", async () => {
-    const taken = await Store.findOne({ slug: "sarbon" }).lean().orFail();
+    const taken = await Store.findOne({ slug: "tom-ford" }).lean().orFail();
     const copy = Store.create({ ...taken, _id: undefined, slug: "second" });
     await expect(copy).rejects.toMatchObject({ code: 11000 });
   });
 
   it("rolls the change back when the journal record fails", async () => {
-    const before = (await Store.findOne({ slug: "sarbon" }).orFail()).phone;
+    const before = (await Store.findOne({ slug: "tom-ford" }).orFail()).phone;
     const attempt = mongoose.connection.transaction(async (session) => {
-      await Store.updateOne({ slug: "sarbon" }, { phone: "+998900000098" }, { session });
+      await Store.updateOne({ slug: "tom-ford" }, { phone: "+998900000098" }, { session });
       // No required fields, so this write fails.
       await new AuditLog({}).save({ session });
     });
     await expect(attempt).rejects.toThrow("validation failed");
-    expect((await Store.findOne({ slug: "sarbon" }).orFail()).phone).toBe(before);
+    expect((await Store.findOne({ slug: "tom-ford" }).orFail()).phone).toBe(before);
   });
 });

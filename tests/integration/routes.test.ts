@@ -34,8 +34,8 @@ describe("route order", () => {
 
 describe("store page", () => {
   it("shows the store in both languages", async () => {
-    const uz = await request(app).get("/uz/stores/sarbon");
-    const ru = await request(app).get("/ru/stores/sarbon");
+    const uz = await request(app).get("/uz/stores/tom-ford");
+    const ru = await request(app).get("/ru/stores/tom-ford");
     expect(uz.status).toBe(200);
     expect(uz.text).toContain("Erkaklar kiyimi");
     expect(ru.text).toContain("Мужская одежда");
@@ -43,7 +43,7 @@ describe("store page", () => {
 
   it("is a 404 for an unknown or inactive store", async () => {
     expect((await request(app).get("/uz/stores/yoq")).status).toBe(404);
-    await Store.updateOne({ slug: "nur" }, { isActive: false });
-    expect((await request(app).get("/uz/stores/nur")).status).toBe(404);
+    await Store.updateOne({ slug: "chanel" }, { isActive: false });
+    expect((await request(app).get("/uz/stores/chanel")).status).toBe(404);
   });
 });
