@@ -1,6 +1,7 @@
 {
   "site": {
     "name": "Mohir Mall",
+    "kind": "Savdo markazi",
     "description": "Mohir Mall savdo markazi: do'konlar, aksiyalar, manzil va ish vaqti.",
     "skip": "Asosiy qismga o'tish",
     "nav": "Asosiy menyu",

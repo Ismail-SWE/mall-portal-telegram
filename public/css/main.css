@@ -194,12 +194,25 @@ p {
 .brand {
   gap: 0.625rem;
   font-family: var(--display);
-  font-size: 1.3125rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 1.4375rem;
+  font-weight: 600;
+  line-height: 1;
   white-space: nowrap;
-  color: var(--accent-dark);
+  color: var(--accent);
+}
+
+/* "Savdo markazi" under the name. Russian is wider, so its letters stand closer. */
+.brand small {
+  display: block;
+  margin-top: 0.1875rem;
+  font: 600 0.5rem / 1 Manrope, sans-serif;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: #9a623c;
+}
+
+[lang="ru"] .brand small {
+  letter-spacing: 0.2em;
 }
 
 /* The narrowest phones: the name, the pause and the language still fit in one row. */
@@ -214,8 +227,15 @@ p {
 
   .brand {
     gap: 0.5rem;
-    font-size: 1.0625rem;
-    letter-spacing: 0.04em;
+    font-size: 1.25rem;
+  }
+
+  .brand small {
+    letter-spacing: 0.2em;
+  }
+
+  [lang="ru"] .brand small {
+    letter-spacing: 0.08em;
   }
 }
 

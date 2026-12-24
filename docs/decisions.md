@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-24 — Logo: two thin round arches on a brass line, with "Savdo markazi" under the name
+Why: the developer chose this one ("1 chisi yoqdi") from three drawn options. It replaces the thin-and-thick version below. The browser tab has its own file with thicker lines, because the thin ones disappear at 16 px.
+Rejected: a round sign with a serif M; a one-line monogram; the thin-and-thick arches.
+Revisit when: the sign is needed in print or as the bot's picture (BotFather, by hand).
+
 ## 2026-12-24 — The logo keeps its two arches, now with thin and thick lines, beside a spaced serif name
 Why: the developer asked for a more elegant but still minimal M and a designed name next to it. The two arches (like the doors of a mall) stay, so the sign is still recognised, and it is readable at 16 px in a browser tab. The name uses the Cormorant file that the page already loads.
 Rejected: a capital M or small m taken from the serif font (a letter that any site could have); thin lines of one width (too faint at 16 px).
