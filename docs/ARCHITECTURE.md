@@ -276,7 +276,7 @@ sequenceDiagram
    `session` bilan. Biri yiqilsa ikkalasi bekor ([MongoDB transactions](https://www.mongodb.com/docs/manual/core/transactions/),
    [Mongoose](https://mongoosejs.com/docs/transactions.html)). Atlas Free klasteri 3 nodali replica set, tranzaksiyalar ishlaydi.
 5. Tranzaksiya yiqilsa va yangi rasm yuklangan bo'lsa, u Blob'dan o'chiriladi; eski rasm o'z joyida qoladi.
-6. Keyingi so'rovda sayt, bot va Mini App yangi qiymatni ko'radi (kesh yo'q). Avval yuborilgan Telegram xabarlari va ochiq
+6. Keyingi so'rovda sayt, bot va Mini App yangi qiymatni ko'radi (xaridor sahifalari Vercel keshida 1 daqiqa yangi hisoblanadi, 11 daqiqagacha eski nusxa ko'rinishi mumkin; API va bot keshlanmaydi). Avval yuborilgan Telegram xabarlari va ochiq
    sahifalar o'zi yangilanmaydi (bu alohida funksiya, MVP da yo'q).
 
 ### 5.3 Admin kirishi
@@ -327,7 +327,7 @@ Batafsil: `docs/decisions.md`. Bu yerda faqat qisqa sabab.
 |---|---|---|
 | Qatlamlar: routes → controllers → services → models | Bot va sayt bir xil service'ni chaqiradi | Logika route ichida: bot uchun takror |
 | Til URL'da, bitta router ikki marta ulanadi | SEO; Express 5 da regex yo'l yo'q | Cookie: Google bitta tilni ko'radi |
-| **Kesh yo'q** | Vercel bir nechta nusxa ishga tushirishi mumkin, bir nusxa keshini tozalash boshqasiga ta'sir qilmaydi; 24 do'kon uchun Atlas'ning 100 op/s limiti yetadi | 60 s kesh (avvalgi reja): admin o'zgarishi 60 s gacha turli joyda turlicha |
+| **Server xotirasida kesh yo'q** (xaridor sahifalarini 2026-12-24 dan Vercel CDN saqlaydi: 60 s + 10 daqiqa, `src/middleware/pageCache.ts`) | Vercel bir nechta nusxa ishga tushirishi mumkin, bir nusxa keshini tozalash boshqasiga ta'sir qilmaydi; 24 do'kon uchun Atlas'ning 100 op/s limiti yetadi | 60 s kesh (avvalgi reja): admin o'zgarishi 60 s gacha turli joyda turlicha |
 | **Kontent + audit bitta tranzaksiyada** | "O'zgarish bor, logi yo'q" holati bo'lmaydi | Ketma-ket ikki yozuv: o'rtada uzilish logsiz o'zgarish qoldiradi |
 | **Qavatlar repodan, F11 toraytirilgan** (#18) | Yangi qavat = yangi chizma, admin formasi buni qila olmaydi | Shablondan qavat yaratish: 2 shablon ham band, funksiya bo'sh ishlaydi |
 | **Partial unique index `{floorId, zoneId}`** | Ikki bir vaqtdagi so'rovda ham zona bitta do'konda | Faqat kodda "bo'shmi?" tekshiruvi: poyga holatida ikkalasi o'tadi |

@@ -456,3 +456,11 @@
 - **Muqobil:** Telegram'ning tayyor skripti (27 KB, boshqa serverdan); u Stage 4 da kerak bo'ladi.
 - **Tekshiruv savoli:** `main.css` bir yil saqlansa, yangi relizdagi o'zgarish foydalanuvchiga qanday yetib boradi?
 - **Holat:** needs review
+
+## 2026-12-24 — CDN keshi va `stale-while-revalidate`
+- **Faza / stage:** 4 (Stage 2)
+- **Qaror / vaziyat:** Xaridor sahifalari Vercel'ning yaqin serverida saqlanadi: 60 soniya yangi, yana 10 daqiqa "eski, lekin darrov".
+- **Nega:** Server AQShda. Kesh bo'lsa, so'rov okean ortiga bormaydi va uxlab qolgan serverni kutmaydi. `stale-while-revalidate` paytida tashrif buyuruvchi saqlangan sahifani darrov oladi, yangisi esa orqa fonda olinadi.
+- **Muqobil:** Server va bazani Frankfurtga ko'chirish: har so'rov tezlashadi, lekin yangi klaster va ma'lumot ko'chirish kerak, uyg'onish kechikishi esa qoladi.
+- **Tekshiruv savoli:** Nega qidiruv natijasi va xato sahifalari keshlanmaydi?
+- **Holat:** needs review
