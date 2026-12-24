@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-24 — The frost frames the whole banner, with shorter branches (supersedes the corners of the green panel only)
+Why: asked for after the first version was seen on localhost: frost also on the video side, and shorter branches. It lies over the video and under the text and the pause button.
+Rejected: frost only around the text (the video side looked unfinished next to it).
+Revisit when: the holidays are over.
+
 ## 2026-12-24 — Discounts keep the plain badge (supersedes the hanging tag of 2026-12-24)
 Why: the developer saw the hanging tag on localhost and wants the promotion and discount marks as they were in 0.2.4. The tag was never released.
 Rejected: another new shape (nobody asked for one).

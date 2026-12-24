@@ -314,10 +314,26 @@ main.wrap {
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
   border-radius: calc(var(--radius) * 1.5);
   color: #fff;
   background: var(--accent-dark);
+}
+
+/* Frost in the four corners of the whole banner, only in the snow season: home.hbs sets --frost then
+   (top left, top right, bottom left, bottom right). It lies over the video and under the text and the pause button. */
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background-image: var(--frost, none);
+  background-position: left top, right top, left bottom, right bottom;
+  background-size: 40% auto;
+  background-repeat: no-repeat;
+  pointer-events: none;
 }
 
 .hero-picture {
@@ -346,6 +362,7 @@ main.wrap {
 
 .hero [data-pause] {
   position: absolute;
+  z-index: 2;
   right: 0.75rem;
   bottom: 0.75rem;
   display: grid;
@@ -362,22 +379,9 @@ main.wrap {
   padding: 1.25rem;
   text-align: center;
   position: relative;
-  isolation: isolate;
+  z-index: 2;
   /* The size of the title follows the width of this column (cqi), not of the window. */
   container-type: inline-size;
-}
-
-/* Frost in the four corners, only in the snow season: home.hbs sets --frost then (top left, top right, bottom left, bottom right). */
-.hero-text::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background-image: var(--frost, none);
-  background-position: left top, right top, left bottom, right bottom;
-  background-size: auto 50%;
-  background-repeat: no-repeat;
-  pointer-events: none;
 }
 
 .arches {
@@ -1148,6 +1152,10 @@ button:hover {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   }
 
+  .hero::after {
+    background-size: auto 38%;
+  }
+
   .hero-picture {
     order: 1;
   }
@@ -1226,7 +1234,7 @@ button:hover {
 /* Movement. "translate" and "scale" are used instead of "transform", which GSAP writes in motion.js. */
 @media (prefers-reduced-motion: no-preference) {
   /* The frost comes in from the corners. */
-  .hero-text::before {
+  .hero::after {
     animation: freeze 2.4s 0.3s var(--ease) backwards;
   }
 
