@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { seedDemo } from "../../scripts/seed-lib.js";
@@ -288,6 +289,12 @@ describe("shared layout", () => {
     expect(await page("/uz/stores?q=adidas")).toContain('<span data-field="tag">Aksiya</span>');
     expect(await page("/ru/stores/adidas")).toContain('<p class="tag tag-large"><span>Акция</span></p>');
     expect(await page("/uz/stores/prada")).not.toContain('class="tag');
+  });
+
+  it("has frost in the corners of the banner in the snow season, and every picture exists", async () => {
+    const corners = [...(await page("/uz")).matchAll(/url\((\/img\/frost-\w+\.webp)\?v/g)].map((match) => match[1]!);
+    expect(corners).toHaveLength(4);
+    for (const picture of corners) expect(existsSync(`public${picture}`), picture).toBe(true);
   });
 
   it("says the full name of the mall in the title of the home page, also to screen readers", async () => {

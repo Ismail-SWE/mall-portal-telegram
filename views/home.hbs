@@ -3,7 +3,7 @@
     <img src="{{heroImageUrl}}" alt="" width="1280" height="842" fetchpriority="high">
     {{#if heroVideoUrl}}{{> pause}}{{/if}}
   </div>
-  <div class="hero-text">
+  <div class="hero-text"{{#if snow}} style="--frost: url(/img/frost-tl.webp?v={{assets}}), url(/img/frost-tr.webp?v={{assets}}), url(/img/frost-bl.webp?v={{assets}}), url(/img/frost-br.webp?v={{assets}})"{{/if}}>
     <svg class="arches" viewBox="0 0 84 56" width="84" height="56" aria-hidden="true">
       <path d="M6 54V27a18 18 0 0 1 36 0v27M42 27a18 18 0 0 1 36 0v27"/>
       <path d="M13 54V28a11 11 0 0 1 22 0v26M49 28a11 11 0 0 1 22 0v26" opacity="0.55"/>

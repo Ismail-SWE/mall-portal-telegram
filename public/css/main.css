@@ -361,8 +361,23 @@ main.wrap {
   gap: 0.75rem;
   padding: 1.25rem;
   text-align: center;
+  position: relative;
+  isolation: isolate;
   /* The size of the title follows the width of this column (cqi), not of the window. */
   container-type: inline-size;
+}
+
+/* Frost in the four corners, only in the snow season: home.hbs sets --frost then (top left, top right, bottom left, bottom right). */
+.hero-text::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: var(--frost, none);
+  background-position: left top, right top, left bottom, right bottom;
+  background-size: auto 50%;
+  background-repeat: no-repeat;
+  pointer-events: none;
 }
 
 .arches {
@@ -1253,8 +1268,20 @@ button:hover {
   }
 }
 
+@keyframes freeze {
+  from {
+    opacity: 0;
+    scale: 1.08;
+  }
+}
+
 /* Movement. "translate" and "scale" are used instead of "transform", which GSAP writes in motion.js. */
 @media (prefers-reduced-motion: no-preference) {
+  /* The frost comes in from the corners. */
+  .hero-text::before {
+    animation: freeze 2.4s 0.3s var(--ease) backwards;
+  }
+
   .site-nav a::after {
     transition: opacity 0.2s var(--ease);
   }
