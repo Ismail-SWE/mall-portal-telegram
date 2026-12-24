@@ -54,7 +54,7 @@ describe("/api/search", () => {
         name: "Gucci",
         category: "Женская одежда",
         floor: "1 этаж",
-        imageUrl: "/img/stores/gucci.webp",
+        imageUrl: "/img/stores/gucci.webp?v=dev",
         promotion: "Скидка 20% на шарфы",
         discount: "−20%",
       },

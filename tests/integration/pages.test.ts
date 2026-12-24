@@ -217,7 +217,7 @@ describe("home and about", () => {
   });
 
   it("home has the building video, but not for a mall with its own picture", async () => {
-    expect(await page("/uz")).toContain('data-video="/video/mall.mp4" data-video-small="/video/mall-small.mp4"');
+    expect(await page("/uz")).toContain('data-video="/video/mall.mp4?v&#x3D;dev" data-video-small="/video/mall-small.mp4?v&#x3D;dev"');
     for (const file of ["mall", "mall-small"]) {
       const video = await request(app).get(`/video/${file}.mp4`).set("Range", "bytes=0-99");
       // iPhones play a video only from a server that can send a part of it.
@@ -282,6 +282,13 @@ describe("shared layout", () => {
     const browser: { parent?: object } = {};
     browser.parent = browser;
     expect(() => run(browser)).not.toThrow();
+  });
+
+  it("says the full name of the mall in the title of the home page, also to screen readers", async () => {
+    const title = async (path: string) =>
+      /<h1>([\s\S]*?)<\/h1>/.exec(await page(path))![1]!.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+    expect(await title("/uz")).toBe("Mohir Mall Savdo markazi");
+    expect(await title("/ru")).toBe("Mohir Mall Торговый центр");
   });
 
   it("marks the current page in the header menu, the home page too", async () => {
