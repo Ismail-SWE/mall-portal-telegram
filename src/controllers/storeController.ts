@@ -32,7 +32,7 @@ export const showStores: RequestHandler = async (req, res) => {
     floors: floors.map((item) => ({ value: item.number, name: item.name[lang], selected: item.number === floor })),
     stores: storeCards(stores, promotions, lang),
     // An empty card that search.js copies and fills in, so the card markup exists only once.
-    blankCard: { url: "/", imageUrl: "/", name: " ", category: " ", floor: " ", promotion: "", discount: "" },
+    blankCard: { url: "/", imageUrl: "/", name: " ", category: " ", floor: " ", promotion: "", tag: "" },
   });
 };
 

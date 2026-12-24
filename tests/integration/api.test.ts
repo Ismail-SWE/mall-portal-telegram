@@ -56,7 +56,7 @@ describe("/api/search", () => {
         floor: "1 этаж",
         imageUrl: "/img/stores/gucci.webp?v=dev",
         promotion: "Скидка 20% на шарфы",
-        discount: "−20%",
+        tag: "−20%",
       },
     ]);
   });

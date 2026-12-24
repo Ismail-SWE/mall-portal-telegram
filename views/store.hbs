@@ -1,7 +1,7 @@
 <article class="intro">
   <div class="picture">
     {{#if store.imageUrl}}<img src="{{store.imageUrl}}" alt="" width="640" height="480" fetchpriority="high">{{/if}}
-    {{#if store.discount}}<p class="badge badge-large">{{store.discount}}</p>{{/if}}
+    {{#if store.tag}}<p class="tag tag-large"><span>{{store.tag}}</span></p>{{/if}}
   </div>
   <div class="intro-text">
     <h1>{{store.name}}</h1>

@@ -23,7 +23,7 @@ export function storeCard(store: StoreRecord, lang: Lang, promotion?: PromotionR
     floor: store.floorId.name[lang],
     imageUrl: store.imageUrl && fresh(store.imageUrl),
     promotion: promotion?.title[lang] ?? "",
-    discount: discount(promotion),
+    tag: promotion ? discount(promotion) || messages[lang].promotions.tag : "",
   };
 }
 

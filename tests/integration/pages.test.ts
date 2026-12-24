@@ -54,10 +54,10 @@ describe("catalogue", () => {
   it("shows the store's current promotion on its card, and nothing on the others", async () => {
     const html = await page("/uz/stores?q=sharf");
     expect(cards(html)).toEqual(["gucci"]);
-    expect(html).toContain('<p class="badge" data-optional="discount"><span data-field="discount">−20%</span></p>');
+    expect(html).toContain('<p class="tag" data-optional="tag"><span data-field="tag">−20%</span></p>');
     expect(html).toContain('data-field="promotion">Sharflarga 20% chegirma</span>');
     // Chanel's promotion has not started yet.
-    expect(await page("/uz/stores?q=chanel&floor=1")).toContain('data-optional="discount" hidden>');
+    expect(await page("/uz/stores?q=chanel&floor=1")).toContain('data-optional="tag" hidden>');
     expect(await page("/uz/stores?q=chanel&floor=1")).not.toContain("Kosmetikaga");
   });
 
@@ -138,7 +138,7 @@ describe("store page", () => {
     const html = await page("/ru/stores/gucci");
     expect(html).toContain("Позвонить");
     expect(html).not.toContain("https://t.me/");
-    expect(html).toContain('<p class="badge badge-large">−20%</p>');
+    expect(html).toContain('<p class="tag tag-large"><span>−20%</span></p>');
     expect(html).toContain("+998\u00A055\u00A0500\u00A005\u00A007");
   });
 
@@ -282,6 +282,12 @@ describe("shared layout", () => {
     const browser: { parent?: object } = {};
     browser.parent = browser;
     expect(() => run(browser)).not.toThrow();
+  });
+
+  it("hangs a tag on a store whose promotion has no percentage, in both languages", async () => {
+    expect(await page("/uz/stores?q=adidas")).toContain('<span data-field="tag">Aksiya</span>');
+    expect(await page("/ru/stores/adidas")).toContain('<p class="tag tag-large"><span>Акция</span></p>');
+    expect(await page("/uz/stores/dior")).not.toContain('class="tag');
   });
 
   it("says the full name of the mall in the title of the home page, also to screen readers", async () => {
