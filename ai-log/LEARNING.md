@@ -463,4 +463,5 @@
 - **Nega:** Server AQShda. Kesh bo'lsa, so'rov okean ortiga bormaydi va uxlab qolgan serverni kutmaydi. `stale-while-revalidate` paytida tashrif buyuruvchi saqlangan sahifani darrov oladi, yangisi esa orqa fonda olinadi.
 - **Muqobil:** Server va bazani Frankfurtga ko'chirish: har so'rov tezlashadi, lekin yangi klaster va ma'lumot ko'chirish kerak, uyg'onish kechikishi esa qoladi.
 - **Tekshiruv savoli:** Nega qidiruv natijasi va xato sahifalari keshlanmaydi?
-- **Holat:** needs review
+- **Javob (2026-12-24):** "asosiy sahifa hammada deyarli bir xil chiqadi, shuning uchun har safar bazadan olib o'tirish shartmas. qidiruvda esa har kim har xil narsa qidiradi, shunga keshlashdan foyda kamroq bo'ladi." To'g'ri. Qo'shimcha: xato sahifasi saqlansa, muammo tuzalgandan keyin ham ko'rinib qolardi.
+- **Holat:** understood
