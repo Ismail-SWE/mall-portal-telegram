@@ -440,3 +440,11 @@
 - **Muqobil:** Har bir uchqun uchun alohida HTML element va CSS animatsiya: yozish oson, lekin o'nlab qatlam telefonni qiynaydi.
 - **Tekshiruv savoli:** Agar har kadrda qor 1 pikselga tushsa, 120 Hz telefonda nima bo'lardi?
 - **Holat:** needs review
+
+## 2026-12-24 — Shriftni qisqartirish (subset) va `unicode-range`
+- **Faza / stage:** 4 (Stage 2)
+- **Qaror / vaziyat:** Cormorant ikki faylga bo'lindi: lotin (16 KB) va kirill (11 KB). Faqat bitta qalinlik va kerakli harflar qoldi.
+- **Nega:** `unicode-range` brauzerga har bir faylda qaysi harflar borligini aytadi. Sarlavhasida kirill harfi yo'q sahifa kirill faylini yuklamaydi.
+- **Muqobil:** Google Fonts havolasi: ulash oson, lekin yana bitta serverga ulanish kerak va tashrif buyuruvchi manzili uchinchi tomonga boradi.
+- **Tekshiruv savoli:** O'zbekcha sahifada kirill shrift fayli nega yuklanmaydi?
+- **Holat:** needs review

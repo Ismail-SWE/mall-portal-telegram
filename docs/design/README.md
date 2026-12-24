@@ -7,7 +7,8 @@
 ## Uslub
 
 - Ranglar: iliq oq fon, to'q matn, asosiy rang to'q zumrad (`#0f5c4a`). Qizil faqat chegirma belgisida. Hammasi `public/css/main.css` boshidagi o'zgaruvchilarda.
-- Shrift: Manrope, bitta fayl (31 KB), o'z serverimizdan. Unda `ʻ` va o'zbek kirilining `қ ғ ҳ` harflari yo'q: ular qurilmaning o'z shriftida chiqadi. Sayt matnlarida bu harflar ishlatilmaydi.
+- Sarlavha va do'kon nomlari: Cormorant (650 qalinlik), lotin 16 KB va kirill 11 KB, o'z serverimizdan. `ş` va `ğ` yo'q. Do'kon nomi to'q zumrad, kategoriya va qavat yong'oq rangida (`#7a4f2e`), kichik oraliqli bosh harflar.
+- Asosiy matn shrifti: Manrope, bitta fayl (31 KB), o'z serverimizdan. Unda `ʻ` va o'zbek kirilining `қ ғ ҳ` harflari yo'q: ular qurilmaning o'z shriftida chiqadi. Sayt matnlarida bu harflar ishlatilmaydi.
 - Do'kon rasmlari: `public/img/stores/` (800×600), bir xil uslub: iliq krem va yog'och ranglar, saytning zumrad rangi, travertin, tabiiy yorug'lik, logosiz.
 - 3D rasm: `public/img/3d/mall.webp` (bino, 1280×842). Oddiy WebP fayllar, qo'shimcha skript kerak emas.
 - Ikonkalar: bitta `public/img/icons.svg` fayli, kutubxonasiz.
@@ -37,8 +38,11 @@ Lokal server, uchta o'lchovning o'rtasi. Jonli saytda natija boshqacha bo'ladi: 
 | Katalog, keyin (vitrinalar) | 100 | 100 | 100 | 100 | 1,5 s | 448 KiB |
 | Katalog, harakat bilan | 98 | 100 | 100 | 100 | 2,2 s | 528 KiB |
 | Katalog, yangi do'kon rasmlari bilan (2026-12-24) | 95 | 100 | 100 | 100 | 2,8 s | 710 KiB |
+| Katalog, qor va Cormorant shrifti bilan (2026-12-24) | 95 | 96 | 100 | 100 | 2,8 s | 732 KiB |
 | Do'kon (Nafis), keyin (vitrina) | 100 | 100 | 100 | 100 | 1,3 s | 110 KiB |
 | Aksiyalar, keyin | 100 | 100 | 100 | 100 | 1,4 s | 130 KiB |
 | Biz haqimizda, keyin | 100 | 100 | 100 | 100 | 1,6 s | 126 KiB |
 
 Bosh sahifaning uchta o'lchovi 84, 99 va 100 chiqdi (o'rtasi 99). Hajm rasmlar va shrift hisobiga oshdi. "Harakat bilan" qatorlarida lokal server fayllarni siqmaydi: GSAP 72 KB hisoblangan, siqilganda 28 KB. Bosh sahifadagi qolgan o'sish karuseldagi 8 ta vitrina rasmidan. Best Practices'dagi oldingi xato favicon yo'qligi edi.
+
+Oxirgi katalog o'lchovidagi Accessibility 96: o'lchov ekranida ikkinchi qatordagi do'kon nomlari pastki menyu ortida qolgan ("target-size"). Sahifa surilsa ular ochiladi, kartochkaning o'zi esa to'liq bosiladi.

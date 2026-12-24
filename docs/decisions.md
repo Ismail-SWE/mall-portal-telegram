@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-24 — Headings and store names use Cormorant, a serif; other text stays Manrope (on trial)
+Why: the developer asked to try another font, lettering and colours for the stores, and their reference design has such a serif. Two own files, one weight, only the needed letters: 16 KB Latin and 11 KB Cyrillic. Store names are deep emerald; category and floor are small spaced capitals in walnut (#7a4f2e, contrast check passed).
+Rejected: Google's font server (one more connection, and visitors' addresses go to a third party); the serif for all text (hard to read when small).
+Revisit when: the developer has looked at it, or store names need letters such as ş and ğ, which this file does not have.
+
 ## 2026-12-24 — Falling snow is our own small canvas script on every page
 Why: the developer asked for snow. One canvas draws at most 80 flakes 30 times a second and needs no library. Taps go through it. It obeys the same rules as the other movement (pause button, reduced motion, weak phone, data saving), so every page now has the pause button in its header. One constant, SNOW in src/app.ts, turns it off after the winter.
 Rejected: a snow library (more to download for 100 lines of code); one HTML element per flake (the browser moves dozens of layers); switching off by date (a hidden rule that surprises in February).
