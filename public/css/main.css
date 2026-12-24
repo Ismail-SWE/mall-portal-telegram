@@ -193,10 +193,30 @@ p {
 
 .brand {
   gap: 0.625rem;
-  font-size: 1.125rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.3125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--accent-dark);
+}
+
+/* The narrowest phones: the name, the pause and the language still fit in one row. */
+@media (max-width: 22rem) {
+  .site-header .wrap {
+    gap: 0.5rem;
+  }
+
+  .header-end {
+    gap: 0.25rem;
+  }
+
+  .brand {
+    gap: 0.5rem;
+    font-size: 1.0625rem;
+    letter-spacing: 0.04em;
+  }
 }
 
 .site-nav {
