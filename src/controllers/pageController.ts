@@ -9,7 +9,7 @@ import { categoryIcon, mallView, promotionCard, storeCards } from "./present.js"
 const HOME_PROMOTIONS = 4;
 const HOME_STORES = 8;
 const MALL_PICTURE = "/img/3d/mall.webp";
-// The same building from a moving camera. Its first frame is MALL_PICTURE, so the change is not visible.
+// The same building from a moving camera, then shops inside a mall. The first frame is MALL_PICTURE, so the change is not visible.
 const MALL_VIDEO = "/video/mall.mp4";
 
 export const showHome: RequestHandler = async (_req, res) => {

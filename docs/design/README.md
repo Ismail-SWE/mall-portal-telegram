@@ -18,7 +18,7 @@
 - Karusel (`public/js/carousel.js`): surishni brauzerning o'zi bajaradi. 2 soniyada bitta kartochkaga yuradi; ustiga borilganda, barmoq tekkanda, Tab bilan yurilganda va ekrandan chiqqanda to'xtaydi. Bir vaqtda bitta qator yuradi.
 - Pauza tugmasi hamma harakatni to'xtatadi va tab yopilguncha eslab qoladi.
 - Telefonda "harakatni kamaytirish" yoqilgan bo'lsa, kuchsiz telefonda va trafik tejash rejimida hech narsa o'zi yurmaydi. Skriptsiz ham sahifa to'liq ko'rinadi.
-- Bosh sahifa videosi (`public/video/mall.mp4`, 8 soniya, 1,3 MB, ovozsiz): sahifa yuklanib bo'lgach olinadi va o'sha rasm ustida silliq ochiladi (`public/js/hero.js`). Juda sekin tarmoqda (2G), trafik tejashda va kuchsiz telefonda yuklanmaydi, rasm qoladi. Brauzer videoni o'zi boshlashga ruxsat bermasa (masalan, Low Power Mode), o'rniga shu videodan olingan harakatli rasm chiqadi (`public/video/mall.webp`, 640 px, 1,9 MB), birinchi teginishda esa video boshlanadi. Video almashsa, bu rasm ham qayta tayyorlanadi.
+- Bosh sahifa videosi (`public/video/mall.mp4`, 12,4 soniya, 2,1 MB, ovozsiz: avval bino, keyin savdo markazi ichi): sahifa yuklanib bo'lgach olinadi va o'sha rasm ustida silliq ochiladi (`public/js/hero.js`). Juda sekin tarmoqda (2G), trafik tejashda va kuchsiz telefonda yuklanmaydi, rasm qoladi. Brauzer videoni o'zi boshlashga ruxsat bermasa (masalan, Low Power Mode), o'rniga shu videodan olingan harakatli rasm chiqadi (`public/video/mall.webp`, 560 px, sekundiga 10 kadr, 1,9 MB), birinchi teginishda esa video boshlanadi. Video almashsa, bu rasm ham qayta tayyorlanadi.
 
 ## Lighthouse (mobil), oldin va keyin
 
@@ -30,6 +30,7 @@ Lokal server, uchta o'lchovning o'rtasi. Jonli saytda natija boshqacha bo'ladi: 
 | Bosh sahifa, keyin (3D bino) | 99 | 100 | 100 | 100 | 1,7 s | 201 KiB |
 | Bosh sahifa, harakat bilan | 98 | 100 | 100 | 100 | 2,3 s | 544 KiB |
 | Bosh sahifa, video bilan | 98 | 100 | 100 | 100 | 2,3 s | 1792 KiB |
+| Bosh sahifa, uzaytirilgan video bilan (2026-12-24) | 98 | 100 | 100 | 100 | 2,3 s | 2601 KiB |
 | Katalog, oldin | 100 | 100 | 96 | 100 | 0,9 s | 21 KiB |
 | Katalog, keyin (vitrinalar) | 100 | 100 | 100 | 100 | 1,5 s | 448 KiB |
 | Katalog, harakat bilan | 98 | 100 | 100 | 100 | 2,2 s | 528 KiB |
