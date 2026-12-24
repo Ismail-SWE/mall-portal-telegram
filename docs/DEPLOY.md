@@ -30,6 +30,8 @@ Haqiqiy qiymatlar faqat Vercel'da va Git'ga tushmaydigan `.env*` fayllarida. Nam
    Do'konlar brend nomlariga o'tgan relizdan (0.2.4) **keyin** (deploy tugab, yangi rasmlar jonli saytga chiqqach) bir marta:
    `npx tsx --env-file=.env.live scripts/demo-brands.ts --live`. Skript avval zaxira oladi va uni tekshiradi, zaxira chiqmasa hech narsani o'zgartirmaydi.
    Undan oldin yangi versiyaning `seed.ts` faylini ishga tushirmang: joylar band bo'lgani uchun u xato bilan to'xtaydi. Orqaga qaytarish: shu zaxirani tiklash (pastda).
+   24 do'konli relizdan (0.2.5) **keyin** bir marta: `npx tsx --env-file=.env.live scripts/more-stores.ts --live`.
+   U yangi zonalar va 12 do'konni qo'shadi. Avval zaxira oladi va tekshiradi, qayta ishga tushirilsa hech narsa ikki marta qo'shilmaydi.
 4. Vercel: GitHub repo'ni import qiling (Express preset), to'rtta o'zgaruvchini **Production** ga kiriting. Sozlamalar `vercel.json` da.
 5. Release gate va webhook'ni sozlang (pastda). `/health` 200 va `db: ok` ekanini tekshiring.
 

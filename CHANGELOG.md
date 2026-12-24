@@ -17,6 +17,19 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-24 — 24 stores, close-up pictures, frost on the banner and a faster start in Telegram (0.2.5)
+Source: Khusniddin, 2026-12-24 (slow bot opening, title, hat, pictures, more stores, tag, frost)
+
+### Added
+- 12 more demo stores: 24 in all, 12 on each floor, and 14 zones on each floor.
+- A store with a promotion has a red tag hanging from the corner of its picture.
+- The home banner has a new title, MOHIR MALL under two arches, with a winter hat and frost in the corners.
+### Changed
+- Store pictures show the goods from close up, and all six promotions have real photographs.
+- Phones get a smaller banner video, and browsers keep static files between visits.
+### Fixed
+- Telegram's loading screen goes away as soon as the page can be used, not when everything has loaded.
+
 ## 2026-12-24 — Brand names, elegant pictures, a new logo and falling snow (0.2.4)
 Source: Khusniddin, 2026-12-24 ("reliz qil, bazani ham yangila")
 

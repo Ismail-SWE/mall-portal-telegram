@@ -1,10 +1,10 @@
 ## Now
-Phase 4 (Build): 0.2.4 is released: brand names, new store pictures, a new logo and header menu, falling snow. Next: Stage 3, the interactive floor map (0.3.0). Deadline: 2026-12-27 23:59 Tashkent.
+Phase 4 (Build): 0.2.5 (24 stores, close-up pictures, frost on the banner, faster start in Telegram) is prepared; it goes live with the developer's OK. Next: Stage 3, the interactive floor map (0.3.0). Deadline: 2026-12-27 23:59 Tashkent.
 A 3D model of the building for Three.js is ready outside the repo (~/Desktop/mohir-mall-3d), not on the site.
 Before 2026-12-29: renew the temporary Atlas network access.
 
 ## Open
-- [ ] Release the 24 stores (branch claude/more-stores), then run scripts/more-stores.ts --live once, both with the developer's OK
+- [ ] After the 0.2.5 deploy: run scripts/more-stores.ts --live once, check the live site, then tag v0.2.5
 - [ ] After the next release: check the Cache-Control headers on the live site and open the bot on a real phone
 - [ ] After the winter: set SNOW to false in src/app.ts
 - [ ] 0.2.2: check in Telegram on a real phone that the banner moves by itself, with Low Power Mode on and off
@@ -18,6 +18,7 @@ Before 2026-12-29: renew the temporary Atlas network access.
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] 24 demo stores and 14 zones on each floor, promotion tag, close-up pictures, new home title, hat, frost, faster start in Telegram (0.2.5)
 - [x] Brand names, new store pictures, sweets category, snow, serif headings, logo and header menu (0.2.4)
 - [x] Fork the template (0.0.0)
 - [x] Choose a project: projects/mall-portal (Mohir Mall) (0.0.0)
