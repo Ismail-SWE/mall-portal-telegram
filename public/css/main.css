@@ -360,6 +360,77 @@ main.wrap {
   align-content: center;
   gap: 0.75rem;
   padding: 1.25rem;
+  text-align: center;
+  /* The size of the title follows the width of this column (cqi), not of the window. */
+  container-type: inline-size;
+}
+
+.arches {
+  justify-self: center;
+  fill: none;
+  stroke: #d9b878;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.hero h1 {
+  font-size: clamp(1.75rem, 13cqi, 3.125rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* The gold is the background, cut out in the shape of the letters. The space after the last letter is taken back. */
+.hero h1 span {
+  display: block;
+  margin-right: -0.09em;
+  letter-spacing: 0.09em;
+  color: #e6c98b;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .hero h1 span {
+    color: transparent;
+    background: linear-gradient(#fbeecb, #d4ad66);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+}
+
+.hero h1 small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.375rem;
+  font: 700 0.8125rem / 1.4 Manrope, sans-serif;
+  letter-spacing: 0.42em;
+  color: #e9efec;
+}
+
+[lang="ru"] .hero h1 small {
+  letter-spacing: 0.24em;
+}
+
+.hero h1 small::before,
+.hero h1 small::after {
+  content: "";
+  flex: 0 1 2.5rem;
+  height: 1px;
+  background: #d9b878;
+}
+
+/* The last letter also has space after it. */
+.hero h1 small::after {
+  margin-left: -0.42em;
+}
+
+[lang="ru"] .hero h1 small::after {
+  margin-left: -0.24em;
+}
+
+.hero-text .search-bar {
+  text-align: start;
 }
 
 /* Forms */
