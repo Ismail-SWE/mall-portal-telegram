@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { seedDemo } from "../../scripts/seed-lib.js";
@@ -282,6 +283,12 @@ describe("shared layout", () => {
     const browser: { parent?: object } = {};
     browser.parent = browser;
     expect(() => run(browser)).not.toThrow();
+  });
+
+  it("has frost in the corners of the banner in the snow season, and every picture exists", async () => {
+    const corners = [...(await page("/uz")).matchAll(/url\((\/img\/frost-\w+\.webp)\?v/g)].map((match) => match[1]!);
+    expect(corners).toHaveLength(4);
+    for (const picture of corners) expect(existsSync(`public${picture}`), picture).toBe(true);
   });
 
   it("says the full name of the mall in the title of the home page, also to screen readers", async () => {

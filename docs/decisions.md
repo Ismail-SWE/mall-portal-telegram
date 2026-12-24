@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-24 — Frost branches in the corners of the home banner
+Why: the developer asked for a frozen effect like the winter icon of the 1Fit app and then supplied a picture of the look they want. Only the frost is cut out of that picture, so the title, the text and the search stay real text. It belongs to the SNOW switch in src/app.ts, like the snow and the hat.
+Rejected: a pattern drawn by a script (first try, it covered more of the edges); the whole picture as the banner (its text could not be translated or read by a screen reader).
+Revisit when: the holidays are over.
+
 ## 2026-12-24 — Home title in off-white with a photographic hat; close-up pictures for the stores
 Why: the developer changed the gold title below after seeing it: plain #fbf8f1, no second line (it stays in the h1 for screen readers and search engines), and a real-looking hat instead of the drawn one. Small cards show one product better than a whole shop. Pictures keep their file names, so their addresses now carry the release (?v=...): otherwise browsers would show the old ones for a day.
 Rejected: new file names for the pictures (the live database would need another update).
