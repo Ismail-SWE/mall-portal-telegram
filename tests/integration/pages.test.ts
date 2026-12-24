@@ -38,7 +38,7 @@ const cards = (html: string) => [...html.matchAll(/class="card-link" href="\/\w\
 describe("catalogue", () => {
   it("lists active stores only", async () => {
     const found = cards(await page("/uz/stores"));
-    expect(found).toHaveLength(11);
+    expect(found).toHaveLength(23);
     expect(found).not.toContain("nike");
   });
 
@@ -87,7 +87,7 @@ describe("catalogue", () => {
     "category=$ne",
     "%",
   ])("ignores the invalid parameter in ?%s", async (query) => {
-    expect(cards(await page(`/uz/stores?${query}`))).toHaveLength(11);
+    expect(cards(await page(`/uz/stores?${query}`))).toHaveLength(23);
   });
 
   it("finds nothing for an unknown category or floor, and cuts a very long text", async () => {
@@ -116,9 +116,9 @@ describe("brand search", () => {
     expect(cards(await page(`/ru/stores?q=${encodeURIComponent(q)}`))).toEqual([slug]);
   });
 
-  it("the sweets category has its three stores and its own icon", async () => {
+  it("the sweets category has its four stores and its own icon", async () => {
     const html = await page("/uz/stores?category=sweets");
-    expect(cards(html)).toEqual(["blackberry", "safia", "starbucks"]);
+    expect(cards(html)).toEqual(["blackberry", "godiva", "safia", "starbucks"]);
     expect(html).toContain("icons.svg#sweets");
     expect((await request(app).get("/img/icons.svg")).body.toString()).toContain('id="sweets"');
   });
@@ -287,7 +287,7 @@ describe("shared layout", () => {
   it("hangs a tag on a store whose promotion has no percentage, in both languages", async () => {
     expect(await page("/uz/stores?q=adidas")).toContain('<span data-field="tag">Aksiya</span>');
     expect(await page("/ru/stores/adidas")).toContain('<p class="tag tag-large"><span>Акция</span></p>');
-    expect(await page("/uz/stores/dior")).not.toContain('class="tag');
+    expect(await page("/uz/stores/prada")).not.toContain('class="tag');
   });
 
   it("says the full name of the mall in the title of the home page, also to screen readers", async () => {
