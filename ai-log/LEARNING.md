@@ -459,7 +459,7 @@
 
 ## 2026-12-24 — CDN keshi va `stale-while-revalidate`
 - **Faza / stage:** 4 (Stage 2)
-- **Qaror / vaziyat:** Xaridor sahifalari Vercel'ning yaqin serverida saqlanadi: 60 soniya yangi, yana 10 daqiqa "eski, lekin darrov".
+- **Qaror / vaziyat:** Xaridor sahifalari Vercel'ning yaqin serverida saqlanadi: 60 soniya yangi, yana 1 kun "eski, lekin darrov".
 - **Nega:** Server AQShda. Kesh bo'lsa, so'rov okean ortiga bormaydi va uxlab qolgan serverni kutmaydi. `stale-while-revalidate` paytida tashrif buyuruvchi saqlangan sahifani darrov oladi, yangisi esa orqa fonda olinadi.
 - **Muqobil:** Server va bazani Frankfurtga ko'chirish: har so'rov tezlashadi, lekin yangi klaster va ma'lumot ko'chirish kerak, uyg'onish kechikishi esa qoladi.
 - **Tekshiruv savoli:** Nega qidiruv natijasi va xato sahifalari keshlanmaydi?

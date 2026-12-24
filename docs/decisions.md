@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-24 — Kept pages may be shown for a day while a new one is fetched (supersedes the ten minutes below)
+Why: the bot is opened rarely, so after ten minutes the next visitor waited for the sleeping server again. The developer chose "Reliz: 1 kunlik kesh" on 2026-12-24. The price: after a long pause the first visitor may see a page up to a day old, for example a promotion that has just ended; the next one sees the new page.
+Rejected: ten minutes (the slow opening would stay for most visits).
+Revisit when: the admin panel is built (Stage 4): saving a change must clear the kept pages.
+
 ## 2026-12-24 — Vercel keeps shopper pages for a minute (supersedes "no cache" for these pages)
 Why: the bot opened slowly on a real phone. The server and the database are in Washington, so each page made the trip from Tashkent and back, and after a quiet time the server first had to wake up (about 3 seconds). The developer chose "Ha, 1 daqiqa kesh" on 2026-12-24. For 60 seconds the server near the visitor answers by itself; for 10 more minutes it still answers at once with the kept page and fetches a new one behind the scenes. Searches by text, errors, /api, /bot and /health are never kept. A release clears everything.
 Rejected: a longer time (a change by the admin would be seen later; it needs the developer's choice); a paid server that never sleeps; moving server and database to Frankfurt (a new Atlas cluster and moving the data; still possible later).

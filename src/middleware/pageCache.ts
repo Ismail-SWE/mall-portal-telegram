@@ -1,9 +1,9 @@
 import type { RequestHandler, Response } from "express";
 
 // How long Vercel's servers near the visitor may keep a page, in seconds. For the first minute they answer by themselves.
-// After that, for ten minutes, a visitor still gets the kept page at once, and a new one is fetched behind the scenes.
+// After that, for a day, a visitor still gets the kept page at once, and a new one is fetched behind the scenes.
 const FRESH = 60;
-const STALE = 600;
+const STALE = 24 * 60 * 60;
 const HEADER = "Vercel-CDN-Cache-Control";
 
 // Only Vercel reads this header and it does not pass it on: browsers and Telegram still ask each time.

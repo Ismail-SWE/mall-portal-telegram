@@ -300,7 +300,7 @@ describe("shared layout", () => {
   it("lets Vercel keep shopper pages, but not searches, errors, the API or the health check", async () => {
     const kept = async (path: string) => (await request(app).get(path)).headers["vercel-cdn-cache-control"];
     for (const path of ["/uz", "/ru/stores?floor=1", "/uz/stores/gucci", "/ru/promotions", "/uz/about"]) {
-      expect(await kept(path), path).toBe("max-age=60, stale-while-revalidate=600");
+      expect(await kept(path), path).toBe("max-age=60, stale-while-revalidate=86400");
     }
     for (const path of ["/", "/uz/stores?q=gucci", "/uz/stores/none", "/uz/nothing", "/api/search?q=gucci&lang=uz", "/health"]) {
       expect(await kept(path), path).toBeUndefined();
