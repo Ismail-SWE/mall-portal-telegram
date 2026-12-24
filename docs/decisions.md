@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-24 — The logo keeps its two arches, now with thin and thick lines, beside a spaced serif name
+Why: the developer asked for a more elegant but still minimal M and a designed name next to it. The two arches (like the doors of a mall) stay, so the sign is still recognised, and it is readable at 16 px in a browser tab. The name uses the Cormorant file that the page already loads.
+Rejected: a capital M or small m taken from the serif font (a letter that any site could have); thin lines of one width (too faint at 16 px).
+Revisit when: the developer has looked at it. The bot picture in Telegram, if it shows the old sign, is changed by hand in BotFather.
+
 ## 2026-12-24 — Headings and store names use Cormorant, a serif; other text stays Manrope (on trial)
 Why: the developer asked to try another font, lettering and colours for the stores, and their reference design has such a serif. Two own files, one weight, only the needed letters: 16 KB Latin and 11 KB Cyrillic. Store names are deep emerald; category and floor are small spaced capitals in walnut (#7a4f2e, contrast check passed).
 Rejected: Google's font server (one more connection, and visitors' addresses go to a third party); the serif for all text (hard to read when small).
