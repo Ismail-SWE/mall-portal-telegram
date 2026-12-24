@@ -166,7 +166,8 @@ p {
   z-index: 1;
   width: 100%;
   height: 100%;
-  opacity: 0.85;
+  /* A letter under a flake can still be read. */
+  opacity: 0.7;
   pointer-events: none;
 }
 

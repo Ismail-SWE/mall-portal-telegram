@@ -42,9 +42,9 @@ function addSnow() {
   let last = 0;
 
   const newFlake = () => {
-    const size = 8 + Math.random() * 9;
+    const size = 14 + Math.random() * 13;
     // Large flakes seem closer, so they fall faster. Speeds are in pixels a second.
-    return { x: Math.random() * width, y: Math.random() * height, size, fall: size * 3 + Math.random() * 15, sway: Math.random() * 7 };
+    return { x: Math.random() * width, y: Math.random() * height, size, fall: size * 2 + Math.random() * 15, sway: Math.random() * 7 };
   };
 
   function resize() {
@@ -55,7 +55,7 @@ function addSnow() {
     canvas.width = width * sharp;
     canvas.height = height * sharp;
     context.setTransform(sharp, 0, 0, sharp, 0, 0);
-    const count = Math.min(80, Math.round(width / 14));
+    const count = Math.min(70, Math.round(width / 18));
     flakes = Array.from({ length: count }, (_, index) => flakes[index] ?? newFlake());
   }
 
