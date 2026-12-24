@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-24 — The banner video keeps the mall footage with real brand signs
+Why: the developer says the footage was made with AI and accepts it for a demo project ("bu demo loyiha bo'lgani uchun muammo bo'lmaydi").
+Rejected: free-licence footage without brand signs (the assistant's advice: signs such as BOSS or PINKO can suggest that these shops are in Mohir Mall).
+Revisit when: the site is used for a real mall, or a brand owner objects.
+
 ## 2026-12-24 — If a video may not start by itself, the banner shows an animated WebP
 Why: WebKit with Low Power Mode on refused the silent video even in a view that allows autoplay (measured on the developer's Mac: NotAllowedError, 0 seconds played). An image needs no permission. 640 px, 12 frames a second, 1.9 MB, downloaded only after a refusal or a broken video.
 Rejected: a slow CSS zoom of the still picture (no weight, but it is not our moving camera); the animated picture for everyone (heavier than the video and less sharp).

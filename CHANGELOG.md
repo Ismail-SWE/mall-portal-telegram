@@ -17,8 +17,8 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
-## 2026-12-24 — The banner video also shows the inside of a mall
-Source: Khusniddin, 2026-12-24 (sent the joined video). Not released yet.
+## 2026-12-24 — The banner video also shows the inside of a mall (0.2.3)
+Source: Khusniddin, 2026-12-24 (sent the joined video, "reliz qil")
 
 ### Changed
 - The home banner video is 12 seconds long: our building first, then shops and visitors inside a mall. The animated picture for browsers that refuse the video is made from it.
