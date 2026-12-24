@@ -17,6 +17,19 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-24 — Brand names, elegant pictures, a new logo and falling snow (0.2.4)
+Source: Khusniddin, 2026-12-24 ("reliz qil, bazani ham yangila")
+
+### Added
+- A category for sweets and cafes, with Starbucks, BlackBerry and Safia.
+- Snow falls over every page. The pause button in the header stops it.
+- The header menu has a link to the home page.
+### Changed
+- The 12 demo stores carry the names of well-known brands. They are only examples: the brands have nothing to do with this project, and the site says so.
+- Every store has a new picture of an elegant interior, made with AI.
+- A new logo: two thin arches on a brass line, with "Savdo markazi" under the name.
+- Headings, store names and the header menu use a serif font; category and floor are small capitals in brown.
+
 ## 2026-12-24 — The banner video also shows the inside of a mall (0.2.3)
 Source: Khusniddin, 2026-12-24 (sent the joined video, "reliz qil")
 
