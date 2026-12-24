@@ -314,10 +314,26 @@ main.wrap {
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
   border-radius: calc(var(--radius) * 1.5);
   color: #fff;
   background: var(--accent-dark);
+}
+
+/* Frost in the four corners of the whole banner, only in the snow season: home.hbs sets --frost then
+   (top left, top right, bottom left, bottom right). It lies over the video and under the text and the pause button. */
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background-image: var(--frost, none);
+  background-position: left top, right top, left bottom, right bottom;
+  background-size: 40% auto;
+  background-repeat: no-repeat;
+  pointer-events: none;
 }
 
 .hero-picture {
@@ -346,6 +362,7 @@ main.wrap {
 
 .hero [data-pause] {
   position: absolute;
+  z-index: 2;
   right: 0.75rem;
   bottom: 0.75rem;
   display: grid;
@@ -360,6 +377,54 @@ main.wrap {
   align-content: center;
   gap: 0.75rem;
   padding: 1.25rem;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  /* The size of the title follows the width of this column (cqi), not of the window. */
+  container-type: inline-size;
+}
+
+.arches {
+  justify-self: center;
+  margin-bottom: 0.625rem;
+  fill: none;
+  stroke: #d9b878;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.hero h1 {
+  font-size: clamp(1.75rem, 13cqi, 3.125rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Half of the space after the last letter is taken back, so the name stands in the middle. */
+.hero-name {
+  position: relative;
+  left: 0.045em;
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+  letter-spacing: 0.09em;
+  color: #fbf8f1;
+}
+
+/* Sizes in em: the hat grows with the letter it sits on. */
+.hero .winter-hat {
+  position: absolute;
+  inset: -0.72em auto auto -0.31em;
+  width: 1.4em;
+  height: auto;
+  max-width: none;
+  rotate: -13deg;
+  filter: drop-shadow(0 0.06em 0.08em rgb(0 0 0 / 0.35));
+  animation: none;
+}
+
+.hero-text .search-bar {
+  text-align: start;
 }
 
 /* Forms */
@@ -1087,6 +1152,10 @@ button:hover {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   }
 
+  .hero::after {
+    background-size: auto 38%;
+  }
+
   .hero-picture {
     order: 1;
   }
@@ -1155,8 +1224,20 @@ button:hover {
   }
 }
 
+@keyframes freeze {
+  from {
+    opacity: 0;
+    scale: 1.08;
+  }
+}
+
 /* Movement. "translate" and "scale" are used instead of "transform", which GSAP writes in motion.js. */
 @media (prefers-reduced-motion: no-preference) {
+  /* The frost comes in from the corners. */
+  .hero::after {
+    animation: freeze 2.4s 0.3s var(--ease) backwards;
+  }
+
   .site-nav a::after {
     transition: opacity 0.2s var(--ease);
   }

@@ -11,6 +11,51 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-24 — The frost frames the whole banner, with shorter branches (supersedes the corners of the green panel only)
+Why: asked for after the first version was seen on localhost: frost also on the video side, and shorter branches. It lies over the video and under the text and the pause button.
+Rejected: frost only around the text (the video side looked unfinished next to it).
+Revisit when: the holidays are over.
+
+## 2026-12-24 — Discounts keep the plain badge (supersedes the hanging tag of 2026-12-24)
+Why: the developer saw the hanging tag on localhost and wants the promotion and discount marks as they were in 0.2.4. The tag was never released.
+Rejected: another new shape (nobody asked for one).
+Revisit when: the developer asks for a new mark.
+
+## 2026-12-24 — 24 demo stores and 14 zones on each floor (supersedes the 12 stores of 2026-12-20)
+Why: with 12 stores the map in Stage 3 would look empty to the client. The developer chose 24: 4 in each category, 12 on each floor, and zones 07 and 14 free on both floors for the "add a store" test. Old zone IDs and stores do not move. `scripts/more-stores.ts` brings an existing database to this state in one transaction and changes nothing on a second run.
+Rejected: a third floor (one more plan to draw, and two floors are enough to show switching); running the seed on the live database (it never changes an existing floor, so the new zones would be missing).
+Revisit when: the client gives the real number of stores.
+
+## 2026-12-24 — A hanging tag marks a store with a promotion
+Why: the developer asked for a label like a real shop tag. It shows the percentage, or "Aksiya" when there is none, and replaces the round badge on store cards. It swings once and stays still with reduced motion or after pause. Promotion cards keep the round badge: the whole card is about the promotion there.
+Rejected: an endless swing (WCAG 2.2.2, and it distracts from the stores).
+Revisit when: most stores have a promotion, because then the tag no longer stands out.
+
+## 2026-12-24 — Frost branches in the corners of the home banner
+Why: the developer asked for a frozen effect like the winter icon of the 1Fit app and then supplied a picture of the look they want. Only the frost is cut out of that picture, so the title, the text and the search stay real text. It belongs to the SNOW switch in src/app.ts, like the snow and the hat.
+Rejected: a pattern drawn by a script (first try, it covered more of the edges); the whole picture as the banner (its text could not be translated or read by a screen reader).
+Revisit when: the holidays are over.
+
+## 2026-12-24 — Home title in off-white with a photographic hat; close-up pictures for the stores
+Why: the developer changed the gold title below after seeing it: plain #fbf8f1, no second line (it stays in the h1 for screen readers and search engines), and a real-looking hat instead of the drawn one. Small cards show one product better than a whole shop. Pictures keep their file names, so their addresses now carry the release (?v=...): otherwise browsers would show the old ones for a day.
+Rejected: new file names for the pictures (the live database would need another update).
+Revisit when: the holidays are over (SNOW in src/app.ts removes the hat too).
+
+## 2026-12-24 — The site tells Telegram "ready" itself, without Telegram's script
+Why: Telegram covers a Mini App with its loading picture until the page sends web_app_ready or until every file is downloaded. We never sent it. On a phone profile with slow 4G the page could be shown after 1.0-1.3 s, but the last file came after 2.9-4.1 s (local measurement, 2026-12-24).
+Rejected: telegram-web-app.js now (27 KB from another server before the page may be shown; Stage 4 needs it for theme and buttons and can load it later).
+Revisit when: Stage 4 adds telegram-web-app.js, which sends the same event.
+
+## 2026-12-24 — Browsers keep static files; pages are still never cached
+Why: every visit asked again about each file. Styles, fonts and vendor files are kept for a year (the address of the style file has the commit in it; a changed font or vendor file needs a new name), pictures and videos for a day. Data still comes from the database on each visit, so the "no cache" decision stays.
+Rejected: a long life for our scripts: they import each other without a version, so old and new ones could mix.
+Revisit when: pictures are uploaded by the admin (they get their own addresses).
+
+## 2026-12-24 — Home title: gold capitals under two arches, with a winter hat on trial
+Why: the developer chose variant 3 of the drawn titles and asked to try the hat. The hat goes away with the snow (SNOW in src/app.ts) and is its own commit.
+Rejected: a picture of the title (search engines and screen readers could not read it, and it would not be sharp on every screen).
+Revisit when: the holidays are over.
+
 ## 2026-12-24 — Header menu in Cormorant, centred, with a small brass arch under the current page
 Why: the developer chose it from three drawn options; the arch repeats the logo. The menu got a first item, "Asosiy" / "Главная". Between 640 and 768 px that item is hidden, because four Uzbek labels ran into the logo there, and the logo leads home too.
 Rejected: smaller letters for that width (hard to read in a serif).

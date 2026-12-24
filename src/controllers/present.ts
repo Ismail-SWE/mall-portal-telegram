@@ -3,6 +3,7 @@ import { daysBetween } from "../lib/tashkentTime.js";
 import type { findMall } from "../services/mallService.js";
 import type { findActivePromotions } from "../services/promotionService.js";
 import type { searchStores } from "../services/searchService.js";
+import { fresh } from "../lib/version.js";
 
 // Turn database records into plain texts of one language for the templates.
 type StoreRecord = Awaited<ReturnType<typeof searchStores>>[number];
@@ -20,7 +21,7 @@ export function storeCard(store: StoreRecord, lang: Lang, promotion?: PromotionR
     name: store.name[lang],
     category: store.categoryId.name[lang],
     floor: store.floorId.name[lang],
-    imageUrl: store.imageUrl,
+    imageUrl: store.imageUrl && fresh(store.imageUrl),
     promotion: promotion?.title[lang] ?? "",
     discount: discount(promotion),
   };
@@ -67,7 +68,7 @@ export function promotionCard(promotion: PromotionRecord, lang: Lang, now = new 
   return {
     title: promotion.title[lang],
     terms: promotion.terms[lang],
-    imageUrl: promotion.imageUrl,
+    imageUrl: promotion.imageUrl && fresh(promotion.imageUrl),
     discount: discount(promotion),
     timeLeft: timeLeft(now, promotion.endsAt, lang),
     dates: promotionDates(promotion.startsAt, promotion.endsAt, lang),

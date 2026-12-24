@@ -4,10 +4,13 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { updateBrands } from "../../scripts/brands-lib.js";
 import { updateContacts } from "../../scripts/contacts-lib.js";
 import { updatePictures } from "../../scripts/pictures-lib.js";
+import { addMoreStores } from "../../scripts/more-stores-lib.js";
+import { mallSettings } from "../../scripts/seed-data.js";
 import { seedDemo } from "../../scripts/seed-lib.js";
 import { connectDb } from "../../src/db.js";
 import { AuditLog, Category, Floor, MallSettings, Promotion, Store } from "../../src/models/index.js";
 import { findActivePromotions } from "../../src/services/promotionService.js";
+import { searchStores } from "../../src/services/searchService.js";
 import { startTestDb } from "../helpers/db.js";
 
 let stop: () => Promise<void>;
@@ -20,8 +23,8 @@ afterAll(async () => stop());
 
 describe("seed", () => {
   it("can run twice without copies and keeps edited data", async () => {
-    // 6 categories + 2 floors + 12 stores + 1 mall + 6 promotions
-    expect(await seedDemo(new Date("2026-12-23T12:00:00Z"))).toBe(27);
+    // 6 categories + 2 floors + 24 stores + 1 mall + 6 promotions
+    expect(await seedDemo(new Date("2026-12-23T12:00:00Z"))).toBe(39);
     await Store.updateOne({ slug: "tom-ford" }, { phone: "+998901112233" });
     await MallSettings.updateOne({}, { phone: "+998901112244" });
     const promotion = await Promotion.findOne().orFail();
@@ -36,7 +39,7 @@ describe("seed", () => {
     expect(after.startsAt).toEqual(promotion.startsAt);
     expect(await Category.countDocuments()).toBe(6);
     expect(await Floor.countDocuments()).toBe(2);
-    expect(await Store.countDocuments()).toBe(12);
+    expect(await Store.countDocuments()).toBe(24);
     expect((await Store.findOne({ slug: "tom-ford" }).orFail()).phone).toBe("+998901112233");
   });
 
@@ -74,7 +77,7 @@ describe("demo pictures", () => {
   it("are different for every store, and every file exists", async () => {
     const records = [...(await Store.find().lean()), ...(await Promotion.find().lean())];
     const pictures = [...records.map((record) => record.imageUrl), (await MallSettings.findOne().orFail()).heroImageUrl];
-    expect(new Set(pictures).size).toBe(19);
+    expect(new Set(pictures).size).toBe(31);
     expect(pictures.filter((picture) => !existsSync(`public${picture}`))).toEqual([]);
   });
 
@@ -85,7 +88,7 @@ describe("demo pictures", () => {
     await Promotion.updateMany({}, { imageUrl: "/img/demo/women.svg", $unset: { discountPercent: 1 } });
     await MallSettings.updateOne({}, { heroImageUrl: "/img/demo/mall.svg" });
 
-    expect(await updatePictures()).toBe(11 + 6 + 1);
+    expect(await updatePictures()).toBe(23 + 6 + 1);
     expect(await updatePictures()).toBe(0);
     expect((await Store.findOne({ slug: "nike" }).orFail()).imageUrl).toBe("/img/stores/nike.webp");
     expect((await Store.findOne({ slug: "safia" }).orFail()).imageUrl).toBe("/img/stores/safia.webp");
@@ -100,6 +103,7 @@ describe("brands", () => {
     // Back to what the live database holds now.
     const old = ["sarbon", "nafis", "bolajon", "qadam", "gulbahor", "nur", "bekzoda", "polvon", "kamalak", "yurgin", "nuron", "zilola"];
     const men = await Category.findOne({ slug: "men" }).orFail();
+    await Store.deleteMany({ zoneId: { $gte: "z-1-08", $not: /^z-2-0[1-7]$/ } });
     const before = await Store.find().sort({ zoneId: 1 }).lean();
     expect(before).toHaveLength(12);
     for (const [index, store] of before.entries()) {
@@ -146,5 +150,49 @@ describe("database rules", () => {
     });
     await expect(attempt).rejects.toThrow("validation failed");
     expect((await Store.findOne({ slug: "tom-ford" }).orFail()).phone).toBe(before);
+  });
+});
+
+describe("more stores", () => {
+  // The live database: 7 zones on a floor and the first 12 stores.
+  beforeAll(async () => {
+    await Store.deleteMany({ zoneId: { $gte: "z-1-08", $not: /^z-2-0[1-7]$/ } });
+    await Floor.updateMany({}, { $push: { zones: { $each: [], $slice: 7 } } });
+    await Floor.updateOne({ number: 1 }, { $set: { "zones.0.label": "A1" } });
+    await MallSettings.updateOne({}, { "about.uz": mallSettings.about.uz.replace("24 do'kon", "12 do'kon") });
+  });
+
+  it("changes nothing at all when one of the new zones is already taken", async () => {
+    const gucci = await Store.findOne({ slug: "gucci" }).orFail();
+    await Store.updateOne({ _id: gucci._id }, { zoneId: "z-1-13" });
+    await expect(addMoreStores()).rejects.toThrow("duplicate key");
+    expect(await Store.countDocuments()).toBe(12);
+    expect((await Floor.findOne({ number: 1 }).orFail()).zones).toHaveLength(7);
+    await Store.updateOne({ _id: gucci._id }, { zoneId: gucci.zoneId });
+  });
+
+  it("are added once, each in its own free zone, and the old records stay as they are", async () => {
+    const before = await Store.find().sort({ slug: 1 }).lean();
+    // 14 zones + 12 stores + 1 mall
+    expect(await addMoreStores()).toBe(27);
+    expect(await addMoreStores()).toBe(0);
+
+    expect(await Store.find({ slug: { $in: before.map((store) => store.slug) } }).sort({ slug: 1 }).lean()).toEqual(before);
+    expect((await MallSettings.findOne().orFail()).about.uz).toContain("24 do'kon");
+    for (const floor of await Floor.find().lean()) {
+      const zones = floor.zones.map((zone) => zone.zoneId);
+      expect(new Set(zones).size).toBe(14);
+      expect(zones.at(-1)).toBe(`z-${floor.number}-14`);
+      const taken = (await Store.find({ floorId: floor._id }).lean()).map((store) => store.zoneId);
+      expect(zones.filter((zone) => !taken.includes(zone))).toEqual([`z-${floor.number}-07`, `z-${floor.number}-14`]);
+    }
+    expect((await Floor.findOne({ number: 1 }).orFail()).zones[0]!.label).toBe("A1");
+    for (const category of await Category.find()) expect(await Store.countDocuments({ categoryId: category._id })).toBe(4);
+  });
+
+  it("can be found by the spellings people use, in Latin and Cyrillic", async () => {
+    const words = { "hugo-boss": "хуго босс", prada: "прада", pandora: "пандора", lego: "лего", chicco: "чикко", carters: "картерс", ecco: "экко", timberland: "тимберленд", geox: "геокс", loccitane: "локситан", "yves-rocher": "ив роше", godiva: "годива" };
+    for (const [slug, word] of Object.entries(words)) expect((await searchStores({ q: word, lang: "ru" }))[0]?.slug, word).toBe(slug);
+    for (const word of ["l'occitane", "loccitane", "L’Occitane"]) expect((await searchStores({ q: word, lang: "uz" }))[0]?.slug, word).toBe("loccitane");
   });
 });

@@ -25,7 +25,7 @@ bot va Mini App'da bir xil ko'rinadi.
 
 **Muvaffaqiyat mezonlari (MVP demo uchun; bu mezonlar buyurtmachi tasdiqlamagan, ASSUMPTION; "2–3 bosish" va 360 px TZ dan olingan):**
 - Bosh sahifadan istalgan do'kon kartochkasiga **≤3 bosish**.
-- Do'kon tanlanganda xaritada **to'g'ri qavat** ochiladi va **to'g'ri do'kon** belgilanadi (12/12 do'kon uchun tekshiriladi).
+- Do'kon tanlanganda xaritada **to'g'ri qavat** ochiladi va **to'g'ri do'kon** belgilanadi (24/24 do'kon uchun tekshiriladi).
 - Qidiruv yozuvdan qat'i nazar do'konni topadi: "do'kon", "dokon", "дўкон", "sharf", "şarf"; aynan mos natija ro'yxatda birinchi turadi.
 - Admin har bir o'zgarishi (kim, nima, qachon) audit logda ko'rinadi.
 - Telegram bot va Mini App **Telegramning o'zida, haqiqiy telefonda** tekshirilgan va ishlaydi (kompyuterda ochilgani yetarli emas).
@@ -175,13 +175,13 @@ Har bir P0 talab qaysi stage'da qilinadi va qachon "tayyor" hisoblanadi (`STAGES
 | F2 | Kategoriya + qavat + kalit so'z birga tanlanadi; havolani qayta ochganda shu filtrlar va natijalar qoladi; mos kelmasa bo'sh holat va "filtrni tozalash" | 2 |
 | F3 | `do'kon, doʻkon, do‘kon, dokon, дўкон, dökon, dõkon` va `sharf, şarf, шарф` bir guruhni topadi; `ç/ch`, `ğ/g'`, katta harf, NFC/NFD va ruscha nom ham; yozilganiga aynan mosi birinchi; takror yo'q; do'kon tahrirlangach qidiruv yangilanadi; filtr (`floor=2`) jonli va oddiy qidiruvda bir xil; natijalar tartibi: "Nur" so'rovida "Nur" do'koni "Nuron" dan oldin (to'liq nom → nom boshi → ichida bor → kalit so'z → kategoriya nomi; ARCHITECTURE 5.1) | 2 |
 | F4 | 2 qavat; barmoq bilan surish va kattalashtirish telefonda; ± tugmalari; zona bosilsa do'kon nomi va kartochkaga havola; zonalar klaviaturadan tanlanadi va fokus ko'rinadi | 3 |
-| F5 | 12 do'kon uchun **oldindan yozilgan** (`tests/fixtures/map-zones.ts`) qavat va zona juftligi bilan solishtiriladi; sahifada aynan bitta zona belgilanadi; noma'lum yoki faolsiz do'kon hech qaysi zonani belgilamaydi; "Xaritada" tugmasi bitta bosish | 3 |
+| F5 | 24 do'kon uchun **oldindan yozilgan** (`tests/fixtures/map-zones.ts`) qavat va zona juftligi bilan solishtiriladi; sahifada aynan bitta zona belgilanadi; noma'lum yoki faolsiz do'kon hech qaysi zonani belgilamaydi; "Xaritada" tugmasi bitta bosish | 3 |
 | F6 | Bosh sahifadan ≤ 3 bosish; rasm, nom, tavsif, kategoriya, qavat, ish vaqti bor; telefon va Telegram bir bosishda ochiladi | 2 |
 | F7 | Ikki tur aksiya: sarlavha, shart, rasm, sanalar; do'kon aksiyasida do'kon nomi ham | 2 |
 | F8 | Boshlanmagan, tugagan, o'chirilgan aksiya va yopiq do'kon aksiyasi sayt, bot va Mini App'da yo'q; chegara testi (ARCHITECTURE 3.6): 27-dek 23:59:59.999 ko'rinadi, 28-dek 00:00 yashiriladi | 2, 5 |
 | F9 | Haqiqiy telefonda shaxsiy chatda: til, kategoriya, qidiruv, aksiyalar, aloqa, manzil, ish vaqti, xarita; natija saytdagi bilan bir xil; `/delete` saqlangan tilni o'chiradi va bot standart tilga qaytadi; `botChats` da 180 kunlik TTL indeks bor | 5 |
 | F10 | Telegram ichida menyudan va aniq do'kondan ochiladi; katalog, aksiya, kartochka, to'g'ri qavatdagi xarita, tema rangi va "Orqaga" (tarix bor va yo'q holatda) ishlaydi | 5 |
-| F11 | Har bir kelishilgan obyekt uchun qo'shish, tahrirlash, faolsizlantirish, qayta yoqish, o'chirish; qavatda faqat nom va zona yorlig'i tahrirlanadi; 13-do'kon bo'sh zonaga qo'shiladi; ikki bir vaqtdagi so'rovdan faqat bittasi zonani egallaydi; do'kon faolsizlantirilib, o'rniga boshqasi qo'yilsa, avvalgisini qayta yoqish yangi joy talab qiladi; faol do'koni bor kategoriya faolsizlantirilmaydi; loginsiz `/admin` ochilmaydi; CSRF siz 403; 5 xatodan keyingi urinish 429 | 4 |
+| F11 | Har bir kelishilgan obyekt uchun qo'shish, tahrirlash, faolsizlantirish, qayta yoqish, o'chirish; qavatda faqat nom va zona yorlig'i tahrirlanadi; 25-do'kon bo'sh zonaga qo'shiladi; ikki bir vaqtdagi so'rovdan faqat bittasi zonani egallaydi; do'kon faolsizlantirilib, o'rniga boshqasi qo'yilsa, avvalgisini qayta yoqish yangi joy talab qiladi; faol do'koni bor kategoriya faolsizlantirilmaydi; loginsiz `/admin` ochilmaydi; CSRF siz 403; 5 xatodan keyingi urinish 429 | 4 |
 | F12 | **Stage 4:** admin telefonni o'zgartiradi; bazada, auditda, saytda va Telegram ichida qayta ochilgan sahifada yangi raqam ko'rinadi. **Stage 5:** botga yangi so'rov yuborilganda sayt, bot javobi va Mini App bir xil yangi raqamni beradi (eski xabarlarni qayta yozish talab qilinmaydi) | 4, 5 |
 | F13 | Sayt va Mini App til almashtirganda sahifa, qavat va filtrni saqlaydi; bot tilni keyingi xabarda eslaydi; admin interfeysi o'zbekcha (A13) | 2, 5 |
 | F17 | Login va har muvaffaqiyatli o'zgarishga bitta yozuv (kim, nima, qaysi obyekt, qachon); audit yiqitilsa o'zgarish saqlanmaydi (test); ilova logni tahrirlamaydi va o'chirmaydi | 4 |
@@ -190,7 +190,7 @@ Har bir P0 talab qaysi stage'da qilinadi va qachon "tayyor" hisoblanadi (`STAGES
 ## 10. Xavf va taxminlar
 
 **ASSUMPTION lar:**
-- A1. Demo savdo markazi "Mohir Mall": 2 qavat (har birida 7 zona, jami 14; 2 tasi bo'sh, yangi do'kon sinovi uchun), 12 do'kon (nomlari namuna uchun olingan haqiqiy brendlar), 6 kategoriya (erkaklar, ayollar, bolalar kiyimi, oyoq kiyim, kosmetika, shirinliklar va kafe); reja va kontent o'ylab topilgan.
+- A1. Demo savdo markazi "Mohir Mall": 2 qavat (har birida 14 zona, jami 28; 4 tasi bo'sh, yangi do'kon sinovi uchun), 24 do'kon (dasturchi tanladi, 2026-12-24) (nomlari namuna uchun olingan haqiqiy brendlar), 6 kategoriya (erkaklar, ayollar, bolalar kiyimi, oyoq kiyim, kosmetika, shirinliklar va kafe); reja va kontent o'ylab topilgan.
 - A2. Ovozli xabardagi "to'lov moslashgan" = "to'liq moslashgan" (adaptiv); onlayn to'lov MVP da yo'q.
 - A3. MVP bot xaridorlar uchun; ijarachilar ma'lumotni admin orqali yangilaydi (ovozli xabar 2 dan ongli farq: vaqt sababli).
 - A4. MVP da bitta Admin roli; tizim keyin rol qo'shishga tayyor bo'ladi.
@@ -199,7 +199,7 @@ Har bir P0 talab qaysi stage'da qilinadi va qachon "tayyor" hisoblanadi (`STAGES
 - A7. Mini App MVP da (TZ da 2-bosqich), chunki Telegram O'zbekistonda asosiy kanal (TZ 10-bo'lim).
 - A8. Savdo markazi manzili, ish vaqti, aloqa ma'lumotlari, tavsiflar va rasmlar demo (o'ylab topilgan); haqiqiy qiymatlarni admin kiritadi.
 - A9. Audit log MVP da oddiy: kim, nima, qachon (dasturchi qarori; buyurtmachi tafsilotni aytmagan).
-- A10. Muvaffaqiyat mezonlari (2-bo'lim) va 12/12 do'kon tekshiruvi bizning o'z mezonlarimiz.
+- A10. Muvaffaqiyat mezonlari (2-bo'lim) va 24/24 do'kon tekshiruvi bizning o'z mezonlarimiz.
 - A11. Aksiya sanalari Toshkent kalendar kunlarida kiritiladi; aksiya tugash kuni oxirigacha, ya'ni keyingi kun 00:00 (Toshkent) gacha ko'rinadi (`endsAt` chegaraga kirmaydi) (Planning, `decisions.md`).
 - A12. Bot tilni eslab qolishi uchun faqat Telegram chat ID, tanlangan til va oxirgi faollik vaqti saqlanadi (dasturchi tasdiqladi 2026-12-20); ism, telefon va xabarlar saqlanmaydi. 180 kun faol bo'lmasa avtomatik o'chadi; foydalanuvchi so'rasa ("Ma'lumotimni o'chirish", `/delete`) o'chiriladi; bloklansa o'chiriladi. Bu A6 ga aniqlik kiritadi (`OPEN_QUESTIONS.md` #17).
 - A13. Admin panel interfeysi faqat o'zbek tilida; F13 xaridor interfeysi uchun (admin bitta, savdo markazi xodimi).
@@ -208,7 +208,7 @@ Har bir P0 talab qaysi stage'da qilinadi va qachon "tayyor" hisoblanadi (`STAGES
 
 **Xavflar:**
 - **Hajm:** P0 da uchta mahsulot (portal, admin, bot + Mini App) 7 kunda. Choralar: `STAGES.md` dagi tartib (1-kun deploy va webhook, keyin portal va xarita) va kechikilsa soddalashtirish ro'yxati.
-- **Qidiruv:** normallashtirish qoidalari noto'g'ri bo'lsa, xaridor do'konni topa olmaydi yoki ortiqcha natija chiqadi; 12 ta do'kon uchun test ro'yxati (do'kon, dokon, дўкон, şarf/sharf...) yoziladi.
+- **Qidiruv:** normallashtirish qoidalari noto'g'ri bo'lsa, xaridor do'konni topa olmaydi yoki ortiqcha natija chiqadi; 24 ta do'kon uchun test ro'yxati (do'kon, dokon, дўкон, şarf/sharf...) yoziladi.
 - **Xarita:** demo SVG rejani chizish va zonalarni do'konga bog'lash kutilganidan ko'p vaqt olishi mumkin.
 - **Telegram:** bot va Mini App HTTPS va haqiqiy telefonda sinovni talab qiladi; deploy erta bo'lishi kerak.
 - **TZ dan farq:** analitika, rollar, moderatsiya MVP da yo'q (audit log oddiy shaklda MVP da); buyurtmachi uchun sabablari `decisions.md` da.

@@ -34,11 +34,13 @@ export async function updateBrands(): Promise<number> {
       changed += result.upsertedCount;
     }
     for (const [slug, brand, categorySlug, , , uz, ru, keywords] of stores) {
+      // Stores added later never had an invented one in their place.
+      if (!OLD_SLUGS[slug]) continue;
       const category = await Category.findOne({ slug: categorySlug }).session(session).orFail();
       const name = { uz: brand, ru: brand };
       // The model never changes a slug (it is the address of the page), so this goes past the model.
       const result = await Store.collection.updateOne(
-        { slug: OLD_SLUGS[slug]! },
+        { slug: OLD_SLUGS[slug] },
         {
           $set: {
             slug,

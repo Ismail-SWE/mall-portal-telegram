@@ -47,7 +47,8 @@ function addVideo() {
   video.muted = true;
   for (const name of ["muted", "playsinline", "loop"]) video.setAttribute(name, "");
   video.setAttribute("aria-hidden", "true");
-  video.src = box.dataset.video;
+  // The phone layout ends at 40rem. A phone needs fewer pixels, and mobile internet is slower.
+  video.src = matchMedia("(max-width: 39.99rem)").matches ? box.dataset.videoSmall : box.dataset.video;
 
   video.addEventListener("canplay", update, { once: true });
   video.addEventListener(

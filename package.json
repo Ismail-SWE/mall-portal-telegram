@@ -13,6 +13,7 @@
     "test:unit": "vitest run tests/unit",
     "seed": "tsx scripts/seed.ts",
     "demo:pictures": "tsx scripts/demo-pictures.ts",
+    "demo:stores": "tsx scripts/more-stores.ts",
     "search:reindex": "tsx scripts/search-reindex.ts",
     "bot:dev": "tsx src/bot/polling.ts",
     "check:transaction": "tsx scripts/check-transaction.ts"

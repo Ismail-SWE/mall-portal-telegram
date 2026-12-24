@@ -1,10 +1,11 @@
 // Backs up the database from MONGODB_URI with mongodump, then proves the copy can be restored:
 // it restores into a throwaway local server and compares every document and index.
 // The source database is only read. Usage: npx tsx --env-file=.env.live scripts/backup.ts
-import { execFileSync } from "node:child_process";
+import { execFile } from "node:child_process";
 import { chmodSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { promisify } from "node:util";
 import { MongoMemoryServer } from "mongodb-memory-server";
 import mongoose from "mongoose";
 
@@ -17,12 +18,14 @@ if (!uri) {
 // Tool output may repeat the connection string, which holds the password.
 const redact = (text: string) => text.replace(/mongodb(\+srv)?:\/\/\S+/g, "<uri>");
 
-function run(tool: string, args: string[]) {
+// Not the "Sync" version: it stops this process from reading the output of the temporary server,
+// and the server then hangs when that output is full.
+async function run(tool: string, args: string[]) {
   try {
-    execFileSync(tool, args, { stdio: "pipe" });
+    await promisify(execFile)(tool, args, { timeout: 60_000, maxBuffer: 16 * 1024 * 1024 });
   } catch (error) {
-    const { stderr, message } = error as Error & { stderr?: Buffer };
-    throw new Error(`${tool} failed: ${redact(stderr?.toString() || message)}`);
+    const { stderr, message } = error as Error & { stderr?: string };
+    throw new Error(`${tool} failed: ${redact(stderr || message)}`);
   }
 }
 
@@ -59,10 +62,10 @@ try {
   const config = join(secretDir, "config.yaml");
   writeFileSync(config, `uri: ${JSON.stringify(uri)}\n`);
   chmodSync(config, 0o600);
-  run("mongodump", [`--config=${config}`, `--out=${folder}`]);
+  await run("mongodump", [`--config=${config}`, `--out=${folder}`]);
 
   const target = `${database}_restore_test`;
-  run("mongorestore", [`--uri=${temporary.getUri()}`, `--nsFrom=${database}.*`, `--nsTo=${target}.*`, folder]);
+  await run("mongorestore", [`--uri=${temporary.getUri()}`, `--nsFrom=${database}.*`, `--nsTo=${target}.*`, folder]);
   restored = await mongoose.createConnection(temporary.getUri(target)).asPromise();
 
   const [before, after] = [await snapshot(source), await snapshot(restored)];

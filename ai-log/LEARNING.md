@@ -448,3 +448,11 @@
 - **Muqobil:** Google Fonts havolasi: ulash oson, lekin yana bitta serverga ulanish kerak va tashrif buyuruvchi manzili uchinchi tomonga boradi.
 - **Tekshiruv savoli:** O'zbekcha sahifada kirill shrift fayli nega yuklanmaydi?
 - **Holat:** needs review
+
+## 2026-12-24 — Mini App "ready" signali va brauzer keshi
+- **Faza / stage:** 4 (Stage 2)
+- **Qaror / vaziyat:** Sahifa chizilishi bilan Telegram'ga `web_app_ready` yuboriladi; shrift, uslub va rasmlar brauzerda saqlanadi.
+- **Nega:** Signal bo'lmasa Telegram kutish ekranini oxirgi rasm yuklanguncha yopmaydi. Kesh esa har kirishda shu fayllar haqida qayta so'ramaslik uchun.
+- **Muqobil:** Telegram'ning tayyor skripti (27 KB, boshqa serverdan); u Stage 4 da kerak bo'ladi.
+- **Tekshiruv savoli:** `main.css` bir yil saqlansa, yangi relizdagi o'zgarish foydalanuvchiga qanday yetib boradi?
+- **Holat:** needs review

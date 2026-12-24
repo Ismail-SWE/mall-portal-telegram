@@ -2,7 +2,7 @@ import type mongoose from "mongoose";
 import { addDays, startOfDay, tashkentDay } from "../src/lib/tashkentTime.js";
 import * as models from "../src/models/index.js";
 import { searchFields } from "../src/services/searchFields.js";
-import { categories, floors, mallSettings, PHONE, promotions, stores } from "./seed-data.js";
+import { categories, floors, mallSettings, PHONE, promotions, stores, zoneId } from "./seed-data.js";
 
 // $setOnInsert writes only when the record is new; timestamps are set by hand for the same reason.
 async function addIfMissing(model: mongoose.Model<any>, key: object, data: object): Promise<number> {
@@ -13,6 +13,25 @@ async function addIfMissing(model: mongoose.Model<any>, key: object, data: objec
     { upsert: true, timestamps: false, runValidators: true },
   );
   return result.upsertedCount;
+}
+
+// One demo store as the database keeps it.
+export function storeRecord(row: (typeof stores)[number], categoryId: mongoose.Types.ObjectId, floorId: mongoose.Types.ObjectId) {
+  const [slug, brand, , floorNumber, zone, uz, ru, keywords] = row;
+  const name = { uz: brand, ru: brand };
+  return {
+    slug,
+    name,
+    description: { uz, ru },
+    categoryId,
+    floorId,
+    zoneId: zoneId(floorNumber, zone),
+    keywords: [...keywords],
+    phone: PHONE,
+    imageUrl: `/img/stores/${slug}.webp`,
+    isActive: true,
+    ...searchFields({ name, keywords: [...keywords] }),
+  };
 }
 
 // Adds the missing demo records and returns how many it added. The database must be connected.
@@ -26,23 +45,10 @@ export async function seedDemo(now = new Date()): Promise<number> {
   for (const floor of floors) added += await addIfMissing(Floor, { number: floor.number }, floor);
 
   for (const row of stores) {
-    const [slug, brand, categorySlug, floorNumber, zone, descriptionUz, descriptionRu, keywords] = row;
+    const [slug, , categorySlug, floorNumber] = row;
     const category = await Category.findOne({ slug: categorySlug }).orFail();
     const floor = await Floor.findOne({ number: floorNumber }).orFail();
-    const name = { uz: brand, ru: brand };
-    added += await addIfMissing(Store, { slug }, {
-      slug,
-      name,
-      description: { uz: descriptionUz, ru: descriptionRu },
-      categoryId: category._id,
-      floorId: floor._id,
-      zoneId: `z-${floorNumber}-0${zone}`,
-      keywords: [...keywords],
-      phone: PHONE,
-      imageUrl: `/img/stores/${slug}.webp`,
-      isActive: true,
-      ...searchFields({ name, keywords: [...keywords] }),
-    });
+    added += await addIfMissing(Store, { slug }, storeRecord(row, category._id, floor._id));
   }
 
   // The empty key means "any record": there is only one mall.

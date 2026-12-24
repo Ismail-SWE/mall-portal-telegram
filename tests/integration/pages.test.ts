@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { seedDemo } from "../../scripts/seed-lib.js";
@@ -38,7 +39,7 @@ const cards = (html: string) => [...html.matchAll(/class="card-link" href="\/\w\
 describe("catalogue", () => {
   it("lists active stores only", async () => {
     const found = cards(await page("/uz/stores"));
-    expect(found).toHaveLength(11);
+    expect(found).toHaveLength(23);
     expect(found).not.toContain("nike");
   });
 
@@ -87,7 +88,7 @@ describe("catalogue", () => {
     "category=$ne",
     "%",
   ])("ignores the invalid parameter in ?%s", async (query) => {
-    expect(cards(await page(`/uz/stores?${query}`))).toHaveLength(11);
+    expect(cards(await page(`/uz/stores?${query}`))).toHaveLength(23);
   });
 
   it("finds nothing for an unknown category or floor, and cuts a very long text", async () => {
@@ -116,9 +117,9 @@ describe("brand search", () => {
     expect(cards(await page(`/ru/stores?q=${encodeURIComponent(q)}`))).toEqual([slug]);
   });
 
-  it("the sweets category has its three stores and its own icon", async () => {
+  it("the sweets category has its four stores and its own icon", async () => {
     const html = await page("/uz/stores?category=sweets");
-    expect(cards(html)).toEqual(["blackberry", "safia", "starbucks"]);
+    expect(cards(html)).toEqual(["blackberry", "godiva", "safia", "starbucks"]);
     expect(html).toContain("icons.svg#sweets");
     expect((await request(app).get("/img/icons.svg")).body.toString()).toContain('id="sweets"');
   });
@@ -217,10 +218,12 @@ describe("home and about", () => {
   });
 
   it("home has the building video, but not for a mall with its own picture", async () => {
-    expect(await page("/uz")).toContain('data-video="/video/mall.mp4"');
-    const video = await request(app).get("/video/mall.mp4").set("Range", "bytes=0-99");
-    // iPhones play a video only from a server that can send a part of it.
-    expect(video.status).toBe(206);
+    expect(await page("/uz")).toContain('data-video="/video/mall.mp4?v&#x3D;dev" data-video-small="/video/mall-small.mp4?v&#x3D;dev"');
+    for (const file of ["mall", "mall-small"]) {
+      const video = await request(app).get(`/video/${file}.mp4`).set("Range", "bytes=0-99");
+      // iPhones play a video only from a server that can send a part of it.
+      expect(video.status).toBe(206);
+    }
 
     const { heroImageUrl } = (await MallSettings.findOne().lean())!;
     await MallSettings.updateOne({}, { heroImageUrl: "/img/own.webp" });
@@ -260,6 +263,39 @@ describe("shared layout", () => {
     expect(await page("/uz/stores?q=chanel&floor=1")).toMatch(/href="\/ru\/stores\?q(=|&#x3D;)chanel&amp;floor(=|&#x3D;)1" lang="ru"/);
     expect(await page("/ru/stores/gucci")).toContain('href="/uz/stores/gucci" lang="uz"');
     expect(await page("/xx", 404)).toContain('href="/ru" lang="ru"');
+  });
+
+  it("tells Telegram that the page is ready, without waiting for pictures or other files", async () => {
+    const html = await page("/uz");
+    const script = /<script>([\s\S]*?web_app_ready[\s\S]*?)<\/script>/.exec(html)![1]!;
+    const run = (window: object) =>
+      new Function("window", "requestAnimationFrame", script)(window, (callback: () => void) => callback());
+    const events: string[][] = [];
+    run({ TelegramWebviewProxy: { postEvent: (...event: string[]) => events.push(event) } });
+    expect(events).toEqual([["web_app_ready", '""']]);
+
+    // Telegram Web shows the site in a frame.
+    const messages: string[][] = [];
+    run({ parent: { postMessage: (...message: string[]) => messages.push(message) } });
+    expect(messages).toEqual([['{"eventType":"web_app_ready","eventData":""}', "https://web.telegram.org"]]);
+
+    // An ordinary browser: nothing happens and nothing breaks.
+    const browser: { parent?: object } = {};
+    browser.parent = browser;
+    expect(() => run(browser)).not.toThrow();
+  });
+
+  it("has frost in the corners of the banner in the snow season, and every picture exists", async () => {
+    const corners = [...(await page("/uz")).matchAll(/url\((\/img\/frost-\w+\.webp)\?v/g)].map((match) => match[1]!);
+    expect(corners).toHaveLength(4);
+    for (const picture of corners) expect(existsSync(`public${picture}`), picture).toBe(true);
+  });
+
+  it("says the full name of the mall in the title of the home page, also to screen readers", async () => {
+    const title = async (path: string) =>
+      /<h1>([\s\S]*?)<\/h1>/.exec(await page(path))![1]!.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+    expect(await title("/uz")).toBe("Mohir Mall Savdo markazi");
+    expect(await title("/ru")).toBe("Mohir Mall Торговый центр");
   });
 
   it("marks the current page in the header menu, the home page too", async () => {

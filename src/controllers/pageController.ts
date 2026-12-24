@@ -1,4 +1,5 @@
 import type { RequestHandler } from "express";
+import { fresh } from "../lib/version.js";
 import type { Lang, messages } from "../i18n/index.js";
 import { findMall, listCategories } from "../services/mallService.js";
 import { findActivePromotions } from "../services/promotionService.js";
@@ -11,6 +12,8 @@ const HOME_STORES = 8;
 const MALL_PICTURE = "/img/3d/mall.webp";
 // The same building from a moving camera, then shops inside a mall. The first frame is MALL_PICTURE, so the change is not visible.
 const MALL_VIDEO = "/video/mall.mp4";
+// The same film for phones: half the size, 720 pixels wide.
+const MALL_VIDEO_SMALL = "/video/mall-small.mp4";
 
 export const showHome: RequestHandler = async (_req, res) => {
   const lang = res.locals.lang as Lang;
@@ -28,9 +31,10 @@ export const showHome: RequestHandler = async (_req, res) => {
   res.render("home", {
     title: res.locals.t.home.title,
     maxQuery: MAX_QUERY,
-    heroImageUrl,
+    heroImageUrl: fresh(heroImageUrl),
     // A mall with its own picture must not get the video of our building.
-    heroVideoUrl: heroImageUrl === MALL_PICTURE ? MALL_VIDEO : "",
+    heroVideoUrl: heroImageUrl === MALL_PICTURE ? fresh(MALL_VIDEO) : "",
+    heroVideoSmallUrl: fresh(MALL_VIDEO_SMALL),
     mall: mall && mallView(mall, lang),
     categories: categories.map((category) => ({ slug: category.slug, icon: categoryIcon(category.slug), name: category.name[lang] })),
     stores: cards.slice(0, HOME_STORES),
@@ -61,7 +65,7 @@ export const showAbout: RequestHandler = async (_req, res) => {
   res.render("about", {
     title: `${t.about.title} | ${t.site.name}`,
     description: mall?.about[lang],
-    heroImageUrl: mall?.heroImageUrl ?? MALL_PICTURE,
+    heroImageUrl: fresh(mall?.heroImageUrl ?? MALL_PICTURE),
     mall: mall && mallView(mall, lang),
   });
 };

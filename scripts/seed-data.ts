@@ -9,12 +9,15 @@ export const categories = [
   { slug: "sweets", order: 6, name: { uz: "Shirinliklar va kafe", ru: "Сладости и кафе" } },
 ];
 
-// Zone IDs never change: the SVG map in Stage 3 uses exactly these.
+const twoDigits = (n: number) => String(n).padStart(2, "0");
+export const zoneId = (floor: number, n: number) => `z-${floor}-${twoDigits(n)}`;
+
+// Zone IDs never change: the SVG map in Stage 3 uses exactly these. 7 and 14 are free on both floors.
 export const floors = [1, 2].map((number) => ({
   number,
   name: { uz: `${number}-qavat`, ru: `${number} этаж` },
   svgKey: `floor-${number}`,
-  zones: [1, 2, 3, 4, 5, 6, 7].map((n) => ({ zoneId: `z-${number}-0${n}`, label: `${number}0${n}` })),
+  zones: Array.from({ length: 14 }, (_, index) => ({ zoneId: zoneId(number, index + 1), label: `${number}${twoDigits(index + 1)}` })),
 }));
 
 // [slug, name, category, floor, zone, description uz, description ru, keywords]
@@ -32,6 +35,18 @@ export const stores = [
   ["blackberry", "BlackBerry", "sweets", 2, 4, "Shokolad, pirojnoye va sovg'a qutilari", "Шоколад, пирожные и подарочные наборы", ["блэкберри", "блекберри", "shokolad", "pirojnoye", "qandolat", "desert", "шоколад"]],
   ["saber", "Saber", "men", 2, 5, "Erkaklar aksessuarlari: kamar, galstuk, soat va hamyon", "Мужские аксессуары: ремни, галстуки, часы и кошельки", ["сабер", "kamar", "galstuk", "soat", "hamyon", "ремень", "галстук"]],
   ["safia", "Safia", "sweets", 2, 6, "Yangi non, kruassan va tortlar", "Свежий хлеб, круассаны и торты", ["safiya", "сафия", "tort", "kruassan", "non", "qandolat", "торт", "круассан"]],
+  ["hugo-boss", "Hugo Boss", "men", 2, 8, "Erkaklar uchun ish va bayram kostyumlari", "Мужские костюмы для работы и праздников", ["хуго босс", "хьюго босс", "boss", "босс", "kostyum", "pidjak", "костюм", "пиджак"]],
+  ["prada", "Prada", "women", 1, 8, "Charm sumkalar va ayollar aksessuarlari", "Кожаные сумки и женские аксессуары", ["прада", "sumka", "charm", "сумка", "кожа"]],
+  ["pandora", "Pandora", "women", 2, 9, "Bilaguzuk, uzuk va boshqa taqinchoqlar", "Браслеты, кольца и другие украшения", ["пандора", "taqinchoq", "bilaguzuk", "uzuk", "украшения", "браслет", "кольцо"]],
+  ["lego", "LEGO", "kids", 1, 9, "Bolalar uchun konstruktorlar va o'yinchoqlar", "Конструкторы и игрушки для детей", ["лего", "konstruktor", "o'yinchoq", "конструктор", "игрушки"]],
+  ["chicco", "Chicco", "kids", 1, 10, "Chaqaloqlar uchun poyabzal, kiyim va o'yinchoqlar", "Обувь, одежда и игрушки для малышей", ["чикко", "кикко", "chaqaloq", "poyabzal", "малыш", "пинетки"]],
+  ["carters", "Carter's", "kids", 2, 10, "Bolalar uchun yumshoq kundalik kiyim", "Мягкая повседневная одежда для детей", ["carters", "картерс", "bolalar", "bodi", "pijama", "боди", "пижама"]],
+  ["ecco", "Ecco", "shoes", 1, 11, "Qulay charm botinka va tuflilar", "Удобные кожаные ботинки и туфли", ["экко", "botinka", "tufli", "ботинки", "туфли"]],
+  ["timberland", "Timberland", "shoes", 2, 11, "Qish va sayr uchun mustahkam botinkalar", "Прочные ботинки для зимы и прогулок", ["тимберленд", "тимберланд", "botinka", "qish", "ботинки", "зима"]],
+  ["geox", "Geox", "shoes", 1, 12, "Kundalik loferlar va yengil poyabzal", "Лоферы и лёгкая обувь на каждый день", ["геокс", "джеокс", "lofer", "poyabzal", "лоферы", "обувь"]],
+  ["loccitane", "L'Occitane", "cosmetics", 1, 13, "Lavandali sovun, krem va xushbo'y mahsulotlar", "Мыло с лавандой, кремы и ароматы", ["loccitane", "локситан", "л'окситан", "sovun", "lavanda", "krem", "мыло", "лаванда"]],
+  ["yves-rocher", "Yves Rocher", "cosmetics", 2, 12, "O'simliklar asosidagi teri parvarishi", "Уход за кожей на основе растений", ["ив роше", "iv roshe", "krem", "parvarish", "крем", "уход"]],
+  ["godiva", "Godiva", "sweets", 2, 13, "Shokoladli konfetlar va sovg'a to'plamlari", "Шоколадные конфеты и подарочные наборы", ["годива", "shokolad", "konfet", "sovg'a", "шоколад", "конфеты"]],
 ] as const;
 
 // The developer gave this number for the mall and for every demo store.
@@ -41,8 +56,8 @@ export const PHONE = "+998555000507";
 export const mallSettings = {
   name: { uz: "Mohir Mall", ru: "Mohir Mall" },
   about: {
-    uz: "Mohir Mall — o'quv loyihasi uchun o'ylab topilgan savdo markazi: 2 qavat, 12 do'kon, kiyim, oyoq kiyim, kosmetika va shirinliklar. Brendlar namuna uchun: ular bu loyihaga aloqador emas.",
-    ru: "Mohir Mall — вымышленный торговый центр для учебного проекта: 2 этажа, 12 магазинов, одежда, обувь, косметика и сладости. Бренды показаны для примера и не связаны с этим проектом.",
+    uz: "Mohir Mall — o'quv loyihasi uchun o'ylab topilgan savdo markazi: 2 qavat, 24 do'kon, kiyim, oyoq kiyim, kosmetika va shirinliklar. Brendlar namuna uchun: ular bu loyihaga aloqador emas.",
+    ru: "Mohir Mall — вымышленный торговый центр для учебного проекта: 2 этажа, 24 магазина, одежда, обувь, косметика и сладости. Бренды показаны для примера и не связаны с этим проектом.",
   },
   address: { uz: "Toshkent, Maxtumquli ko'chasi, 112", ru: "Ташкент, улица Махтумкули, 112" },
   workingHours: { uz: "Har kuni 10:00–22:00", ru: "Ежедневно 10:00–22:00" },

@@ -15,10 +15,10 @@ let pictures;
 // Listeners of one "page" must not hear the events of the next one.
 let listeners;
 
-async function open({ calm = false, paused = false } = {}) {
-  vi.stubGlobal("matchMedia", () => ({ matches: calm }));
+async function open({ calm = false, paused = false, phone = false } = {}) {
+  vi.stubGlobal("matchMedia", (query) => ({ matches: query.includes("max-width") ? phone : calm }));
   if (paused) sessionStorage.setItem("paused", "yes");
-  document.body.innerHTML = `<div data-video="/video/mall.mp4"><img src="/img/3d/mall.webp">
+  document.body.innerHTML = `<div data-video="/video/mall.mp4" data-video-small="/video/mall-small.mp4"><img src="/img/3d/mall.webp">
     <button data-pause="Pause" data-play="Play"><i></i><i></i></button></div>`;
   // Two scripts with their own state: every test loads them again, like a new page.
   vi.resetModules();
@@ -75,6 +75,14 @@ it("starts by itself, silent and inside the page, and does not download the anim
   await settle();
   expect(video().classList.contains("playing")).toBe(true);
   expect(pictures).toHaveLength(0);
+});
+
+it.each([
+  [true, "/video/mall-small.mp4"],
+  [false, "/video/mall.mp4"],
+])("a phone (%s) downloads %s", async (phone, address) => {
+  await open({ phone });
+  expect(video().getAttribute("src")).toBe(address);
 });
 
 it("shows the animated picture when the video is refused", async () => {

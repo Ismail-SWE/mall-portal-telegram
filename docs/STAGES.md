@@ -24,7 +24,7 @@ Bitta odam ishlayotgani uchun 25-dekabr ikki to'liq kun emas: ertalab admin yaku
 |---|---|---|---|
 | 1. Skelet, baza, erta deploy va Telegram | 0.1.0 | 21-dek (Du) | Vercel'dagi sahifa Atlas'dan bitta do'konni o'qiydi va u telefonda Telegram ichida ochiladi |
 | 2. Xaridor portali va qidiruv | 0.2.0 | 22-dek (Se) | Bosh sahifa, katalog, kartochka, aksiyalar, uz/ru, yozuvdan mustaqil qidiruv |
-| 3. Interaktiv xarita | 0.3.0 | 23-dek (Ch) | 2 qavatli SVG xarita, pinch-zoom, 12/12 do'kon to'g'ri zonada |
+| 3. Interaktiv xarita | 0.3.0 | 23-dek (Ch) | 2 qavatli SVG xarita, pinch-zoom, 24/24 do'kon to'g'ri zonada |
 | 4. Admin panel va audit log | 0.4.0 | 24-dek (Pa) – 25-dek ertalab (Ju) | Xavfsiz kirish, CRUD, rasm, audit (tranzaksiya bilan), review |
 | 5. Telegram bot va Mini App | 0.5.0 | 25-dek kunduzi – 26-dek (Sh) | Xaridor boti, Mini App, haqiqiy telefonda sinov |
 | 6. Sinov va reliz | 1.0.0 | 27-dek (Ya) | Faqat tuzatishlar, yakuniy sinov, hujjatlar, topshirish |
@@ -113,14 +113,14 @@ tuzatiladi (ARCHITECTURE 9 dagi "qayerda uzildi" tartibi bilan).
 - [ ] Katalogdagi "Xaritada" tugmasi (kartada joyi tayyor: havola kartani o'rab turmaydi) va kartochkadagi "Xaritada ko'rish" (F5)
 - [ ] Qavat qo'lda almashtirilganda `store` parametri olib tashlanadi (ARCHITECTURE 5.6); A11 matni (aksiya 00:00 gacha) sahifada to'g'ri
 - [ ] Accessibility: zonalar klaviatura bilan, ko'rinadigan fokus, `aria-label`; xarita ostida qavatdagi do'konlar ro'yxati
-- [ ] `tests/fixtures/map-zones.ts`: 12 juftlik qo'lda yozilgan; test har do'kon uchun aynan bitta to'g'ri zona
+- [ ] `tests/fixtures/map-zones.ts`: 24 juftlik qo'lda yozilgan; test har do'kon uchun aynan bitta to'g'ri zona
 
 **Tayyor:**
-- [ ] 12/12 do'kon testi o'tadi; noma'lum do'kon hech qaysi zonani belgilamaydi
+- [ ] 24/24 do'kon testi o'tadi; noma'lum do'kon hech qaysi zonani belgilamaydi
 - [ ] Telefonda pinch-zoom va pan ishlaydi
 - [ ] VERSION = 0.3.0, CHANGELOG, README skrinshoti, `git tag -a v0.3.0`
 
-**Kechikish belgisi:** 23-dekabr oxirida 12/12 chiqmasa, oddiy to'rtburchak zonalar bilan yakunlanadi, chiroyi Stage 6 da (agar vaqt bo'lsa).
+**Kechikish belgisi:** 23-dekabr oxirida 24/24 chiqmasa, oddiy to'rtburchak zonalar bilan yakunlanadi, chiroyi Stage 6 da (agar vaqt bo'lsa).
 
 ---
 
@@ -138,12 +138,12 @@ tuzatiladi (ARCHITECTURE 9 dagi "qayerda uzildi" tartibi bilan).
 - [ ] Telefon, Telegram, URL lar uchun normallashtirish va ruxsat etilgan domenlar
 - [ ] Rasm yuklash: auth → Origin → multer (1 fayl, ≤ 2 MB) → CSRF → `sharp` metadata bilan haqiqiy dekodlash (≤ 4000×4000 px) → Blob; xatoda yangi fayl o'chiriladi (`sharp` muammo qilsa: tayyor demo rasmlardan tanlash)
 - [ ] `/admin/audit` sahifasi
-- [ ] Testlar (ARCHITECTURE 10: admin, audit tranzaksiyasi, zona bandligi, upload, F12) + 13-do'kon, bitta zonaga ikki parallel so'rov, faolsizlantirish → boshqasini joylash → qayta yoqish (yangi zona talab qilinadi)
+- [ ] Testlar (ARCHITECTURE 10: admin, audit tranzaksiyasi, zona bandligi, upload, F12) + 25-do'kon, bitta zonaga ikki parallel so'rov, faolsizlantirish → boshqasini joylash → qayta yoqish (yangi zona talab qilinadi)
 - [ ] Admin uchun qisqa yo'riqnoma `docs/ADMIN_GUIDE.md` shu stage davomida yoziladi
 - [ ] **Mustaqil review**: auth, CSRF, upload; topilganlar tuzatiladi va `docs/lessons.md` ga
 
 **Tayyor:**
-- [ ] Admin bo'sh zonaga 13-do'konni qo'shadi → sayt va xaritada keyingi so'rovda ko'rinadi
+- [ ] Admin bo'sh zonaga 25-do'konni qo'shadi → sayt va xaritada keyingi so'rovda ko'rinadi
 - [ ] F12 (4-stage): admin telefonni o'zgartiradi → baza, audit, sayt; Telegram ichida qayta ochilgan sahifada yangi raqam (bot handler hali yo'q bo'lsa, qo'lda ochilgan havola)
 - [ ] Audit ataylab yiqitilganda o'zgarish saqlanmaydi (test)
 - [ ] Logout'dan keyin eski cookie ishlamaydi
@@ -213,7 +213,7 @@ PRD F11 qabul mezoni ochiq o'zgartiriladi. Login, audit va CSRF qisqartirilmaydi
 3. Xarita chiroyi → oddiy to'rtburchak zonalar.
 4. Rasm yuklash → tayyor demo rasmlardan tanlash (begona URL kiritish emas).
 
-**Qisqartirilmaydi:** login va CSRF, audit log, ikki til, qidiruv normallashtirish, 12/12 xarita, bot kategoriyalari,
+**Qisqartirilmaydi:** login va CSRF, audit log, ikki til, qidiruv normallashtirish, 24/24 xarita, bot kategoriyalari,
 Mini App tema ranglari va "Orqaga" tugmasi, testlar.
 
 P1 (analitika, ijarachi kabineti, moderatsiya, rollar) bu muddatda boshlanmaydi.
