@@ -8,6 +8,7 @@ that prevents it next time. Newest first.
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
 
+- 2026-12-24 — 0.2.4 relizida zaxira skripti qotib qoldi: `execFileSync` jarayonni to'xtatib turgani uchun vaqtinchalik `mongod` ning yozuvlarini hech kim o'qimadi va u ham to'xtadi; jonli baza o'zgarmadi, chunki yangilash faqat zaxira tekshiruvi o'tgach boshlanadi → Rule: o'zi ochgan jarayonning chiqishini o'qiydigan skriptda `Sync` buyruqlar ishlatilmaydi, tashqi buyruqqa vaqt chegarasi qo'yiladi.
 - 2026-12-24 — Bosh sahifa videosi Low Power Mode yoqilgan qurilmada boshlanmadi: WebKit ovozsiz videoni ham rad etadi, `hero.js` esa `play()` xatosini jimgina yutardi → Rule: brauzer rad etishi mumkin bo'lgan har bir so'rovning zaxira yo'li bo'ladi va rad etilgan holat testda majburlab tekshiriladi.
 - 2026-12-24 — Bot tugmasi bosh sahifa tayyor bo'lgandan keyin ham 0.1.0 dagi vaqtinchalik Sarbon sahifasini ochardi, test esa eski manzilni "to'g'ri" deb tasdiqlardi; relizda bot faqat webhook bo'yicha tekshirilgan edi → Rule: har relizda botdagi har bir tugma qaysi sahifani ochishi ham tekshiriladi.
 - 2026-12-23 — Bosh sahifa videosi dasturchining kompyuterida ko'rinmadi: Chrome uy internetini "3g" deb baholagan (kechikish 250 ms), kod esa 3g da videoni o'tkazib yuborardi; headless Chrome'da tarmoq "4g" bo'lgani uchun sinov buni ko'rsatmadi → Rule: tarmoq yoki qurilmaga bog'liq shart har ikki holatda (shart ishlaganda va ishlamaganda) va haqiqiy brauzerda sinaladi.
