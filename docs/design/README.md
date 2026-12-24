@@ -10,7 +10,7 @@
 - Sarlavha va do'kon nomlari: Cormorant (650 qalinlik), lotin 16 KB va kirill 11 KB, o'z serverimizdan. `ş` va `ğ` yo'q. Do'kon nomi to'q zumrad, kategoriya va qavat yong'oq rangida (`#7a4f2e`), kichik oraliqli bosh harflar.
 - Logotip: `public/img/logo.svg`, ikki ingichka ark va tagida jez rangli chiziq (`#b8904f`). Brauzer tabi uchun chiziqlari qalinroq nusxa: `public/favicon.svg`. Yonida "Mohir Mall" (Cormorant, zumrad), tagida "Savdo markazi" / "Торговый центр" (Manrope, 8 px, `#9a623c`).
 - Yuqori menyu (640 px dan): Cormorant 19 px, o'rtada; joriy sahifa zumrad rangda va tagida jez rangli kichik ark. 640–768 px oralig'ida "Asosiy" bandi yashirin.
-- Bosh sahifa sarlavhasi: ikki ark (`#d9b878`), "MOHIR MALL" (Cormorant, oltin gradient `#fbeecb` → `#d4ad66`), tagida "SAVDO MARKAZI". O'lchami ustun kengligiga qarab o'zgaradi (`cqi`). M ustidagi qor qalpog'i qor bilan birga o'chadi.
+- Bosh sahifa sarlavhasi: ikki ark (`#d9b878`), "MOHIR MALL" (Cormorant, `#fbf8f1`). "Savdo markazi" ko'rinmaydi, lekin h1 ichida bor. O'lchami ustun kengligiga qarab o'zgaradi (`cqi`). Qor qalpog'i (`public/img/winter-hat.webp`) qor bilan birga o'chadi.
 - Asosiy matn shrifti: Manrope, bitta fayl (31 KB), o'z serverimizdan. Unda `ʻ` va o'zbek kirilining `қ ғ ҳ` harflari yo'q: ular qurilmaning o'z shriftida chiqadi. Sayt matnlarida bu harflar ishlatilmaydi.
 - Do'kon rasmlari: `public/img/stores/` (800×600), bir xil uslub: iliq krem va yog'och ranglar, saytning zumrad rangi, travertin, tabiiy yorug'lik, logosiz.
 - 3D rasm: `public/img/3d/mall.webp` (bino, 1280×842). Oddiy WebP fayllar, qo'shimcha skript kerak emas.

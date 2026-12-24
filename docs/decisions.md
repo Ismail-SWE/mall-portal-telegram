@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-24 — Home title in off-white with a photographic hat; close-up pictures for the stores
+Why: the developer changed the gold title below after seeing it: plain #fbf8f1, no second line (it stays in the h1 for screen readers and search engines), and a real-looking hat instead of the drawn one. Small cards show one product better than a whole shop. Pictures keep their file names, so their addresses now carry the release (?v=...): otherwise browsers would show the old ones for a day.
+Rejected: new file names for the pictures (the live database would need another update).
+Revisit when: the holidays are over (SNOW in src/app.ts removes the hat too).
+
 ## 2026-12-24 — The site tells Telegram "ready" itself, without Telegram's script
 Why: Telegram covers a Mini App with its loading picture until the page sends web_app_ready or until every file is downloaded. We never sent it. On a phone profile with slow 4G the page could be shown after 1.0-1.3 s, but the last file came after 2.9-4.1 s (local measurement, 2026-12-24).
 Rejected: telegram-web-app.js now (27 KB from another server before the page may be shown; Stage 4 needs it for theme and buttons and can load it later).

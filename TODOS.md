@@ -4,6 +4,7 @@ A 3D model of the building for Three.js is ready outside the repo (~/Desktop/moh
 Before 2026-12-29: renew the temporary Atlas network access.
 
 ## Open
+- [ ] Four more promotion pictures in the new style (family, scarf, cosmetics, autumn)
 - [ ] After the next release: check the Cache-Control headers on the live site and open the bot on a real phone
 - [ ] After the winter: set SNOW to false in src/app.ts
 - [ ] 0.2.2: check in Telegram on a real phone that the banner moves by itself, with Low Power Mode on and off
