@@ -12,7 +12,7 @@ Revisit when: <the condition that would change it>
 -->
 
 ## 2026-12-24 — Falling snow is our own small canvas script on every page
-Why: the developer asked for snow. One canvas draws at most 70 flakes 30 times a second and needs no library. Taps go through it. It obeys the same rules as the other movement (pause button, reduced motion, weak phone, data saving), so every page now has the pause button in its header. One constant, SNOW in src/app.ts, turns it off after the winter.
+Why: the developer asked for snow. One canvas draws at most 80 flakes 30 times a second and needs no library. Taps go through it. It obeys the same rules as the other movement (pause button, reduced motion, weak phone, data saving), so every page now has the pause button in its header. One constant, SNOW in src/app.ts, turns it off after the winter.
 Rejected: a snow library (more to download for 100 lines of code); one HTML element per flake (the browser moves dozens of layers); switching off by date (a hidden rule that surprises in February).
 Revisit when: the winter ends, or a real phone gets hot or slow with it.
 

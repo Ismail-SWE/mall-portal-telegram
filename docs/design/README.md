@@ -17,7 +17,7 @@
 - Hover, bosish va kattalashish: faqat CSS (`translate`, `scale`).
 - Bo'limlar va kartochkalarning paydo bo'lishi: GSAP (`public/js/motion.js`), faqat bosh sahifa va katalogda.
 - Karusel (`public/js/carousel.js`): surishni brauzerning o'zi bajaradi. 2 soniyada bitta kartochkaga yuradi; ustiga borilganda, barmoq tekkanda, Tab bilan yurilganda va ekrandan chiqqanda to'xtaydi. Bir vaqtda bitta qator yuradi.
-- Qor (`public/js/snow.js`): hamma sahifada yog'adi, bosishga xalaqit bermaydi. Kompyuterda 70 tagacha, telefonda 20 taga yaqin uchqun. Qishdan keyin `src/app.ts` dagi `SNOW` ni `false` qiling.
+- Qor (`public/js/snow.js`): hamma sahifada yog'adi, bosishga xalaqit bermaydi. Uchqun 8–17 piksel, kompyuterda 80 tagacha, telefonda 26 taga yaqin (14–27 piksellik kattaroq uchqunlar dasturchiga yoqmadi). Qishdan keyin `src/app.ts` dagi `SNOW` ni `false` qiling.
 - Pauza tugmasi (har sahifaning tepasida) hamma harakatni to'xtatadi va tab yopilguncha eslab qoladi.
 - Telefonda "harakatni kamaytirish" yoqilgan bo'lsa, kuchsiz telefonda va trafik tejash rejimida hech narsa o'zi yurmaydi. Skriptsiz ham sahifa to'liq ko'rinadi.
 - Bosh sahifa videosi (`public/video/mall.mp4`, 12,4 soniya, 2,1 MB, ovozsiz: avval bino, keyin savdo markazi ichi): sahifa yuklanib bo'lgach olinadi va o'sha rasm ustida silliq ochiladi (`public/js/hero.js`). Juda sekin tarmoqda (2G), trafik tejashda va kuchsiz telefonda yuklanmaydi, rasm qoladi. Brauzer videoni o'zi boshlashga ruxsat bermasa (masalan, Low Power Mode), o'rniga shu videodan olingan harakatli rasm chiqadi (`public/video/mall.webp`, 560 px, sekundiga 10 kadr, 1,9 MB), birinchi teginishda esa video boshlanadi. Video almashsa, bu rasm ham qayta tayyorlanadi.
