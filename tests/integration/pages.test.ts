@@ -274,6 +274,22 @@ describe("shared layout", () => {
     expect(await page("/ru/stores/none", 404)).not.toContain("canonical");
   });
 
+  it("has snow and its pause button on every page, and neither after the season", async () => {
+    for (const path of ["/uz", "/uz/stores", "/ru/stores/gucci", "/ru/promotions", "/uz/about"]) {
+      const html = await page(path);
+      expect(html).toContain('src="/js/snow.js"');
+      expect(html).toMatch(/<div class="header-end">.*?data-pause="[^"]+"/s);
+    }
+    app.locals.snow = false;
+    try {
+      const html = await page("/uz/stores");
+      expect(html).not.toContain("snow.js");
+      expect(html).not.toContain("data-pause");
+    } finally {
+      app.locals.snow = true;
+    }
+  });
+
   it("answers a path of thousands of slashes quickly", async () => {
     const start = performance.now();
     await page(`/uz/${"/".repeat(14_000)}x`, 404);

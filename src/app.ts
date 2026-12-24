@@ -9,6 +9,9 @@ import { limitVisits } from "./middleware/rateLimit.js";
 import { healthRouter } from "./routes/health.js";
 import { publicRouter } from "./routes/public.js";
 
+// Falling snow on every page. After the winter: false.
+const SNOW = true;
+
 // Builds the application. It does not open a port: dev.ts does that locally, Vercel does it live.
 export function createApp(extraRoutes?: Router) {
   const app = express();
@@ -23,6 +26,7 @@ export function createApp(extraRoutes?: Router) {
   app.engine("hbs", engine({ extname: ".hbs", defaultLayout: "main" }));
   app.set("view engine", "hbs");
   app.set("views", path.join(process.cwd(), "views"));
+  app.locals.snow = SNOW;
 
   // Before the static files: their errors need a language for the error page too.
   app.use(setLanguage);

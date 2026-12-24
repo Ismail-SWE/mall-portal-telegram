@@ -36,7 +36,11 @@
           <a href="/{{lang}}/promotions"{{#if section.promotions}} aria-current="true"{{/if}}>{{t.nav.promotions}}</a>
           <a href="/{{lang}}/about"{{#if section.about}} aria-current="true"{{/if}}>{{t.nav.about}}</a>
         </nav>
-        <a id="switch" href="{{switchUrl}}" lang="{{otherLang}}" hreflang="{{otherLang}}">{{t.language.switch}}</a>
+        <div class="header-end">
+          {{!-- live.js shows it when something on the page may move. --}}
+          {{#if snow}}{{> pause}}{{/if}}
+          <a id="switch" href="{{switchUrl}}" lang="{{otherLang}}" hreflang="{{otherLang}}">{{t.language.switch}}</a>
+        </div>
       </div>
     </header>
     <main class="wrap" id="content">
@@ -50,5 +54,6 @@
       <a href="/{{lang}}/promotions"{{#if section.promotions}} aria-current="true"{{/if}}>{{> icon id="promotions"}}{{t.nav.promotions}}</a>
       <a href="/{{lang}}/about"{{#if section.about}} aria-current="true"{{/if}}>{{> icon id="about"}}{{t.nav.about}}</a>
     </nav>
+    {{#if snow}}<script src="/js/snow.js" type="module" fetchpriority="low"></script>{{/if}}
   </body>
 </html>
