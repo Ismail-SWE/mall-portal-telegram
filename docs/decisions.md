@@ -11,6 +11,21 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-24 — The site tells Telegram "ready" itself, without Telegram's script
+Why: Telegram covers a Mini App with its loading picture until the page sends web_app_ready or until every file is downloaded. We never sent it. On a phone profile with slow 4G the page could be shown after 1.0-1.3 s, but the last file came after 2.9-4.1 s (local measurement, 2026-12-24).
+Rejected: telegram-web-app.js now (27 KB from another server before the page may be shown; Stage 4 needs it for theme and buttons and can load it later).
+Revisit when: Stage 4 adds telegram-web-app.js, which sends the same event.
+
+## 2026-12-24 — Browsers keep static files; pages are still never cached
+Why: every visit asked again about each file. Styles, fonts and vendor files are kept for a year (the address of the style file has the commit in it; a changed font or vendor file needs a new name), pictures and videos for a day. Data still comes from the database on each visit, so the "no cache" decision stays.
+Rejected: a long life for our scripts: they import each other without a version, so old and new ones could mix.
+Revisit when: pictures are uploaded by the admin (they get their own addresses).
+
+## 2026-12-24 — Home title: gold capitals under two arches, with a winter hat on trial
+Why: the developer chose variant 3 of the drawn titles and asked to try the hat. The hat goes away with the snow (SNOW in src/app.ts) and is its own commit.
+Rejected: a picture of the title (search engines and screen readers could not read it, and it would not be sharp on every screen).
+Revisit when: the holidays are over.
+
 ## 2026-12-24 — Header menu in Cormorant, centred, with a small brass arch under the current page
 Why: the developer chose it from three drawn options; the arch repeats the logo. The menu got a first item, "Asosiy" / "Главная". Between 640 and 768 px that item is hidden, because four Uzbek labels ran into the logo there, and the logo leads home too.
 Rejected: smaller letters for that width (hard to read in a serif).
