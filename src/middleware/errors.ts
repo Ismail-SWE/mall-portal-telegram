@@ -2,6 +2,7 @@ import type { ErrorRequestHandler, RequestHandler } from "express";
 import type { messages } from "../i18n/index.js";
 import { isDbOutage } from "../db.js";
 import { HttpError } from "../lib/httpError.js";
+import { doNotKeep } from "./pageCache.js";
 
 // Reached only when no route answered the request.
 export const notFound: RequestHandler = (_req, _res, next) => {
@@ -12,6 +13,7 @@ export const notFound: RequestHandler = (_req, _res, next) => {
 export const errorHandler: ErrorRequestHandler = (error, req, res, next) => {
   if (res.headersSent) return next(error);
 
+  doNotKeep(res);
   const status = statusOf(error);
   // Details go to our log only; the visitor sees a general text.
   // A database error can contain the server address, so only its type is logged.

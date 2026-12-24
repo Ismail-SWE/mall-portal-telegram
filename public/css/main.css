@@ -22,13 +22,25 @@
   unicode-range: U+0400-045F;
 }
 
+/* A serif that the phone already has, made as narrow and as high as Cormorant. It is seen for a moment, until Cormorant
+   arrives: the headings then keep their lines, and the title of the banner does not run out of it. */
+@font-face {
+  font-family: "Cormorant stand-in";
+  src: local("Georgia"), local("Noto Serif"), local("NotoSerif"), local("Times New Roman");
+  font-weight: 400 800;
+  size-adjust: 88%;
+  ascent-override: 105%;
+  descent-override: 33%;
+  line-gap-override: 0%;
+}
+
 /* Stage 5 replaces these colours with the ones of the visitor's Telegram theme. */
 :root {
   --ink: #1c2522;
   --muted: #5a645f;
   --walnut: #7a4f2e;
   --sand: #f1e7da;
-  --display: Cormorant, Georgia, serif;
+  --display: Cormorant, "Cormorant stand-in", Georgia, serif;
   --accent: #0f5c4a;
   --accent-dark: #0a4236;
   --on-accent: #ffffff;

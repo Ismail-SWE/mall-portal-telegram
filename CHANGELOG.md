@@ -17,6 +17,15 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-24 — The site and the bot open faster (0.2.6)
+Source: Khusniddin, 2026-12-24 ("bot juda sekin ochilmoqda"; chose "Reliz: 1 kunlik kesh")
+
+### Changed
+- Shopper pages come from a server near the visitor, also when our own server is asleep. A change can take a minute to show; after a long pause the first visitor may still see the page of the day before.
+- The page no longer waits for a separate style file before it draws anything.
+### Fixed
+- The title of the banner no longer runs out of its panel for a moment while its font is loading.
+
 ## 2026-12-24 — 24 stores, close-up pictures, frost on the banner and a faster start in Telegram (0.2.5)
 Source: Khusniddin, 2026-12-24 (slow bot opening, title, hat, pictures, more stores, tag, frost)
 

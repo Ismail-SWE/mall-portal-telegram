@@ -6,6 +6,7 @@ import { botRouter } from "./routes/bot.js";
 import { errorHandler, notFound } from "./middleware/errors.js";
 import { setLanguage } from "./middleware/language.js";
 import { limitVisits } from "./middleware/rateLimit.js";
+import { styles } from "./lib/styles.js";
 import { assets } from "./lib/version.js";
 import { healthRouter } from "./routes/health.js";
 import { publicRouter } from "./routes/public.js";
@@ -30,6 +31,7 @@ export function createApp(extraRoutes?: Router) {
   app.locals.snow = SNOW;
   // Part of the address of the style file.
   app.locals.assets = assets;
+  app.locals.styles = styles;
 
   // Before the static files: their errors need a language for the error page too.
   app.use(setLanguage);

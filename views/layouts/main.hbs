@@ -25,7 +25,8 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/css/main.css?v={{assets}}">
+    {{!-- Inside the page, so the first picture on the screen does not wait for another file (src/lib/styles.ts). --}}
+    {{#if styles}}<style>{{{styles}}}</style>{{else}}<link rel="stylesheet" href="/css/main.css?v={{assets}}">{{/if}}
   </head>
   <body>
     <a class="skip" href="#content">{{t.site.skip}}</a>
