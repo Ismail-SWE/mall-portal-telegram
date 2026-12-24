@@ -1,11 +1,12 @@
 ## Now
-Phase 4 (Build): 0.2.3 is live. Next: Stage 3, the interactive floor map (0.3.0). Deadline: 2026-12-27 23:59 Tashkent.
+Phase 4 (Build): 0.2.3 is live. Brand names and new store pictures are ready locally, waiting for the developer's OK to release. Next: Stage 3, the interactive floor map (0.3.0). Deadline: 2026-12-27 23:59 Tashkent.
 A 3D model of the building for Three.js is ready outside the repo (~/Desktop/mohir-mall-3d), not on the site.
 Before 2026-12-29: renew the temporary Atlas network access.
 
 ## Open
 - [ ] 0.2.2: check in Telegram on a real phone that the banner moves by itself, with Low Power Mode on and off
-- [ ] After the live pictures are updated: delete public/img/demo/
+- [ ] Release the brand names: deploy, then scripts/demo-brands.ts --live (needs the developer's OK), then retake the README screenshots
+- [ ] After the live pictures are updated: delete public/img/demo/ and the old storefronts in public/img/3d/ (keep mall.webp)
 - [ ] Stage 2: on the live link and a real phone: 360 px pages, store page within 3 taps from home
 - [ ] Decide with the developer whether and where the 3D building model goes on the site
 

@@ -8,7 +8,8 @@
 
 - Ranglar: iliq oq fon, to'q matn, asosiy rang to'q zumrad (`#0f5c4a`). Qizil faqat chegirma belgisida. Hammasi `public/css/main.css` boshidagi o'zgaruvchilarda.
 - Shrift: Manrope, bitta fayl (31 KB), o'z serverimizdan. Unda `ʻ` va o'zbek kirilining `қ ғ ҳ` harflari yo'q: ular qurilmaning o'z shriftida chiqadi. Sayt matnlarida bu harflar ishlatilmaydi.
-- 3D rasmlar: `public/img/3d/` (bino 1280×842, do'kon vitrinalari 800×600). Oddiy WebP fayllar, qo'shimcha skript kerak emas.
+- Do'kon rasmlari: `public/img/stores/` (800×600), bir xil uslub: iliq krem va yog'och ranglar, saytning zumrad rangi, travertin, tabiiy yorug'lik, logosiz.
+- 3D rasm: `public/img/3d/mall.webp` (bino, 1280×842). Oddiy WebP fayllar, qo'shimcha skript kerak emas.
 - Ikonkalar: bitta `public/img/icons.svg` fayli, kutubxonasiz.
 
 ## Harakat
@@ -34,6 +35,7 @@ Lokal server, uchta o'lchovning o'rtasi. Jonli saytda natija boshqacha bo'ladi: 
 | Katalog, oldin | 100 | 100 | 96 | 100 | 0,9 s | 21 KiB |
 | Katalog, keyin (vitrinalar) | 100 | 100 | 100 | 100 | 1,5 s | 448 KiB |
 | Katalog, harakat bilan | 98 | 100 | 100 | 100 | 2,2 s | 528 KiB |
+| Katalog, yangi do'kon rasmlari bilan (2026-12-24) | 95 | 100 | 100 | 100 | 2,8 s | 710 KiB |
 | Do'kon (Nafis), keyin (vitrina) | 100 | 100 | 100 | 100 | 1,3 s | 110 KiB |
 | Aksiyalar, keyin | 100 | 100 | 100 | 100 | 1,4 s | 130 KiB |
 | Biz haqimizda, keyin | 100 | 100 | 100 | 100 | 1,6 s | 126 KiB |

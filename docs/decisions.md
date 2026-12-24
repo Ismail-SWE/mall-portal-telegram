@@ -11,6 +11,16 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-24 — The demo stores carry real brand names and photo-like AI pictures
+Why: the developer found the storefront pictures cartoon-like and asked for an elegant look and for well-known names (Saber, Gucci, Tom Ford, Adidas, Nike, Safia, BlackBerry, Starbucks). Four names were added to fill the 12 places: Max Mara, Mothercare, Dior, Chanel. The pictures were made with AI in one style, without logos, with the emerald of the site in them. The footer and the about text say that the brands are only an example. Supersedes "Store pictures are lit storefronts, not isometric rooms".
+Rejected: brand logos (trademarks); free Unsplash photos (each one has another light and style); new store records (the old ones keep their id, so promotions stay attached).
+Revisit when: the site is used for a real mall, or a brand owner objects.
+
+## 2026-12-24 — A script renames the stores in the database, slug included, in one transaction
+Why: names, texts and picture addresses live in the database, and the seed never changes an existing record. scripts/demo-brands.ts makes and checks a backup first, changes everything or nothing, and a second run changes nothing (rehearsed on a local copy of 0.2.3 data: 14 changes, then 0).
+Rejected: editing by hand in Atlas (no test, easy to miss a field); redirects from the old store addresses (the site is a few days old, the bot opens the home page).
+Revisit when: the admin panel can edit stores (Stage 4).
+
 ## 2026-12-24 — The banner video keeps the mall footage with real brand signs
 Why: the developer says the footage was made with AI and accepts it for a demo project ("bu demo loyiha bo'lgani uchun muammo bo'lmaydi").
 Rejected: free-licence footage without brand signs (the assistant's advice: signs such as BOSS or PINKO can suggest that these shops are in Mohir Mall).

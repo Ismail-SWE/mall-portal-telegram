@@ -424,3 +424,11 @@
 - **Muqobil:** Faqat foydalanuvchi surganda yuradigan karusel: eng tinch variant, lekin sahifa kamroq jonli ko'rinadi.
 - **Tekshiruv savoli:** Karusel qaysi holatlarda o'zi to'xtaydi va nega?
 - **Holat:** needs review
+
+## 2026-12-24 — Bazadagi ma'lumotni bir martalik skript bilan o'zgartirish
+- **Faza / stage:** 4 (Stage 2)
+- **Qaror / vaziyat:** Do'kon nomlari kodda emas, bazada turadi. Shuning uchun ularni `scripts/demo-brands.ts` almashtiradi: avval zaxira, keyin hammasi bitta tranzaksiyada.
+- **Nega:** Tranzaksiya yarim yo'lda xato bo'lsa hammasini qaytaradi, ya'ni 5 ta do'kon yangi, 7 tasi eski bo'lib qolmaydi. Ikkinchi marta ishga tushirilsa hech narsa o'zgarmaydi (idempotent), shuning uchun qayta yurgizish xavfsiz.
+- **Muqobil:** Atlas'da qo'lda tahrirlash: tezroq tuyuladi, lekin sinab bo'lmaydi va qidiruv maydonini (`searchText`) unutish oson.
+- **Tekshiruv savoli:** Nega avval yangi kod deploy qilinadi, baza esa undan keyin yangilanadi?
+- **Holat:** needs review

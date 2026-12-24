@@ -1,6 +1,8 @@
 # Rasmlar manbasi
 
-`public/img/3d/` va `public/img/share.jpg`: shu loyiha uchun Blender'da yaratilgan o'z renderlarimiz: bino va 12 do'konning vitrinasi. Do'kon nomlari, buyumlar va belgilar o'ylab topilgan. Bino Toshkentdagi zamonaviy savdo markazlari uslubidan ilhomlangan, lekin ularning surati, nomi yoki logosi ishlatilmagan.
+`public/img/stores/`: 12 do'kon rasmi, AI bilan yaratilgan (Figma'dagi rasm generatori, 2026-12-24), 800x600 WebP. Logo, brend yozuvi va odam yo'q; ular haqiqiy do'konlarni ko'rsatmaydi. Do'kon nomlari haqiqiy brendlar, lekin faqat namuna: brendlar bu loyihaga aloqador emas.
+
+`public/img/3d/` (do'kon vitrinalari endi ishlatilmaydi, jonli baza yangilangach o'chiriladi) va `public/img/share.jpg`: shu loyiha uchun Blender'da yaratilgan o'z renderlarimiz: bino va 12 do'konning vitrinasi. Do'kon nomlari, buyumlar va belgilar o'ylab topilgan. Bino Toshkentdagi zamonaviy savdo markazlari uslubidan ilhomlangan, lekin ularning surati, nomi yoki logosi ishlatilmagan.
 
 `public/img/photos/`: hamma rasm Unsplash'dan olingan, 2026-12-23. Litsenziya: [Unsplash License](https://unsplash.com/license):
 bepul ishlatish va o'zgartirish mumkin, muallifni ko'rsatish shart emas. Har bir rasmning sahifasida shu litsenziya
