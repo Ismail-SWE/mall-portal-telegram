@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-24 — No winter hat on the home title (supersedes the hat in the two title decisions below)
+Why: the developer asked to take it off after seeing it live. The title is calmer; the snow and the frost already give the season.
+Rejected: hiding it in CSS (the picture would still be downloaded).
+Revisit when: the developer wants it back; it is in git (v0.2.6).
+
 ## 2026-12-24 — Kept pages may be shown for a day while a new one is fetched (supersedes the ten minutes below)
 Why: the bot is opened rarely, so after ten minutes the next visitor waited for the sleeping server again. The developer chose "Reliz: 1 kunlik kesh" on 2026-12-24. The price: after a long pause the first visitor may see a page up to a day old, for example a promotion that has just ended; the next one sees the new page.
 Rejected: ten minutes (the slow opening would stay for most visits).

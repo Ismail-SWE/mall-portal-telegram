@@ -17,6 +17,12 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-24 — The title without the hat (0.2.7)
+Source: Khusniddin, 2026-12-24 ("Mall ustidagi qalpoqni olib tashlab ko'rsat")
+
+### Removed
+- The winter hat on the title of the home banner. The snow and the frost stay.
+
 ## 2026-12-24 — The site and the bot open faster (0.2.6)
 Source: Khusniddin, 2026-12-24 ("bot juda sekin ochilmoqda"; chose "Reliz: 1 kunlik kesh")
 

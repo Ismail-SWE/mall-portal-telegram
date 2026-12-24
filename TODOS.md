@@ -1,5 +1,5 @@
 ## Now
-Phase 4 (Build): 0.2.6 is released: 24 stores, frost on the banner, and pages kept near the visitor so the bot opens faster. Next: Stage 3, the interactive floor map (0.3.0). Deadline: 2026-12-27 23:59 Tashkent.
+Phase 4 (Build): 0.2.7 (the title without the hat) is ready; it goes live with the developer's OK. Live since 0.2.6: 24 stores, frost on the banner, and pages kept near the visitor so the bot opens faster. Next: Stage 3, the interactive floor map (0.3.0). Deadline: 2026-12-27 23:59 Tashkent.
 A 3D model of the building for Three.js is ready outside the repo (~/Desktop/mohir-mall-3d), not on the site.
 Before 2026-12-29: renew the temporary Atlas network access.
 
