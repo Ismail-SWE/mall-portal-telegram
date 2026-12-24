@@ -19,5 +19,5 @@ Rasmlar faqat namuna: ular haqiqiy "Mohir Mall" yoki do'konlarni ko'rsatmaydi. Y
 
 Shrift: [Manrope](https://github.com/googlefonts/manrope), SIL Open Font License (`public/fonts/manrope-license.txt`). Faqat kerakli harflar qoldirilgan.
 Logo va ikonkalar shu loyiha uchun chizilgan.
-`public/video/mall.mp4`: loyiha uchun Blender'da chizilgan bino, `public/img/3d/mall.webp` bilan bir xil sahna.
+`public/video/mall.mp4` va undan olingan `mall.webp`: boshida loyiha uchun Blender'da chizilgan bino (`public/img/3d/mall.webp` bilan bir xil sahna), keyin savdo markazi ichidagi kadrlar. Bu kadrlarni dasturchi bergan (2026-12-24), **manbasi va litsenziyasi hali yozilmagan** (`docs/OPEN_QUESTIONS.md`, #21). Ularda odamlar yuzi va haqiqiy brend yozuvlari (BOSS, PINKO, TWINSET, PESERICO) ko'rinadi.
 GSAP: [GreenSock](https://gsap.com), bepul "Standard" litsenziya (https://gsap.com/standard-license), `public/vendor/`.

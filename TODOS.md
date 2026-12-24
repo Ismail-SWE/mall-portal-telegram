@@ -4,6 +4,7 @@ A 3D model of the building for Three.js is ready outside the repo (~/Desktop/moh
 Before 2026-12-29: renew the temporary Atlas network access.
 
 ## Open
+- [ ] Banner video with the inside of a mall: record its source and licence (OPEN_QUESTIONS 21), then release
 - [ ] 0.2.2: check in Telegram on a real phone that the banner moves by itself, with Low Power Mode on and off
 - [ ] After the live pictures are updated: delete public/img/demo/
 - [ ] Stage 2: on the live link and a real phone: 360 px pages, store page within 3 taps from home
