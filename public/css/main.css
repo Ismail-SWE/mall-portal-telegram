@@ -707,56 +707,15 @@ button:hover {
   border-radius: 2rem;
 }
 
-/* A store with a promotion: a paper tag on a cord that hangs from a brass pin in the corner of the picture. */
-.tag {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.875rem;
-  display: grid;
-  justify-items: center;
-  font-size: 0.9375rem;
-  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35));
-  rotate: 5deg;
-  transform-origin: 50% 0.25rem;
-  pointer-events: none;
+/* The badge stands at the bottom, so it does not cover the middle of the store picture. */
+.card .badge {
+  top: auto;
+  bottom: 0.5rem;
 }
 
-/* The pin. */
-.tag::before {
-  content: "";
-  z-index: 1;
-  width: 0.5em;
-  height: 0.5em;
-  background: radial-gradient(circle at 35% 30%, #fff3cf, #d9b878 45%, #8a6530);
-  border-radius: 50%;
-}
-
-/* The cord: a thin loop from the pin through the hole. */
-.tag::after {
-  content: "";
-  position: absolute;
-  top: 0.3em;
-  width: 0.42em;
-  height: 1.45em;
-  border: 1px solid #f0dfba;
-  border-radius: 50%;
-}
-
-.tag span {
-  margin-top: 0.55em;
-  padding: 1.05em 0.7em 0.4em;
-  font-weight: 800;
-  line-height: 1.2;
-  white-space: nowrap;
-  color: #fbf3e0;
-  background: radial-gradient(circle at 50% 0.6em, transparent 0.21em, #d9b878 0.23em 0.31em, #97201a 0.34em);
-  clip-path: polygon(0.7em 0, calc(100% - 0.7em) 0, 100% 0.7em, 100% 100%, 0 100%, 0 0.7em);
-}
-
-.tag-large {
-  top: 0.75rem;
-  right: 1.5rem;
-  font-size: 1.5rem;
+.intro .badge {
+  top: auto;
+  bottom: 0.75rem;
 }
 
 .card-text,
@@ -982,6 +941,13 @@ button:hover {
   display: grid;
   align-content: center;
   gap: 1rem;
+}
+
+.badge-large {
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.25rem 0.875rem;
+  font-size: 1.5rem;
 }
 
 .contacts {
@@ -1250,24 +1216,6 @@ button:hover {
   }
 }
 
-@keyframes swing {
-  20% {
-    rotate: -6deg;
-  }
-
-  45% {
-    rotate: 12deg;
-  }
-
-  70% {
-    rotate: 1deg;
-  }
-
-  88% {
-    rotate: 7deg;
-  }
-}
-
 @keyframes freeze {
   from {
     opacity: 0;
@@ -1284,11 +1232,6 @@ button:hover {
 
   .site-nav a::after {
     transition: opacity 0.2s var(--ease);
-  }
-
-  /* One swing, as if somebody has just hung the tag. */
-  :root:not([data-still]) .tag {
-    animation: swing 1.8s 0.8s ease-in-out;
   }
 
   .card,

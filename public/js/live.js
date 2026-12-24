@@ -9,8 +9,6 @@ export let paused = sessionStorage.getItem("paused") === "yes";
 const buttons = document.querySelectorAll("[data-pause]");
 
 function label() {
-  // main.css stops its own movement, such as the swing of the promotion tags, while this is set.
-  document.documentElement.toggleAttribute("data-still", paused || !mayMove);
   for (const button of buttons) {
     button.hidden = !mayMove;
     button.setAttribute("aria-label", paused ? button.dataset.play : button.dataset.pause);

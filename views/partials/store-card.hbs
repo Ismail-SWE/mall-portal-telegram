@@ -1,7 +1,7 @@
 <li class="card">
   <div class="picture">
     {{#if imageUrl}}<img src="{{imageUrl}}" alt="" width="640" height="480" loading="lazy">{{/if}}
-    <p class="tag" data-optional="tag"{{#unless tag}} hidden{{/unless}}><span data-field="tag">{{tag}}</span></p>
+    <p class="badge" data-optional="discount"{{#unless discount}} hidden{{/unless}}><span data-field="discount">{{discount}}</span></p>
   </div>
   <div class="card-text">
     {{!-- The link covers the whole card in CSS. It is not wrapped around the card, so another button (the map) can stand beside it. --}}

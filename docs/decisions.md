@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-24 — Discounts keep the plain badge (supersedes the hanging tag of 2026-12-24)
+Why: the developer saw the hanging tag on localhost and wants the promotion and discount marks as they were in 0.2.4. The tag was never released.
+Rejected: another new shape (nobody asked for one).
+Revisit when: the developer asks for a new mark.
+
 ## 2026-12-24 — 24 demo stores and 14 zones on each floor (supersedes the 12 stores of 2026-12-20)
 Why: with 12 stores the map in Stage 3 would look empty to the client. The developer chose 24: 4 in each category, 12 on each floor, and zones 07 and 14 free on both floors for the "add a store" test. Old zone IDs and stores do not move. `scripts/more-stores.ts` brings an existing database to this state in one transaction and changes nothing on a second run.
 Rejected: a third floor (one more plan to draw, and two floors are enough to show switching); running the seed on the live database (it never changes an existing floor, so the new zones would be missing).

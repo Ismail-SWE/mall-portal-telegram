@@ -18,7 +18,7 @@ Before 2026-12-29: renew the temporary Atlas network access.
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
-- [x] 24 demo stores and 14 zones on each floor, promotion tag, close-up pictures, new home title, hat, frost, faster start in Telegram (0.2.5)
+- [x] 24 demo stores and 14 zones on each floor, close-up pictures, new home title, hat, frost, faster start in Telegram (0.2.5)
 - [x] Brand names, new store pictures, sweets category, snow, serif headings, logo and header menu (0.2.4)
 - [x] Fork the template (0.0.0)
 - [x] Choose a project: projects/mall-portal (Mohir Mall) (0.0.0)
