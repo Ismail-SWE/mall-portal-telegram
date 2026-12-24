@@ -6,7 +6,7 @@
 
 | # | Savol | Kim hal qiladi | Hozircha nima taxmin qilindi | Nega muhim | Holat | Javob |
 |---|---|---|---|---|---|---|
-| 1 | Savdo markazida nechta qavat va nechta do'kon bor? | buyurtmachi | **ASSUMPTION:** demo uchun 2 qavat, 12 do'kon, 5 kategoriya (brainstorm/02) | Xarita va demo ma'lumot hajmi shunga bog'liq | ochiq | |
+| 1 | Savdo markazida nechta qavat va nechta do'kon bor? | buyurtmachi | **ASSUMPTION:** demo uchun 2 qavat, 24 do'kon, 6 kategoriya (dasturchi, 2026-12-24) | Xarita va demo ma'lumot hajmi shunga bog'liq | ochiq | |
 | 2 | Qavat rejalari (DWG/PDF) va ijarachilar ro'yxati bormi? | buyurtmachi | Yo'q; demo uchun o'ylab topilgan reja chiziladi | Interaktiv xaritaning asosi | ochiq | |
 | 3 | Logotip, brendbuk, haqiqiy rasmlar va dron video bormi? | buyurtmachi | Yo'q; demo/ochiq litsenziyali rasmlar ishlatiladi | "Premium" ko'rinish shunga bog'liq | ochiq | |
 | 4 | Ijarachi MVP da mahsulot va narx joylay oladimi, yoki faqat do'kon ma'lumoti va aksiya? | buyurtmachi | **ASSUMPTION:** MVP da yo'q; ma'lumotni admin kiritadi. Ijarachi kabineti P1, mahsulot katalogi P2 (brainstorm/02) | Ovozli xabar va TZ bir-biriga zid (brainstorm/01, #2) | ochiq | |

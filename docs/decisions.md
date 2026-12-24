@@ -11,6 +11,16 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-24 — 24 demo stores and 14 zones on each floor (supersedes the 12 stores of 2026-12-20)
+Why: with 12 stores the map in Stage 3 would look empty to the client. The developer chose 24: 4 in each category, 12 on each floor, and zones 07 and 14 free on both floors for the "add a store" test. Old zone IDs and stores do not move. `scripts/more-stores.ts` brings an existing database to this state in one transaction and changes nothing on a second run.
+Rejected: a third floor (one more plan to draw, and two floors are enough to show switching); running the seed on the live database (it never changes an existing floor, so the new zones would be missing).
+Revisit when: the client gives the real number of stores.
+
+## 2026-12-24 — A hanging tag marks a store with a promotion
+Why: the developer asked for a label like a real shop tag. It shows the percentage, or "Aksiya" when there is none, and replaces the round badge on store cards. It swings once and stays still with reduced motion or after pause. Promotion cards keep the round badge: the whole card is about the promotion there.
+Rejected: an endless swing (WCAG 2.2.2, and it distracts from the stores).
+Revisit when: most stores have a promotion, because then the tag no longer stands out.
+
 ## 2026-12-24 — Home title in off-white with a photographic hat; close-up pictures for the stores
 Why: the developer changed the gold title below after seeing it: plain #fbf8f1, no second line (it stays in the h1 for screen readers and search engines), and a real-looking hat instead of the drawn one. Small cards show one product better than a whole shop. Pictures keep their file names, so their addresses now carry the release (?v=...): otherwise browsers would show the old ones for a day.
 Rejected: new file names for the pictures (the live database would need another update).
