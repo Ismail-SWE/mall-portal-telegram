@@ -17,6 +17,12 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-25 — The map stands higher on a computer (0.3.3)
+Source: Khusniddin, 2026-12-25 (screenshot: the bottom corners of the map frame touch the end of the screen)
+
+### Fixed
+- On a computer the map page shows the whole frame of the map with air under it; on a laptop the map becomes a little smaller to fit.
+
 ## 2026-12-25 — The whole picture in the card on a phone, the map opens with Prada (0.3.2)
 Source: Khusniddin, 2026-12-25, after opening 0.3.1 on a phone ("rasm to'liq ko'rinmasdan noto'g'ri joyi kesilib ko'rinyabdi")
 

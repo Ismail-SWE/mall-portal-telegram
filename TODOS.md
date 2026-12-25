@@ -1,5 +1,5 @@
 ## Now
-Phase 4 (Build): 0.3.2 is live, Stage 3 is finished. Next: Stage 4, the admin panel (0.4.0), in its own thread. Deadline: 2026-12-27 23:59 Tashkent; renew the Atlas network access before 2026-12-29.
+Phase 4 (Build): 0.3.2 is live. 0.3.3 (the map stands higher on a computer) is ready and waits for the developer's OK to release. Next: Stage 4, the admin panel (0.4.0), in its own thread. Deadline: 2026-12-27 23:59 Tashkent; renew the Atlas network access before 2026-12-29.
 A 3D model of the building for Three.js is ready outside the repo (~/Desktop/mohir-mall-3d), not on the site.
 Before 2026-12-29: renew the temporary Atlas network access.
 
@@ -20,6 +20,7 @@ Before 2026-12-29: renew the temporary Atlas network access.
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] The map frame ends above the bottom of the screen (0.3.3)
 - [x] The card on a phone shows the whole picture (0.3.2)
 - [x] The whole floor fits on a phone screen (0.3.1)
 - [x] Stage 3: floor map with the way to stores and rooms, two entrances, card on phones, the map on the home page (0.3.0)
