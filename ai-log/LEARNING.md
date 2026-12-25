@@ -472,4 +472,5 @@
 - **Nega:** Kichik fayl katta kartada xira chiqadi, katta fayl esa telefonda internetni behuda sarflaydi.
 - **Muqobil:** `srcset` bilan `sizes`: brauzer ekran zichligiga qarab o'zi tanlaydi, lekin tiniq ekranli telefon ham katta faylni olar edi.
 - **Tekshiruv savoli:** Nega telefonga ham katta rasmni yubormaymiz?
-- **Holat:** needs review
+- **Javob (2026-12-25):** "Chunki telefon ekrani kichkina, shunga katta hajmdagi rasmni yuklash shartmas. Kichikroq rasm ham yaxshi ko‘rinadi va sayt tezroq ochiladi." To'g'ri. Qo'shimcha: mobil internet trafigi ham tejaladi.
+- **Holat:** understood
