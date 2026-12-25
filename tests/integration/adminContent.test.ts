@@ -126,6 +126,9 @@ describe("one change of a store", () => {
   });
 
   it("unknown and impossible records are 404", async () => {
+    const nothing = await admin.get("/admin/yoq");
+    expect([nothing.status, nothing.headers["content-security-policy"]?.includes("script-src 'self'")]).toEqual([404, true]);
+    expect(nothing.text).toContain("Admin panelga qaytish");
     for (const id of ["000000000000000000000000", "abc", "[object Object]"]) {
       expect((await admin.get(`/admin/stores/${id}`)).status).toBe(404);
       expect((await admin.post(`/admin/stores/${id}/delete`)).status).toBe(404);

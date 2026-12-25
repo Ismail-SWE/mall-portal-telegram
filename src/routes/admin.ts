@@ -3,6 +3,7 @@ import { categoriesAdmin, promotionsAdmin, sendFloor, sendSettings, showFloors, 
 import { showAudit, showDashboard } from "../controllers/admin/dashboardController.js";
 import { sendLogin, sendLogout, showLogin } from "../controllers/admin/sessionController.js";
 import { adminArea, checkCsrf, checkOrigin, readSession, requireAdmin } from "../middleware/adminSession.js";
+import { notFound } from "../middleware/errors.js";
 
 // The admin panel. The order is the protection (docs/ARCHITECTURE.md, 5.2): nothing is read from the form before the
 // Origin check, and no route below "requireAdmin" can be reached without a login and, for a change, the form's token.
@@ -26,3 +27,5 @@ adminRouter.post("/floors/:id", sendFloor);
 adminRouter.get("/settings", showSettings);
 adminRouter.post("/settings", sendSettings);
 adminRouter.get("/audit", showAudit);
+// An unknown address ends here, so that no page with the token of the admin gets the rules of the shopper pages.
+adminRouter.use(notFound);
