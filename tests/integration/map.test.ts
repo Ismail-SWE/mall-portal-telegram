@@ -62,26 +62,32 @@ describe("stores on the map", () => {
 });
 
 describe("a visitor who has not chosen anything", () => {
-  it("sees Dior chosen, with the way, the pin and the details, at the plain address", async () => {
+  it("sees Prada chosen, with the way from the first entrance, the pin and the details, at the plain address", async () => {
     for (const path of ["/uz/map", "/ru/map", "/uz/map?floor=1"]) {
       const html = await page(path);
-      expect(chosen(html), path).toEqual([["dior", mapZones.dior![1]]]);
+      expect(chosen(html), path).toEqual([["prada", mapZones.prada![1]]]);
       expect(pinHidden(html), path).toBe(false);
-      expect(html.slice(html.indexOf('id="map-store"'), html.indexOf("<template"))).toContain("<h2>Dior</h2>");
+      expect(html.slice(html.indexOf('id="map-store"'), html.indexOf("<template"))).toContain("<h2>Prada</h2>");
+      // The second entrance is nearer to Prada; only the opening begins at the first one.
+      const [, route] = drawing(html).match(/data-store="prada"[^>]* data-near="1" data-routes="([^"|]+)\|/)!;
+      expect(html, path).toContain(`<polyline points="${route}"/>`);
+      expect(html, path).toMatch(/data-from="1" aria-current="true"/);
     }
+    expect(await page("/uz/map?store=prada")).toMatch(/data-from="2" aria-current="true"/);
+    expect(await page("/uz/map?from=2")).toMatch(/data-from="2" aria-current="true"/);
   });
 
-  it("sees the hint on the other floor, where Dior is not", async () => {
+  it("sees the hint on the other floor, where Prada is not", async () => {
     const html = await page("/uz/map?floor=2");
     expect(chosen(html)).toEqual([]);
     expect(pinHidden(html)).toBe(true);
     expect(html).toContain("Joy tanlanmagan");
   });
 
-  it("sees the hint when Dior has closed", async () => {
-    await Store.updateOne({ slug: "dior" }, { isActive: false });
+  it("sees the hint when Prada has closed", async () => {
+    await Store.updateOne({ slug: "prada" }, { isActive: false });
     const html = await page("/uz/map");
-    await Store.updateOne({ slug: "dior" }, { isActive: true });
+    await Store.updateOne({ slug: "prada" }, { isActive: true });
     expect(chosen(html)).toEqual([]);
     expect(html).toContain("Joy tanlanmagan");
   });

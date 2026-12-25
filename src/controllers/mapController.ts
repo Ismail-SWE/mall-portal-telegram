@@ -11,7 +11,7 @@ import { phoneText, storeCards } from "./present.js";
 
 // The map opens with this store chosen, so that a visitor sees at once what it can do: the way, the pin and the details.
 // If it closes or moves to another floor, the map simply opens with nothing chosen.
-const FIRST_STORE = "dior";
+const FIRST_STORE = "prada";
 
 // The map of one floor. The server draws everything, so the page also works without JavaScript:
 // each place is a link to the same page with that store chosen. public/js/map.js only makes it quicker and adds zoom.
@@ -23,7 +23,8 @@ export const showMap: RequestHandler = async (req, res) => {
   const [floors, wanted] = await Promise.all([listFloorPlans(), query.store ? findActiveStore(query.store) : null]);
   const missing = query.store !== "" && !wanted;
   // Only when the address asks for no place at all: after a wrong link another store would be misleading.
-  const shown = wanted?.slug ?? (query.store === "" && query.room === undefined ? FIRST_STORE : undefined);
+  const opening = query.store === "" && query.room === undefined;
+  const shown = wanted?.slug ?? (opening ? FIRST_STORE : undefined);
   // The floor where the store really is wins over the floor in the address.
   const number = wanted?.floorId.number ?? query.floor;
   const floor = floors.find((item) => item.number === number) ?? floors[0];
@@ -55,7 +56,9 @@ export const showMap: RequestHandler = async (req, res) => {
     // Both ways to a place, for map.js, and the one that is shown now: from the chosen entrance or from the nearer one.
     const ways = (place: Parameters<typeof route>[1]) => {
       const near = nearest(place, shape);
-      const from = query.from ? (query.from === "1" ? 0 : 1) : near;
+      // At the opening the way begins at the first entrance, though the second one is nearer to that store
+      // (docs/decisions.md, 2026-12-25).
+      const from = query.from ? (query.from === "1" ? 0 : 1) : opening ? 0 : near;
       const both = [way(place, 0), way(place, 1)] as const;
       return { near, from, routes: both.join("|"), route: both[from] };
     };
