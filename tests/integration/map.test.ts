@@ -138,6 +138,24 @@ describe("ways to the map", () => {
   });
 });
 
+describe("the map on the home page", () => {
+  it("has its place right under the stores, with a link for a browser without JavaScript", async () => {
+    const html = await page("/uz");
+    const [stores, map, promotions] = ["/uz/stores\">Barcha", 'data-map="/uz/map"', "/uz/promotions\">Barcha"].map((text) => html.indexOf(text));
+    expect(stores).toBeGreaterThan(0);
+    expect(map).toBeGreaterThan(stores!);
+    expect(promotions).toBeGreaterThan(map!);
+    expect(html).toContain('<a class="button" href="/uz/map">');
+    // The home page is kept for a day, so no place of a store may be written in it.
+    expect(html).not.toContain("data-zone");
+  });
+
+  it("finds on the map page every part that home-map.js takes", async () => {
+    const html = await page("/ru/map");
+    for (const part of ['class="map-floors"', 'class="map"', "template data-details=", 'script src="/vendor/panzoom']) expect(html).toContain(part);
+  });
+});
+
 describe("fresh data", () => {
   it("Vercel keeps the map for a minute and never longer", async () => {
     expect((await request(app).get("/uz/map?floor=2")).headers[CACHE]).toBe("max-age=60");

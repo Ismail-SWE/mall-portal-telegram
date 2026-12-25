@@ -33,7 +33,9 @@
     "allPromotions": "Barcha aksiyalar",
     "visit": "Bizga tashrif buyuring",
     "allStores": "Barcha do'konlar",
-    "stores": "Do'konlar bilan tanishing"
+    "stores": "Do'konlar bilan tanishing",
+    "map": "Do'konni xaritadan toping",
+    "openMap": "Xaritani ochish"
   },
   "catalog": {
     "title": "Do'konlar",
@@ -80,7 +82,7 @@
     "zoomOut": "Kichraytirish",
     "reset": "Boshlang'ich holat",
     "choose": "Do'kon tanlanmagan",
-    "chooseHint": "Xaritadan yoki ro'yxatdan do'konni bosing.",
+    "chooseHint": "Xaritada do'konni bosing, unga boradigan yo'l chiziladi.",
     "stores": "Shu qavatdagi do'konlar",
     "details": "Batafsil",
     "notFound": "Bunday do'kon topilmadi",

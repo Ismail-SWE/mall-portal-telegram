@@ -1061,6 +1061,15 @@ a.option {
   border-color: var(--accent);
 }
 
+/* About as high as the map that comes into its place, so the page under it does not jump. */
+.map-wait {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 9 / 20;
+  background: var(--sand);
+  border-radius: calc(var(--radius) * 1.5);
+}
+
 .map {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1423,6 +1432,10 @@ a.option {
 }
 
 @media (min-width: 40rem) {
+  .map-wait {
+    aspect-ratio: 1;
+  }
+
   .plan {
     width: 100%;
   }
@@ -1552,6 +1565,10 @@ a.option {
 }
 
 @media (min-width: 60rem) {
+  .map-wait {
+    aspect-ratio: 5 / 3;
+  }
+
   .map-head {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: end;
