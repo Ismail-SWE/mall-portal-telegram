@@ -11,6 +11,26 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — Until a language is chosen, the bot follows the visitor's Telegram, also after /delete
+Why: the plan said "Uzbek after /delete". A visitor with a Russian Telegram would then get Uzbek answers right after asking to be forgotten. The language of Telegram comes with each message, so nothing has to be stored. A record appears only when a language is chosen. The time stamps of Mongoose are off, because the PRD allows only the chat, the language and the last activity.
+Rejected: always Uzbek (simpler, worse for Russian speakers); a record for each visitor.
+Revisit when: a third language is added.
+
+## 2026-12-25 — In a light Telegram the site keeps its own colours; in a dark one it takes Telegram's background and text
+Why: the developer chose the cream and emerald look, and Telegram's light theme would replace it with white and blue. In a dark theme a light page is unpleasant, so the page, the panels and the text take the theme's colours, if the contrast is at least 4.5; the green and the gold stay as lighter shades. ASSUMPTION: the developer has not seen it on a phone yet.
+Rejected: all Telegram colours (the look of the mall would be lost); no dark look (PRD F10 asks for the theme).
+Revisit when: the developer has looked at it in Telegram.
+
+## 2026-12-25 — Telegram's script is loaded only inside Telegram, after the page is drawn
+Why: the bot opened the site slowly before 0.2.6. Ordinary visitors do not need this script, and in Telegram the text must not wait for it. Two short scripts stand inside the page; the security policy names them by their hashes, because pages are kept by Vercel and cannot have a new random mark each time.
+Rejected: the script in <head> of every page, as Telegram's guide shows; a nonce in the policy.
+Revisit when: a feature needs Telegram's script before the first drawing.
+
+## 2026-12-25 — The bot works with buttons under its messages, and any text is a search
+Why: a button changes its own message, so the chat stays short, and a visitor can write "sharf" at any moment. Up to 20 stores are shown as buttons, the rest opens in the catalogue. The search is the one of the site, so the results are the same (F9, F12).
+Rejected: a keyboard in place of the letters (its labels would arrive as texts and mix with the search); asking "write the name now" and remembering the question (one more thing to store).
+Revisit when: visitors do not notice that they can simply write.
+
 ## 2026-12-25 — The admin chooses from ready pictures; upload is left for later
 Why: the developer chose it on 2026-12-25 (deadline 2026-12-27), as docs/STAGES.md allows when Stage 4 is late. The list stands in src/lib/pictures.ts, because the live server cannot list its folders; a test compares it with the files. An address typed by hand is refused.
 Rejected: upload now (needs a Vercel Blob store, sharp and more security checks); a free address field (pictures from strangers' sites).

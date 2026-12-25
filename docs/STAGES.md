@@ -160,16 +160,16 @@ PRD F11 qabul mezoni ochiq o'zgartiriladi. Login, audit va CSRF qisqartirilmaydi
 **Maqsad:** xaridor Telegram'dan chiqmasdan do'kon, aksiya, manzil va ish vaqtini topadi; "Xaritada ko'rish" Mini App'ni to'g'ri qavatda ochadi.
 
 **Vazifalar:**
-- [ ] Bot menyusi: Do'kon topish (matn bilan qidirish **yoki kategoriya tanlash**), Aksiyalar, Qavatlar xaritasi, Biz haqimizda, Manzil va ish vaqti, Bog'lanish, Til
-- [ ] Do'kon xabari: rasm, tavsif, qavat, telefon, Telegram + `web_app` tugmasi (to'liq HTTPS URL, tanlangan til bilan)
-- [ ] `botChats` (faqat `chatId`, `lang`, `lastActiveAt`): TTL indeks 180 kun, `lastActiveAt` 24 soatda bir marta yangilanadi, "Ma'lumotimni o'chirish" tugmasi va `/delete`, bloklanganda o'chirish
+- [x] Bot menyusi: Do'kon topish (matn bilan qidirish **yoki kategoriya tanlash**), Aksiyalar, Qavatlar xaritasi, Biz haqimizda, Manzil va ish vaqti, Bog'lanish, Til
+- [x] Do'kon xabari: rasm, tavsif, qavat, telefon, Telegram + `web_app` tugmasi (to'liq HTTPS URL, tanlangan til bilan)
+- [x] `botChats` (faqat `chatId`, `lang`, `lastActiveAt`): TTL indeks 180 kun, `lastActiveAt` 24 soatda bir marta yangilanadi, "Ma'lumotimni o'chirish" tugmasi va `/delete`, bloklanganda o'chirish
 - [ ] BotFather: menyu tugmasi va Main Mini App = production URL
-- [ ] `client/telegram.ts`: `ready()`, `expand()`, tema ranglari, safe-area, `BackButton` (ikki holat, ARCHITECTURE 5.5)
-- [ ] `helmet` CSP: Telegram SDK va Blob domeni; oddiy brauzer va Telegram'da rasm va xarita ko'rinadi
-- [ ] Bot matnlari uz/ru
-- [ ] `/uz/help`, `/ru/help`, `sitemap.xml`, `robots.txt` 26-dekabrgacha tayyor (Stage 6 da faqat tekshiriladi)
-- [ ] Testlar: bot handler'lari (qo'lda yaratilgan update bilan), webhook secret, qidiruv natijasi sayt bilan bir xil, `/delete`, TTL indeks mavjudligi
-- [ ] Qisqa mustaqil review: bot handler'lari
+- [x] `client/telegram.ts`: `ready()`, `expand()`, tema ranglari, safe-area, `BackButton` (ikki holat, ARCHITECTURE 5.5)
+- [x] `helmet` CSP: Telegram SDK va Blob domeni; oddiy brauzer va Telegram'da rasm va xarita ko'rinadi
+- [x] Bot matnlari uz/ru
+- [x] `/uz/help`, `/ru/help`, `sitemap.xml`, `robots.txt` 26-dekabrgacha tayyor (Stage 6 da faqat tekshiriladi)
+- [x] Testlar: bot handler'lari (qo'lda yaratilgan update bilan), webhook secret, qidiruv natijasi sayt bilan bir xil, `/delete`, TTL indeks mavjudligi
+- [x] Qisqa mustaqil review: bot handler'lari
 
 **Tayyor:**
 - [ ] Haqiqiy telefonda, shaxsiy chatda: til, kategoriya, qidiruv ("şarf", "дўкон"), aksiyalar, aloqa, manzil, ish vaqti, xarita

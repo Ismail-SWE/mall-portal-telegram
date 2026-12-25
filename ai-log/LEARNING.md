@@ -14,6 +14,22 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-25 — Webhook: javob kodi "qabul qildim" degani
+- **Faza / stage:** 4 (Stage 5)
+- **Qaror / vaziyat:** Bot xabarni qayta ishlay boshlagan bo'lsa, Telegram sekin ishlasa ham 200 qaytaramiz. Faqat "foydalanuvchi botni blokladi" xabarini bazaga yozib bo'lmasa 503 beramiz.
+- **Nega:** Telegram 200 dan boshqa javob olsa, o'sha xabarni qayta yuboradi. Bu do'kon rasmini ikki marta ko'rsatadi, lekin o'chirish so'rovi uchun aynan foydali: ikki marta o'chirish zarar qilmaydi (idempotent).
+- **Muqobil:** Har xabar raqamini bazaga yozib, takrorini tashlab yuborish. To'lov kabi ikki marta bajarilsa zarar qiladigan ishlarda shu usul kerak.
+- **Tekshiruv savoli:** Nega "blokladi" xabari uchun 503 yaxshi, do'kon qidirish uchun esa yomon?
+- **Holat:** needs review
+
+## 2026-12-25 — Content-Security-Policy va xesh
+- **Faza / stage:** 4 (Stage 5)
+- **Qaror / vaziyat:** Brauzerga qaysi skriptlar ishlashi mumkinligini sarlavhada aytamiz: o'z fayllarimiz, telegram.org va sahifa ichidagi ikkita skript (matnining xeshi bilan).
+- **Nega:** Kimdir sahifaga begona skript qo'sha olsa ham, uning xeshi ro'yxatda yo'q va brauzer uni ishga tushirmaydi. Bu ikkinchi himoya, birinchisi matnni escape qilish.
+- **Muqobil:** Har so'rovda yangi tasodifiy belgi (nonce). Bizda Vercel sahifani saqlab turadi, belgi hamma uchun bir xil bo'lib qolardi.
+- **Tekshiruv savoli:** `views/inline/` dagi skriptning bitta harfi o'zgarsa, xesh bilan nima bo'ladi va buni kim hisoblaydi?
+- **Holat:** needs review
+
 ## 2026-12-25 — Telefon uchun kichraytirish emas, qayta joylashtirish
 - **Faza / stage:** 4 (Stage 3)
 - **Qaror / vaziyat:** Telefonda xarita keng emas, tik chiziladi. Server ikkala chizmani yuboradi, CSS bittasini ko'rsatadi.

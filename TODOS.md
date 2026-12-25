@@ -8,6 +8,10 @@ A 3D model of the building for Three.js is ready outside the repo (~/Desktop/moh
 - [ ] Stage 3: try pinch, drag and tap on a real phone, also inside Telegram
 - [ ] Stage 4: the developer tries the panel, then JWT_SECRET and CSRF_SECRET on Vercel and the release of 0.4.0
 - [ ] Stage 4: after the release, log in on the live site and check that a changed phone shows at once
+- [ ] Stage 5: try the bot with the development token (npm run bot:dev): menu, search, store picture, language, /delete
+- [ ] Stage 5: try the Mini App on a real phone: dark and light theme, Back button, map from a store message
+- [ ] Stage 5: after 0.4.0 merge its last fixes, release 0.5.0, run scripts/set-webhook.ts, set the Main Mini App in @BotFather
+- [ ] Stage 5: change a phone in the admin panel and check that the site, the bot and the Mini App show it (F12)
 - [ ] Later: picture upload for the admin (Vercel Blob)
 - [ ] 0.2.6: open the bot on a real phone and check how fast it starts
 - [ ] After the winter: set SNOW to false in src/app.ts
