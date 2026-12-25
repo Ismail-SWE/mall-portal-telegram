@@ -6,7 +6,7 @@ import { forgetPages } from "./pageCache.js";
 export type Actor = { _id: Types.ObjectId; name: string };
 export type EntityType = "admin" | "store" | "category" | "promotion" | "floor" | "settings";
 type Action = "create" | "update" | "delete" | "deactivate" | "activate" | "login" | "logout";
-export type Entry = { action: Action; entityType: EntityType; entityId?: Types.ObjectId; entityName?: string };
+export type Entry = { action: Action; entityType: EntityType; entityId?: Types.ObjectId; entityName?: string; fields?: string[] };
 
 const PAGE = 30;
 
