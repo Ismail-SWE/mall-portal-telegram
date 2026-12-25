@@ -11,6 +11,16 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — A wide building with 33 service rooms; a phone shows half of it and moves it sideways (changes "the map opens whole" and the seven rooms below)
+Why: the developer wants the mall to feel larger and real. The plan is 1600 x 1240 instead of 1000 x 1390. On a phone it is 1.9 times wider than the screen, so names are larger than before; it opens at the chosen store. One finger moves it sideways, up and down still scrolls the page. The 28 store places keep their numbers and only moved in the drawing.
+Rejected: the whole wide floor on a phone (stores would be 26 px high, too small for a finger).
+Revisit when: the client sends a real plan (OPEN_QUESTIONS #23).
+
+## 2026-12-25 — The way to a store is a dashed line with fixed corners, from the entrance or the escalators
+Why: the developer asked for it. Every passage is straight, so three to five corners are enough; a test checks that no way crosses a store or a room. Upstairs the way starts at the escalators, where a visitor arrives.
+Rejected: a path-finding algorithm (more code for the same lines); a distance in metres (the building is invented, so the number would be too).
+Revisit when: a real plan has passages that turn.
+
 ## 2026-12-25 — The map shows invented service rooms, and a free place says "Tez orada" (soon)
 Why: the developer asked for a gym, toilets and other rooms so that the map does not look like a demo. Seven rooms on each floor; the 28 store places keep their numbers, only their positions in the drawing moved. The rooms are part of the drawing, not of the database: they have no page, phone or hours. ASSUMPTION: the client has not sent a plan (OPEN_QUESTIONS #23).
 Rejected: rooms as records in the database (a new model and admin screens before the deadline); taking store places for rooms (24 stores would not fit).

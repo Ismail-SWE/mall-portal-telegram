@@ -490,3 +490,11 @@
 - **Muqobil:** Xaritani umuman saqlamaslik: doim yangi, lekin har ochilish sekinroq.
 - **Tekshiruv savoli:** Admin panel tayyor bo'lgach, nega xaritani ham uzoqroq saqlash mumkin bo'ladi?
 - **Holat:** needs review
+
+## 2026-12-25 — Yo'l chizig'i: tayyor burilish nuqtalari yoki yo'l qidirish algoritmi
+- **Faza / stage:** 4 (Stage 3)
+- **Qaror / vaziyat:** Do'kongacha yo'l 3-5 ta burilish nuqtasidan iborat chiziq (SVG `polyline`). Nuqtalar yo'laklar o'rtasidan o'tadi.
+- **Nega:** Yo'laklar to'g'ri, shuning uchun oddiy qoida yetarli. Test har bir yo'l do'kon yoki xona ustidan o'tmasligini tekshiradi.
+- **Muqobil:** Eng qisqa yo'lni qidiruvchi algoritm (masalan, A*): murakkab binolar uchun kerak, bu yerda ortiqcha kod.
+- **Tekshiruv savoli:** 2-qavatda yo'l nega kirishdan emas, eskalatordan boshlanadi?
+- **Holat:** needs review

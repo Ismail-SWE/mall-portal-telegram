@@ -5,7 +5,6 @@ Before 2026-12-29: renew the temporary Atlas network access.
 
 ## Open
 - [ ] Stage 3: try pinch, drag and tap on a real phone, also inside Telegram
-- [ ] Stage 3: the developer chooses whether the map also draws the way from the entrance
 - [ ] Stage 3: release 0.3.0 (VERSION, CHANGELOG, README with a screenshot, tag)
 - [ ] Stage 4: clear the kept pages when the admin saves a change
 - [ ] 0.2.6: open the bot on a real phone and check how fast it starts
