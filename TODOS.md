@@ -1,12 +1,11 @@
 ## Now
-Phase 4 (Build): 0.2.9 is live. 0.3.0 (Stage 3, the interactive floor map) is ready on the branch claude/project-thread-ydlvsy; it waits for the developer's OK to go to main, which puts it on the live site. Next: Stage 4, the admin panel. Deadline: 2026-12-27 23:59 Tashkent.
+Phase 4 (Build): 0.3.0 (Stage 3, the interactive floor map) is live. Waiting for a try on a real phone, also in Telegram. Next: Stage 4, the admin panel (0.4.0). Deadline: 2026-12-27 23:59 Tashkent.
 A 3D model of the building for Three.js is ready outside the repo (~/Desktop/mohir-mall-3d), not on the site.
 Before 2026-12-29: renew the temporary Atlas network access.
 
 ## Open
-- [ ] After 0.3.0 is live, with the developer's OK: hide the LEGO promotion in the live database (scripts/hide-promotions.ts --live), then delete public/img/photos/promo-lego*.webp
+- [ ] Delete public/img/photos/promo-lego*.webp (the LEGO promotion is hidden since 0.3.0)
 - [ ] Stage 3: try pinch, drag and tap on a real phone, also inside Telegram
-- [ ] Stage 3: merge 0.3.0 into main, check /health and the map on the live site, then the tag v0.3.0
 - [ ] Stage 4: clear the kept pages when the admin saves a change
 - [ ] 0.2.6: open the bot on a real phone and check how fast it starts
 - [ ] After the winter: set SNOW to false in src/app.ts
@@ -23,6 +22,7 @@ Before 2026-12-29: renew the temporary Atlas network access.
 ## Done
 - [x] Stage 3: floor map with the way to stores and rooms, two entrances, card on phones, the map on the home page (0.3.0)
 - [x] Helper robot with the Telegram bot first (0.3.0)
+- [x] LEGO promotion hidden in the live database after a checked backup (0.3.0)
 - [x] Home carousel opens with BlackBerry, Starbucks, Gucci (0.2.9)
 - [x] Wider pages on large screens, four more promotions, sharper promotion photos (0.2.8)
 - [x] Home title without the winter hat (0.2.7)
