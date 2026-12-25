@@ -322,6 +322,11 @@ main > h1 + .section,
   margin-top: -1.75rem;
 }
 
+/* The categories stand near the banner, so they are seen before the page is scrolled. */
+.hero + .section {
+  margin-top: -1.5rem;
+}
+
 .section-head {
   display: flex;
   flex-wrap: wrap;
@@ -1840,7 +1845,8 @@ a.option {
   }
 
   main > h1 + .section,
-  .section:has(> .filters) + .section {
+  .section:has(> .filters) + .section,
+  .hero + .section {
     margin-top: -3rem;
   }
 }
