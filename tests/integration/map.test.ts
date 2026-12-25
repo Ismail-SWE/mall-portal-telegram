@@ -132,10 +132,11 @@ describe("other rooms", () => {
     const marked = [...drawing(html).matchAll(/<a [^>]*aria-current="true"[^>]*>/g)].map(([tag]) => tag);
     expect(marked).toHaveLength(1);
     expect(marked[0]).toContain("room=bank");
-    expect(html).toContain(`<polyline points="${attribute(marked[0]!, "data-route")}"/>`);
+    const way = attribute(marked[0]!, "data-routes")!.split("|")[Number(attribute(marked[0]!, "data-near"))]!;
+    expect(html).toContain(`<polyline points="${way}"/>`);
     expect(pinHidden(html)).toBe(false);
     // The bank stands exactly in the middle: the circle must be at the entrance where the line begins.
-    const [x, y] = attribute(marked[0]!, "data-route")!.split(/[ ,]/);
+    const [x, y] = way.split(/[ ,]/);
     expect(html).toContain(`<circle cx="${x}" cy="${y}" r="14"/>`);
     expect(html.slice(html.indexOf('id="map-store"'))).toMatch(/^[\s\S]{0,900}<h2>Bank va bankomat<\/h2>/);
     expect(html).toContain('id="switch" href="/ru/map?floor=1&amp;room=bank"');
@@ -152,10 +153,36 @@ describe("other rooms", () => {
 describe("the way to the store", () => {
   it("is drawn to the chosen store, from the entrance or from the escalators", async () => {
     const first = await page("/uz/map?store=dior");
-    const [, route] = drawing(first).match(/data-store="dior"[^>]* data-route="([^"]+)"/)!;
+    const [, route] = drawing(first).match(/data-store="dior"[^>]* data-near="0" data-routes="([^"|]+)\|/)!;
     expect(first).toContain(`<polyline points="${route}"/>`);
     expect(first).toMatch(/class="legend-route">Kirishdan/);
     expect(await page("/uz/map?store=starbucks")).toMatch(/class="legend-route">Eskalatordan/);
+  });
+
+  it("begins at the entrance that the visitor chose, also without JavaScript", async () => {
+    const lines = (html: string) => [...drawing(html).matchAll(/<polyline [^>]*points="([^"]+)"/g)].map(([, points]) => points!);
+    const current = (html: string) => [...html.matchAll(/<a href="([^"]+)" data-from="(\d)" aria-current="true">/g)].map(([, , from]) => from);
+
+    // Dior is nearer to the first entrance.
+    const near = await page("/uz/map?store=dior");
+    expect(current(near)).toEqual(["1"]);
+    const [link] = near.match(/\/uz\/map\?store=dior&(amp;)?from=2/)!;
+    const far = await page(link!.replace("&amp;", "&"));
+    expect(current(far)).toEqual(["2"]);
+    expect(chosen(far).map(([slug]) => slug)).toEqual(["dior"]);
+    expect(lines(near)[0]).toMatch(/^490,/);
+    // The pale bed and the dashes are the same line.
+    expect(new Set(lines(far)).size).toBe(1);
+    expect(lines(far)[0]).toMatch(/^1510,/);
+    expect(lines(far)[0]!.split(" ").at(-1)).toBe(lines(near)[0]!.split(" ").at(-1));
+    // The other floor and the other language keep it.
+    expect(far).toMatch(/map\?floor=2&(amp;)?from=2"/);
+    expect(far).toMatch(/id="switch" href="\/ru\/map\?store=dior&(amp;)?from=2"/);
+    expect(await page("/ru/map?floor=2&from=2")).toMatch(/data-from="2" aria-current="true">Эскалатор 2/);
+  });
+
+  it("an impossible entrance counts as not given", async () => {
+    for (const from of ["0", "3", "x", "1&from=2"]) expect(await page(`/uz/map?store=dior&from=${from}`), from).toMatch(/data-from="1" aria-current="true"/);
   });
 
   it("is hidden until a store is chosen", async () => {
@@ -196,7 +223,7 @@ describe("the map on the home page", () => {
 
   it("finds on the map page every part that home-map.js takes", async () => {
     const html = await page("/ru/map");
-    for (const part of ['class="map-floors"', 'class="map"', "template data-details=", 'script src="/vendor/panzoom']) expect(html).toContain(part);
+    for (const part of ['map-floors"', 'class="map"', "template data-details=", 'script src="/vendor/panzoom']) expect(html).toContain(part);
   });
 });
 

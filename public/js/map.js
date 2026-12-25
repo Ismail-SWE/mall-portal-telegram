@@ -9,13 +9,22 @@ export function setUpMap(root) {
   const way = plan.querySelector(".route");
   const wayLegend = root.querySelector(".legend-route");
   const details = root.querySelector("#map-store");
+  const card = root.querySelector(".map-card");
+  const close = card.querySelector(".map-close");
+  const wide = matchMedia("(min-width: 60rem)");
   const languageSwitch = document.getElementById("switch");
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Where an entrance or an escalator stands in the drawing.
+  const begins = (number) => plan.querySelector(`a[data-from="${number}"]`).parentNode.closest("[data-x]").dataset.x;
 
   // Moves the drawing sideways to a place; the zoom below fills it in.
   let lookAt = () => {};
 
   // Choosing a store or a room. "go" is the end of its address: "store=dior", "floor=1&room=bank".
+  let chosen = root.querySelector("a[data-go][aria-current]")?.dataset.go;
+  // "1" or "2" after the visitor has said where they are; until then every way begins at the nearer entrance or escalator.
+  let from = root.querySelector(".map").dataset.from;
   const inPlan = (go) => [...plan.querySelectorAll("a[data-go]")].find((link) => link.dataset.go === go);
 
   function choose(go) {
@@ -28,13 +37,35 @@ export function setUpMap(root) {
     }
     details.replaceChildren(template.content.cloneNode(true));
 
-    const place = inPlan(go);
+    chosen = go;
+    drawWay();
+
+    if (root !== document) return true;
+    // The message about a wrong link is no longer true.
+    document.querySelector("[data-missing]")?.remove();
+    keepAddress();
+    return true;
+  }
+
+  function drawWay() {
+    const place = chosen && inPlan(chosen);
+    const start = from ?? (place && String(Number(place.dataset.near) + 1));
+    for (const link of root.querySelectorAll(".map-starts a")) {
+      if (link.dataset.from === start) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+    // For a new tab, where this file does not catch the click.
+    const now = chosen ?? new URL(root.querySelector(".map-floors [aria-current]").href).searchParams.toString();
+    for (const link of root.querySelectorAll("a[data-from]")) {
+      link.setAttribute("href", `${link.getAttribute("href").split("?")[0]}?${now.replace(/&from=\d/, "")}&from=${link.dataset.from}`);
+    }
+
     for (const part of [pin, way, wayLegend]) part.toggleAttribute("hidden", !place);
     if (place) {
       const lines = way.querySelectorAll("polyline");
-      for (const line of lines) line.setAttribute("points", place.dataset.route);
-      // The way begins at the nearer entrance or escalator.
-      const [x, y] = place.dataset.route.split(/[ ,]/);
+      const route = place.dataset.routes.split("|")[start - 1];
+      for (const line of lines) line.setAttribute("points", route);
+      const [x, y] = route.split(/[ ,]/);
       way.querySelector("circle").setAttribute("cx", x);
       way.querySelector("circle").setAttribute("cy", y);
       lines[1].replaceWith(lines[1].cloneNode(true));
@@ -42,27 +73,69 @@ export function setUpMap(root) {
       // A new copy starts the short "drop" movement again.
       pin.firstElementChild.replaceWith(pin.firstElementChild.cloneNode(true));
     }
-
-    if (root !== document) return true;
-    // The message about a wrong link is no longer true.
-    document.querySelector("[data-missing]")?.remove();
-    // The address can be shared, and the other language opens the same store.
-    history.replaceState(null, "", `${location.pathname}?${go}`);
-    languageSwitch.href = `${languageSwitch.pathname}?${go}`;
-    return true;
   }
 
+  // The address can be shared, and the other language opens the same store.
+  function keepAddress() {
+    if (root !== document) return;
+    const query = new URLSearchParams(chosen ?? location.search);
+    if (from) query.set("from", from);
+    history.replaceState(null, "", `${location.pathname}?${query}`);
+    languageSwitch.href = `${languageSwitch.pathname}?${query}`;
+  }
+
+  // The visitor says where they stand: the same place, another way.
+  function startAt(number) {
+    from = number;
+    for (const link of root.querySelectorAll(".map-floors a")) {
+      const url = new URL(link.href);
+      url.searchParams.set("from", from);
+      link.href = url;
+    }
+    drawWay();
+    keepAddress();
+    lookAt(chosen && inPlan(chosen), true);
+  }
+
+  // On a phone the details come up from the bottom of the screen, over the map; closed, they are back under it.
+  function showCard(open) {
+    card.toggleAttribute("data-open", open);
+    close.hidden = !open;
+  }
+  // How far the page has to move: the switches at the top of the screen, and on a low screen further, until the whole way
+  // is above the card.
+  function aboveCard() {
+    const frame = view.parentElement.getBoundingClientRect().top - 8;
+    const drawing = plan.getBoundingClientRect();
+    const unit = drawing.height / plan.viewBox.baseVal.height;
+    // The way with the store itself, and a little air around them.
+    const store = inPlan(chosen).querySelector("rect").getBoundingClientRect();
+    const ys = way.querySelector("polyline").getAttribute("points").split(" ").map((point) => drawing.top + point.split(",")[1] * unit);
+    const highest = Math.min(store.top, ...ys) - 8;
+    const lowest = Math.max(store.bottom, ...ys) + 12;
+    const free = innerHeight - card.offsetHeight - 76;
+    return Math.max(frame, Math.min(lowest - free, highest));
+  }
+  close.addEventListener("click", () => showCard(false));
+
   root.addEventListener("click", (event) => {
-    const link = event.target.closest?.("a[data-go]");
+    const link = event.target.closest?.("a[data-go], a[data-from]");
     // With these keys the visitor wants a new tab.
     if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    if (link.dataset.from) {
+      event.preventDefault();
+      startAt(link.dataset.from);
+      return;
+    }
     if (!choose(link.dataset.go)) return;
     event.preventDefault();
     lookAt(inPlan(link.dataset.go), !plan.contains(link));
-    // On a phone the details are under the map: the map goes to the top of the screen, so the whole way and the name of
-    // the store are visible together. On a wide screen they stand side by side and the page moves only if it has to.
-    const under = details.offsetTop > view.offsetTop + view.offsetHeight;
-    view.scrollIntoView({ block: under ? "start" : "nearest", behavior: calm ? "auto" : "smooth" });
+    // On a phone the map goes to the top of the screen and the card stands at the bottom, so the way and the name of the
+    // store are visible together. On a wide screen they stand side by side and the page moves only if it has to.
+    if (!wide.matches) showCard(true);
+    const behavior = calm ? "auto" : "smooth";
+    if (wide.matches) view.scrollIntoView({ block: "nearest", behavior });
+    else window.scrollBy({ top: aboveCard(), behavior });
   });
 
   // Zoom. public/vendor/panzoom is loaded before this file; without it the map simply stays at one size.
@@ -91,10 +164,18 @@ export function setUpMap(root) {
       panzoom.setOptions({ touchAction: zoomed ? "none" : "pan-y" });
     }
     box.hidden = false;
-    // On a phone the robot (helper.hbs) stands where these buttons pass by: it steps aside while they are in the lower part.
-    new IntersectionObserver(([entry]) => document.body.toggleAttribute("data-map-buttons", entry.isIntersecting), {
-      rootMargin: "-65% 0px 0px",
-    }).observe(box);
+    // On a phone the robot (helper.hbs) stands where these buttons and the card pass by: it steps aside while one of them is
+    // in the lower part of the screen.
+    const low = new Set();
+    const watch = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) low[isIntersecting ? "add" : "delete"](target);
+        document.body.toggleAttribute("data-map-buttons", low.size > 0);
+      },
+      { rootMargin: "-65% 0px 0px" },
+    );
+    watch.observe(box);
+    watch.observe(card);
     plan.addEventListener("panzoomchange", update);
     update();
 
@@ -104,16 +185,25 @@ export function setUpMap(root) {
 
     // On a phone the drawing is wider than the screen: show the part with this place, or the entrance.
     // Zoomed in, the visitor has chosen the view, so it changes only when asked ("whole").
+    let glide;
     lookAt = (place, whole, animate = !calm) => {
+      clearTimeout(glide);
       if (panzoom.getScale() > 1.01) {
         if (!whole) return;
         panzoom.zoom(1, { animate });
       }
       // The middle between the two ends of the way, so that all of it is on the screen.
-      const xs = place ? place.dataset.route.split(" ").map((point) => Number.parseFloat(point)) : [way.querySelector("circle").cx.baseVal.value];
-      const middle = (Math.min(...xs) + Math.max(...xs)) / 2;
-      const width = plan.clientWidth;
-      panzoom.pan(view.clientWidth / 2 - (middle / plan.viewBox.baseVal.width) * width, 0, { animate });
+      const route = way.querySelector("polyline").getAttribute("points");
+      const start = begins(from ?? 1);
+      const xs = place ? route.split(" ").map((point) => Number.parseFloat(point)) : [start];
+      const unit = plan.clientWidth / plan.viewBox.baseVal.width;
+      const show = (x, options) => panzoom.pan(view.clientWidth / 2 - x * unit, 0, options);
+      const long = (Math.max(...xs) - Math.min(...xs)) * unit > view.clientWidth - 40;
+      if (!long) return show((Math.min(...xs) + Math.max(...xs)) / 2, { animate });
+      // From the far entrance the way is wider than a phone: the map shows where it begins, then goes along it to the place.
+      if (!animate) return show(xs.at(-1), { animate });
+      show(xs[0], { animate });
+      glide = setTimeout(() => show(xs.at(-1), { animate, duration: 1400 }), 700);
     };
     // "clip" instead of "hidden": otherwise the browser itself could scroll the box to a link with the focus.
     view.scrollLeft = 0;
@@ -151,6 +241,8 @@ export function setUpMap(root) {
     let start;
     let dragged = false;
     view.addEventListener("pointerdown", (event) => {
+      // The finger is stronger than our own movement.
+      clearTimeout(glide);
       dragged = !event.isPrimary;
       if (event.isPrimary) start = event;
     });

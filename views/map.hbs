@@ -1,12 +1,7 @@
 <section class="section">
   <div class="map-head">
-    <div>
-      <h1>{{t.map.title}}</h1>
-      <p class="muted">{{t.map.lead}}</p>
-    </div>
-    <nav class="map-floors" aria-label="{{t.map.floors}}">
-      {{#each floors}}<a class="option" href="{{url}}"{{#if selected}} aria-current="true"{{/if}}>{{name}}</a>{{/each}}
-    </nav>
+    <h1>{{t.map.title}}</h1>
+    <p class="muted">{{t.map.lead}}</p>
   </div>
 
   {{#if missing}}
@@ -17,12 +12,21 @@
   </div>
   {{/if}}
 
-  <div class="map" id="map">
+  <div class="map" id="map"{{#if from}} data-from="{{from}}"{{/if}}>
     <div class="map-frame">
+      <div class="map-bar">
+        <nav class="map-switch map-floors" aria-label="{{t.map.floors}}">
+          {{#each floors}}<a href="{{url}}"{{#if selected}} aria-current="true"{{/if}}>{{name}}</a>{{/each}}
+        </nav>
+        <nav class="map-switch map-starts" aria-label="{{t.map.from}}">
+          <span aria-hidden="true">{{t.map.from}}</span>
+          {{#each begin}}<a href="{{url}}" data-from="{{number}}"{{#if selected}} aria-current="true"{{/if}}>{{name}}</a>{{/each}}
+        </nav>
+      </div>
       <div class="map-view">
         <svg class="plan" viewBox="0 0 {{plan.width}} {{plan.height}}" role="group" aria-label="{{planName}}">
           <defs>
-            <pattern id="free" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V22"/></pattern>
+            <pattern id="free" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="22" height="22"/><path d="M0 0V22"/></pattern>
             <pattern id="tiles" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M0 0H60M0 0V60"/></pattern>
           </defs>
           {{!-- The building: its shadow on the ground, the floor, the shadows of the rooms, the outer wall --}}
@@ -35,7 +39,7 @@
             <rect class="plan-shell" x="{{shell.x}}" y="{{shell.y}}" width="{{shell.width}}" height="{{shell.height}}" rx="4"/>
           </g>
           {{#each begin}}
-          <g transform="translate({{x}} 0)" aria-hidden="true">
+          <g transform="translate({{x}} 0)" data-x="{{x}}" aria-hidden="true">
             <rect class="plan-hall" x="-110" y="585" width="220" height="285"/>
             <g transform="translate(0 42)">
             <g class="plan-service"><rect x="-58" y="564" width="116" height="46" rx="23"/><text y="596">{{@root.t.map.lift}}</text></g>
@@ -46,15 +50,15 @@
               <path class="plan-steps" d="M-60 646h48M-60 669h48M-60 692h48M-60 715h48M-60 738h48M12 646h48M12 669h48M12 692h48M12 715h48M12 738h48"/>
               <path class="plan-arrow" d="M-36 750V634m-13 14 13-14 13 14M36 634v116m-13-14 13 14 13-14"/>
             </g>
-            <text class="plan-text" y="793">{{@root.t.map.escalator}}</text>
+            {{#if @root.ground}}<text class="plan-text" y="793">{{@root.t.map.escalator}}</text>{{else}}<a class="plan-start" href="{{url}}" data-from="{{number}}" tabindex="-1"><rect x="-110" y="543" width="220" height="285"/><text class="plan-text" y="793">{{name}}</text></a>{{/if}}
             </g>
             {{#if @root.ground}}
-            <g class="plan-entrance"><path class="plan-gap" d="M-60 1163h120"/><path class="plan-leaf" d="M-60 1163l14 44M60 1163l-14 44"/><path class="plan-arrow" d="M0 1310v-44m-18 18 18-18 18 18"/><text y="1250">{{@root.t.map.entrance}}</text></g>
+            <a class="plan-start plan-entrance" href="{{url}}" data-from="{{number}}" tabindex="-1"><rect x="-75" y="1165" width="150" height="160"/><path class="plan-gap" d="M-60 1163h120"/><path class="plan-leaf" d="M-60 1163l14 44M60 1163l-14 44"/><path class="plan-arrow" d="M0 1310v-44m-18 18 18-18 18 18"/><text y="1250">{{name}}</text></a>
             {{/if}}
           </g>
           {{/each}}
           {{#each rooms}}
-          <a class="room" href="/{{@root.lang}}/map?{{go}}" data-go="{{go}}" data-pin="{{pin.x}} {{pin.y}}" data-route="{{route}}" aria-label="{{name}}"{{#if selected}} aria-current="true"{{/if}}>
+          <a class="room" href="/{{@root.lang}}/map?{{go}}" data-go="{{go}}" data-pin="{{pin.x}} {{pin.y}}" data-near="{{near}}" data-routes="{{routes}}" aria-label="{{name}}"{{#if selected}} aria-current="true"{{/if}}>
             <rect x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}"{{#unless solid}} rx="12"{{/unless}}/>
             {{> map-walls}}
             <use href="/img/icons.svg?v={{@root.assets}}#{{room}}" x="{{icon.x}}" y="{{icon.y}}" width="{{icon.size}}" height="{{icon.size}}" aria-hidden="true"/>
@@ -63,7 +67,7 @@
           {{/each}}
           {{#each places}}
           {{#if store}}
-          <a class="place" href="{{store.mapUrl}}" data-store="{{store.slug}}" data-go="store={{store.slug}}" data-zone="{{zoneId}}" data-pin="{{pin.x}} {{pin.y}}" data-route="{{route}}" aria-label="{{spoken}}"{{#if store.selected}} aria-current="true"{{/if}}>
+          <a class="place" href="{{store.mapUrl}}" data-store="{{store.slug}}" data-go="store={{store.slug}}" data-zone="{{zoneId}}" data-pin="{{pin.x}} {{pin.y}}" data-near="{{near}}" data-routes="{{routes}}" aria-label="{{spoken}}"{{#if store.selected}} aria-current="true"{{/if}}>
             <rect x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}"/>
             {{> map-walls}}
             <g transform="translate({{centre.x}} {{centre.y}})" aria-hidden="true">
@@ -75,7 +79,7 @@
           {{else}}
           <g class="place-free" data-zone="{{zoneId}}">
             <rect x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}"/>
-            {{> map-walls}}
+            <path class="inner" d="{{inner}}"/><path class="solid" d="{{solid}}z"/>
             <text x="{{centre.x}}" y="{{centre.y}}" dy="10">{{@root.t.map.empty}}</text>
           </g>
           {{/if}}
@@ -98,6 +102,9 @@
       <p class="map-legend muted"><span class="legend-route"{{#unless target}} hidden{{/unless}}>{{#if ground}}{{t.map.routeEntrance}}{{else}}{{t.map.routeEscalator}}{{/if}}</span><span class="legend-sale">{{t.map.promotion}}</span><span class="legend-free">{{t.map.free}}</span></p>
     </div>
 
+    {{!-- map.js makes a card of it that slides up from the bottom of a phone. --}}
+    <div class="map-card">
+    <button class="map-close" type="button" aria-label="{{t.map.close}}" hidden>{{> icon id="close"}}</button>
     <div class="map-store" id="map-store" aria-live="polite">
       {{#if chosen}}{{> map-store chosen}}{{else if chosenRoom}}{{> map-room chosenRoom}}{{else}}
       <div class="map-store-text">
@@ -106,6 +113,7 @@
         <p class="muted">{{t.map.chooseHint}}</p>
       </div>
       {{/if}}
+    </div>
     </div>
   </div>
 </section>

@@ -1039,17 +1039,59 @@ button:hover {
 /* Floor map */
 .map-head {
   display: grid;
-  gap: 0.75rem;
 }
 
-.map-floors {
+/* The floors and the start of the way stand right above the drawing, in its frame. */
+.map-bar {
   display: flex;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.375rem 1rem;
+  padding: 0.375rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
 }
 
-.map-floors .option {
+.map-switch {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.map-switch a {
+  display: grid;
   flex: 1;
-  justify-content: center;
+  place-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  color: var(--accent-dark);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  border-radius: 1rem;
+}
+
+.map-switch a:hover {
+  background: var(--tint);
+}
+
+.map-floors a[aria-current] {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+.map-starts span {
+  padding: 0 0.25rem 0 0.625rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+/* The same red as the way that begins there. */
+.map-starts a[aria-current] {
+  color: var(--sale);
+  background: #fbeae8;
 }
 
 a.option {
@@ -1069,7 +1111,7 @@ a.option {
   place-items: center;
   aspect-ratio: 9 / 20;
   background: var(--page);
-  border: 0.25rem solid var(--accent);
+  border: 1px solid var(--accent);
   border-radius: calc(var(--radius) * 1.5);
 }
 
@@ -1091,10 +1133,10 @@ a.option {
   border-radius: calc(var(--radius) * 1.5);
 }
 
-/* A light map without lines inside, in a thin band of the site's green. */
+/* A light map in a thin line of the site's green. */
 .map-frame {
   background: var(--page);
-  border: 0.25rem solid var(--accent);
+  border-color: var(--accent);
 }
 
 /* map.js moves the drawing inside this box. */
@@ -1162,15 +1204,6 @@ a.option {
   stroke: var(--accent);
   stroke-width: 6;
   stroke-linecap: round;
-}
-
-/* Not open yet: a closed front without a door. */
-.place-free .glass {
-  stroke: var(--floor-line);
-}
-
-.place-free .door {
-  display: none;
 }
 
 .room .glass {
@@ -1294,6 +1327,16 @@ a.option {
   fill: #fff;
 }
 
+.plan-start {
+  cursor: pointer;
+  outline: none;
+}
+
+.plan-start > rect {
+  fill: transparent;
+  stroke: none;
+}
+
 .plan-gap {
   stroke: var(--surface);
   stroke-width: 18;
@@ -1360,6 +1403,10 @@ a.option {
 .place-free text {
   font-size: 26px;
   fill: var(--walnut);
+}
+
+#free rect {
+  fill: #f4eee3;
 }
 
 #free path {
@@ -1490,6 +1537,89 @@ a.option {
 .map-store .picture img {
   position: absolute;
   inset: 0;
+}
+
+.map-card {
+  position: relative;
+}
+
+.map-close {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  z-index: 1;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: var(--muted);
+  background: none;
+  border: 0;
+}
+
+.map-close:not([hidden]) {
+  display: grid;
+}
+
+/* A phone, after a tap on the map: a small card over the bottom of the map. "sticky" lets it stop under the map by itself when
+   the visitor scrolls on, and its place on the page stays, so nothing jumps. */
+@media (max-width: 59.99rem) {
+  .map-card[data-open] {
+    position: sticky;
+    bottom: calc(4.25rem + env(safe-area-inset-bottom));
+  }
+
+  .map-card[data-open] .map-store {
+    box-shadow: var(--lift);
+  }
+
+  .map-card[data-open] .map-store-text {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    padding: 0.75rem;
+  }
+
+  /* Only the buttons and the link share a line. */
+  .map-card[data-open] .map-store-text > :not(.actions, .back) {
+    grid-column: 1 / -1;
+  }
+
+  .map-card[data-open] .map-store-text p {
+    font-size: 0.875rem;
+  }
+
+  .map-card[data-open] .actions {
+    grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
+  }
+
+  .map-card[data-open] .button {
+    gap: 0.375rem;
+    min-width: 0;
+    min-height: 2.75rem;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  .map-card[data-open] .map-store:has(.picture) {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+  }
+
+  .map-card[data-open] h2 {
+    padding-right: 2rem;
+    font-size: 1.625rem;
+    line-height: 1.1;
+  }
+
+  .map-card[data-open] .map-place {
+    padding: 0;
+    background: none;
+  }
+
+  .map-card[data-open] .map-store:has(.picture) .muted,
+  .map-card[data-open] .map-store-text > .icon {
+    display: none;
+  }
 }
 
 /* The menu at the bottom must not cover the details when the page scrolls to them. */
@@ -1680,12 +1810,17 @@ a.option {
   }
 
   .map-head {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    gap: 1.5rem;
   }
 
-  .map-floors .option {
-    min-width: 7rem;
+  .map-switch {
+    flex: 0 1 auto;
+  }
+
+  .map-close:not([hidden]) {
+    display: none;
   }
 
   /* The whole floor stays visible on a laptop screen, with the store beside it. */
@@ -1792,6 +1927,13 @@ a.option {
   }
 }
 
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 60%;
+  }
+}
+
 @keyframes walk {
   from {
     stroke-dashoffset: 114;
@@ -1828,7 +1970,7 @@ a.option {
   }
 
   /* The dashes walk to the store for a moment, then stand still. Steps: 20 pictures a second look the same at this speed
-     and need a third of the work. */
+     and keep the processor less busy. */
   .route polyline:not(.route-bed) {
     animation: walk 3.6s steps(72);
   }
@@ -1840,6 +1982,10 @@ a.option {
 
   [data-motion="paused"] .route polyline {
     animation-play-state: paused;
+  }
+
+  .map-card[data-open] {
+    animation: rise 0.35s var(--ease);
   }
 
   .map-pin > g {
@@ -2002,6 +2148,9 @@ a.option {
     padding-right: 5.5rem;
   }
 
+}
+
+@media (max-width: 59.99rem) {
   [data-map-buttons] .helper:not([open]) {
     visibility: hidden;
     opacity: 0;

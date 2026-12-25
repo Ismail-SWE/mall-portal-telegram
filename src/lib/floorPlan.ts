@@ -119,10 +119,13 @@ export const starts: Record<FloorKey, [Point, Point]> = {
   "floor-2": [{ x: 490, y: 885 }, { x: 1510, y: 885 }],
 };
 
-// The way to a place through the passages, corner by corner, from the start in the same half of the building.
-// Its end is the tip of the pin.
-export function route(svgKey: FloorKey, { side, pin: end }: { side: Side; pin: Point }): Point[] {
-  const start = starts[svgKey][end.x < PLAN.width / 2 ? 0 : 1];
+// Which of the two is nearer to a place: the one in the same half of the building.
+export const nearest = ({ pin }: { pin: Point }): 0 | 1 => (pin.x < PLAN.width / 2 ? 0 : 1);
+
+// The way to a place through the passages, corner by corner, from one of the two starts. Its end is the tip of the pin.
+export function route(svgKey: FloorKey, place: { side: Side; pin: Point }, from: 0 | 1 = nearest(place)): Point[] {
+  const { side, pin: end } = place;
+  const start = starts[svgKey][from];
   const crossing = { x: start.x, y: across.bottom };
   if (side === "outside") return [start, { x: start.x, y: street }, { x: end.x, y: street }, end];
   if (side !== "top" && side !== "island") return [start, crossing, { x: end.x, y: across.bottom }, end];

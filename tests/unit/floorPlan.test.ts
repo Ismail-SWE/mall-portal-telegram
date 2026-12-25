@@ -3,7 +3,7 @@ import { floors } from "../../scripts/seed-data.js";
 import ru from "../../src/i18n/ru.json" with { type: "json" };
 import uz from "../../src/i18n/uz.json" with { type: "json" };
 import { readFileSync } from "node:fs";
-import { blocks, floorPlan, floorRooms, PHONE_WIDTH, PLAN, placeName, route, starts } from "../../src/lib/floorPlan.js";
+import { blocks, floorPlan, floorRooms, nearest, PHONE_WIDTH, PLAN, placeName, route, starts } from "../../src/lib/floorPlan.js";
 
 const keys = ["floor-1", "floor-2"] as const;
 const plans = keys.map(floorPlan);
@@ -40,6 +40,10 @@ describe("floor plan", () => {
       const boxes = [...plan.map((place) => ({ ...place, name: place.zoneId })), ...floorRooms(key, uz.map.rooms)];
       for (const place of boxes) {
         const points = route(key, place);
+        // From the other entrance too: it begins there and ends at the same pin.
+        const other = route(key, place, nearest(place) === 0 ? 1 : 0);
+        expect(new Set([points[0], other[0]])).toEqual(new Set(starts[key]));
+        expect(other.at(-1)).toEqual(place.pin);
         expect(starts[key]).toContainEqual(points[0]);
         expect(points.at(-1)).toEqual(place.pin);
         expect(places.has(place.pin.x + " " + place.pin.y), place.name).toBe(false);
@@ -51,8 +55,8 @@ describe("floor plan", () => {
         // The places outside are long; there the pin is enough.
         const edges = place.side === "outside" ? [] : [place.x, place.x + place.width];
         for (const x of [...xs, ...edges]) expect(x >= from && x <= from + seen, `way to ${place.name} on a phone`).toBe(true);
-        for (const [index, b] of points.slice(1).entries()) {
-          const a = points[index]!;
+        const parts = [points, other].flatMap((line) => line.slice(1).map((b, index) => [line[index]!, b] as const));
+        for (const [a, b] of parts) {
           expect(a.x === b.x || a.y === b.y, `${place.name}: a straight line`).toBe(true);
           for (const box of boxes) {
             // Outside the way ends on the place itself.

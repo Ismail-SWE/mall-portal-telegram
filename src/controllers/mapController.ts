@@ -1,6 +1,6 @@
 import type { RequestHandler } from "express";
 import type { Lang, messages } from "../i18n/index.js";
-import { blocks, floorPlan, floorRooms, PLAN, placeName, route, SHELL, starts } from "../lib/floorPlan.js";
+import { blocks, floorPlan, floorRooms, nearest, PLAN, placeName, route, SHELL, starts } from "../lib/floorPlan.js";
 import { doNotKeep } from "../middleware/pageCache.js";
 import { findMall, listFloorPlans } from "../services/mallService.js";
 import { findActivePromotions } from "../services/promotionService.js";
@@ -47,14 +47,21 @@ export const showMap: RequestHandler = async (req, res) => {
   }));
 
   // Corner by corner, as an SVG line wants it.
-  const way = (key: Parameters<typeof route>[0], place: Parameters<typeof route>[1]) =>
-    route(key, place).map(({ x, y }) => `${x},${y}`).join(" ");
+  const way = (key: Parameters<typeof route>[0], place: Parameters<typeof route>[1], from: 0 | 1) =>
+    route(key, place, from).map(({ x, y }) => `${x},${y}`).join(" ");
+  // Both ways to a place, for map.js, and the one that is shown now: from the chosen entrance or from the nearer one.
+  const ways = (key: Parameters<typeof route>[0], place: Parameters<typeof route>[1]) => {
+    const near = nearest(place);
+    const from = query.from ? (query.from === "1" ? 0 : 1) : near;
+    const both = [way(key, place, 0), way(key, place, 1)] as const;
+    return { near, from, routes: both.join("|"), route: both[from] };
+  };
   const places = floor
     ? floorPlan(floor.svgKey).map((place) => {
         const store = stores.find((item) => item.zoneId === place.zoneId);
         return {
           ...place,
-          route: way(floor.svgKey, place),
+          ...ways(floor.svgKey, place),
           label: floor.zones.find((zone) => zone.zoneId === place.zoneId)?.label ?? "",
           store,
           name: store && placeName(store.name, place.width),
@@ -66,7 +73,7 @@ export const showMap: RequestHandler = async (req, res) => {
   const rooms = floor
     ? floorRooms(floor.svgKey, t.map.rooms).map((room) => ({
         ...room,
-        route: way(floor.svgKey, room),
+        ...ways(floor.svgKey, room),
         go: `floor=${floor.number}&room=${room.id}`,
         // A store in the address wins.
         selected: query.store === "" && query.room === room.id,
@@ -79,7 +86,17 @@ export const showMap: RequestHandler = async (req, res) => {
   }
   const chosenRoom = rooms.find((room) => room.selected);
   const target = places.find((place) => place.store?.selected) ?? chosenRoom;
-  const begin = floor ? starts[floor.svgKey] : [];
+  const ground = floor?.number === floors[0]?.number;
+  const startsAt = target?.from ?? (query.from && Number(query.from) - 1);
+  // The address of what is chosen now, for the links that change only the start of the way.
+  const go = target ? ("go" in target ? target.go : `store=${target.store!.slug}`) : `floor=${floor?.number}`;
+  const begin = (floor ? starts[floor.svgKey] : []).map((point, index) => ({
+    ...point,
+    number: index + 1,
+    name: (ground ? t.map.entranceNumber : t.map.escalatorNumber).replace("{n}", String(index + 1)),
+    url: `/${lang}/map?${go}&from=${index + 1}`,
+    selected: startsAt === index,
+  }));
   res.render("map", {
     title: `${t.map.title} | ${t.site.name}`,
     description: t.map.description,
@@ -88,8 +105,8 @@ export const showMap: RequestHandler = async (req, res) => {
     blocks,
     planName: t.map.plan.replace("{floor}", floor?.name[lang] ?? ""),
     // The entrance is on the ground floor only.
-    ground: floor?.number === floors[0]?.number,
-    floors: floors.map((item) => ({ url: `/${lang}/map?floor=${item.number}`, name: item.name[lang], selected: item === floor })),
+    ground,
+    floors: floors.map((item) => ({ url: `/${lang}/map?floor=${item.number}${query.from ? `&from=${query.from}` : ""}`, name: item.name[lang], selected: item === floor })),
     missing,
     places,
     rooms,
@@ -101,8 +118,9 @@ export const showMap: RequestHandler = async (req, res) => {
     floorName: floor?.name[lang],
     // Two entrances, or upstairs two pairs of escalators at the same places.
     begin,
+    from: query.from,
     // The circle stands where the drawn way begins. Without a chosen place a phone shows the left entrance.
-    start: target ? begin.find(({ x, y }) => target.route.startsWith(`${x},${y} `)) : begin[0],
+    start: begin[startsAt || 0],
     target,
   });
 };
