@@ -110,4 +110,24 @@ export const promotions: DemoPromotion[] = [
     title: { uz: "Kuzgi chegirmalar", ru: "Осенние скидки" },
     terms: { uz: "Kuzgi kiyimlarga 30% gacha chegirma", ru: "Скидки до 30% на осеннюю одежду" },
   },
+  {
+    id: "de3000000000000000000007", store: null, firstDay: -2, lastDay: 27, image: "promo-evening",
+    title: { uz: "Juma oqshomi", ru: "Вечер пятницы" },
+    terms: { uz: "Juma kuni 18:00 dan keyin 200 000 so'mlik xaridga issiq ichimlik sovg'a", ru: "По пятницам после 18:00 горячий напиток в подарок при покупке от 200 000 сумов" },
+  },
+  {
+    id: "de3000000000000000000008", store: null, firstDay: -1, lastDay: 22, image: "promo-sweets", discountPercent: 10,
+    title: { uz: "Shirinliklar mavsumi", ru: "Сезон сладостей" },
+    terms: { uz: "2-qavatdagi barcha kafe va qandolat do'konlarida 10% chegirma", ru: "Скидка 10% во всех кафе и кондитерских на 2 этаже" },
+  },
+  {
+    id: "de3000000000000000000009", store: "starbucks", firstDay: -1, lastDay: 21, image: "promo-coffee",
+    title: { uz: "Ikkinchi qahva sovg'a", ru: "Второй кофе в подарок" },
+    terms: { uz: "Har kuni 10:00 dan 12:00 gacha amal qiladi", ru: "Действует каждый день с 10:00 до 12:00" },
+  },
+  {
+    id: "de300000000000000000000a", store: "lego", firstDay: -2, lastDay: 26, image: "promo-lego", discountPercent: 15,
+    title: { uz: "Konstruktorlarga 15% chegirma", ru: "Скидка 15% на конструкторы" },
+    terms: { uz: "Katta to'plamlar uchun amal qiladi", ru: "Действует на большие наборы" },
+  },
 ];

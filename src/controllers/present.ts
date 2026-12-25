@@ -63,12 +63,16 @@ function discount(promotion: PromotionRecord | undefined): string {
   return promotion?.discountPercent ? `−${promotion.discountPercent}%` : "";
 }
 
+const OWN_PHOTO = /^\/img\/photos\/promo-[a-z]+\.webp$/;
+
 export function promotionCard(promotion: PromotionRecord, lang: Lang, now = new Date()) {
   const store = promotion.storeId;
   return {
     title: promotion.title[lang],
     terms: promotion.terms[lang],
     imageUrl: promotion.imageUrl && fresh(promotion.imageUrl),
+    // Our own promotion photos also have a file of double size for large screens.
+    largeImageUrl: OWN_PHOTO.test(promotion.imageUrl ?? "") ? fresh(promotion.imageUrl!.replace(".webp", "-large.webp")) : "",
     discount: discount(promotion),
     timeLeft: timeLeft(now, promotion.endsAt, lang),
     dates: promotionDates(promotion.startsAt, promotion.endsAt, lang),

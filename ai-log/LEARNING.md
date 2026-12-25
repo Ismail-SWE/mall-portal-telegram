@@ -463,4 +463,14 @@
 - **Nega:** Server AQShda. Kesh bo'lsa, so'rov okean ortiga bormaydi va uxlab qolgan serverni kutmaydi. `stale-while-revalidate` paytida tashrif buyuruvchi saqlangan sahifani darrov oladi, yangisi esa orqa fonda olinadi.
 - **Muqobil:** Server va bazani Frankfurtga ko'chirish: har so'rov tezlashadi, lekin yangi klaster va ma'lumot ko'chirish kerak, uyg'onish kechikishi esa qoladi.
 - **Tekshiruv savoli:** Nega qidiruv natijasi va xato sahifalari keshlanmaydi?
-- **Holat:** needs review
+- **Javob (2026-12-24):** "asosiy sahifa hammada deyarli bir xil chiqadi, shuning uchun har safar bazadan olib o'tirish shartmas. qidiruvda esa har kim har xil narsa qidiradi, shunga keshlashdan foyda kamroq bo'ladi." To'g'ri. Qo'shimcha: xato sahifasi saqlansa, muammo tuzalgandan keyin ham ko'rinib qolardi.
+- **Holat:** understood
+
+## 2026-12-25 — Ekranga mos rasm: `<picture>` va `media`
+- **Faza / stage:** 4 (Stage 2)
+- **Qaror / vaziyat:** Aksiya rasmining ikki fayli bor: 640 px (telefon) va 1280 px gacha (keng ekran). Brauzer faqat bittasini yuklaydi.
+- **Nega:** Kichik fayl katta kartada xira chiqadi, katta fayl esa telefonda internetni behuda sarflaydi.
+- **Muqobil:** `srcset` bilan `sizes`: brauzer ekran zichligiga qarab o'zi tanlaydi, lekin tiniq ekranli telefon ham katta faylni olar edi.
+- **Tekshiruv savoli:** Nega telefonga ham katta rasmni yubormaymiz?
+- **Javob (2026-12-25):** "Chunki telefon ekrani kichkina, shunga katta hajmdagi rasmni yuklash shartmas. Kichikroq rasm ham yaxshi ko‘rinadi va sayt tezroq ochiladi." To'g'ri. Qo'shimcha: mobil internet trafigi ham tejaladi.
+- **Holat:** understood

@@ -34,12 +34,38 @@ export function storeRecord(row: (typeof stores)[number], categoryId: mongoose.T
   };
 }
 
+// Adds the missing demo promotions and returns how many it added. Existing ones, also edited ones, are not touched.
+export async function addPromotions(now = new Date()): Promise<number> {
+  const today = tashkentDay(now);
+  // Everything is read first: if a store is missing, nothing is written.
+  const records = await Promise.all(
+    promotions.map(async ({ id, store, firstDay, lastDay, image, discountPercent, title, terms }) => ({
+      id,
+      data: {
+        type: store ? "store" : "mall",
+        ...(store && { storeId: (await models.Store.findOne({ slug: store }).orFail())._id }),
+        title,
+        terms,
+        imageUrl: `/img/photos/${image}.webp`,
+        ...(discountPercent && { discountPercent }),
+        startsAt: startOfDay(addDays(today, firstDay)),
+        // The day after the last day, because endsAt itself is not included.
+        endsAt: startOfDay(addDays(today, lastDay + 1)),
+        isActive: true,
+      },
+    })),
+  );
+  let added = 0;
+  for (const { id, data } of records) added += await addIfMissing(models.Promotion, { _id: id }, data);
+  return added;
+}
+
 // Adds the missing demo records and returns how many it added. The database must be connected.
 export async function seedDemo(now = new Date()): Promise<number> {
   // Create the indexes before writing, so the unique rules already apply.
   for (const model of Object.values(models)) await (model as mongoose.Model<any>).init();
 
-  const { Category, Floor, MallSettings, Promotion, Store } = models;
+  const { Category, Floor, MallSettings, Store } = models;
   let added = 0;
   for (const category of categories) added += await addIfMissing(Category, { slug: category.slug }, category);
   for (const floor of floors) added += await addIfMissing(Floor, { number: floor.number }, floor);
@@ -54,22 +80,5 @@ export async function seedDemo(now = new Date()): Promise<number> {
   // The empty key means "any record": there is only one mall.
   added += await addIfMissing(MallSettings, {}, mallSettings);
 
-  const today = tashkentDay(now);
-  for (const { id, store, firstDay, lastDay, image, discountPercent, title, terms } of promotions) {
-    const owner = store ? { storeId: (await Store.findOne({ slug: store }).orFail())._id } : {};
-    added += await addIfMissing(Promotion, { _id: id }, {
-      type: store ? "store" : "mall",
-      ...owner,
-      title,
-      terms,
-      imageUrl: `/img/photos/${image}.webp`,
-      ...(discountPercent && { discountPercent }),
-      startsAt: startOfDay(addDays(today, firstDay)),
-      // The day after the last day, because endsAt itself is not included.
-      endsAt: startOfDay(addDays(today, lastDay + 1)),
-      isActive: true,
-    });
-  }
-
-  return added;
+  return added + (await addPromotions(now));
 }

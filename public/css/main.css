@@ -423,18 +423,6 @@ main.wrap {
   color: #fbf8f1;
 }
 
-/* Sizes in em: the hat grows with the letter it sits on. */
-.hero .winter-hat {
-  position: absolute;
-  inset: -0.72em auto auto -0.31em;
-  width: 1.4em;
-  height: auto;
-  max-width: none;
-  rotate: -13deg;
-  filter: drop-shadow(0 0.06em 0.08em rgb(0 0 0 / 0.35));
-  animation: none;
-}
-
 .hero-text .search-bar {
   text-align: start;
 }
@@ -1295,5 +1283,16 @@ button:hover {
     .tile:hover .icon {
       scale: 1.15;
     }
+  }
+}
+
+/* Large screens: less empty space on both sides. Not the whole window, or the cards would grow too big. */
+@media (min-width: 80rem) {
+  .wrap {
+    max-width: 88rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.75rem, 13cqi, 4rem);
   }
 }

@@ -155,6 +155,8 @@ describe("promotions page", () => {
     const html = await page("/ru/promotions");
     for (const text of ["Новогодний праздник", "Скидка 20% на шарфы", "Gucci", "−20%", "Осталось"]) expect(html).toContain(text);
     for (const text of ["Осенние скидки", "Скидка 15% на косметику"]) expect(html).not.toContain(text);
+    // A phone downloads the small photo, a large screen the big one.
+    expect(html).toContain('<source media="(min-width: 60rem)" srcset="/img/photos/promo-gift-large.webp?v&#x3D;dev"><img src="/img/photos/promo-gift.webp?v&#x3D;dev"');
   });
 
   it("hides the promotion of a closed store", async () => {
@@ -201,7 +203,7 @@ describe("home and about", () => {
     expect(html).toContain('href="tel:+998555000507"');
   });
 
-  it("home shows eight active stores, the ones with a promotion first", async () => {
+  it("home opens with Starbucks between BlackBerry and Gucci, and shows every store with a promotion", async () => {
     const html = await page("/uz");
     const found = cards(html);
     expect(found).toHaveLength(8);
@@ -212,7 +214,11 @@ describe("home and about", () => {
       .filter(([card]) => !/data-optional="promotion" hidden/.test(card))
       .flatMap(([card]) => cards(card));
     expect(promoted.length).toBeGreaterThan(0);
-    expect(found.slice(0, promoted.length)).toEqual(promoted);
+    expect(found).toEqual(expect.arrayContaining(promoted));
+    // The carousel starts at the third card. The bright LEGO picture stays far from it.
+    expect(html).toContain('data-start="2"');
+    expect(found.slice(1, 4)).toEqual(["blackberry", "starbucks", "gucci"]);
+    expect(found.at(-1)).toBe("lego");
     // The buttons need the script, so the page itself keeps them hidden.
     expect(html).toContain('<div class="carousel-buttons" hidden>');
   });
