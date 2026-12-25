@@ -17,6 +17,12 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-25 — The home page opens with calm store pictures (0.2.9)
+Source: Khusniddin, 2026-12-25 ("Lego do'koni rasmi juda ko'zni qamashtiradigan holatda")
+
+### Changed
+- The store carousel on the home page opens with Starbucks in the middle, BlackBerry on the left and Gucci on the right. LEGO is the last card.
+
 ## 2026-12-25 — Wider pages and more promotions (0.2.8)
 Source: Khusniddin, 2026-12-25 ("ikki tomondan juda katta joy ochiq qolib ketyabdi", "aksiyalar sonini oshirish kerak")
 
