@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — The dashed way keeps moving instead of stopping after three rounds
+Why: the developer took the stop (after 3.6 seconds) for a fault. The movement also shows the direction to walk. A movement without an end needs a way to stop it (WCAG 2.2.2), so the pause button of the site stops it, and the map page keeps that button after the snow season. A visitor who asked the system for less movement sees a still line; a weak phone still gets three rounds. On this Mac it took about 7% of one processor core.
+Rejected: a movement that starts again from time to time (it would look like a fault again).
+Revisit when: a real phone becomes slow or warm on the map.
+
 ## 2026-12-25 — A robot in the corner of every page answers with ready buttons, without AI
 Why: the developer liked the helper on the mohirdev platform and gave a picture of an own robot; from three versions they chose the one with the burgundy tie. It opens five links that already work: stores, promotions, the way to the cash machine and to the toilet, hours and address. That costs nothing and cannot give a wrong answer. It is a <details> element, so it opens without JavaScript. On a phone it steps aside while the zoom buttons of the map pass under it.
 Rejected: a chat with an AI model (paid, needs a secret key, limits and checks; the PRD has no AI in the first version); a round button for phones (the developer chose the whole robot).
