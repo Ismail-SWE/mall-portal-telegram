@@ -68,7 +68,7 @@
   "map": {
     "title": "Qavat xaritasi",
     "description": "Mohir Mall qavatlari xaritasi: do'kon qayerda joylashganini toping.",
-    "lead": "Do'konni bosing: qayerda ekani va aloqa ma'lumotlari chiqadi.",
+    "lead": "Do'kon yoki xonani bosing: unga boradigan yo'l chiziladi.",
     "floors": "Qavatni tanlang",
     "plan": "{floor} rejasi",
     "empty": "Tez orada",
@@ -81,8 +81,8 @@
     "zoomIn": "Kattalashtirish",
     "zoomOut": "Kichraytirish",
     "reset": "Boshlang'ich holat",
-    "choose": "Do'kon tanlanmagan",
-    "chooseHint": "Xaritada do'konni bosing, unga boradigan yo'l chiziladi.",
+    "choose": "Joy tanlanmagan",
+    "chooseHint": "Xaritada do'kon, bankomat yoki boshqa joyni bosing.",
     "stores": "Shu qavatdagi do'konlar",
     "details": "Batafsil",
     "notFound": "Bunday do'kon topilmadi",
@@ -91,6 +91,8 @@
     "services": "Shu qavatdagi qulayliklar",
     "routeEntrance": "Kirishdan yo'l",
     "routeEscalator": "Eskalatordan yo'l",
+    "roomEntrance": "Qizil uzuq chiziq kirishdan shu yergacha yo'lni ko'rsatadi.",
+    "roomEscalator": "Qizil uzuq chiziq eskalatordan shu yergacha yo'lni ko'rsatadi.",
     "rooms": {
       "pharmacy": "Dorixona",
       "bank": "Bank va bankomat",

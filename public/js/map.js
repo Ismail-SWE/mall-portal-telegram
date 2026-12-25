@@ -1,4 +1,4 @@
-// Quicker map: choosing a store without loading the page again, and zoom. Without this file every place is still a link.
+// Quicker map: choosing a store or a room without loading the page again, and zoom. Without this file every place is still a link.
 // "root" is what holds the map: the whole map page, or a box on the home page (home-map.js), where the address stays as it is.
 export function setUpMap(root) {
   const view = root.querySelector(".map-view");
@@ -13,18 +13,20 @@ export function setUpMap(root) {
   // Moves the drawing sideways to a place; the zoom below fills it in.
   let lookAt = () => {};
 
-  // Choosing a store
-  function choose(slug) {
-    const template = [...root.querySelectorAll("template[data-details]")].find((item) => item.dataset.details === slug);
+  // Choosing a store or a room. "go" is the end of its address: "store=dior", "floor=1&room=bank".
+  const inPlan = (go) => [...plan.querySelectorAll("a[data-go]")].find((link) => link.dataset.go === go);
+
+  function choose(go) {
+    const template = [...root.querySelectorAll("template[data-details]")].find((item) => item.dataset.details === go);
     if (!template) return false;
 
-    for (const link of root.querySelectorAll("a[data-store]")) {
-      if (link.dataset.store === slug) link.setAttribute("aria-current", "true");
+    for (const link of root.querySelectorAll("a[data-go]")) {
+      if (link.dataset.go === go) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
     }
     details.replaceChildren(template.content.cloneNode(true));
 
-    const place = plan.querySelector(`a[data-store="${slug}"]`);
+    const place = inPlan(go);
     for (const part of [pin, way, wayLegend]) part.toggleAttribute("hidden", !place);
     if (place) {
       const line = way.querySelector("polyline");
@@ -43,18 +45,18 @@ export function setUpMap(root) {
     // The message about a wrong link is no longer true.
     document.querySelector("[data-missing]")?.remove();
     // The address can be shared, and the other language opens the same store.
-    history.replaceState(null, "", `${location.pathname}?store=${slug}`);
-    languageSwitch.href = `${languageSwitch.pathname}?store=${slug}`;
+    history.replaceState(null, "", `${location.pathname}?${go}`);
+    languageSwitch.href = `${languageSwitch.pathname}?${go}`;
     return true;
   }
 
   root.addEventListener("click", (event) => {
-    const link = event.target.closest?.("a[data-store]");
+    const link = event.target.closest?.("a[data-go]");
     // With these keys the visitor wants a new tab.
     if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey) return;
-    if (!choose(link.dataset.store)) return;
+    if (!choose(link.dataset.go)) return;
     event.preventDefault();
-    lookAt(plan.querySelector(`a[data-store="${link.dataset.store}"]`), !plan.contains(link));
+    lookAt(inPlan(link.dataset.go), !plan.contains(link));
     // On a phone the details are under the map: the map goes to the top of the screen, so the whole way and the name of
     // the store are visible together. On a wide screen they stand side by side and the page moves only if it has to.
     const under = details.offsetTop > view.offsetTop + view.offsetHeight;

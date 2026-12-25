@@ -1,0 +1,7 @@
+{{!-- Details of a service room beside the map. The rooms are invented for the demo, so there are no hours and no phone. --}}
+<div class="map-store-text">
+  {{> icon id=room}}
+  <p class="map-place">{{@root.floorName}}</p>
+  <h2>{{name}}</h2>
+  <p class="muted">{{#if @root.ground}}{{@root.t.map.roomEntrance}}{{else}}{{@root.t.map.roomEscalator}}{{/if}}</p>
+</div>

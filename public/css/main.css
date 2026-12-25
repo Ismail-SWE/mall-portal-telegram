@@ -1113,7 +1113,12 @@ a.option {
   fill: var(--surface);
 }
 
-/* Rooms that are not stores: no green edge, because they cannot be chosen. */
+/* Rooms that are not stores: no green edge, so that the stores come first. */
+.room {
+  cursor: pointer;
+  outline: none;
+}
+
 .room rect {
   fill: var(--sand);
 }
@@ -1126,6 +1131,27 @@ a.option {
   color: var(--walnut);
 }
 
+.room:active rect {
+  fill: var(--surface);
+}
+
+.room[aria-current] rect {
+  fill: var(--accent);
+}
+
+.room[aria-current] text {
+  fill: var(--on-accent);
+}
+
+.room[aria-current] use {
+  color: var(--on-accent);
+}
+
+.room:focus-visible rect {
+  stroke: var(--ink);
+  stroke-width: 9;
+}
+
 .rooms {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(9.25rem, 1fr));
@@ -1135,12 +1161,24 @@ a.option {
   list-style: none;
 }
 
-.rooms li {
+.rooms a {
   display: flex;
+  color: var(--ink);
+  text-decoration: none;
   align-items: center;
   gap: 0.5rem;
   font-size: 0.875rem;
   line-height: 1.25;
+}
+
+.rooms a[aria-current] {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.rooms a[aria-current] .icon {
+  color: var(--on-accent);
+  background: var(--accent);
 }
 
 .rooms .icon {

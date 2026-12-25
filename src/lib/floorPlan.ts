@@ -10,7 +10,7 @@ export const PHONE_WIDTH = 2.375;
 
 type FloorKey = "floor-1" | "floor-2";
 // Which passage a place opens to.
-type Side = "left" | "right" | "top" | "island" | "bottom";
+type Side = "left" | "right" | "top" | "island" | "bottom" | "middle" | "outside";
 type Point = { x: number; y: number };
 type Box = Point & { width: number; height: number };
 type Place = Box & { side: Side };
@@ -42,6 +42,8 @@ const places = [
 // The passages, where a visitor walks: three across the building and three along it.
 const across = { top: 285, island: 520, bottom: 905 };
 const along = { left: 320, middle: 1000, right: 1680 };
+// Between the wall and what is outside.
+const street = 1130;
 
 // Zone IDs are the ones stores have in the database; they never change (scripts/seed-data.ts).
 export function floorPlan(svgKey: FloorKey) {
@@ -59,6 +61,10 @@ export function floorPlan(svgKey: FloorKey) {
 // Where the tip of the pin stands: in the passage, in front of the place, so it does not cover the name.
 function pin({ x, y, width, height, side }: Place): Point {
   if (side === "left" || side === "right") return { x: along[side], y: y + height / 2 + 35 };
+  // Two rooms look at each other across the middle passage: each has the pin on its own side.
+  if (side === "middle") return { x: x < along.middle ? along.middle - 25 : along.middle + 25, y: y + height / 2 + 35 };
+  // Outside there is no passage: the pin stands on the place itself, at the end without the name.
+  if (side === "outside") return { x: x + width - 45, y: y + height - 15 };
   return { x: x + width / 2, y: side === "bottom" ? y - 10 : across[side] };
 }
 
@@ -73,7 +79,8 @@ export const starts: Record<FloorKey, [Point, Point]> = {
 export function route(svgKey: FloorKey, { side, pin: end }: { side: Side; pin: Point }): Point[] {
   const start = starts[svgKey][end.x < PLAN.width / 2 ? 0 : 1];
   const crossing = { x: start.x, y: across.bottom };
-  if (side === "bottom" || side === "left" || side === "right") return [start, crossing, { x: end.x, y: across.bottom }, end];
+  if (side === "outside") return [start, { x: start.x, y: street }, { x: end.x, y: street }, end];
+  if (side !== "top" && side !== "island") return [start, crossing, { x: end.x, y: across.bottom }, end];
   // To the upper passages: along the one that makes the way shortest.
   const length = (x: number) => Math.abs(x - start.x) + Math.abs(x - end.x);
   const x = Object.values(along).reduce((best, next) => (length(next) < length(best) ? next : best));
@@ -99,17 +106,17 @@ export function placeName(name: string, width: number) {
   return { size, lines: lines.map((text, index) => ({ text, y: Math.round((index - (lines.length - 1) / 2) * step + size * 0.35 + 12) })) };
 }
 
-// Rooms that are not stores: nobody chooses them, they help to find the way. Each name is an icon in
+// Rooms that are not stores. They can be chosen too: the map then shows the way to them. Each name is an icon in
 // public/img/icons.svg and a text in "map.rooms" of the language files.
 // ASSUMPTION: invented for the demo, the client has not sent a plan.
 export type Room = keyof (typeof messages)["uz"]["map"]["rooms"];
 
-const at = (room: Room, { x, y, width, height }: Box) => ({ room, x, y, width, height });
+const at = (room: Room, spot: Place) => ({ room, ...spot });
 // Three rooms beside each pair of escalators.
 const middle = (...names: Room[]) =>
-  names.map((room, index) => ({ room, x: index < 3 ? 620 : 1060, y: 550 + 90 * (index % 3), width: 320, height: 75 }));
+  names.map((room, index) => ({ room, x: index < 3 ? 620 : 1060, y: 550 + 90 * (index % 3), width: 320, height: 75, side: "middle" as const }));
 // Outside the building.
-const outside = (room: Room, x: number, width: number) => ({ room, x, y: 1140, width, height: 100 });
+const outside = (room: Room, x: number, width: number) => ({ room, x, y: 1140, width, height: 100, side: "outside" as const });
 
 // The spots that the stores leave free, in the same order on both floors.
 const between = (...names: Room[]) => {
@@ -117,7 +124,7 @@ const between = (...names: Room[]) => {
   return [...spots, bottom(280, 150), bottom(780, 210), bottom(1570, 150)].map((spot, index) => at(names[index]!, spot));
 };
 
-const rooms: Record<FloorKey, (Box & { room: Room })[]> = {
+const rooms: Record<FloorKey, (Place & { room: Room })[]> = {
   "floor-1": [
     ...between(
       "supermarket", "pharmacy", "bank", "cosmetics", "cleaning",
@@ -146,16 +153,20 @@ const rooms: Record<FloorKey, (Box & { room: Room })[]> = {
 
 // A high room has its icon above the name, a low one beside it.
 export function floorRooms(svgKey: FloorKey, names: Record<Room, string>) {
-  return rooms[svgKey].map((box) => {
+  return rooms[svgKey].map((box, index, all) => {
     const high = box.height > 120;
     const space = high ? box.width - 24 : box.width - 92;
     const { size, lines } = wrap(names[box.room], space, high ? 60 : box.height - 12, high ? 30 : 28);
     const step = size * 1.1;
     const icon = 48;
     const middleY = box.y + box.height / 2 + (high ? 30 : 0);
+    // The second toilet of a floor is "toilet-2" in the address.
+    const same = all.slice(0, index).filter(({ room }) => room === box.room).length;
     return {
       ...box,
+      id: same ? `${box.room}-${same + 1}` : box.room,
       name: names[box.room],
+      pin: pin(box),
       icon: high
         ? { size: icon, x: box.x + (box.width - icon) / 2, y: box.y + 14 }
         : { size: icon, x: box.x + 18, y: box.y + (box.height - icon) / 2 },

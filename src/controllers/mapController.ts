@@ -40,12 +40,15 @@ export const showMap: RequestHandler = async (req, res) => {
     selected: record.slug === wanted?.slug,
   }));
 
+  // Corner by corner, as an SVG line wants it.
+  const way = (key: Parameters<typeof route>[0], place: Parameters<typeof route>[1]) =>
+    route(key, place).map(({ x, y }) => `${x},${y}`).join(" ");
   const places = floor
     ? floorPlan(floor.svgKey).map((place) => {
         const store = stores.find((item) => item.zoneId === place.zoneId);
         return {
           ...place,
-          route: route(floor.svgKey, place).map(({ x, y }) => `${x},${y}`).join(" "),
+          route: way(floor.svgKey, place),
           label: floor.zones.find((zone) => zone.zoneId === place.zoneId)?.label ?? "",
           store,
           name: store && placeName(store.name, place.width),
@@ -54,13 +57,22 @@ export const showMap: RequestHandler = async (req, res) => {
       })
     : [];
 
-  const rooms = floor ? floorRooms(floor.svgKey, t.map.rooms) : [];
+  const rooms = floor
+    ? floorRooms(floor.svgKey, t.map.rooms).map((room) => ({
+        ...room,
+        route: way(floor.svgKey, room),
+        go: `floor=${floor.number}&room=${room.id}`,
+        // A store in the address wins.
+        selected: query.store === "" && query.room === room.id,
+      }))
+    : [];
 
   if (missing) {
     doNotKeep(res);
     res.status(404);
   }
-  const target = places.find((place) => place.store?.selected);
+  const chosenRoom = rooms.find((room) => room.selected);
+  const target = places.find((place) => place.store?.selected) ?? chosenRoom;
   const begin = floor ? starts[floor.svgKey] : [];
   res.render("map", {
     title: `${t.map.title} | ${t.site.name}`,
@@ -77,10 +89,12 @@ export const showMap: RequestHandler = async (req, res) => {
     services: rooms.filter((room, index) => rooms.findIndex((item) => item.name === room.name) === index),
     stores,
     chosen: stores.find((store) => store.selected),
+    chosenRoom,
+    floorName: floor?.name[lang],
     // Two entrances, or upstairs two pairs of escalators at the same places.
     begin,
-    // The way to a store on the right begins at the right one. Without a store a phone shows the left one.
-    start: target && target.centre.x > PLAN.width / 2 ? begin[1] : begin[0],
+    // The circle stands where the drawn way begins. Without a chosen place a phone shows the left entrance.
+    start: target ? begin.find(({ x, y }) => target.route.startsWith(`${x},${y} `)) : begin[0],
     target,
   });
 };

@@ -18,11 +18,13 @@ describe("floor plan", () => {
   it("keeps stores, rooms and pins inside the drawing, and none of them covers another", () => {
     for (const [floor, plan] of plans.entries()) {
       // The pin is about 60 wide and 85 high, with its tip at the bottom.
-      const pins = plan.map(({ zoneId, pin }) => ({ name: `pin ${zoneId}`, x: pin.x - 30, y: pin.y - 85, width: 60, height: 85 }));
+      // Outside it stands on its own place.
+      const targets = [...plan.map(({ zoneId, pin }) => ({ name: zoneId, pin })), ...floorRooms(keys[floor]!, uz.map.rooms)];
+      const pins = targets.map(({ name, pin }) => ({ name: `pin ${name}`, x: pin.x - 30, y: pin.y - 85, width: 60, height: 85 }));
       const boxes = [...plan.map((place) => ({ ...place, name: place.zoneId })), ...floorRooms(keys[floor]!, uz.map.rooms)];
       for (const [index, a] of boxes.entries()) {
         expect(a.x >= 0 && a.y >= 0 && a.x + a.width <= PLAN.width && a.y + a.height <= PLAN.height, a.name).toBe(true);
-        for (const b of [...boxes.slice(index + 1), ...pins]) {
+        for (const b of [...boxes.slice(index + 1), ...pins.filter((pin) => pin.name !== `pin ${a.name}`)]) {
           const apart = a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y;
           expect(apart, `${a.name} and ${b.name}`).toBe(true);
         }
@@ -33,23 +35,31 @@ describe("floor plan", () => {
   it("leads to every place through the passages, never through a store or a room", () => {
     for (const [floor, plan] of plans.entries()) {
       const key = keys[floor]!;
+      // No two places share a pin.
+      const places = new Set<string>();
       const boxes = [...plan.map((place) => ({ ...place, name: place.zoneId })), ...floorRooms(key, uz.map.rooms)];
-      for (const place of plan) {
+      for (const place of boxes) {
         const points = route(key, place);
         expect(starts[key]).toContainEqual(points[0]);
         expect(points.at(-1)).toEqual(place.pin);
+        expect(places.has(place.pin.x + " " + place.pin.y), place.name).toBe(false);
+        places.add(place.pin.x + " " + place.pin.y);
         // A phone shows the middle of the way (map.js): both its ends and the whole store must be on the screen.
         const seen = PLAN.width / PHONE_WIDTH;
         const xs = points.map(({ x }) => x);
         const from = Math.min(Math.max((Math.min(...xs) + Math.max(...xs)) / 2 - seen / 2, 0), PLAN.width - seen);
-        for (const x of [...xs, place.x, place.x + place.width]) expect(x >= from && x <= from + seen, `way to ${place.zoneId} on a phone`).toBe(true);
+        // The places outside are long; there the pin is enough.
+        const edges = place.side === "outside" ? [] : [place.x, place.x + place.width];
+        for (const x of [...xs, ...edges]) expect(x >= from && x <= from + seen, `way to ${place.name} on a phone`).toBe(true);
         for (const [index, b] of points.slice(1).entries()) {
           const a = points[index]!;
-          expect(a.x === b.x || a.y === b.y, `${place.zoneId}: a straight line`).toBe(true);
+          expect(a.x === b.x || a.y === b.y, `${place.name}: a straight line`).toBe(true);
           for (const box of boxes) {
+            // Outside the way ends on the place itself.
+            if (box === place && box.side === "outside") continue;
             const apart =
               Math.max(a.x, b.x) <= box.x || Math.min(a.x, b.x) >= box.x + box.width || Math.max(a.y, b.y) <= box.y || Math.min(a.y, b.y) >= box.y + box.height;
-            expect(apart, `way to ${place.zoneId} and ${box.name}`).toBe(true);
+            expect(apart, `way to ${place.name} and ${box.name}`).toBe(true);
           }
         }
       }

@@ -91,17 +91,37 @@ describe("address of the map", () => {
 });
 
 describe("other rooms", () => {
-  it("each floor shows its own rooms, in the drawing and in the list, and none can be chosen", async () => {
+  it("each floor shows its own rooms, in the drawing and in the list, and each of them can be chosen", async () => {
     const first = await page("/uz/map?floor=1");
     const second = await page("/uz/map?floor=2");
-    expect(first).toContain("Dorixona</li>");
+    expect(first).toContain("Dorixona</a></li>");
     expect(first).not.toContain("Sport zal");
-    expect(second).toContain("Sport zal</li>");
+    expect(second).toContain("Sport zal</a></li>");
     expect(first.match(/class="room"/g)).toHaveLength(25);
     expect(second.match(/class="room"/g)).toHaveLength(23);
     // Two toilets upstairs, one line in the list.
-    expect(second.match(/Hojatxona<\/li>/g)).toHaveLength(1);
-    expect(second).not.toMatch(/<a[^>]*>\s*<g class="room"/);
+    expect(second.match(/Hojatxona<\/a><\/li>/g)).toHaveLength(1);
+  });
+
+  it("a chosen room is marked alone, with its own way and details", async () => {
+    const html = await page("/uz/map?floor=1&room=bank");
+    const marked = [...drawing(html).matchAll(/<a [^>]*aria-current="true"[^>]*>/g)].map(([tag]) => tag);
+    expect(marked).toHaveLength(1);
+    expect(marked[0]).toContain("room=bank");
+    expect(html).toContain(`<polyline points="${attribute(marked[0]!, "data-route")}"/>`);
+    expect(pinHidden(html)).toBe(false);
+    // The bank stands exactly in the middle: the circle must be at the entrance where the line begins.
+    const [x, y] = attribute(marked[0]!, "data-route")!.split(/[ ,]/);
+    expect(html).toContain(`<circle cx="${x}" cy="${y}" r="13"/>`);
+    expect(html.slice(html.indexOf('id="map-store"'))).toMatch(/^[\s\S]{0,900}<h2>Bank va bankomat<\/h2>/);
+    expect(html).toContain('id="switch" href="/ru/map?floor=1&amp;room=bank"');
+  });
+
+  it("an unknown room marks nothing, and a store in the address wins", async () => {
+    for (const room of ["gym", "no-such-room", "%3Cscript%3E"]) expect(pinHidden(await page(`/uz/map?floor=1&room=${room}`)), room).toBe(true);
+    const html = await page("/uz/map?store=dior&room=bank");
+    expect(chosen(html).map(([slug]) => slug)).toEqual(["dior"]);
+    expect(drawing(html).match(/aria-current="true"/g)).toHaveLength(1);
   });
 });
 
