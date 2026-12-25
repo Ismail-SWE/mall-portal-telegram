@@ -12,6 +12,7 @@
     "test": "vitest run",
     "test:unit": "vitest run tests/unit",
     "seed": "tsx scripts/seed.ts",
+    "seed:admin": "tsx scripts/seed-admin.ts",
     "demo:pictures": "tsx scripts/demo-pictures.ts",
     "demo:stores": "tsx scripts/more-stores.ts",
     "search:reindex": "tsx scripts/search-reindex.ts",

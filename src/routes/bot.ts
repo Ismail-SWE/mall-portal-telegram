@@ -1,15 +1,9 @@
-import { createHash, timingSafeEqual } from "node:crypto";
 import express, { Router, type RequestHandler } from "express";
 import { type Bot, type BotConfig, type Context, webhookCallback } from "grammy";
 import { createBot } from "../bot/bot.js";
 import { botConfig, webhookSecret } from "../config/env.js";
 import { HttpError } from "../lib/httpError.js";
-
-// Compares hashes, so the time taken says nothing about the secret.
-function sameText(a: string, b: string): boolean {
-  const hash = (text: string) => createHash("sha256").update(text).digest();
-  return timingSafeEqual(hash(a), hash(b));
-}
+import { sameText } from "../lib/sameText.js";
 
 // Runs before the body is read: a stranger cannot make us parse anything.
 const onlyTelegram: RequestHandler = (req, res, next) => {

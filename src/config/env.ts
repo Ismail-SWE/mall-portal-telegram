@@ -42,3 +42,35 @@ export function webhookSecret(): string | null {
   const result = webhookSecretSchema.safeParse(process.env.BOT_WEBHOOK_SECRET);
   return result.success ? result.data : null;
 }
+
+// Two different random texts: one signs the login, the other makes the tokens of the forms.
+const adminSchema = z
+  .object({ JWT_SECRET: z.string().min(32), CSRF_SECRET: z.string().min(32) })
+  .refine((secrets) => secrets.JWT_SECRET !== secrets.CSRF_SECRET);
+
+// Null when they are missing or too short: the admin panel then stays closed, the shopper pages work.
+export function adminSecrets(): { jwt: string; csrf: string } | null {
+  const result = adminSchema.safeParse(process.env);
+  return result.success ? { jwt: result.data.JWT_SECRET, csrf: result.data.CSRF_SECRET } : null;
+}
+
+export const MIN_PASSWORD = 12;
+// Hashing a very long text would keep the server busy.
+export const MAX_PASSWORD = 200;
+
+const firstAdminSchema = z.object({
+  ADMIN_SEED_EMAIL: z.string().trim().toLowerCase().pipe(z.email()),
+  ADMIN_SEED_PASSWORD: z.string().min(MIN_PASSWORD).max(MAX_PASSWORD),
+  ADMIN_SEED_NAME: z.string().trim().min(1).max(100).default("Admin"),
+});
+
+// Only for scripts/seed-admin.ts. The error names the variables, never their values.
+export function firstAdmin(): { email: string; password: string; name: string } {
+  const result = firstAdminSchema.safeParse(process.env);
+  if (!result.success) {
+    const names = [...new Set(result.error.issues.map((issue) => String(issue.path[0])))];
+    throw new Error(`Check ${names.join(", ")} (a valid email; a password of ${MIN_PASSWORD} to ${MAX_PASSWORD} characters)`);
+  }
+  const { ADMIN_SEED_EMAIL: email, ADMIN_SEED_PASSWORD: password, ADMIN_SEED_NAME: name } = result.data;
+  return { email, password, name };
+}

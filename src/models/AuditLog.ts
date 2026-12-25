@@ -17,4 +17,7 @@ const auditLogSchema = new Schema(
   { timestamps: { createdAt: true, updatedAt: false } },
 );
 
+// The history page shows the newest first.
+auditLogSchema.index({ createdAt: -1, _id: -1 });
+
 export const AuditLog = model("AuditLog", auditLogSchema, "auditLogs");
