@@ -166,8 +166,44 @@
     "empty": "Ma'lumot tez orada qo'shiladi."
   },
   "bot": {
-    "welcome": "Assalomu alaykum! Mohir Mall botiga xush kelibsiz. Do'konlar, qidiruv va aksiyalar quyidagi tugmada.",
-    "openSite": "Mohir Mall'ni ochish"
+    "welcome": "Assalomu alaykum! Mohir Mall botiga xush kelibsiz.\n\nDo'kon nomini yoki kerakli narsani yozing, masalan: sharf. Yoki quyidan tanlang.",
+    "menuTitle": "Nima kerak? Tanlang yoki do'kon nomini yozing.",
+    "openSite": "Mohir Mall'ni ochish",
+    "menu": "Menyu",
+    "find": "Do'kon topish",
+    "promotions": "Aksiyalar",
+    "map": "Qavatlar xaritasi",
+    "about": "Biz haqimizda",
+    "visit": "Manzil va ish vaqti",
+    "contact": "Bog'lanish",
+    "language": "Til / Язык",
+    "delete": "Ma'lumotimni o'chirish",
+    "help": "Qo'llanma",
+    "findText": "Do'kon nomini yoki kerakli narsani yozib yuboring, masalan: sharf.\n\nYoki kategoriyani tanlang:",
+    "found": "Topildi: {n}",
+    "more": "Hammasini ko'rish",
+    "notFound": "«{q}» bo'yicha do'kon topilmadi. Boshqa so'z yozib ko'ring yoki kategoriyani tanlang.",
+    "emptyCategory": "Bu kategoriyada hozircha do'kon yo'q.",
+    "gone": "Bu do'kon endi yo'q. Boshqasini qidirib ko'ring.",
+    "details": "Batafsil",
+    "city": "Shahar xaritasida ochish",
+    "mapText": "Qavatni tanlang, xarita shu yerda ochiladi:",
+    "languageText": "Tilni tanlang / Выберите язык",
+    "languageSaved": "Tayyor, endi o'zbekcha yozaman.",
+    "deleted": "Ma'lumotingiz o'chirildi. Bot siz tanlagan tilni endi eslamaydi.",
+    "helpText": "Do'kon nomini yozsangiz, bot uni topadi. Menyu: /menu, til: /language.\n\nBot faqat chat raqami, tanlagan tilingiz va oxirgi faollik vaqtini saqlaydi. /delete ularni o'chiradi.",
+    "onlyText": "Men faqat matnni tushunaman. Do'kon nomini yozing yoki menyudan tanlang.",
+    "tooMany": "So'rovlar juda ko'p. Bir daqiqadan keyin yozing.",
+    "commands": {
+      "menu": "Menyu",
+      "stores": "Do'kon topish",
+      "promotions": "Aksiyalar",
+      "map": "Qavatlar xaritasi",
+      "visit": "Manzil va ish vaqti",
+      "language": "Til / Язык",
+      "help": "Qo'llanma",
+      "delete": "Ma'lumotimni o'chirish"
+    }
   },
   "errors": {
     "backHome": "Bosh sahifaga qaytish",
@@ -202,5 +238,53 @@
     "bank": "Bankomat qayerda?",
     "toilet": "Hojatxona qayerda?",
     "visit": "Ish vaqti va manzil"
+  },
+  "help": {
+    "title": "Qo'llanma",
+    "description": "Mohir Mall saytidan, xaritadan va Telegram botdan qanday foydalaniladi.",
+    "lead": "Do'konni topishdan unga yetib borishgacha, qisqa qadamlar bilan.",
+    "parts": [
+      {
+        "title": "Do'konni topish",
+        "steps": [
+          "«Do'konlar» bo'limini oching.",
+          "Do'kon nomini yoki kerakli narsani yozing, masalan: sharf. Lotin yoki kirill yozuvining farqi yo'q.",
+          "Kategoriya yoki qavatni tanlasangiz, ro'yxat qisqaradi.",
+          "Do'kon nomini bossangiz, ish vaqti, telefon va aksiyalari ochiladi."
+        ]
+      },
+      {
+        "title": "Xaritada yo'l topish",
+        "steps": [
+          "Do'kon yonidagi «Xaritada» tugmasini bosing yoki «Xarita» bo'limini oching.",
+          "Do'kon yoki xonani bosing: kirishdan unga boradigan yo'l chiziladi.",
+          "Yuqorida qavatni va qaysi kirishda turganingizni almashtirish mumkin.",
+          "Xaritani ikki barmoq bilan yoki «+» va «−» tugmalari bilan kattalashtiring."
+        ]
+      },
+      {
+        "title": "Aksiyalar",
+        "steps": [
+          "«Aksiyalar» bo'limida faqat hozir amal qilayotgan takliflar turadi.",
+          "Har birida shartlari, muddati va necha kun qolgani yozilgan."
+        ]
+      },
+      {
+        "title": "Telegram bot",
+        "steps": [
+          "Botni oching va «Boshlash» (Start) tugmasini bosing.",
+          "Do'kon nomini xabar qilib yozing yoki menyudan kategoriyani tanlang.",
+          "«Xaritada ko'rish» tugmasi saytni Telegram ichida, kerakli qavatda ochadi.",
+          "Bot faqat siz tanlagan tilni eslab qoladi. /delete buyrug'i bu yozuvni darhol o'chiradi."
+        ]
+      },
+      {
+        "title": "Tilni almashtirish",
+        "steps": [
+          "Saytda yuqoridagi «Русский» tugmasini bosing: shu sahifa rus tilida ochiladi.",
+          "Botda menyudagi «Til» tugmasini bosing yoki /language deb yozing."
+        ]
+      }
+    ]
   }
 }

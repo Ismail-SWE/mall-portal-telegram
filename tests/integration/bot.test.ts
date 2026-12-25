@@ -1,0 +1,299 @@
+import type { Bot } from "grammy";
+import { GrammyError } from "grammy";
+import request from "supertest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { seedDemo } from "../../scripts/seed-lib.js";
+import { createApp } from "../../src/app.js";
+import { type BotContext, createBot } from "../../src/bot/bot.js";
+import { connectDb } from "../../src/db.js";
+import { BotChat, Category, MallSettings, Promotion, Store } from "../../src/models/index.js";
+import { startTestDb } from "../helpers/db.js";
+
+const BASE = "https://mall.example";
+const CHAT = 7;
+const botInfo = { id: 1, is_bot: true, first_name: "Test", username: "test_bot" } as Bot["botInfo"];
+
+let stop: () => Promise<void>;
+let bot: Bot<BotContext>;
+let sent: { method: string; payload: any }[];
+// Telegram's answer to a method: a refusal with this text.
+let refuse: Record<string, string>;
+let updateId = 0;
+
+beforeAll(async () => {
+  stop = await startTestDb();
+  await connectDb();
+  await seedDemo();
+  await BotChat.init();
+});
+afterAll(async () => stop());
+
+beforeEach(async () => {
+  await BotChat.deleteMany();
+  sent = [];
+  refuse = {};
+  // A new bot for each test, so the limit of one test does not reach the next.
+  bot = createBot(`1:${"a".repeat(35)}`, BASE, { botInfo });
+  bot.api.config.use(async (_previous, method, payload) => {
+    sent.push({ method, payload });
+    if (refuse[method]) throw new GrammyError("refused", { ok: false, error_code: 400, description: refuse[method] }, method, payload as any);
+    return { ok: true, result: true } as any;
+  });
+});
+
+const from = (language: string) => ({ id: CHAT, is_bot: false, first_name: "Ism", username: "secret_name", language_code: language });
+const chat = { id: CHAT, type: "private" as const, first_name: "Ism" };
+
+async function write(text: string, language = "uz") {
+  const command = /^\/\w+/.exec(text)?.[0];
+  sent.length = 0;
+  await bot.handleUpdate({
+    update_id: ++updateId,
+    message: { message_id: updateId, date: 0, chat, from: from(language), text, ...(command && { entities: [{ type: "bot_command", offset: 0, length: command.length }] }) },
+  } as any);
+  return said();
+}
+
+async function tap(data: string, language = "uz", message: object = { text: "Menyu" }) {
+  sent.length = 0;
+  await bot.handleUpdate({
+    update_id: ++updateId,
+    callback_query: { id: "1", chat_instance: "1", from: from(language), data, message: { message_id: 1, date: 1, chat, ...message } },
+  } as any);
+  return said();
+}
+
+// The last thing the visitor sees.
+function said() {
+  const { method, payload } = sent.filter((call) => call.method !== "answerCallbackQuery").at(-1) ?? { method: "", payload: {} };
+  const buttons: any[] = payload.reply_markup?.inline_keyboard?.flat() ?? [];
+  return { method, text: String(payload.text ?? payload.caption ?? ""), photo: payload.photo, buttons, data: buttons.map((button) => button.callback_data).filter(Boolean) as string[] };
+}
+const storesIn = (answer: { data: string[] }) => answer.data.filter((item) => item.startsWith("store:")).map((item) => item.slice(6));
+
+describe("menu and language", () => {
+  it("every button of the menu gets an answer", async () => {
+    const { data } = await write("/start");
+    expect(data).toEqual(["find", "promotions", "map", "about", "visit", "contact", "language", "delete"]);
+    for (const button of data) {
+      const answer = await tap(button);
+      expect(answer.text, button).not.toBe("");
+      expect(sent.some((call) => call.method === "answerCallbackQuery"), button).toBe(true);
+    }
+  });
+
+  it("every command of the list that Telegram shows gets its own answer", async () => {
+    const { messages } = await import("../../src/i18n/index.js");
+    const menu = (await write("/unknown")).text;
+    for (const command of Object.keys(messages.uz.bot.commands)) {
+      const { text } = await write(`/${command}`);
+      expect(text).not.toBe("");
+      if (command !== "menu") expect(text, command).not.toBe(menu);
+    }
+  });
+
+  it("remembers the chosen language, and stores nothing except the chat, the language and the time", async () => {
+    // Until a language is chosen, nothing is stored.
+    expect((await write("/menu", "ru")).text).toContain("Что вам нужно");
+    expect(await BotChat.countDocuments()).toBe(0);
+
+    await tap("language:ru");
+    expect((await write("/menu")).text).toContain("Что вам нужно");
+    const records = await BotChat.collection.find().toArray();
+    expect(records).toHaveLength(1);
+    expect(Object.keys(records[0]!).sort()).toEqual(["_id", "chatId", "lang", "lastActiveAt"]);
+
+    // The same tap sent twice.
+    await tap("language:ru");
+    expect(await BotChat.countDocuments()).toBe(1);
+  });
+
+  it("/delete and the button remove the record, and the bot speaks the language of the visitor's Telegram again", async () => {
+    for (const remove of [() => write("/delete"), () => tap("delete")]) {
+      await tap("language:ru");
+      expect((await remove()).text).toContain("o'chirildi");
+      expect(await BotChat.countDocuments()).toBe(0);
+      expect((await write("/menu")).text).toContain("Nima kerak");
+      expect(await BotChat.countDocuments()).toBe(0);
+    }
+  });
+
+  it("forgets a visitor who blocked the bot, and only then", async () => {
+    await tap("language:ru");
+    const change = (status: string) =>
+      bot.handleUpdate({ update_id: ++updateId, my_chat_member: { chat, from: from("uz"), date: 0, old_chat_member: { status: "member", user: botInfo }, new_chat_member: { status, user: botInfo } } } as any);
+    await change("member");
+    expect(await BotChat.countDocuments()).toBe(1);
+    await change("kicked");
+    expect(await BotChat.countDocuments()).toBe(0);
+  });
+
+  it("notes the last visit once a day, and MongoDB forgets a chat after 180 days", async () => {
+    await tap("language:uz");
+    const at = async () => (await BotChat.findOne({ chatId: CHAT }).lean())!.lastActiveAt.getTime();
+    const hours = (count: number) => new Date(Date.now() - count * 3_600_000);
+
+    const recent = hours(23);
+    await BotChat.updateOne({ chatId: CHAT }, { lastActiveAt: recent });
+    await write("/menu");
+    expect(await at()).toBe(recent.getTime());
+
+    await BotChat.updateOne({ chatId: CHAT }, { lastActiveAt: hours(25) });
+    await write("/menu");
+    expect(await at()).toBeGreaterThan(hours(1).getTime());
+
+    const indexes = await BotChat.collection.indexes();
+    expect(indexes.find((index) => index.key.lastActiveAt)?.expireAfterSeconds).toBe(15_552_000);
+  });
+});
+
+describe("stores", () => {
+  it("finds the same stores in the same order as the site, in every spelling", async () => {
+    const app = createApp();
+    for (const q of ["sharf", "şarf", "шарф", "nike", "kiyim", "обувь"]) {
+      const site = (await request(app).get("/api/search").query({ q, lang: "uz" })).body.stores.map((store: { url: string }) => store.url.split("/").at(-1));
+      const answer = await write(q);
+      expect(site.length, q).toBeGreaterThan(0);
+      expect(storesIn(answer), q).toEqual(site.slice(0, 20));
+    }
+  });
+
+  it("opens the catalogue with the same search", async () => {
+    const more = (await write("шарф & co")).buttons.concat((await write("шарф")).buttons).find((button) => button.web_app);
+    expect(more.web_app.url).toBe(`${BASE}/uz/stores?q=%D1%88%D0%B0%D1%80%D1%84`);
+  });
+
+  it("offers the categories when nothing is found, and repeats the text safely", async () => {
+    const answer = await write("<b>yoq</b> & $& {q}");
+    expect(answer.text).toContain("«&lt;b&gt;yoq&lt;/b&gt; &amp; $&amp; {q}»");
+    expect(answer.data.filter((item) => item.startsWith("category:"))).toHaveLength(await Category.countDocuments({ isActive: true }));
+  });
+
+  it("lists every store of a category", async () => {
+    const category = (await Category.findOne({ slug: "shoes" }).lean())!;
+    const expected = await Store.find({ categoryId: category._id, isActive: true }).distinct("slug");
+    expect((await tap("find")).data).toContain("category:shoes");
+    expect(storesIn(await tap("category:shoes")).sort()).toEqual(expected.sort());
+  });
+
+  it("shows a store with its picture, floor, phone and the map on the right store", async () => {
+    await tap("language:ru");
+    const store = (await Store.findOne({ slug: "nike" }).lean())!;
+    const answer = await tap("store:nike");
+    expect(answer.method).toBe("sendPhoto");
+    expect(answer.photo).toMatch(new RegExp(`^${BASE}${store.imageUrl}`));
+    expect(answer.text).toContain(store.description.ru);
+    expect(answer.text).toMatch(/этаж/);
+    expect(answer.text.replace(/ /g, "")).toContain(store.phone);
+    expect(answer.buttons[0].web_app.url).toBe(`${BASE}/ru/map?store=nike`);
+  });
+
+  it("still answers with the text when Telegram refuses the picture", async () => {
+    refuse.sendPhoto = "Bad Request: wrong type of the web page content";
+    const answer = await tap("store:nike");
+    expect(answer.method).toBe("sendMessage");
+    expect(answer.text).toContain("Nike");
+  });
+
+  it("keeps within the length of a picture's text and lets no markup in", async () => {
+    const long = { uz: "<i>&".repeat(125), ru: "x" };
+    await Store.updateOne({ slug: "nike" }, { description: long, workingHours: { uz: "<".repeat(80), ru: "x" } });
+    const { text } = await tap("store:nike");
+    const shown = text.replace(/<\/?b>/g, "");
+    expect(shown).not.toContain("<");
+    expect(shown.replace(/&(amp|lt|gt);/g, "x").length).toBeLessThanOrEqual(1024);
+    await seedDemo();
+  });
+
+  it("says so when a store was closed after its button was sent", async () => {
+    await Store.updateOne({ slug: "nike" }, { isActive: false });
+    expect((await tap("store:nike")).text).toContain("endi yo'q");
+    expect(storesIn(await write("nike"))).not.toContain("nike");
+    await Store.updateOne({ slug: "nike" }, { isActive: true });
+  });
+
+  it("shows a changed phone at once, the same as the site (F12)", async () => {
+    await Store.updateOne({ slug: "gucci" }, { phone: "+998711112233" });
+    const site = await request(createApp()).get("/uz/stores/gucci");
+    expect(site.text).toContain("+998711112233");
+    expect((await tap("store:gucci")).text).toContain("+998 71 111 22 33");
+  });
+});
+
+describe("mall, promotions and map", () => {
+  it("shows only the promotions that are active now", async () => {
+    const now = new Date();
+    const titles = (filter: object) => Promotion.find(filter).then((items) => items.map((item) => item.title.uz));
+    const active = await titles({ isActive: true, startsAt: { $lte: now }, endsAt: { $gt: now } });
+    const later = await titles({ startsAt: { $gt: now } });
+    const { text } = await tap("promotions");
+    expect(active.length).toBeGreaterThan(0);
+    for (const title of active.slice(0, 5)) expect(text).toContain(title.replace(/&/g, "&amp;"));
+    for (const title of later) expect(text).not.toContain(title);
+    expect(text.length).toBeLessThanOrEqual(4096);
+  });
+
+  it("shows the address, the hours and the phone from the mall settings", async () => {
+    const mall = (await MallSettings.findOne().lean())!;
+    const { text } = await tap("visit");
+    expect(text).toContain(mall.address.uz);
+    expect(text).toContain(mall.workingHours.uz);
+    expect((await tap("contact")).text.replace(/ /g, "")).toContain(mall.phone);
+  });
+
+  it("offers the mall's Telegram, unless it is this same bot", async () => {
+    const links = async () => (await tap("contact")).buttons.filter((button) => button.url).map((button) => button.url);
+    await MallSettings.updateOne({}, { telegramUrl: "https://t.me/Test_Bot" });
+    expect(await links()).toEqual([]);
+    await MallSettings.updateOne({}, { telegramUrl: "https://t.me/other" });
+    expect(await links()).toEqual(["https://t.me/other"]);
+  });
+
+  it("opens the map on each floor", async () => {
+    const urls = (await tap("map")).buttons.flatMap((button) => button.web_app?.url ?? []);
+    expect(urls).toEqual([`${BASE}/uz/map?floor=1`, `${BASE}/uz/map?floor=2`]);
+  });
+
+  it("works before the mall details are filled in", async () => {
+    await MallSettings.deleteMany();
+    for (const screen of ["about", "visit", "contact"]) expect((await tap(screen)).text, screen).toContain("tez orada");
+    await seedDemo();
+  });
+});
+
+describe("messages in the chat", () => {
+  it("a button changes its own message; after a picture or in an old message a new one is sent", async () => {
+    expect((await tap("menu")).method).toBe("editMessageText");
+    expect((await tap("menu", "uz", { photo: [], caption: "Nike" })).method).toBe("sendMessage");
+    refuse.editMessageText = "Bad Request: message can't be edited";
+    expect((await tap("menu")).method).toBe("sendMessage");
+    refuse.editMessageText = "Bad Request: message is not modified";
+    expect((await tap("menu")).method).toBe("editMessageText");
+  });
+
+  it("asks for a text when it gets a picture, and ignores a button that it never made", async () => {
+    await bot.handleUpdate({ update_id: ++updateId, message: { message_id: 1, date: 0, chat, from: from("uz"), photo: [] } } as any);
+    expect(said().text).toContain("faqat matnni");
+    for (const data of ["store:../../admin", "language:xx", "category:$ne"]) expect((await tap(data)).method, data).toBe("");
+  });
+
+  it("stops answering a chat that sends too much, and says so once", async () => {
+    let notices = 0;
+    for (let n = 0; n < 45; n++) if ((await write("nike")).text.includes("juda ko'p")) notices++;
+    expect(notices).toBe(1);
+    expect(sent).toEqual([]);
+  }, 20_000);
+
+  it("writes neither the text nor the visitor into the log when something fails", async () => {
+    const lines: unknown[][] = [];
+    const original = console.error;
+    console.error = (...line: unknown[]) => void lines.push(line);
+    refuse.sendMessage = "Forbidden: bot was blocked by the user";
+    try {
+      await write("maxfiy matn");
+    } finally {
+      console.error = original;
+    }
+    expect(lines).toEqual([["Bot handler failed:", "GrammyError"]]);
+  });
+});

@@ -1,15 +1,16 @@
 import { Bot } from "grammy";
 import request from "supertest";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { createBot } from "../../src/bot/bot.js";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { createApp } from "../../src/app.js";
+import { startTestDb } from "../helpers/db.js";
 
 const token = `123456:${"a".repeat(35)}`;
 const secret = "s".repeat(40);
 const botInfo = { id: 123456, is_bot: true, first_name: "Test", username: "test_bot" } as Bot["botInfo"];
 
 // A bot that records what it would send instead of calling Telegram.
-function fakeBot(sent: { method: string; payload: any }[], fail = false) {
+async function fakeBot(sent: { method: string; payload: any }[], fail = false) {
+  const { createBot } = await import("../../src/bot/bot.js");
   const bot = createBot(token, "https://mall.example", { botInfo });
   bot.api.config.use(async (_previous, method, payload) => {
     sent.push({ method, payload });
@@ -37,7 +38,8 @@ async function send(update: object, header: string | null = secret, fail = false
   const sent: { method: string; payload: any }[] = [];
   const { botRouter } = await import("../../src/routes/bot.js");
   const express = (await import("express")).default;
-  const app = express().use(botRouter(() => fakeBot(sent, fail)));
+  const bot = await fakeBot(sent, fail);
+  const app = express().use(botRouter(() => bot));
   const post = request(app).post("/bot/webhook");
   if (header !== null) post.set("X-Telegram-Bot-Api-Secret-Token", header);
   const response = await post.send(update);
@@ -45,6 +47,10 @@ async function send(update: object, header: string | null = secret, fail = false
 }
 
 describe("/bot/webhook", () => {
+  let stop: () => Promise<void>;
+  // The bot asks the database for the language of the chat.
+  beforeAll(async () => void (stop = await startTestDb()));
+  afterAll(async () => stop());
   beforeEach(() => {
     process.env.BOT_TOKEN = token;
     process.env.BOT_WEBHOOK_SECRET = secret;

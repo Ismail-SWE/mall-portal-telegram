@@ -1,25 +1,161 @@
-import { Bot, type BotConfig, type Context, InlineKeyboard } from "grammy";
-import { messages } from "../i18n/index.js";
+import { Bot, type BotConfig, type Context, GrammyError } from "grammy";
+import { RateLimiterMemory, type RateLimiterRes } from "rate-limiter-flexible";
+import { isDbOutage } from "../db.js";
+import { type Lang, messages } from "../i18n/index.js";
+import { HttpError } from "../lib/httpError.js";
+import { fresh } from "../lib/version.js";
+import { findChatLanguage, forgetChat, saveChatLanguage } from "../services/botChatService.js";
+import { findMall, listCategories, listFloors } from "../services/mallService.js";
+import { findActivePromotions } from "../services/promotionService.js";
+import { searchStores } from "../services/searchService.js";
+import { findActiveStore } from "../services/storeService.js";
+import { MAX_QUERY } from "../validators/searchQuery.js";
+import { type Screen, screens } from "./screens.js";
+
+// lang: chosen in this chat, or guessed from the visitor's Telegram until then.
+export type BotContext = Context & { lang: Lang };
+
+// Everything the bot must be sent by Telegram (scripts/set-webhook.ts).
+export const UPDATES = ["message", "callback_query", "my_chat_member"] as const;
+
+const guess = (ctx: Context): Lang => (ctx.from?.language_code?.startsWith("ru") ? "ru" : "uz");
+const typeOf = (error: unknown) => (error instanceof Error ? error.name : "unknown error");
+// The database does not answer (src/db.ts).
+const isUnavailable = (error: unknown) => isDbOutage(error) || (error instanceof HttpError && error.status === 503);
 
 // What the bot does. The same bot is used by the webhook (live) and by long polling (local).
-export function createBot(token: string, baseUrl: string, config?: BotConfig<Context>) {
-  const bot = new Bot(token, config);
+// It reads the same services as the site, so both always show the same data (PRD F12).
+export function createBot(token: string, baseUrl: string, config?: BotConfig<BotContext>) {
+  const bot = new Bot<BotContext>(token, config);
+  // One chat may not keep the database busy. In memory: the chat numbers are written nowhere.
+  const limit = new RateLimiterMemory({ points: 40, duration: 60 });
 
   // A failed reply (for example, the user blocked the bot) must not make Telegram resend forever.
-  const safe = bot.errorBoundary((failure) => {
-    const error = failure.error;
+  const safe = bot.errorBoundary(async (failure) => {
+    const { error, ctx } = failure;
     // Only the error type: a network error message can contain the request address with the token.
-    console.error("Bot handler failed:", error instanceof Error ? error.name : "unknown error");
+    console.error("Bot handler failed:", typeOf(error));
+    if (error instanceof GrammyError || !ctx.chat) return;
+    const { unavailable, server } = messages[ctx.lang ?? guess(ctx)].errors;
+    const { title, text } = isUnavailable(error) ? unavailable : server;
+    await ctx.reply(`${title}. ${text}`).catch(() => {});
   });
 
-  // web_app buttons work only in private chats.
-  safe.chatType("private").command("start", async (ctx) => {
-    const lang = ctx.from.language_code === "ru" ? "ru" : "uz";
-    const text = messages[lang].bot;
-    await ctx.reply(text.welcome, {
-      reply_markup: new InlineKeyboard().webApp(text.openSite, `${baseUrl}/${lang}`),
-    });
+  // web_app buttons work only in private chats, and nobody asked for answers in groups.
+  const chat = safe.chatType("private");
+
+  // The visitor blocked the bot: nothing about the chat is kept.
+  chat.on("my_chat_member", async (ctx) => {
+    if (ctx.myChatMember.new_chat_member.status === "kicked") await forgetChat(ctx.chat.id);
   });
+
+  chat.use(async (ctx, next) => {
+    ctx.lang = guess(ctx);
+    // The clock on the tapped button stops. An old button cannot be answered any more; that is not a fault.
+    const answered = ctx.callbackQuery ? ctx.answerCallbackQuery().catch(() => {}) : undefined;
+    try {
+      await limit.consume(ctx.chat.id);
+    } catch (refusal) {
+      // Said once a minute, then silence: answering each message would help to keep us busy.
+      if ((refusal as RateLimiterRes).consumedPoints === limit.points + 1) await ctx.reply(messages[ctx.lang].bot.tooMany);
+      return void (await answered);
+    }
+    ctx.lang = (await findChatLanguage(ctx.chat.id)) ?? ctx.lang;
+    await Promise.all([next(), answered]);
+  });
+
+  const say = (ctx: BotContext) => screens(ctx.lang, baseUrl);
+
+  // Each screen can be opened with a command and with a button.
+  const open = {
+    menu: async (ctx: BotContext) => show(ctx, say(ctx).menu()),
+    find: async (ctx: BotContext) => show(ctx, say(ctx).find(await listCategories())),
+    promotions: async (ctx: BotContext) => show(ctx, say(ctx).promotions(await findActivePromotions(), new Date())),
+    map: async (ctx: BotContext) => show(ctx, say(ctx).map(await listFloors())),
+    about: async (ctx: BotContext) => show(ctx, say(ctx).about(await findMall())),
+    visit: async (ctx: BotContext) => show(ctx, say(ctx).visit(await findMall())),
+    contact: async (ctx: BotContext) => show(ctx, say(ctx).contact(await findMall(), `https://t.me/${ctx.me.username}`)),
+    language: async (ctx: BotContext) => show(ctx, say(ctx).language()),
+    delete: async (ctx: BotContext) => {
+      await forgetChat(ctx.chat!.id);
+      ctx.lang = guess(ctx);
+      await show(ctx, say(ctx).note(messages[ctx.lang].bot.deleted));
+    },
+  };
+
+  chat.command("start", (ctx) => show(ctx, say(ctx).menu(true)));
+  chat.command("menu", open.menu);
+  chat.command("stores", open.find);
+  chat.command("promotions", open.promotions);
+  chat.command("map", open.map);
+  chat.command("visit", open.visit);
+  chat.command("language", open.language);
+  chat.command("delete", open.delete);
+  chat.command("help", (ctx) => show(ctx, say(ctx).help()));
+
+  for (const [name, handler] of Object.entries(open)) chat.callbackQuery(name, handler);
+
+  chat.callbackQuery(/^language:(uz|ru)$/, async (ctx) => {
+    ctx.lang = ctx.match[1] as Lang;
+    await saveChatLanguage(ctx.chat.id, ctx.lang);
+    await show(ctx, { ...say(ctx).menu(), text: messages[ctx.lang].bot.languageSaved });
+  });
+
+  chat.callbackQuery(/^category:([a-z0-9-]{1,50})$/, async (ctx) => {
+    const slug = ctx.match[1]!;
+    const category = (await listCategories()).find((item) => item.slug === slug);
+    // Hidden by the admin after the button was sent.
+    if (!category) return open.find(ctx);
+    await show(ctx, say(ctx).category(slug, category.name[ctx.lang], await searchStores({ q: "", category: slug, lang: ctx.lang })));
+  });
+
+  chat.callbackQuery(/^store:([a-z0-9-]{1,50})$/, async (ctx) => {
+    const store = await findActiveStore(ctx.match[1]!);
+    if (!store) return show(ctx, say(ctx).note(messages[ctx.lang].bot.gone));
+    const [mall, promotions] = await Promise.all([store.workingHours ? null : findMall(), findActivePromotions({ storeId: store._id })]);
+    await show(ctx, say(ctx).store({ ...store, imageUrl: store.imageUrl && fresh(store.imageUrl) }, mall, promotions));
+  });
+
+  // Any other text is a search, with the same service as the catalogue page. A wrong command is not.
+  chat.on("message:text", async (ctx) => {
+    const q = ctx.message.text.trim().slice(0, MAX_QUERY);
+    if (!q || q.startsWith("/")) return open.menu(ctx);
+    const stores = await searchStores({ q, lang: ctx.lang });
+    await show(ctx, say(ctx).results(q, stores, stores.length ? [] : await listCategories()));
+  });
+
+  // A picture, a voice message, a sticker.
+  chat.on("message", (ctx) => show(ctx, say(ctx).note(messages[ctx.lang].bot.onlyText)));
 
   return bot;
+}
+
+// A tapped button changes its own message, so the chat does not fill up. A store has a picture and is always a new message:
+// the list above it stays for the next choice.
+async function show(ctx: BotContext, { text, keyboard, photo }: Screen): Promise<void> {
+  const extra = { parse_mode: "HTML", reply_markup: keyboard } as const;
+  if (photo) {
+    try {
+      await ctx.replyWithPhoto(photo, { caption: text, ...extra });
+      return;
+    } catch (error) {
+      // Telegram fetches the picture itself and may refuse it. The text is what matters.
+      if (!(error instanceof GrammyError) || error.error_code !== 400) throw error;
+    }
+  }
+
+  const plain = { ...extra, link_preview_options: { is_disabled: true } };
+  const message = ctx.callbackQuery?.message;
+  if (!photo && message && "text" in message) {
+    try {
+      await ctx.editMessageText(text, plain);
+      return;
+    } catch (error) {
+      if (!(error instanceof GrammyError) || error.error_code !== 400) throw error;
+      // The same button twice.
+      if (error.description.includes("message is not modified")) return;
+      // Too old to be changed: a new message instead.
+    }
+  }
+  await ctx.reply(text, plain);
 }

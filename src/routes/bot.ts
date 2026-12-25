@@ -1,6 +1,6 @@
 import express, { Router, type RequestHandler } from "express";
-import { type Bot, type BotConfig, type Context, webhookCallback } from "grammy";
-import { createBot } from "../bot/bot.js";
+import { type Bot, type BotConfig, webhookCallback } from "grammy";
+import { type BotContext, createBot } from "../bot/bot.js";
 import { botConfig, webhookSecret } from "../config/env.js";
 import { HttpError } from "../lib/httpError.js";
 import { sameText } from "../lib/sameText.js";
@@ -13,7 +13,7 @@ const onlyTelegram: RequestHandler = (req, res, next) => {
   next();
 };
 
-type MakeBot = (token: string, baseUrl: string, config?: BotConfig<Context>) => Bot;
+type MakeBot = (token: string, baseUrl: string, config?: BotConfig<BotContext>) => Bot<BotContext>;
 
 // Calls to Telegram must give up before grammY's own 10 second webhook limit.
 async function startWebhook(makeBot: MakeBot): Promise<RequestHandler> {
