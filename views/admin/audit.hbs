@@ -1,0 +1,7 @@
+<h1>{{title}}</h1>
+<p class="muted">Kim, nimani va qachon o'zgartirgani. Bu ro'yxatni paneldan tahrirlab yoki o'chirib bo'lmaydi.</p>
+<div class="panel">{{> admin/entries}}</div>
+<p class="pager">
+  {{#if newer}}<a class="button quiet" href="/admin/audit?page={{newer}}">← Yangiroqlari</a>{{/if}}
+  {{#if older}}<a class="button quiet" href="/admin/audit?page={{older}}">Eskiroqlari →</a>{{/if}}
+</p>

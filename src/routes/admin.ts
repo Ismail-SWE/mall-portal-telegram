@@ -1,4 +1,6 @@
 import express, { Router } from "express";
+import { categoriesAdmin, promotionsAdmin, sendFloor, sendSettings, showFloors, showSettings, storesAdmin } from "../controllers/admin/contentController.js";
+import { showAudit, showDashboard } from "../controllers/admin/dashboardController.js";
 import { sendLogin, sendLogout, showLogin } from "../controllers/admin/sessionController.js";
 import { adminArea, checkCsrf, checkOrigin, readSession, requireAdmin } from "../middleware/adminSession.js";
 
@@ -15,4 +17,12 @@ adminRouter.post("/login", readForm, sendLogin);
 
 adminRouter.use(requireAdmin, readForm, checkCsrf);
 adminRouter.post("/logout", sendLogout);
-adminRouter.get("/", (_req, res) => res.render("admin/home", { layout: "admin", title: "Bosh sahifa" }));
+adminRouter.get("/", showDashboard);
+adminRouter.use("/stores", storesAdmin);
+adminRouter.use("/categories", categoriesAdmin);
+adminRouter.use("/promotions", promotionsAdmin);
+adminRouter.get("/floors", showFloors);
+adminRouter.post("/floors/:id", sendFloor);
+adminRouter.get("/settings", showSettings);
+adminRouter.post("/settings", sendSettings);
+adminRouter.get("/audit", showAudit);

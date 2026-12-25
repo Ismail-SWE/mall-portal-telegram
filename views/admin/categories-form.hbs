@@ -1,0 +1,13 @@
+<p><a href="{{home}}">← Ro'yxatga qaytish</a></p>
+<h1>{{title}}</h1>
+{{#if errors.form}}<p class="problem" role="alert">{{errors.form}}</p>{{/if}}
+<form class="panel" method="post" action="{{action}}">
+  <input type="hidden" name="csrf" value="{{csrf}}">
+  <div class="pair">
+    {{> admin/field name="name_uz" label="Nomi, o'zbekcha" value=values.name_uz error=errors.name_uz max=80 required=true}}
+    {{> admin/field name="name_ru" label="Nomi, ruscha" value=values.name_ru error=errors.name_ru max=80 required=true}}
+    {{> admin/field name="order" label="Tartib raqami" value=values.order error=errors.order mode="numeric" max=3 required=true hint="Kichik raqam saytda oldinroq turadi"}}
+  </div>
+  <button>Saqlash</button>
+</form>
+{{> admin/form-end}}

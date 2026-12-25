@@ -1,0 +1,18 @@
+{{!-- After the main form: hiding and deleting are separate forms with their own buttons. --}}
+{{#if existing}}
+<section class="panel state">
+  <h2>Holati: {{#if isActive}}saytda ko'rinadi{{else}}yashirilgan{{/if}}</h2>
+  <form method="post" action="{{action}}/{{#if isActive}}hide{{else}}show{{/if}}">
+    <input type="hidden" name="csrf" value="{{@root.csrf}}">
+    <button class="quiet">{{#if isActive}}Saytdan yashirish{{else}}Saytda ko'rsatish{{/if}}</button>
+  </form>
+  <details>
+    <summary>Butunlay o'chirish</summary>
+    <p>«{{title}}» bazadan o'chadi. Buni ortga qaytarib bo'lmaydi. Vaqtincha kerak bo'lmasa, yashirish yetarli.</p>
+    <form method="post" action="{{action}}/delete">
+      <input type="hidden" name="csrf" value="{{@root.csrf}}">
+      <button class="danger">Ha, o'chirilsin</button>
+    </form>
+  </details>
+</section>
+{{/if}}

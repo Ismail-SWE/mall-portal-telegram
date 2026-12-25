@@ -1,0 +1,10 @@
+<fieldset class="pictures{{#if errors.imageUrl}} wrong{{/if}}">
+  <legend>Rasm</legend>
+  {{#if errors.imageUrl}}<p class="note">{{errors.imageUrl}}</p>{{/if}}
+  <div class="picture-list">
+    <label><input type="radio" name="imageUrl" value=""{{#unless values.imageUrl}} checked{{/unless}}><span class="no-picture">Rasmsiz</span></label>
+    {{#each pictures}}
+    <label><input type="radio" name="imageUrl" value="{{value}}"{{#if selected}} checked{{/if}}><img src="{{url}}" alt="" width="160" height="120" loading="lazy"><span>{{name}}</span></label>
+    {{/each}}
+  </div>
+</fieldset>

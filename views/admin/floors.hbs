@@ -1,0 +1,19 @@
+<h1>{{title}}</h1>
+<p class="muted">Bu yerda qavat nomi va joylarning raqami o'zgaradi. Yangi qavat yoki yangi joy qo'shish uchun xaritaning chizmasi ham o'zgarishi kerak, buni dasturchi qiladi.</p>
+{{#each floors}}
+<form class="panel" method="post" action="/admin/floors/{{id}}">
+  <h2>{{title}}</h2>
+  {{#if errors.form}}<p class="problem" role="alert">{{errors.form}}</p>{{/if}}
+  <input type="hidden" name="csrf" value="{{@root.csrf}}">
+  <div class="pair">
+    {{> admin/field id=id name="name_uz" label="Nomi, o'zbekcha" value=values.name_uz error=errors.name_uz max=80 required=true}}
+    {{> admin/field id=id name="name_ru" label="Nomi, ruscha" value=values.name_ru error=errors.name_ru max=80 required=true}}
+  </div>
+  <div class="places">
+    {{#each places}}
+    {{> admin/field id="" name=field label=store value=label error=error max=8 required=true}}
+    {{/each}}
+  </div>
+  <button>Saqlash</button>
+</form>
+{{/each}}

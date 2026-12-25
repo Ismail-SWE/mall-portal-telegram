@@ -1,0 +1,5 @@
+<p class="field{{#if error}} wrong{{/if}}">
+  <label for="{{name}}">{{label}}{{#unless required}} <small>ixtiyoriy</small>{{/unless}}</label>
+  <textarea id="{{name}}" name="{{name}}" rows="3" maxlength="{{max}}"{{#if required}} required{{/if}} aria-describedby="{{name}}-note"{{#if error}} aria-invalid="true"{{/if}}>{{value}}</textarea>
+  <span class="note" id="{{name}}-note">{{#if error}}{{error}}{{else}}{{hint}}{{/if}}</span>
+</p>
