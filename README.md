@@ -2,10 +2,10 @@
 
 <p align="center">
   Savdo markazi uchun veb-portal, interaktiv qavat xaritasi, admin panel, Telegram bot va Mini App: xaridor kerakli do'konni 2–3 bosishda topadi.<br>
-  <sub>Version 0.3.4 · web + Telegram · Express 5, TypeScript, Handlebars, MongoDB, grammY</sub>
+  <sub>Version 0.5.0 · web + Telegram · Express 5, TypeScript, Handlebars, MongoDB, grammY</sub>
 </p>
 
-<p align="center"><b>Holat:</b> 0.3.4 (Stage 3) jonli: do'konlar katalogi, qidiruv, aksiyalar va interaktiv qavat xaritasi, o'zbek va rus tilida; Telegram bot saytni ochadi · <a href="#part-2-for-engineers">For engineers</a></p>
+<p align="center"><b>Holat:</b> 0.5.0 (Stage 5) jonli: do'konlar katalogi, qidiruv, aksiyalar, interaktiv qavat xaritasi va Telegram bot, o'zbek va rus tilida; admin panel · <a href="#part-2-for-engineers">For engineers</a></p>
 
 <p align="center">
   <a href="https://mall-portal-telegram.vercel.app/uz"><b>Jonli demo</b></a> · Telegram: <a href="https://t.me/MohirMall_bot">@MohirMall_bot</a> (<code>/start</code>)<br><br>
@@ -44,11 +44,13 @@ Katalogda do'kon tanlanganda xaritada uning qavati ochiladi, joyi belgilanadi va
 kirishdan biridan boshlash, xaritani telefonda kattalashtirish va qavatlarni almashtirish mumkin. Bankomat, hojatxona va
 boshqa xonalarni ham bosib topsa bo'ladi. Reja demo uchun o'ylab topilgan.
 
-## Telegram'dan chiqmasdan (reja)
+## Telegram'dan chiqmasdan
 
-Bot do'kon, aksiya, manzil va ish vaqtini topadi; "Xaritada ko'rish" tugmasi Mini App'ni (o'sha saytni Telegram ichida) ochadi.
+Botga "sharf" deb yozsangiz, mos do'konlarni topib beradi: rasmi, qavati va telefoni bilan. Menyuda kategoriyalar, aksiyalar,
+manzil va ish vaqti ham bor. "Xaritada ko'rish" tugmasi saytni Telegram ichida (Mini App), kerakli qavatda ochadi. Bot faqat siz
+tanlagan tilni eslab qoladi, `/delete` uni o'chiradi. Qisqa yo'riqnoma: [Qo'llanma](https://mall-portal-telegram.vercel.app/uz/help).
 
-## Admin paneli va audit log (reja)
+## Admin paneli va audit log
 
 Admin do'konlar, kategoriyalar, qavat zonalari va aksiyalarni boshqaradi. Muddati o'tgan aksiya o'zi yopiladi; har bir
 o'zgarish kim, nima, qachon deb audit log'ga yoziladi.
@@ -64,10 +66,9 @@ Bitta Express ilovasi, bitta deploy (Vercel), bitta baza (MongoDB Atlas). Batafs
 - **Sahifalar** (`views/`, `src/controllers/`): Handlebars serverda render qiladi; sayt va Mini App uchun bir xil.
 - **Services** (`src/services/`): qidiruv, aksiyalar, audit log; sayt ham, bot ham shularni chaqiradi. Admin o'zgarishi va audit yozuvi bitta tranzaksiyada saqlanadi.
 - **Admin** (`/admin`): JWT `httpOnly` cookie, Argon2id, CSRF token, rate limit.
-- **Bot** (`src/bot/`, `POST /bot/webhook`): grammY, webhook `secret_token` bilan.
+- **Bot** (`src/bot/`, `POST /bot/webhook`): grammY, webhook `secret_token` bilan. Bitta chat daqiqasiga 40 ta so'rov yubora oladi.
+- **Mini App** (`public/js/telegram.js`): Telegram'ning skripti faqat Telegram ichida yuklanadi. Xaridor sahifalarida CSP: `src/middleware/shopperHeaders.ts`.
 - **Xarita** (`src/lib/floorPlan.ts`, `views/map.hbs`, `public/js/map.js`): serverda chizilgan inline SVG + @panzoom/panzoom (telefonda pinch-zoom). JavaScript'siz ham do'kon tanlanadi.
-
-> Hozir bor: bosh sahifa, jonli qidiruvli do'konlar katalogi, do'kon, aksiyalar va "Biz haqimizda" sahifalari (uz, ru), `/health` va botning `/start` buyrug'i; ikki qavatli xarita. Admin `docs/STAGES.md` bo'yicha qo'shiladi.
 
 ## Run it locally
 
@@ -93,7 +94,7 @@ Keyin <http://localhost:3000> ni oching. Baza uchun `.env.example` dan `.env` ya
 
 6 bosqich, 0.1.0 dan 1.0.0 gacha, muddat 2026-12-27: [docs/STAGES.md](docs/STAGES.md).
 
-MVP cheklovlari: bitta Admin roli; hozircha 2 ta tayyor qavat (yangi qavat yaratish keyingi versiyada); bot faqat chat ID, til va oxirgi faollik vaqtini saqlaydi (180 kunda o'chadi, `/delete` bilan darhol o'chiriladi). To'liq ro'yxat: [PRD 7.1](docs/PRD.md).
+MVP cheklovlari: bitta Admin roli; hozircha 2 ta tayyor qavat (yangi qavat yaratish keyingi versiyada); admin rasm yuklamaydi, tayyor rasmlardan tanlaydi; bot faqat chat ID, til va oxirgi faollik vaqtini saqlaydi (180 kunda o'chadi, `/delete` bilan darhol o'chiriladi). To'liq ro'yxat: [PRD 7.1](docs/PRD.md).
 
 ## Docs
 

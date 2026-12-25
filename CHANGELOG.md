@@ -17,6 +17,22 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-26 — The bot finds stores, and the site feels at home in Telegram (0.5.0)
+Source: Khusniddin, 2026-12-25 (Stage 5; "qora dizayn ma'qul kelmadi, o'z dizaynimizda qolsin"; the robot after a little scrolling)
+
+### Added
+- The bot has a menu: find a store by name or category, promotions, floor maps, about us, address and hours, contacts, language.
+- Any text sent to the bot is a search, with the same results as the site, in every spelling.
+- A store comes with its picture, floor, phone and a button that opens the map on the right floor inside Telegram.
+- The bot remembers the chosen language and forgets it with /delete, after a block, or after 180 days without a visit.
+- Inside Telegram the site has the Back button, bars in the colours of the page, and a map that can be moved without closing the window.
+- Help pages in both languages, sitemap.xml and robots.txt.
+- Security headers for the shopper pages: only our own scripts and Telegram's may run.
+
+### Changed
+- On the home page the robot appears after a little scrolling; on the other pages it is there at once.
+- Links to Telegram and to the city map open outside the site when it runs inside Telegram.
+
 ## 2026-12-25 — A clean first screen on a computer (0.3.4)
 Source: Khusniddin, 2026-12-25 (screenshot: the title of the stores shows at the bottom of the first screen)
 
