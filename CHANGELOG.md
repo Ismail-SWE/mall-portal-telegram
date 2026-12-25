@@ -24,6 +24,7 @@ Source: Khusniddin, 2026-12-25, after trying the map in Telegram on a phone ("xa
 - On a phone the map is drawn high instead of wide: all of the floor is on the screen and nothing has to be moved sideways.
 - On a phone the service rooms show only their icon; a tap tells the name and draws the way.
 - On a phone the card of a chosen store is half as high: three short lines and a round call button.
+- "Visit us" is one short line: the phone number and the Telegram bot are links themselves, without buttons that repeat them, and the note about the demo moved to the bottom of the page.
 - The robot steps aside while the map is in the lower part of a phone screen.
 
 ## 2026-12-25 — Interactive floor map and a helper robot (0.3.0)

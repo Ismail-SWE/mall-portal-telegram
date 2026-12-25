@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — "Visit us" shows each contact once; the note about the demo stands in the footer
+Why: the developer asked for a simple, minimal section. The phone and Telegram stood there twice, as text and as buttons. Now the text itself is the link, with the whole line as its target. The note that the mall is invented and the brands are not connected with it must stay visible, so the footer of every page says it in full.
+Rejected: removing the note (visitors could take the brands for real tenants); keeping the buttons and removing the text (the number must be readable on a computer).
+Revisit when: the client gives real contacts and brands, and the note is no longer needed.
+
 ## 2026-12-25 — A phone gets its own drawing of the floor, high instead of wide
 Why: the wide drawing was 2.4 times as wide as a phone, and the developer had to move it all the time in Telegram. Made to fit, its names would be about 7 px high. The high drawing (src/lib/phonePlan.ts) keeps every store and room in the same half of the building and shows all of it at 326 x 489 px on a 360 px phone, with store names of 9 px or more. The server writes both drawings into the page and CSS shows one, so it also works without JavaScript.
 Rejected: only a smaller wide drawing (names too small, still moved sideways); names in the service rooms on a phone (too small to read, the icon and the card tell enough).
