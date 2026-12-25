@@ -164,7 +164,7 @@ PRD F11 qabul mezoni ochiq o'zgartiriladi. Login, audit va CSRF qisqartirilmaydi
 - [x] Do'kon xabari: rasm, tavsif, qavat, telefon, Telegram + `web_app` tugmasi (to'liq HTTPS URL, tanlangan til bilan)
 - [x] `botChats` (faqat `chatId`, `lang`, `lastActiveAt`): TTL indeks 180 kun, `lastActiveAt` 24 soatda bir marta yangilanadi, "Ma'lumotimni o'chirish" tugmasi va `/delete`, bloklanganda o'chirish
 - [ ] BotFather: menyu tugmasi va Main Mini App = production URL
-- [x] `client/telegram.ts`: `ready()`, `expand()`, tema ranglari, safe-area, `BackButton` (ikki holat, ARCHITECTURE 5.5)
+- [x] `client/telegram.ts`: `ready()`, `expand()`, Telegram panellari sahifa rangida, safe-area, `BackButton` (ikki holat, ARCHITECTURE 5.5)
 - [x] `helmet` CSP: Telegram SDK va Blob domeni; oddiy brauzer va Telegram'da rasm va xarita ko'rinadi
 - [x] Bot matnlari uz/ru
 - [x] `/uz/help`, `/ru/help`, `sitemap.xml`, `robots.txt` 26-dekabrgacha tayyor (Stage 6 da faqat tekshiriladi)
@@ -173,12 +173,12 @@ PRD F11 qabul mezoni ochiq o'zgartiriladi. Login, audit va CSRF qisqartirilmaydi
 
 **Tayyor:**
 - [ ] Haqiqiy telefonda, shaxsiy chatda: til, kategoriya, qidiruv ("şarf", "дўкон"), aksiyalar, aloqa, manzil, ish vaqti, xarita
-- [ ] Mini App menyudan va aniq do'kondan ochiladi; yorug'/qorong'i tema ishlaydi; to'g'ridan-to'g'ri xaritadan "Orqaga" Telegram'da to'g'ri ishlaydi
+- [ ] Mini App menyudan va aniq do'kondan ochiladi; yorug' va qorong'i Telegram'da ham saytning o'z ranglari turadi; to'g'ridan-to'g'ri xaritadan "Orqaga" Telegram'da to'g'ri ishlaydi
 - [ ] `/delete` yozuvni o'chiradi va bot standart tilga qaytadi; `botChats` da faqat `chatId`, `lang`, `lastActiveAt` bor
 - [ ] F12 (5-stage): bitta do'kon bilan bot javobi, sayt va Mini App bir xil raqamni ko'rsatadi (real telefonda birga); chat ID lar skrinshot va logda ko'rinmaydi
 - [ ] VERSION = 0.5.0, CHANGELOG, README (bot havolasi, skrinshotlar), `git tag -a v0.5.0`
 
-**Kechikish belgisi:** vaqt bezak va jonli qidiruvdan tejaladi. Kategoriyalar, tema ranglari va "Orqaga" tugmasi **qisqartirilmaydi** (F9, F10 qabul mezoni).
+**Kechikish belgisi:** vaqt bezak va jonli qidiruvdan tejaladi. Kategoriyalar, panel ranglari va "Orqaga" tugmasi **qisqartirilmaydi** (F9, F10 qabul mezoni).
 
 ---
 
@@ -215,6 +215,6 @@ PRD F11 qabul mezoni ochiq o'zgartiriladi. Login, audit va CSRF qisqartirilmaydi
 4. Rasm yuklash → tayyor demo rasmlardan tanlash (begona URL kiritish emas).
 
 **Qisqartirilmaydi:** login va CSRF, audit log, ikki til, qidiruv normallashtirish, 24/24 xarita, bot kategoriyalari,
-Mini App tema ranglari va "Orqaga" tugmasi, testlar.
+Mini App panel ranglari va "Orqaga" tugmasi, testlar.
 
 P1 (analitika, ijarachi kabineti, moderatsiya, rollar) bu muddatda boshlanmaydi.

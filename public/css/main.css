@@ -34,8 +34,9 @@
   line-gap-override: 0%;
 }
 
-/* A dark Telegram theme replaces these colours (html[data-dark] below, views/inline/telegram-theme.js). */
+/* The same colours everywhere, also in a dark Telegram (docs/decisions.md, 2026-12-25). "only light": the phone must not darken them. */
 :root {
+  color-scheme: only light;
   --ink: #1c2522;
   --muted: #5a645f;
   --walnut: #7a4f2e;
@@ -46,12 +47,6 @@
   --accent-dark: #0a4236;
   --on-accent: #ffffff;
   --sale: #b3261e;
-  --on-sale: #ffffff;
-  --sale-tint: #fbeae8;
-  --brass: #9a623c;
-  --menu-ink: #2b3430;
-  /* Dark in every theme: the banner has white letters. */
-  --deep: #0a4236;
   --surface: #ffffff;
   --page: #f8f5ef;
   --line: #e4dfd4;
@@ -67,31 +62,6 @@
   --safe-right: max(env(safe-area-inset-right), var(--tg-safe-area-inset-right, 0px));
   --safe-bottom: max(env(safe-area-inset-bottom), var(--tg-safe-area-inset-bottom, 0px));
   --edge: max(1rem, var(--safe-left), var(--safe-right));
-}
-
-/* Inside Telegram with a dark theme. The page, the panels and the text then take the colours of that theme if they can be read. */
-html[data-dark] {
-  color-scheme: dark;
-  --ink: #eef2f0;
-  --muted: #a9b4af;
-  --walnut: #dcb48a;
-  --sand: #3a3128;
-  --floor-line: #7d6b54;
-  --accent: #7cc9ad;
-  --accent-dark: #9bdcc4;
-  --on-accent: #0b211a;
-  --sale: #ff8a7d;
-  --on-sale: #2b0a07;
-  --sale-tint: #45211d;
-  --brass: #dcb48a;
-  --menu-ink: #eef2f0;
-  --surface: #1d2522;
-  --page: #141a18;
-  --line: #3a4540;
-  --field-line: #7f8d88;
-  --tint: #21392f;
-  --accent-line: #4f8573;
-  --lift: 0 0.75rem 1.75rem rgb(0 0 0 / 0.5);
 }
 
 /* Telegram on the whole screen draws its own buttons over the top of the page. */
@@ -265,7 +235,7 @@ p {
   font: 600 0.5rem / 1 Manrope, sans-serif;
   letter-spacing: 0.36em;
   text-transform: uppercase;
-  color: var(--brass);
+  color: #9a623c;
 }
 
 [lang="ru"] .brand small {
@@ -384,7 +354,7 @@ main > h1 + .section,
   overflow: hidden;
   border-radius: calc(var(--radius) * 1.5);
   color: #fff;
-  background: var(--deep);
+  background: var(--accent-dark);
 }
 
 /* Frost in the four corners of the whole banner, only in the snow season: home.hbs sets --frost then
@@ -517,7 +487,7 @@ main > h1 + .section,
 /* On the dark panel a white button stands out more than a green one. */
 .hero button,
 .hero button:hover {
-  color: var(--deep);
+  color: var(--accent-dark);
   background: #fff;
   border-color: #fff;
 }
@@ -759,7 +729,7 @@ button:hover {
   padding: 0.125rem 0.625rem;
   font-size: 1.0625rem;
   font-weight: 800;
-  color: var(--on-sale);
+  color: #fff;
   background: var(--sale);
   border-radius: 2rem;
 }
@@ -1164,7 +1134,7 @@ button:hover {
 /* The same red as the way that begins there. */
 .map-starts a[aria-current] {
   color: var(--sale);
-  background: var(--sale-tint);
+  background: #fbeae8;
 }
 
 a.option {
@@ -1354,7 +1324,7 @@ a.option {
 
 .plan-service text {
   font-size: 26px;
-  fill: var(--on-accent);
+  fill: #fff;
 }
 
 .plan-start {
@@ -1784,7 +1754,7 @@ a.option {
     font-size: 1.0625rem;
     font-weight: 600;
     white-space: nowrap;
-    color: var(--menu-ink);
+    color: #2b3430;
   }
 
   /* No room for four items yet; the logo leads home too. */

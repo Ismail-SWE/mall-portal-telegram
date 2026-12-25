@@ -2,13 +2,8 @@
 import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const themeScript = readFileSync("views/inline/telegram-theme.js", "utf8");
+const startScript = readFileSync("views/inline/telegram-start.js", "utf8");
 const root = document.documentElement;
-const own = () => ["--page", "--surface", "--ink", "--muted"].map((name) => root.style.getPropertyValue(name));
-
-const DARK = { bg_color: "#212121", secondary_bg_color: "#181818", section_bg_color: "#212121", text_color: "#ffffff", hint_color: "#aaaaaa" };
-const LIGHT = { bg_color: "#ffffff", secondary_bg_color: "#f0f0f0", text_color: "#000000", hint_color: "#999999" };
-
 // Listeners of one "page" must not hear the taps of the next one.
 const listeners = [];
 const listen = document.addEventListener.bind(document);
@@ -20,59 +15,20 @@ document.addEventListener = (name, callback) => {
 beforeEach(() => {
   for (const [name, callback] of listeners.splice(0)) document.removeEventListener(name, callback);
   sessionStorage.clear();
-  root.removeAttribute("data-dark");
-  root.removeAttribute("style");
   root.lang = "uz";
   document.body.innerHTML = "";
   window.happyDOM.setURL("https://mall.example/uz/stores/nike");
 });
 
-const openWith = (theme) => {
-  const hash = new URLSearchParams({ tgWebAppVersion: "8.0", tgWebAppPlatform: "ios", tgWebAppThemeParams: typeof theme === "string" ? theme : JSON.stringify(theme) });
+const DARK = { bg_color: "#212121", text_color: "#ffffff" };
+
+it("keeps Telegram's data for the next page, which has none in its address", () => {
+  const hash = new URLSearchParams({ tgWebAppVersion: "8.0", tgWebAppThemeParams: JSON.stringify(DARK) });
   window.happyDOM.setURL(`https://mall.example/uz#${hash}`);
-  new Function(themeScript)();
-};
-
-describe("theme", () => {
-  it("takes the colours of a dark Telegram", () => {
-    openWith(DARK);
-    expect(root.hasAttribute("data-dark")).toBe(true);
-    expect(own()).toEqual(["#181818", "#212121", "#ffffff", "#aaaaaa"]);
-  });
-
-  it("keeps our own colours in a light Telegram and in an ordinary browser", () => {
-    openWith(LIGHT);
-    expect(root.hasAttribute("data-dark")).toBe(false);
-    expect(own()).toEqual(["", "", "", ""]);
-    window.happyDOM.setURL("https://mall.example/uz");
-    sessionStorage.clear();
-    new Function(themeScript)();
-    expect(root.hasAttribute("data-dark")).toBe(false);
-  });
-
-  it("uses our dark colours when those of the theme could not be read", () => {
-    openWith({ ...DARK, text_color: "#333333" });
-    expect(root.hasAttribute("data-dark")).toBe(true);
-    expect(own()).toEqual(["", "", "", ""]);
-    openWith({ ...DARK, hint_color: "#444444" });
-    expect(own()[3]).toBe("#a9b4af");
-  });
-
-  it("lets through only plain colours, and survives a broken address", () => {
-    openWith({ ...DARK, secondary_bg_color: "url(https://evil.example/a)", section_bg_color: "red;--ink:red" });
-    expect(own().slice(0, 2)).toEqual(["#212121", "#212121"]);
-    for (const broken of ["{", "null", "5", '"x"']) expect(() => openWith(broken)).not.toThrow();
-  });
-
-  it("keeps Telegram's data for the next page, which has none in its address", () => {
-    openWith(DARK);
-    expect(JSON.parse(sessionStorage.getItem("__telegram__initParams")).tgWebAppVersion).toBe("8.0");
-    // A quick tap, before Telegram's own script has arrived: the next page is dark too.
-    root.removeAttribute("data-dark");
-    window.happyDOM.setURL("https://mall.example/uz/map");
-    new Function(themeScript)();
-    expect(root.hasAttribute("data-dark")).toBe(true);
-  });
+  new Function(startScript)();
+  window.happyDOM.setURL("https://mall.example/uz/map");
+  new Function(startScript)();
+  expect(JSON.parse(sessionStorage.getItem("__telegram__initParams")).tgWebAppVersion).toBe("8.0");
 });
 
 describe("Mini App", () => {
@@ -91,7 +47,7 @@ describe("Mini App", () => {
   }
   const load = async () => {
     vi.resetModules();
-    new Function(themeScript)();
+    new Function(startScript)();
     return import("../../public/js/telegram.js");
   };
 
@@ -99,6 +55,19 @@ describe("Mini App", () => {
     document.head.innerHTML = "";
     await load();
     expect(document.head.querySelector("script")).toBeNull();
+  });
+
+  it("keeps our own colours in a dark Telegram, and gives them to Telegram's bars", async () => {
+    root.style.setProperty("--surface", "#ffffff");
+    root.style.setProperty("--page", "#f8f5ef");
+    const { setUp } = await load();
+    const { app, calls, events } = fakeApp();
+    setUp(app);
+    events.themeChanged();
+    expect(calls).toContainEqual(["setHeaderColor", "#ffffff"]);
+    expect(calls).toContainEqual(["setBackgroundColor", "#f8f5ef"]);
+    expect(root.getAttribute("style")).not.toContain("#212121");
+    root.removeAttribute("style");
   });
 
   it("shows the Back button everywhere except on the home page", async () => {

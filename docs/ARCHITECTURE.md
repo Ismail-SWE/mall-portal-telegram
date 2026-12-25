@@ -306,11 +306,11 @@ Login formasida CSRF token yo'q, faqat qat'iy `Origin` tekshiruvi: yo'q, `null` 
 
 ### 5.5 Mini App (F10)
 Mini App = shu sayt. `public/js/telegram.js` faqat Telegram ichida `https://telegram.org/js/telegram-web-app.js` ni yuklaydi (oddiy brauzer undan hech narsa so'ramaydi), keyin:
-`ready()`, `expand()`, tema ranglari → CSS o'zgaruvchilar, safe-area, `BackButton`:
+`ready()`, `expand()`, panel ranglari, safe-area, `BackButton`:
 sahifa tarixi bo'lsa `history.back()` (katalog filtrlari URL'da, shuning uchun saqlanadi), bo'lmasa (botdan to'g'ridan-to'g'ri
 xaritaga kirilgan) shu tildagi katalogga, undan bosh sahifaga o'tadi. Bu o'tish tarixda joriy sahifa o'rnini egallaydi, aks holda "Orqaga" ikki sahifa orasida aylanib qolardi.
 
-**Ranglar.** `views/inline/telegram-theme.js` sahifa chizilishidan oldin ishlaydi. Yorug' temada saytning o'z ranglari qoladi, qorong'i temada fon va matn Telegram'dan olinadi (faqat `#rrggbb` va kontrast 4,5 dan past bo'lmasa), aks holda `main.css` dagi qorong'i ranglar.
+**Ranglar.** Telegram temasi qanday bo'lsa ham saytning o'z ranglari qoladi (dasturchi qarori, 2026-12-25); Telegram'ning yuqori va pastki paneli sahifa rangiga bo'yaladi. `views/inline/telegram-start.js` Telegram ma'lumotini keyingi sahifalar uchun saqlab qo'yadi.
 
 **Foydalanuvchi kimligi ishlatilmaydi.** Mini App faqat ochiq ma'lumotni ko'rsatadi; Telegram bergan ism yoki ID ga qarab hech
 qanday huquq berilmaydi. Kelajakda shaxsiy amal qo'shilsa, avval serverda `initData` imzosi tekshiriladi, `initDataUnsafe`

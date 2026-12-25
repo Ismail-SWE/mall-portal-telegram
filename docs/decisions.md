@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — The site keeps its own colours in every Telegram theme; supersedes "in a dark one it takes Telegram's background and text"
+Why: the developer looked at the dark version and does not like it ("o'z dizaynimizda qolsin"). Only Telegram's bars above and below the page change: they take the colours of the page. This changes the "theme colour" part of F10 in the PRD. The dark version can be found in the history (commit 183f301).
+Rejected: a switch between light and dark (nobody asked for it).
+Revisit when: visitors ask for a dark look.
+
 ## 2026-12-25 — On the home page the robot appears only after a little scrolling
 Why: the developer asked for it: at the opening it covered the categories. It comes after 120 px and is away again at the top. The other pages keep it from the start. Without JavaScript it is always there, so nobody loses it.
 Rejected: hiding it at the opening of every page (the request names the home page only).

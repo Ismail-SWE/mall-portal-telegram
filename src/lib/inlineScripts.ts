@@ -12,8 +12,8 @@ const read = (name: string) => {
   return { text, hash: `'sha256-${createHash("sha256").update(text).digest("base64")}'` };
 };
 
-const theme = read("telegram-theme.js");
+const start = read("telegram-start.js");
 const ready = read("telegram-ready.js");
 
-export const inlineScripts = { theme: theme.text, ready: ready.text };
-export const inlineHashes = [theme.hash, ready.hash];
+export const inlineScripts = { start: start.text, ready: ready.text };
+export const inlineHashes = [start.hash, ready.hash];

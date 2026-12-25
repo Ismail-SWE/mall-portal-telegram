@@ -2,7 +2,7 @@
 // In an ordinary browser this file does nothing and asks telegram.org for nothing.
 const SDK = "https://telegram.org/js/telegram-web-app.js";
 
-// The first address of a Mini App carries Telegram's data; telegram-theme.js (in <head>) kept it for the next pages.
+// The first address of a Mini App carries Telegram's data; telegram-start.js (in <head>) kept it for the next pages.
 // A mark of the browser itself is not enough: links opened inside a Telegram chat have it too, but no Mini App around them.
 function isMiniApp() {
   try {
@@ -31,9 +31,8 @@ export function setUp(app) {
   app.ready();
   app.expand();
 
-  // Telegram's bars above and below the page take the colours of the page.
+  // Telegram's bars above and below the page take the colours of the page, also when Telegram itself is dark.
   const paint = () => {
-    window.useTelegramTheme(app.themeParams);
     const colours = getComputedStyle(root);
     const colour = (name) => colours.getPropertyValue(name).trim();
     if (app.isVersionAtLeast("6.9")) {
