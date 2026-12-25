@@ -87,6 +87,8 @@
     "notFoundHint": "Havola eskirgan bo'lishi mumkin. Do'konni ro'yxatdan qidiring.",
     "catalog": "Barcha do'konlar",
     "services": "Shu qavatdagi qulayliklar",
+    "routeEntrance": "Kirishdan yo'l",
+    "routeEscalator": "Eskalatordan yo'l",
     "rooms": {
       "pharmacy": "Dorixona",
       "bank": "Bank va bankomat",
@@ -100,7 +102,24 @@
       "prayer": "Namozxona",
       "playground": "Bolalar maydonchasi",
       "office": "Ma'muriyat",
-      "food": "Fud-kort"
+      "food": "Fud-kort",
+      "supermarket": "Supermarket",
+      "cosmetics": "Go'zallik saloni",
+      "cleaning": "Kimyoviy tozalash",
+      "exchange": "Valyuta ayirboshlash",
+      "phone": "Telefon ta'miri",
+      "flowers": "Gullar",
+      "medical": "Tibbiyot xonasi",
+      "shoes": "Poyabzal ustasi",
+      "security": "Qo'riqlash",
+      "taxi": "Taksi bekati",
+      "bus": "Avtobus bekati",
+      "bowling": "Bouling",
+      "photo": "Fotostudiya",
+      "books": "Kitob burchagi",
+      "coworking": "Kovorking",
+      "terrace": "Yozgi terrasa",
+      "sweets": "Yozgi kafe"
     }
   },
   "promotions": {
@@ -110,7 +129,11 @@
     "store": "Do'kon aksiyalari",
     "dates": "Muddati:",
     "lastDay": "Bugun oxirgi kun",
-    "daysLeft": { "one": "{n} kun qoldi", "few": "{n} kun qoldi", "many": "{n} kun qoldi" },
+    "daysLeft": {
+      "one": "{n} kun qoldi",
+      "few": "{n} kun qoldi",
+      "many": "{n} kun qoldi"
+    },
     "empty": "Hozircha faol aksiya yo'q."
   },
   "about": {

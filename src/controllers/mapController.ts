@@ -1,6 +1,6 @@
 import type { RequestHandler } from "express";
 import type { Lang, messages } from "../i18n/index.js";
-import { floorPlan, floorRooms, PLAN, placeName } from "../lib/floorPlan.js";
+import { floorPlan, floorRooms, PLAN, placeName, route, starts } from "../lib/floorPlan.js";
 import { doNotKeep } from "../middleware/pageCache.js";
 import { findMall, listFloorPlans } from "../services/mallService.js";
 import { findActivePromotions } from "../services/promotionService.js";
@@ -45,6 +45,7 @@ export const showMap: RequestHandler = async (req, res) => {
         const store = stores.find((item) => item.zoneId === place.zoneId);
         return {
           ...place,
+          route: route(floor.svgKey, place).map(({ x, y }) => `${x},${y}`).join(" "),
           label: floor.zones.find((zone) => zone.zoneId === place.zoneId)?.label ?? "",
           store,
           name: store && placeName(store.name, place.width),
@@ -52,6 +53,8 @@ export const showMap: RequestHandler = async (req, res) => {
         };
       })
     : [];
+
+  const rooms = floor ? floorRooms(floor.svgKey, t.map.rooms) : [];
 
   if (missing) {
     doNotKeep(res);
@@ -67,9 +70,12 @@ export const showMap: RequestHandler = async (req, res) => {
     floors: floors.map((item) => ({ url: `/${lang}/map?floor=${item.number}`, name: item.name[lang], selected: item === floor })),
     missing,
     places,
-    rooms: floor ? floorRooms(floor.svgKey, t.map.rooms) : [],
+    rooms,
+    // A floor can have two toilets; the list under the map names them once.
+    services: rooms.filter((room, index) => rooms.findIndex((item) => item.name === room.name) === index),
     stores,
     chosen: stores.find((store) => store.selected),
-    pin: places.find((place) => place.store?.selected)?.pin,
+    start: floor && starts[floor.svgKey],
+    target: places.find((place) => place.store?.selected),
   });
 };

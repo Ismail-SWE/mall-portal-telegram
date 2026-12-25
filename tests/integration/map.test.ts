@@ -97,8 +97,27 @@ describe("other rooms", () => {
     expect(first).toContain("Dorixona</li>");
     expect(first).not.toContain("Sport zal");
     expect(second).toContain("Sport zal</li>");
-    expect(second.match(/class="room"/g)).toHaveLength(7);
+    expect(first.match(/class="room"/g)).toHaveLength(18);
+    expect(second.match(/class="room"/g)).toHaveLength(15);
+    // Two toilets upstairs, one line in the list.
+    expect(second.match(/Hojatxona<\/li>/g)).toHaveLength(1);
     expect(second).not.toMatch(/<a[^>]*>\s*<g class="room"/);
+  });
+});
+
+describe("the way to the store", () => {
+  it("is drawn to the chosen store, from the entrance or from the escalators", async () => {
+    const first = await page("/uz/map?store=dior");
+    const [, route] = drawing(first).match(/data-store="dior"[^>]* data-route="([^"]+)"/)!;
+    expect(first).toContain(`<polyline points="${route}"/>`);
+    expect(first).toMatch(/class="legend-route">Kirishdan/);
+    expect(await page("/uz/map?store=starbucks")).toMatch(/class="legend-route">Eskalatordan/);
+  });
+
+  it("is hidden until a store is chosen", async () => {
+    const html = await page("/uz/map?floor=2");
+    expect(html).toContain('<g class="route" aria-hidden="true" hidden>');
+    expect(html).toContain('class="legend-route" hidden');
   });
 });
 

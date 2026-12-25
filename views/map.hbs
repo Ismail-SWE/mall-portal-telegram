@@ -24,20 +24,20 @@
           <defs>
             <pattern id="free" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V22"/></pattern>
           </defs>
-          <rect class="plan-floor" x="10" y="10" width="980" height="1370" rx="44"/>
+          <rect class="plan-floor" x="10" y="10" width="1580" height="1100" rx="44"/>
           <g aria-hidden="true">
-            <rect class="plan-hall" x="370" y="544" width="260" height="316" rx="28"/>
-            <g class="plan-service"><rect x="440" y="566" width="120" height="54" rx="27"/><text x="500" y="602">{{t.map.lift}}</text></g>
+            <rect class="plan-hall" x="690" y="540" width="220" height="255" rx="28"/>
+            <g class="plan-service"><rect x="742" y="554" width="116" height="46" rx="23"/><text x="800" y="586">{{t.map.lift}}</text></g>
             {{!-- Two escalators, one up and one down --}}
             <g class="plan-escalator">
-              <rect x="434" y="640" width="56" height="170" rx="10"/>
-              <rect x="510" y="640" width="56" height="170" rx="10"/>
-              <path class="plan-steps" d="M438 670h48M438 695h48M438 720h48M438 745h48M438 770h48M514 670h48M514 695h48M514 720h48M514 745h48M514 770h48"/>
-              <path class="plan-arrow" d="M462 796V654m-13 14 13-14 13 14M538 654v142m-13-14 13 14 13-14"/>
+              <rect x="736" y="612" width="56" height="140" rx="10"/>
+              <rect x="808" y="612" width="56" height="140" rx="10"/>
+              <path class="plan-steps" d="M740 636h48M740 659h48M740 682h48M740 705h48M740 728h48M812 636h48M812 659h48M812 682h48M812 705h48M812 728h48"/>
+              <path class="plan-arrow" d="M764 740V624m-13 14 13-14 13 14M836 624v116m-13-14 13 14 13-14"/>
             </g>
-            <text class="plan-text" x="500" y="844">{{t.map.escalator}}</text>
+            <text class="plan-text" x="800" y="783">{{t.map.escalator}}</text>
             {{#if ground}}
-            <g class="plan-entrance"><path d="M400 1380h200"/><path class="plan-arrow" d="M500 1360v-84m-26 26 26-26 26 26"/><text x="500" y="1250">{{t.map.entrance}}</text></g>
+            <g class="plan-entrance"><path d="M740 1110h120"/><path class="plan-arrow" d="M800 1232v-52m-22 22 22-22 22 22"/><text x="800" y="1160">{{t.map.entrance}}</text></g>
             {{/if}}
           </g>
           {{#each rooms}}
@@ -49,7 +49,7 @@
           {{/each}}
           {{#each places}}
           {{#if store}}
-          <a class="place" href="{{store.mapUrl}}" data-store="{{store.slug}}" data-zone="{{zoneId}}" data-pin="{{pin.x}} {{pin.y}}" aria-label="{{spoken}}"{{#if store.selected}} aria-current="true"{{/if}}>
+          <a class="place" href="{{store.mapUrl}}" data-store="{{store.slug}}" data-zone="{{zoneId}}" data-pin="{{pin.x}} {{pin.y}}" data-route="{{route}}" aria-label="{{spoken}}"{{#if store.selected}} aria-current="true"{{/if}}>
             <rect x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}" rx="22"/>
             <g transform="translate({{centre.x}} {{centre.y}})" aria-hidden="true">
               <text class="place-number" y="-38">{{label}}</text>
@@ -64,7 +64,11 @@
           </g>
           {{/if}}
           {{/each}}
-          <g class="map-pin" transform="translate({{#if pin}}{{pin.x}} {{pin.y}}{{else}}0 0{{/if}})" aria-hidden="true"{{#unless pin}} hidden{{/unless}}>
+          <g class="route" aria-hidden="true"{{#unless target}} hidden{{/unless}}>
+            <polyline points="{{target.route}}"/>
+            <circle cx="{{start.x}}" cy="{{start.y}}" r="13"/>
+          </g>
+          <g class="map-pin" transform="translate({{#if target}}{{target.pin.x}} {{target.pin.y}}{{else}}0 0{{/if}})" aria-hidden="true"{{#unless target}} hidden{{/unless}}>
             <g><path d="M0 0C-7-18-28-32-28-54a28 28 0 1 1 56 0C28-32 7-18 0 0Z"/><circle cy="-54" r="10"/></g>
           </g>
         </svg>
@@ -74,7 +78,7 @@
         <button type="button" data-zoom="reset" aria-label="{{t.map.reset}}">{{> icon id="reset"}}</button>
         <button type="button" data-zoom="in" aria-label="{{t.map.zoomIn}}">{{> icon id="plus"}}</button>
       </div>
-      <p class="map-legend muted"><span class="legend-sale">{{t.map.promotion}}</span><span class="legend-free">{{t.map.free}}</span></p>
+      <p class="map-legend muted"><span class="legend-route"{{#unless target}} hidden{{/unless}}>{{#if ground}}{{t.map.routeEntrance}}{{else}}{{t.map.routeEscalator}}{{/if}}</span><span class="legend-sale">{{t.map.promotion}}</span><span class="legend-free">{{t.map.free}}</span></p>
     </div>
 
     <div class="map-store" id="map-store" aria-live="polite">
@@ -98,7 +102,7 @@
 
 <section class="section">
   <h2>{{t.map.services}}</h2>
-  <ul class="rooms">{{#each rooms}}<li>{{> icon id=room}}{{name}}</li>{{/each}}</ul>
+  <ul class="rooms">{{#each services}}<li>{{> icon id=room}}{{name}}</li>{{/each}}</ul>
 </section>
 {{#each stores}}<template data-details="{{slug}}">{{> map-store}}</template>
 {{/each}}

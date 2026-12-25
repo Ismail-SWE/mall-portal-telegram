@@ -3,7 +3,7 @@ import { floors } from "../../scripts/seed-data.js";
 import ru from "../../src/i18n/ru.json" with { type: "json" };
 import uz from "../../src/i18n/uz.json" with { type: "json" };
 import { readFileSync } from "node:fs";
-import { floorPlan, floorRooms, PLAN, placeName } from "../../src/lib/floorPlan.js";
+import { floorPlan, floorRooms, PHONE_WIDTH, PLAN, placeName, route, starts } from "../../src/lib/floorPlan.js";
 
 const keys = ["floor-1", "floor-2"] as const;
 const plans = keys.map(floorPlan);
@@ -30,8 +30,30 @@ describe("floor plan", () => {
     }
   });
 
+  it("leads to every place through the passages, never through a store or a room", () => {
+    for (const [floor, plan] of plans.entries()) {
+      const key = keys[floor]!;
+      const boxes = [...plan.map((place) => ({ ...place, name: place.zoneId })), ...floorRooms(key, uz.map.rooms)];
+      for (const place of plan) {
+        const points = route(key, place);
+        expect(points[0]).toEqual(starts[key]);
+        expect(points.at(-1)).toEqual(place.pin);
+        for (const [index, b] of points.slice(1).entries()) {
+          const a = points[index]!;
+          expect(a.x === b.x || a.y === b.y, `${place.zoneId}: a straight line`).toBe(true);
+          for (const box of boxes) {
+            const apart =
+              Math.max(a.x, b.x) <= box.x || Math.min(a.x, b.x) >= box.x + box.width || Math.max(a.y, b.y) <= box.y || Math.min(a.y, b.y) >= box.y + box.height;
+            expect(apart, `way to ${place.zoneId} and ${box.name}`).toBe(true);
+          }
+        }
+      }
+    }
+  });
+
   it("makes places large enough for a finger on a 360 px phone", () => {
-    const scale = 328 / PLAN.width;
+    expect(readFileSync("public/css/main.css", "utf8")).toContain(`width: ${PHONE_WIDTH * 100}%;`);
+    const scale = (326 * PHONE_WIDTH) / PLAN.width;
     for (const place of plans[0]!) expect(Math.min(place.width, place.height) * scale).toBeGreaterThanOrEqual(44);
   });
 });
@@ -44,7 +66,10 @@ describe("other rooms", () => {
         expect(icons).toContain(`<symbol id="${room.room}"`);
         expect(room.lines.map((line) => line.text).join(" ")).toBe(names[room.room]);
         expect(room.size, room.name).toBeGreaterThanOrEqual(20);
-        expect(room.lines.length * room.size * 1.1, room.name).toBeLessThan(room.height > 120 ? 80 : room.height);
+        expect(room.lines.length * room.size * 1.1, room.name).toBeLessThan(room.height);
+        // The letters of the first line stay under an icon that is above them.
+        const [first] = room.lines;
+        if (room.anchor === "middle") expect(first!.y - room.size * 0.75, room.name).toBeGreaterThanOrEqual(room.icon.y + room.icon.size);
       }
     }
   });
