@@ -4,6 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#0f5c4a">
+    {{!-- views/inline/telegram-theme.js, before anything is drawn. --}}
+    <script>{{{inlineScripts.theme}}}</script>
     <title>{{title}}</title>
     <meta name="description" content="{{#if description}}{{description}}{{else}}{{t.site.description}}{{/if}}">
     {{#if links}}
@@ -50,9 +52,9 @@
     <main class="wrap" id="content">
       {{{body}}}
     </main>
-    {{> telegram-ready}}
+    <script>{{{inlineScripts.ready}}}</script>
     {{> helper}}
-    <footer class="site-footer"><p class="wrap">{{t.site.footer}}</p></footer>
+    <footer class="site-footer"><p class="wrap"><a href="/{{lang}}/help">{{t.help.title}}</a><br>{{t.site.footer}}</p></footer>
     {{!-- Phones only; wider screens show the menu in the header. --}}
     <nav class="tab-bar" aria-label="{{t.site.nav}}">
       <a href="/{{lang}}"{{#if section.home}} aria-current="page"{{/if}}>{{> icon id="home"}}{{t.nav.home}}</a>
@@ -61,6 +63,7 @@
       <a href="/{{lang}}/promotions"{{#if section.promotions}} aria-current="true"{{/if}}>{{> icon id="promotions"}}{{t.nav.promotions}}</a>
       <a href="/{{lang}}/about"{{#if section.about}} aria-current="true"{{/if}}>{{> icon id="about"}}{{t.nav.aboutShort}}</a>
     </nav>
+    <script src="/js/telegram.js" type="module"></script>
     <script src="/js/helper.js" type="module" fetchpriority="low"></script>
     {{#if snow}}<script src="/js/snow.js" type="module" fetchpriority="low"></script>{{/if}}
   </body>

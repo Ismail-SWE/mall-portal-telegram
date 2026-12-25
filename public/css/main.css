@@ -34,7 +34,7 @@
   line-gap-override: 0%;
 }
 
-/* Stage 5 replaces these colours with the ones of the visitor's Telegram theme. */
+/* A dark Telegram theme replaces these colours (html[data-dark] below, views/inline/telegram-theme.js). */
 :root {
   --ink: #1c2522;
   --muted: #5a645f;
@@ -46,6 +46,12 @@
   --accent-dark: #0a4236;
   --on-accent: #ffffff;
   --sale: #b3261e;
+  --on-sale: #ffffff;
+  --sale-tint: #fbeae8;
+  --brass: #9a623c;
+  --menu-ink: #2b3430;
+  /* Dark in every theme: the banner has white letters. */
+  --deep: #0a4236;
   --surface: #ffffff;
   --page: #f8f5ef;
   --line: #e4dfd4;
@@ -56,7 +62,41 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --lift: 0 0.75rem 1.75rem rgb(10 66 54 / 0.16);
   --gap: 0.75rem;
-  --edge: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  /* Telegram measures its own edges; elsewhere the phone does. */
+  --safe-left: max(env(safe-area-inset-left), var(--tg-safe-area-inset-left, 0px));
+  --safe-right: max(env(safe-area-inset-right), var(--tg-safe-area-inset-right, 0px));
+  --safe-bottom: max(env(safe-area-inset-bottom), var(--tg-safe-area-inset-bottom, 0px));
+  --edge: max(1rem, var(--safe-left), var(--safe-right));
+}
+
+/* Inside Telegram with a dark theme. The page, the panels and the text then take the colours of that theme if they can be read. */
+html[data-dark] {
+  color-scheme: dark;
+  --ink: #eef2f0;
+  --muted: #a9b4af;
+  --walnut: #dcb48a;
+  --sand: #3a3128;
+  --floor-line: #7d6b54;
+  --accent: #7cc9ad;
+  --accent-dark: #9bdcc4;
+  --on-accent: #0b211a;
+  --sale: #ff8a7d;
+  --on-sale: #2b0a07;
+  --sale-tint: #45211d;
+  --brass: #dcb48a;
+  --menu-ink: #eef2f0;
+  --surface: #1d2522;
+  --page: #141a18;
+  --line: #3a4540;
+  --field-line: #7f8d88;
+  --tint: #21392f;
+  --accent-line: #4f8573;
+  --lift: 0 0.75rem 1.75rem rgb(0 0 0 / 0.5);
+}
+
+/* Telegram on the whole screen draws its own buttons over the top of the page. */
+html[data-fullscreen] body {
+  padding-top: calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px));
 }
 
 *,
@@ -225,7 +265,7 @@ p {
   font: 600 0.5rem / 1 Manrope, sans-serif;
   letter-spacing: 0.36em;
   text-transform: uppercase;
-  color: #9a623c;
+  color: var(--brass);
 }
 
 [lang="ru"] .brand small {
@@ -275,7 +315,7 @@ p {
   z-index: 2;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  padding: 0 0.25rem env(safe-area-inset-bottom);
+  padding: 0 0.25rem var(--safe-bottom);
   background: var(--surface);
   border-top: 1px solid var(--line);
 }
@@ -344,7 +384,7 @@ main > h1 + .section,
   overflow: hidden;
   border-radius: calc(var(--radius) * 1.5);
   color: #fff;
-  background: var(--accent-dark);
+  background: var(--deep);
 }
 
 /* Frost in the four corners of the whole banner, only in the snow season: home.hbs sets --frost then
@@ -477,7 +517,7 @@ main > h1 + .section,
 /* On the dark panel a white button stands out more than a green one. */
 .hero button,
 .hero button:hover {
-  color: var(--accent-dark);
+  color: var(--deep);
   background: #fff;
   border-color: #fff;
 }
@@ -719,7 +759,7 @@ button:hover {
   padding: 0.125rem 0.625rem;
   font-size: 1.0625rem;
   font-weight: 800;
-  color: #fff;
+  color: var(--on-sale);
   background: var(--sale);
   border-radius: 2rem;
 }
@@ -1124,7 +1164,7 @@ button:hover {
 /* The same red as the way that begins there. */
 .map-starts a[aria-current] {
   color: var(--sale);
-  background: #fbeae8;
+  background: var(--sale-tint);
 }
 
 a.option {
@@ -1314,7 +1354,7 @@ a.option {
 
 .plan-service text {
   font-size: 26px;
-  fill: #fff;
+  fill: var(--on-accent);
 }
 
 .plan-start {
@@ -1547,7 +1587,7 @@ a.option {
 @media (max-width: 59.99rem) {
   .map-card[data-open] {
     position: sticky;
-    bottom: calc(4.25rem + env(safe-area-inset-bottom));
+    bottom: calc(4.25rem + var(--safe-bottom));
   }
 
   .map-card[data-open] .map-store {
@@ -1744,7 +1784,7 @@ a.option {
     font-size: 1.0625rem;
     font-weight: 600;
     white-space: nowrap;
-    color: #2b3430;
+    color: var(--menu-ink);
   }
 
   /* No room for four items yet; the logo leads home too. */
@@ -2115,7 +2155,7 @@ a.option {
 .helper {
   position: fixed;
   right: 0.75rem;
-  bottom: calc(4.25rem + env(safe-area-inset-bottom));
+  bottom: calc(4.25rem + var(--safe-bottom));
   z-index: 3;
 }
 
@@ -2288,4 +2328,17 @@ a.option {
     grid-template-columns: repeat(4, auto);
     justify-content: space-between;
   }
+}
+
+/* The help page */
+.help-steps {
+  gap: 0.5rem;
+  margin: 0;
+  padding: 1rem 1rem 1rem 2.25rem;
+}
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
 }

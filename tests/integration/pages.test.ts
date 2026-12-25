@@ -296,7 +296,7 @@ describe("shared layout", () => {
 
   it("tells Telegram that the page is ready, without waiting for pictures or other files", async () => {
     const html = await page("/uz");
-    const script = /<script>([\s\S]*?web_app_ready[\s\S]*?)<\/script>/.exec(html)![1]!;
+    const script = /<script>((?:(?!<\/script>)[\s\S])*web_app_ready[\s\S]*?)<\/script>/.exec(html)![1]!;
     const run = (window: object) =>
       new Function("window", "requestAnimationFrame", script)(window, (callback: () => void) => callback());
     const events: string[][] = [];

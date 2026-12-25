@@ -12,3 +12,10 @@ export async function findActiveStore(slug: string) {
     .populate<{ floorId: { _id: Types.ObjectId; number: number; name: Text } }>({ path: "floorId", model: Floor, select: "number name" })
     .lean();
 }
+
+// For the sitemap: only stores that a visitor can open.
+export async function listStoreSlugs(): Promise<string[]> {
+  await requireDb();
+  const stores = await Store.find({ isActive: true }).sort({ slug: 1 }).select("slug").lean();
+  return stores.map((store) => store.slug);
+}
