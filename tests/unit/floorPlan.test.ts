@@ -1,8 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { floors } from "../../scripts/seed-data.js";
-import { floorPlan, PLAN, placeName } from "../../src/lib/floorPlan.js";
+import ru from "../../src/i18n/ru.json" with { type: "json" };
+import uz from "../../src/i18n/uz.json" with { type: "json" };
+import { readFileSync } from "node:fs";
+import { floorPlan, floorRooms, PLAN, placeName } from "../../src/lib/floorPlan.js";
 
-const plans = [floorPlan("floor-1"), floorPlan("floor-2")];
+const keys = ["floor-1", "floor-2"] as const;
+const plans = keys.map(floorPlan);
 
 describe("floor plan", () => {
   it("draws exactly the places that the database has", () => {
@@ -11,13 +15,16 @@ describe("floor plan", () => {
     );
   });
 
-  it("keeps every place inside the drawing, and no two places overlap", () => {
-    for (const plan of plans) {
-      for (const [index, a] of plan.entries()) {
-        expect(a.x >= 0 && a.y >= 0 && a.x + a.width <= PLAN.width && a.y + a.height <= PLAN.height, a.zoneId).toBe(true);
-        for (const b of plan.slice(index + 1)) {
+  it("keeps stores, rooms and pins inside the drawing, and none of them covers another", () => {
+    for (const [floor, plan] of plans.entries()) {
+      // The pin is about 60 wide and 85 high, with its tip at the bottom.
+      const pins = plan.map(({ zoneId, pin }) => ({ name: `pin ${zoneId}`, x: pin.x - 30, y: pin.y - 85, width: 60, height: 85 }));
+      const boxes = [...plan.map((place) => ({ ...place, name: place.zoneId })), ...floorRooms(keys[floor]!, uz.map.rooms)];
+      for (const [index, a] of boxes.entries()) {
+        expect(a.x >= 0 && a.y >= 0 && a.x + a.width <= PLAN.width && a.y + a.height <= PLAN.height, a.name).toBe(true);
+        for (const b of [...boxes.slice(index + 1), ...pins]) {
           const apart = a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y;
-          expect(apart, `${a.zoneId} and ${b.zoneId}`).toBe(true);
+          expect(apart, `${a.name} and ${b.name}`).toBe(true);
         }
       }
     }
@@ -26,6 +33,20 @@ describe("floor plan", () => {
   it("makes places large enough for a finger on a 360 px phone", () => {
     const scale = 328 / PLAN.width;
     for (const place of plans[0]!) expect(Math.min(place.width, place.height) * scale).toBeGreaterThanOrEqual(44);
+  });
+});
+
+describe("other rooms", () => {
+  it("have a name that fits into the room in both languages, and an icon", () => {
+    const icons = readFileSync("public/img/icons.svg", "utf8");
+    for (const names of [uz.map.rooms, ru.map.rooms]) {
+      for (const room of keys.flatMap((key) => floorRooms(key, names))) {
+        expect(icons).toContain(`<symbol id="${room.room}"`);
+        expect(room.lines.map((line) => line.text).join(" ")).toBe(names[room.room]);
+        expect(room.size, room.name).toBeGreaterThanOrEqual(20);
+        expect(room.lines.length * room.size * 1.1, room.name).toBeLessThan(room.height > 120 ? 80 : room.height);
+      }
+    }
   });
 });
 

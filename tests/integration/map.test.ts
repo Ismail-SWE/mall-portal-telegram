@@ -90,6 +90,18 @@ describe("address of the map", () => {
   });
 });
 
+describe("other rooms", () => {
+  it("each floor shows its own rooms, in the drawing and in the list, and none can be chosen", async () => {
+    const first = await page("/uz/map?floor=1");
+    const second = await page("/uz/map?floor=2");
+    expect(first).toContain("Dorixona</li>");
+    expect(first).not.toContain("Sport zal");
+    expect(second).toContain("Sport zal</li>");
+    expect(second.match(/class="room"/g)).toHaveLength(7);
+    expect(second).not.toMatch(/<a[^>]*>\s*<g class="room"/);
+  });
+});
+
 describe("ways to the map", () => {
   it("the catalogue and the store page lead to the store's own place", async () => {
     const catalogue = await page("/uz/stores");

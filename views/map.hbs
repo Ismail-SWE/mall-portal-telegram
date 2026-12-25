@@ -24,25 +24,29 @@
           <defs>
             <pattern id="free" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V22"/></pattern>
           </defs>
-          <rect class="plan-floor" x="10" y="10" width="980" height="1040" rx="44"/>
+          <rect class="plan-floor" x="10" y="10" width="980" height="1370" rx="44"/>
           <g aria-hidden="true">
-            <rect class="plan-hall" x="370" y="312" width="260" height="456" rx="130"/>
-            <rect class="plan-hall-line" x="392" y="334" width="216" height="412" rx="108"/>
+            <rect class="plan-hall" x="370" y="544" width="260" height="316" rx="28"/>
+            <g class="plan-service"><rect x="440" y="566" width="120" height="54" rx="27"/><text x="500" y="602">{{t.map.lift}}</text></g>
             {{!-- Two escalators, one up and one down --}}
             <g class="plan-escalator">
-              <rect x="442" y="420" width="50" height="240" rx="10"/>
-              <rect x="508" y="420" width="50" height="240" rx="10"/>
-              <path class="plan-steps" d="M446 460h42M446 490h42M446 520h42M446 550h42M446 580h42M446 610h42M512 460h42M512 490h42M512 520h42M512 550h42M512 580h42M512 610h42"/>
-              <path class="plan-arrow" d="M467 645V435m-13 14 13-14 13 14M533 435v210m-13-14 13 14 13-14"/>
+              <rect x="434" y="640" width="56" height="170" rx="10"/>
+              <rect x="510" y="640" width="56" height="170" rx="10"/>
+              <path class="plan-steps" d="M438 670h48M438 695h48M438 720h48M438 745h48M438 770h48M514 670h48M514 695h48M514 720h48M514 745h48M514 770h48"/>
+              <path class="plan-arrow" d="M462 796V654m-13 14 13-14 13 14M538 654v142m-13-14 13 14 13-14"/>
             </g>
-            <text class="plan-text" x="500" y="705">{{t.map.escalator}}</text>
-            <g class="plan-service"><rect x="440" y="226" width="120" height="58" rx="29"/><text x="500" y="264">{{t.map.lift}}</text></g>
+            <text class="plan-text" x="500" y="844">{{t.map.escalator}}</text>
             {{#if ground}}
-            <g class="plan-entrance"><path d="M360 1050h280"/><path class="plan-arrow" d="M500 1030v-84m-26 26 26-26 26 26"/><text x="500" y="918">{{t.map.entrance}}</text></g>
-            {{else}}
-            <g class="plan-service"><rect x="440" y="910" width="120" height="58" rx="29"/><text x="500" y="948">{{t.map.toilet}}</text></g>
+            <g class="plan-entrance"><path d="M400 1380h200"/><path class="plan-arrow" d="M500 1360v-84m-26 26 26-26 26 26"/><text x="500" y="1250">{{t.map.entrance}}</text></g>
             {{/if}}
           </g>
+          {{#each rooms}}
+          <g class="room">
+            <rect x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}" rx="22"/>
+            <use href="/img/icons.svg#{{room}}" x="{{icon.x}}" y="{{icon.y}}" width="{{icon.size}}" height="{{icon.size}}" aria-hidden="true"/>
+            <text font-size="{{size}}" text-anchor="{{anchor}}">{{#each lines}}<tspan x="{{x}}" y="{{y}}">{{text}} </tspan>{{/each}}</text>
+          </g>
+          {{/each}}
           {{#each places}}
           {{#if store}}
           <a class="place" href="{{store.mapUrl}}" data-store="{{store.slug}}" data-zone="{{zoneId}}" data-pin="{{pin.x}} {{pin.y}}" aria-label="{{spoken}}"{{#if store.selected}} aria-current="true"{{/if}}>
@@ -90,6 +94,11 @@
   <ul class="chips">
     {{#each stores}}<li><a class="option" href="{{mapUrl}}" data-store="{{slug}}"{{#if selected}} aria-current="true"{{/if}}>{{name}}</a></li>{{/each}}
   </ul>
+</section>
+
+<section class="section">
+  <h2>{{t.map.services}}</h2>
+  <ul class="rooms">{{#each rooms}}<li>{{> icon id=room}}{{name}}</li>{{/each}}</ul>
 </section>
 {{#each stores}}<template data-details="{{slug}}">{{> map-store}}</template>
 {{/each}}

@@ -1,6 +1,6 @@
 import type { RequestHandler } from "express";
 import type { Lang, messages } from "../i18n/index.js";
-import { floorPlan, PLAN, placeName } from "../lib/floorPlan.js";
+import { floorPlan, floorRooms, PLAN, placeName } from "../lib/floorPlan.js";
 import { doNotKeep } from "../middleware/pageCache.js";
 import { findMall, listFloorPlans } from "../services/mallService.js";
 import { findActivePromotions } from "../services/promotionService.js";
@@ -67,6 +67,7 @@ export const showMap: RequestHandler = async (req, res) => {
     floors: floors.map((item) => ({ url: `/${lang}/map?floor=${item.number}`, name: item.name[lang], selected: item === floor })),
     missing,
     places,
+    rooms: floor ? floorRooms(floor.svgKey, t.map.rooms) : [],
     stores,
     chosen: stores.find((store) => store.selected),
     pin: places.find((place) => place.store?.selected)?.pin,
