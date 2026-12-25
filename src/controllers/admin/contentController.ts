@@ -23,7 +23,7 @@ function pictures(chosen: unknown, current?: string | null) {
   return list.map((value) => ({
     value,
     url: fresh(value),
-    name: value.split("/").at(-1)!.replace(/\.\w+$/, ""),
+    name: value.split("/").at(-1)!.replace(/^promo-|\.\w+$/g, ""),
     selected: value === chosen,
   }));
 }

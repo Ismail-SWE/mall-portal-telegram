@@ -106,16 +106,14 @@ small,
 
 .menu {
   display: flex;
-  gap: 0.25rem;
+  flex-wrap: wrap;
   padding: 0 0.5rem;
-  overflow-x: auto;
   background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
 
 .menu a {
-  flex: none;
-  padding: 0.75rem;
+  padding: 0.6rem 0.75rem;
   color: var(--ink);
   text-decoration: none;
   border-bottom: 3px solid transparent;
@@ -127,15 +125,10 @@ small,
   border-color: var(--accent);
 }
 
-/* Inside the scrolling menu an outline around the link would be cut off. */
-.menu a:focus-visible {
-  outline-offset: -3px;
-}
-
 main {
   max-width: 60rem;
   margin: 0 auto;
-  padding: 1.5rem 1rem 4rem;
+  padding: 1rem 1rem 4rem;
 }
 
 .panel {
