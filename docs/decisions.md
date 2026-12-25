@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — The band around the map is thin and green, and the map opens with Dior (replaces the burgundy band and Chanel)
+Why: the developer chose both after seeing them on the page. The band is 4 px in the green of the site (#0f5c4a), so the map, the buttons and the chosen store share one colour. The rest of "The map opens with Chanel chosen" stays as it was.
+Rejected: burgundy (too heavy beside the light page).
+Revisit when: Dior leaves the mall, or the admin wants to pick the store.
+
 ## 2026-12-25 — Only the band around the map is burgundy; the map itself is light (replaces "The map stands on burgundy")
 Why: the developer meant the edge around the map, not its whole surface, and did not like the dark map. The inside is now the colour of the page (#f8f5ef), and the way is red again, which is clear on a light surface.
 Rejected: burgundy also behind the parking and the legend at the bottom (again a large dark area).
