@@ -1,0 +1,7 @@
+<ul class="entries">
+  {{#each entries}}
+  <li><time>{{time}}</time> <strong>{{admin}}</strong> <span>{{entity}}{{#if name}} «{{name}}»{{/if}} {{action}}</span></li>
+  {{else}}
+  <li>Hozircha yozuv yo'q.</li>
+  {{/each}}
+</ul>

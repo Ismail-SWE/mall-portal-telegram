@@ -1,4 +1,5 @@
-import type { RequestHandler, Response } from "express";
+import { createHash } from "node:crypto";
+import type { Request, RequestHandler, Response } from "express";
 import mongoose from "mongoose";
 import { RateLimiterMemory, RateLimiterMongo, RateLimiterRes } from "rate-limiter-flexible";
 import { isDbOutage, requireDb } from "../db.js";
@@ -6,30 +7,34 @@ import { addressKey } from "../lib/addressKey.js";
 import { HttpError } from "../lib/httpError.js";
 import { searchQuery } from "../validators/searchQuery.js";
 
-const LIMIT = { points: 60, duration: 60, keyPrefix: "search" };
+// inMemoryBlockOnConsumed: a visitor over the limit is refused from memory, without asking the database again.
+const LIMIT = { points: 60, duration: 60, keyPrefix: "search", inMemoryBlockOnConsumed: 60 };
 
-let shared: Promise<RateLimiterMongo> | null = null;
+type Limit = { points: number; duration: number; keyPrefix: string; inMemoryBlockOnConsumed?: number };
+const shared = new Map<Limit, Promise<RateLimiterMongo>>();
 
 // Counts in MongoDB, because Vercel can run several copies of the server.
-// MongoDB deletes a counter by itself soon after its minute is over.
-function sharedLimiter(): Promise<RateLimiterMongo> {
-  shared ??= (async () => {
-    const limiter = new RateLimiterMongo({
-      ...LIMIT,
-      storeClient: mongoose.connection,
-      tableName: "rateLimits",
-      disableIndexesCreation: true,
-      // A visitor over the limit is refused from memory, without asking the database again.
-      inMemoryBlockOnConsumed: LIMIT.points,
+// MongoDB deletes a counter by itself soon after its time is over.
+function sharedLimiter(limit: Limit): Promise<RateLimiterMongo> {
+  let limiter = shared.get(limit);
+  if (!limiter) {
+    limiter = (async () => {
+      const made = new RateLimiterMongo({
+        ...limit,
+        storeClient: mongoose.connection,
+        tableName: "rateLimits",
+        disableIndexesCreation: true,
+      });
+      await made.createIndexes();
+      return made;
+    })().catch((error: unknown) => {
+      // Forget the failed attempt, so the next request tries again.
+      shared.delete(limit);
+      throw error;
     });
-    await limiter.createIndexes();
-    return limiter;
-  })().catch((error: unknown) => {
-    // Forget the failed attempt, so the next request tries again.
-    shared = null;
-    throw error;
-  });
-  return shared;
+    shared.set(limit, limiter);
+  }
+  return limiter;
 }
 
 // Used only while the shared counter fails: weaker (each server copy counts alone), but search keeps working.
@@ -37,7 +42,7 @@ const backup = new RateLimiterMemory(LIMIT);
 
 async function count(key: string): Promise<void> {
   try {
-    await (await sharedLimiter()).consume(key);
+    await (await sharedLimiter(LIMIT)).consume(key);
   } catch (error) {
     // Without a database the search cannot work either, so do not wait for it a second time.
     if (error instanceof RateLimiterRes || isDbOutage(error)) throw error;
@@ -61,6 +66,29 @@ export const limitVisits: RequestHandler = async (req, res, next) => {
   await visits.consume(addressKey(req.ip ?? "unknown")).catch((error: unknown) => refuse(res, error));
   next();
 };
+
+// Guessing the password: 20 tries in 15 minutes from one address, 5 for one email. Always counted in the database:
+// a refusal kept in memory would not know that the right password on another copy of the server cleared the counter.
+const LOGIN_ADDRESS = { points: 20, duration: 15 * 60, keyPrefix: "login-ip" };
+const LOGIN_EMAIL = { points: 5, duration: 15 * 60, keyPrefix: "login-email" };
+const emailKey = (email: string) => createHash("sha256").update(email).digest("base64url");
+
+// Counted before the password is checked, so many tries at the same moment are counted too.
+// There is no backup counter here: when the store fails, nobody can log in.
+export async function countLogin(req: Request, res: Response, email: string): Promise<void> {
+  try {
+    // The address first: a refused address must not use up the tries of somebody's email.
+    await (await sharedLimiter(LOGIN_ADDRESS)).consume(addressKey(req.ip ?? "unknown"));
+    await (await sharedLimiter(LOGIN_EMAIL)).consume(emailKey(email));
+  } catch (error) {
+    refuse(res, error);
+  }
+}
+
+// The right password: the failed tries of this email are forgotten.
+export async function forgetFailedLogins(email: string): Promise<void> {
+  await (await sharedLimiter(LOGIN_EMAIL)).delete(emailKey(email));
+}
 
 function refuse(res: Response, error: unknown): never {
   if (!(error instanceof RateLimiterRes)) throw error;

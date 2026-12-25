@@ -26,6 +26,12 @@ export const errorHandler: ErrorRequestHandler = (error, req, res, next) => {
     return;
   }
 
+  // The admin panel has its own look and texts (src/routes/admin.ts).
+  if (res.locals.adminArea) {
+    res.status(status).render("admin/error", { layout: "admin", title: "Xato", text: adminText(status) });
+    return;
+  }
+
   const errors = (res.locals.t as (typeof messages)["uz"]).errors;
   let page = errors.server;
   if (status === 404) page = errors.notFound;
@@ -42,6 +48,15 @@ export const errorHandler: ErrorRequestHandler = (error, req, res, next) => {
     links: null,
   });
 };
+
+function adminText(status: number): string {
+  if (status === 401) return "Kirish muddati tugagan. Qaytadan kiring. O'zgarish saqlanmadi.";
+  if (status === 403) return "So'rov rad etildi: sahifa eskirgan yoki so'rov boshqa saytdan kelgan. Hech narsa o'zgarmadi. Sahifani yangilab, qayta urinib ko'ring.";
+  if (status === 404) return "Bunday sahifa yoki yozuv yo'q.";
+  if (status === 429) return "Urinishlar juda ko'p. 15 daqiqadan keyin qayta urinib ko'ring.";
+  if (status === 503) return "Xizmat vaqtincha ishlamayapti. Birozdan keyin qayta urinib ko'ring.";
+  return status < 500 ? "So'rov noto'g'ri. Hech narsa o'zgarmadi." : "Kutilmagan xato. Hech narsa o'zgarmadi.";
+}
 
 function statusOf(error: unknown): number {
   if (isDbOutage(error)) return 503;

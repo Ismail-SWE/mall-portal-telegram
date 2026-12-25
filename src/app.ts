@@ -1,6 +1,7 @@
 import path from "node:path";
 import express, { type Router } from "express";
 import { engine } from "express-handlebars";
+import { adminRouter } from "./routes/admin.js";
 import { apiRouter } from "./routes/api.js";
 import { botRouter } from "./routes/bot.js";
 import { errorHandler, notFound } from "./middleware/errors.js";
@@ -43,6 +44,7 @@ export function createApp(extraRoutes?: Router) {
   app.use(limitVisits);
   app.use(healthRouter);
   app.use("/api", apiRouter);
+  app.use("/admin", adminRouter);
   if (extraRoutes) app.use(extraRoutes);
 
   app.get("/", (req, res) => {

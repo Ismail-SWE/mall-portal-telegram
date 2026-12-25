@@ -1,0 +1,9 @@
+<h1>Xush kelibsiz, {{admin.name}}</h1>
+<ul class="cards">
+  {{#each cards}}<li><a href="{{url}}"><strong>{{number}}</strong> {{name}}{{#if more}}<br><small>{{more}}</small>{{/if}}</a></li>{{/each}}
+</ul>
+<section class="panel">
+  <h2>Oxirgi o'zgarishlar</h2>
+  {{> admin/entries}}
+  <p><a href="/admin/audit">Hammasini ko'rish</a></p>
+</section>

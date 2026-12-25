@@ -1,0 +1,18 @@
+import express, { Router } from "express";
+import { sendLogin, sendLogout, showLogin } from "../controllers/admin/sessionController.js";
+import { adminArea, checkCsrf, checkOrigin, readSession, requireAdmin } from "../middleware/adminSession.js";
+
+// The admin panel. The order is the protection (docs/ARCHITECTURE.md, 5.2): nothing is read from the form before the
+// Origin check, and no route below "requireAdmin" can be reached without a login and, for a change, the form's token.
+export const adminRouter = Router();
+
+const readForm = express.urlencoded({ extended: false, limit: "50kb" });
+
+adminRouter.use(adminArea, checkOrigin, readSession);
+adminRouter.get("/login", showLogin);
+// No token here: before the login there is no session to make it from. The Origin check protects this form.
+adminRouter.post("/login", readForm, sendLogin);
+
+adminRouter.use(requireAdmin, readForm, checkCsrf);
+adminRouter.post("/logout", sendLogout);
+adminRouter.get("/", (_req, res) => res.render("admin/home", { layout: "admin", title: "Bosh sahifa" }));
