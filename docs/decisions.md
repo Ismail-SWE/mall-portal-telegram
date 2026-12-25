@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — The map stands on burgundy, and the way is gold instead of red
+Why: the developer asked for a darker background and named burgundy. Four colours were compared on the real page. On burgundy (#6b2737) the white stores are clearest and it goes well with the emerald and gold of the site. The red way would not show on it, so the way, the pin and the edge of the chosen place are gold (#f2cf87).
+Rejected: dark green (the chosen store is green too and gets lost); mocha brown (calm, but dull beside the photos); dusty rose (white text on it is hard to read).
+Revisit when: the brand colours of the site change.
+
 ## 2026-12-25 — Service rooms can be chosen on the map like stores, with an address of their own (/map?floor=1&room=bank)
 Why: the developer wants the way to a cash machine or a toilet too. A room gets the same way, pin and mark, and a small card with its name and floor. It has no hours and no phone: the rooms are invented, and invented contacts could mislead. The top row now has four stores between five rooms. An unknown room marks nothing and is not an error, because rooms are only in the drawing.
 Rejected: rooms in the database (a new model and admin screens before the deadline).
