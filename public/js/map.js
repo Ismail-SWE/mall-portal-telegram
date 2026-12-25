@@ -2,6 +2,21 @@
 // "root" is what holds the map: the whole map page, or a box on the home page (home-map.js), where the address stays as it is.
 import "./live.js";
 
+// On a phone the robot (helper.hbs) stands where the zoom buttons and the card pass by: it steps aside while one of them is
+// in the lower part of the screen. One watcher for the page: on the home page another floor brings new buttons and a new card.
+const low = new Set();
+let watch;
+function robotStepsAside(...parts) {
+  watch ??= new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) low[isIntersecting ? "add" : "delete"](target);
+      document.body.toggleAttribute("data-map-buttons", low.size > 0);
+    },
+    { rootMargin: "-65% 0px 0px" },
+  );
+  for (const part of parts) watch.observe(part);
+}
+
 export function setUpMap(root) {
   const view = root.querySelector(".map-view");
   const plan = view.querySelector(".plan");
@@ -164,18 +179,7 @@ export function setUpMap(root) {
       panzoom.setOptions({ touchAction: zoomed ? "none" : "pan-y" });
     }
     box.hidden = false;
-    // On a phone the robot (helper.hbs) stands where these buttons and the card pass by: it steps aside while one of them is
-    // in the lower part of the screen.
-    const low = new Set();
-    const watch = new IntersectionObserver(
-      (entries) => {
-        for (const { target, isIntersecting } of entries) low[isIntersecting ? "add" : "delete"](target);
-        document.body.toggleAttribute("data-map-buttons", low.size > 0);
-      },
-      { rootMargin: "-65% 0px 0px" },
-    );
-    watch.observe(box);
-    watch.observe(card);
+    robotStepsAside(box, card);
     plan.addEventListener("panzoomchange", update);
     update();
 
