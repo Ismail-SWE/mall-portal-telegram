@@ -9,7 +9,13 @@ if (window.TelegramWebviewProxy || (window.external && "notify" in window.extern
 }
 
 // The greeting stays until the robot is opened once, then it is gone until the tab is closed.
-hello.hidden = sessionStorage.getItem("helper") === "seen";
+const seen = () => sessionStorage.getItem("helper") === "seen";
+hello.hidden = seen();
+
+// It would cover the phone number and the bot in the last lines of the page, so it is away while they are on the screen.
+const contacts = document.querySelector(".contacts");
+if (contacts) new IntersectionObserver(([entry]) => { hello.hidden = seen() || entry.isIntersecting; }).observe(contacts);
+
 helper.addEventListener("toggle", () => {
   if (!helper.open) return;
   hello.hidden = true;

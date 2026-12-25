@@ -204,6 +204,12 @@ describe("home and about", () => {
     expect(html).toContain("Yangi yil bayrami");
     expect(html).toContain("Maxtumquli ko&#x27;chasi");
     expect(html).toContain('href="tel:+998555000507"');
+    // The number and the bot are links themselves; buttons do not repeat them, and the note about the demo is in the footer.
+    const contacts = html.slice(html.indexOf('<dl class="contacts">'), html.indexOf("</main>"));
+    expect(contacts.match(/href="tel:/g)).toHaveLength(1);
+    expect(contacts.match(/href="https:\/\/t\.me\//g)).toHaveLength(1);
+    expect(contacts).not.toContain("button-main");
+    expect(html.slice(html.indexOf('class="site-footer"'))).toContain("topilgan savdo markazi");
   });
 
   it("the promotions open with an event of the mall, not with a promotion of a shop", async () => {
