@@ -11,7 +11,7 @@ import { phoneText, storeCards } from "./present.js";
 
 // The map opens with this store chosen, so that a visitor sees at once what it can do: the way, the pin and the details.
 // If it closes or moves to another floor, the map simply opens with nothing chosen.
-const FIRST_STORE = "chanel";
+const FIRST_STORE = "dior";
 
 // The map of one floor. The server draws everything, so the page also works without JavaScript:
 // each place is a link to the same page with that store chosen. public/js/map.js only makes it quicker and adds zoom.

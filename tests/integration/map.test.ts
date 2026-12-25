@@ -61,26 +61,26 @@ describe("stores on the map", () => {
 });
 
 describe("a visitor who has not chosen anything", () => {
-  it("sees Chanel chosen, with the way, the pin and the details, at the plain address", async () => {
+  it("sees Dior chosen, with the way, the pin and the details, at the plain address", async () => {
     for (const path of ["/uz/map", "/ru/map", "/uz/map?floor=1"]) {
       const html = await page(path);
-      expect(chosen(html), path).toEqual([["chanel", mapZones.chanel![1]]]);
+      expect(chosen(html), path).toEqual([["dior", mapZones.dior![1]]]);
       expect(pinHidden(html), path).toBe(false);
-      expect(html.slice(html.indexOf('id="map-store"'), html.indexOf("<template"))).toContain("<h2>Chanel</h2>");
+      expect(html.slice(html.indexOf('id="map-store"'), html.indexOf("<template"))).toContain("<h2>Dior</h2>");
     }
   });
 
-  it("sees the hint on the other floor, where Chanel is not", async () => {
+  it("sees the hint on the other floor, where Dior is not", async () => {
     const html = await page("/uz/map?floor=2");
     expect(chosen(html)).toEqual([]);
     expect(pinHidden(html)).toBe(true);
     expect(html).toContain("Joy tanlanmagan");
   });
 
-  it("sees the hint when Chanel has closed", async () => {
-    await Store.updateOne({ slug: "chanel" }, { isActive: false });
+  it("sees the hint when Dior has closed", async () => {
+    await Store.updateOne({ slug: "dior" }, { isActive: false });
     const html = await page("/uz/map");
-    await Store.updateOne({ slug: "chanel" }, { isActive: true });
+    await Store.updateOne({ slug: "dior" }, { isActive: true });
     expect(chosen(html)).toEqual([]);
     expect(html).toContain("Joy tanlanmagan");
   });
