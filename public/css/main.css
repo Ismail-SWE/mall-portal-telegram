@@ -1073,7 +1073,10 @@ a.option {
   border-radius: calc(var(--radius) * 1.5);
 }
 
+/* Over the falling snow (.snow), so nothing moves in front of the way and the names. */
 .map {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--gap);
