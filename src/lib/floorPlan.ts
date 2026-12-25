@@ -4,42 +4,27 @@ import type { messages } from "../i18n/index.js";
 // It is wide, like a real building: a phone shows a part of it and moves it sideways (public/js/map.js).
 // Stores and service rooms stand mixed along the walls and in the islands between the passages. The 14 store places have
 // the same numbers on both floors, about clockwise from the left entrance.
-export const PLAN = { width: 2000, height: 1330 };
+export const PLAN = { width: 2000, height: 1250 };
 // How much wider than a phone screen the drawing is. The same number is in public/css/main.css (.plan).
 export const PHONE_WIDTH = 2.375;
 
 type FloorKey = "floor-1" | "floor-2";
 // Which passage a place opens to.
 type Side = "left" | "right" | "top" | "island" | "bottom" | "middle" | "outside";
-type Pair = [number, number];
 type Point = { x: number; y: number };
 type Box = Point & { width: number; height: number };
 type Place = Box & { side: Side };
 
-// Every spot of the building. A store and a room can stand in any of them. Neighbours share a wall, as in a real building.
-const top = (column: number): Place => ({
-  x: column === 0 ? 40 : 55 + 210 * column, y: 40, width: column % 8 === 0 ? 225 : 210, height: 140, side: "top",
-});
-const left = (row: number): Place => ({ x: 40, y: 320 + 140 * row, width: 220, height: 140, side: "left" });
+// Every spot of the building. A store and a room can stand in any of them.
+const top = (column: number): Place => ({ x: 40 + 215 * column, y: 40, width: 200, height: 140, side: "top" });
+const left = (row: number): Place => ({ x: 40, y: 300 + 150 * row, width: 220, height: row === 3 ? 115 : 130, side: "left" });
 const right = (row: number): Place => ({ ...left(row), x: 1740, side: "right" });
-const island = (column: number): Place => ({ x: [380, 660, 1060, 1340][column]!, y: 320, width: 280, height: 135, side: "island" });
-const bottom = (x: number, width: number): Place => ({ x, y: 1020, width, height: 135, side: "bottom" });
-
-// The outer wall, and the groups of rooms that stand wall to wall: each group throws one shadow on the floor.
-export const SHELL = { x: 32, y: 32, width: 1936, height: 1131 };
-export const blocks: Box[] = [
-  { x: 40, y: 40, width: 1920, height: 140 },
-  ...[40, 1740].map((x) => ({ x, y: 320, width: 220, height: 560 })),
-  ...[380, 1060].map((x) => ({ x, y: 320, width: 560, height: 135 })),
-  ...[620, 1060].map((x) => ({ x, y: 585, width: 320, height: 285 })),
-  { x: 40, y: 1020, width: 390, height: 135 },
-  { x: 550, y: 1020, width: 900, height: 135 },
-  { x: 1570, y: 1020, width: 390, height: 135 },
-];
+const island = (column: number): Place => ({ x: [380, 670, 1060, 1350][column]!, y: 300, width: 270, height: 130, side: "island" });
+const bottom = (x: number, width: number): Place => ({ x, y: 965, width, height: 130, side: "bottom" });
 
 const places = [
-  bottom(550, 225),
-  bottom(40, 205),
+  bottom(550, 210),
+  bottom(40, 220),
   left(2),
   left(0),
   top(1),
@@ -49,16 +34,16 @@ const places = [
   top(7),
   right(0),
   right(2),
-  bottom(1755, 205),
-  bottom(1000, 225),
-  bottom(1225, 225),
+  bottom(1740, 220),
+  bottom(1010, 210),
+  bottom(1240, 210),
 ];
 
 // The passages, where a visitor walks: three across the building and three along it.
-const across = { top: 280, island: 550, bottom: 950 };
+const across = { top: 285, island: 520, bottom: 905 };
 const along = { left: 320, middle: 1000, right: 1680 };
 // Between the wall and what is outside.
-const street = 1198;
+const street = 1130;
 
 // Zone IDs are the ones stores have in the database; they never change (scripts/seed-data.ts).
 export function floorPlan(svgKey: FloorKey) {
@@ -68,7 +53,6 @@ export function floorPlan(svgKey: FloorKey) {
     ...place,
     centre: { x: place.x + place.width / 2, y: place.y + place.height / 2 },
     pin: pin(place),
-    ...walls(place),
     // The mark of a store with a promotion, in the top right corner.
     mark: { x: place.x + place.width - 24, y: place.y + 24 },
   }));
@@ -84,39 +68,10 @@ function pin({ x, y, width, height, side }: Place): Point {
   return { x: x + width / 2, y: side === "bottom" ? y - 10 : across[side] };
 }
 
-const DOOR = 64;
-
-// The walls of a place as SVG lines: solid at the back and the sides, glass towards the passage, and in the middle of the
-// glass an open double door. "inner" is the shadow of the back and left walls on the floor inside.
-function walls({ x, y, width, height, side }: Place) {
-  // Outside there are no walls.
-  if (side === "outside") return {};
-  const [r, b] = [x + width, y + height];
-  // The front from one end to the other, then the two corners behind it, and the direction out of the door.
-  const [from, to, back, backEnd, out] = (
-    side === "bottom" ? [[x, y], [r, y], [r, b], [x, b], [0, -1]]
-    : side === "left" || (side === "middle" && x < along.middle) ? [[r, y], [r, b], [x, b], [x, y], [1, 0]]
-    : side === "right" || side === "middle" ? [[x, y], [x, b], [r, b], [r, y], [-1, 0]]
-    : [[x, b], [r, b], [r, y], [x, y], [0, 1]]
-  ) as [Pair, Pair, Pair, Pair, Pair];
-  const half = [Math.sign(to[0] - from[0]) * (DOOR / 2), Math.sign(to[1] - from[1]) * (DOOR / 2)] as const;
-  const centre = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2] as const;
-  const open = [centre[0] - half[0], centre[1] - half[1]];
-  const close = [centre[0] + half[0], centre[1] + half[1]];
-  // The two leaves stand open into the passage, a little apart.
-  const leaf = (way: 1 | -1) => `l${out[0] * 18 + Math.sign(half[0]) * 9 * way} ${out[1] * 18 + Math.sign(half[1]) * 9 * way}`;
-  return {
-    solid: `M${from}L${backEnd}L${back}L${to}`,
-    glass: `M${from}L${open}M${close}L${to}`,
-    door: `M${open}${leaf(-1)}M${close}${leaf(1)}`,
-    inner: `M${x} ${y}h${width}v12h${12 - width}v${height - 12}h-12z`,
-  };
-}
-
 // Where the ways begin: at the two entrances, and upstairs at the two escalators. The left one comes first.
 export const starts: Record<FloorKey, [Point, Point]> = {
-  "floor-1": [{ x: 490, y: 1180 }, { x: 1510, y: 1180 }],
-  "floor-2": [{ x: 490, y: 885 }, { x: 1510, y: 885 }],
+  "floor-1": [{ x: 490, y: 1110 }, { x: 1510, y: 1110 }],
+  "floor-2": [{ x: 490, y: 820 }, { x: 1510, y: 820 }],
 };
 
 // Which of the two is nearer to a place: the one in the same half of the building.
@@ -162,14 +117,14 @@ export type Room = keyof (typeof messages)["uz"]["map"]["rooms"];
 const at = (room: Room, spot: Place) => ({ room, ...spot });
 // Three rooms beside each pair of escalators.
 const middle = (...names: Room[]) =>
-  names.map((room, index) => ({ room, x: index < 3 ? 620 : 1060, y: 585 + 95 * (index % 3), width: 320, height: 95, side: "middle" as const }));
+  names.map((room, index) => ({ room, x: index < 3 ? 620 : 1060, y: 550 + 90 * (index % 3), width: 320, height: 75, side: "middle" as const }));
 // Outside the building.
-const outside = (room: Room, x: number, width: number) => ({ room, x, y: 1215, width, height: 95, side: "outside" as const });
+const outside = (room: Room, x: number, width: number) => ({ room, x, y: 1140, width, height: 100, side: "outside" as const });
 
 // The spots that the stores leave free, in the same order on both floors.
 const between = (...names: Room[]) => {
   const spots = [top(0), top(2), top(4), top(6), top(8), left(1), left(3), right(1), right(3), island(1), island(2), island(3)];
-  return [...spots, bottom(245, 185), bottom(775, 225), bottom(1570, 185)].map((spot, index) => at(names[index]!, spot));
+  return [...spots, bottom(280, 150), bottom(780, 210), bottom(1570, 150)].map((spot, index) => at(names[index]!, spot));
 };
 
 const rooms: Record<FloorKey, (Place & { room: Room })[]> = {
@@ -199,16 +154,15 @@ const rooms: Record<FloorKey, (Place & { room: Room })[]> = {
   ],
 };
 
-// One size for all icons and, where the words allow it, for all names. A high room has its icon above the name, a low one beside it.
-const ICON = 46;
-const ROOM_NAME = 26;
+// A high room has its icon above the name, a low one beside it.
 export function floorRooms(svgKey: FloorKey, names: Record<Room, string>) {
   return rooms[svgKey].map((box, index, all) => {
     const high = box.height > 120;
-    const space = high ? box.width - 20 : box.width - 100;
-    const { size, lines } = wrap(names[box.room], space, high ? 68 : box.height - 12, ROOM_NAME);
+    const space = high ? box.width - 24 : box.width - 92;
+    const { size, lines } = wrap(names[box.room], space, high ? 60 : box.height - 12, high ? 30 : 28);
     const step = size * 1.1;
-    const middleY = box.y + box.height / 2 + (high ? 26 : 0);
+    const icon = 48;
+    const middleY = box.y + box.height / 2 + (high ? 30 : 0);
     // The second toilet of a floor is "toilet-2" in the address.
     const same = all.slice(0, index).filter(({ room }) => room === box.room).length;
     return {
@@ -216,15 +170,14 @@ export function floorRooms(svgKey: FloorKey, names: Record<Room, string>) {
       id: same ? `${box.room}-${same + 1}` : box.room,
       name: names[box.room],
       pin: pin(box),
-      ...walls(box),
       icon: high
-        ? { size: ICON, x: box.x + (box.width - ICON) / 2, y: box.y + 16 }
-        : { size: ICON, x: box.x + 24, y: box.y + (box.height - ICON) / 2 },
+        ? { size: icon, x: box.x + (box.width - icon) / 2, y: box.y + 14 }
+        : { size: icon, x: box.x + 18, y: box.y + (box.height - icon) / 2 },
       size,
       anchor: high ? "middle" : "start",
       lines: lines.map((text, index) => ({
         text,
-        x: high ? box.x + box.width / 2 : box.x + 88,
+        x: high ? box.x + box.width / 2 : box.x + 80,
         y: Math.round(middleY + (index - (lines.length - 1) / 2) * step + size * 0.35),
       })),
     };

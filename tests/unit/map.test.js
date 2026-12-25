@@ -12,7 +12,7 @@ it("shows the way, the pin and the details of the store or the room that was tap
     <nav class="map-starts"><a href="/uz/map?floor=1&amp;from=1" data-from="1">1</a><a href="/uz/map?floor=1&amp;from=2" data-from="2">2</a></nav>
     <div class="map-view"><svg class="plan">
     ${place("store=dior", "310 380", "800,1100 310,380|1500,1100 310,380")}${place("floor=1&amp;room=bank", "1137 500", "800,1100 1137,500|1500,1100 1137,500")}
-    <g class="route" hidden><polyline points=""/><polyline points=""/><circle cx="0" cy="0"/></g><g class="map-pin" hidden><g></g></g></svg></div>
+    <g class="route" hidden><polyline points=""/><circle cx="0" cy="0"/></g><g class="map-pin" hidden><g></g></g></svg></div>
     <span class="legend-route" hidden></span><div class="map-card"><button class="map-close" hidden></button><div id="map-store"></div></div></div>
     <template data-details="store=dior"><h2>Dior</h2></template><template data-details="floor=1&amp;room=bank"><h2>Bank</h2></template>`;
   await import("../../public/js/map.js");
@@ -32,7 +32,7 @@ it("shows the way, the pin and the details of the store or the room that was tap
     expect(document.querySelector(".map-card").hasAttribute("data-open")).toBe(false);
     expect(link.getAttribute("aria-current")).toBe("true");
     expect(document.querySelector(".route circle").getAttribute("cx")).toBe("800");
-    expect(lines()).toEqual(Array(2).fill(link.dataset.routes.split("|")[0]));
+    expect(lines()).toEqual([link.dataset.routes.split("|")[0]]);
     expect(document.querySelector(".map-pin").getAttribute("transform")).toBe(`translate(${end})`);
     for (const part of [".route", ".map-pin", ".legend-route"]) expect(document.querySelector(part).hasAttribute("hidden")).toBe(false);
     expect(document.getElementById("map-store").textContent).toBe(name);
@@ -42,7 +42,7 @@ it("shows the way, the pin and the details of the store or the room that was tap
   // From the other entrance: the same place, another way, and the next places keep that entrance.
   document.querySelector('.map-starts [data-from="2"]').click();
   expect(document.getElementById("map-store").textContent).toBe("Bank");
-  expect(lines()).toEqual(Array(2).fill("1500,1100 1137,500"));
+  expect(lines()).toEqual(["1500,1100 1137,500"]);
   expect(location.search).toBe("?floor=1&room=bank&from=2");
   expect(document.querySelector(".map-floors a:last-child").getAttribute("href")).toContain("floor=2&from=2");
   document.querySelector('[data-go="store=dior"]').dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));

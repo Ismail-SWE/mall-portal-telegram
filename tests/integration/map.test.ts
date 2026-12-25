@@ -137,7 +137,7 @@ describe("other rooms", () => {
     expect(pinHidden(html)).toBe(false);
     // The bank stands exactly in the middle: the circle must be at the entrance where the line begins.
     const [x, y] = way.split(/[ ,]/);
-    expect(html).toContain(`<circle cx="${x}" cy="${y}" r="14"/>`);
+    expect(html).toContain(`<circle cx="${x}" cy="${y}" r="13"/>`);
     expect(html.slice(html.indexOf('id="map-store"'))).toMatch(/^[\s\S]{0,900}<h2>Bank va bankomat<\/h2>/);
     expect(html).toContain('id="switch" href="/ru/map?floor=1&amp;room=bank"');
   });
@@ -171,8 +171,6 @@ describe("the way to the store", () => {
     expect(current(far)).toEqual(["2"]);
     expect(chosen(far).map(([slug]) => slug)).toEqual(["dior"]);
     expect(lines(near)[0]).toMatch(/^490,/);
-    // The pale bed and the dashes are the same line.
-    expect(new Set(lines(far)).size).toBe(1);
     expect(lines(far)[0]).toMatch(/^1510,/);
     expect(lines(far)[0]!.split(" ").at(-1)).toBe(lines(near)[0]!.split(" ").at(-1));
     // The other floor and the other language keep it.

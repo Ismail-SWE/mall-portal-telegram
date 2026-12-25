@@ -3,7 +3,7 @@ import { floors } from "../../scripts/seed-data.js";
 import ru from "../../src/i18n/ru.json" with { type: "json" };
 import uz from "../../src/i18n/uz.json" with { type: "json" };
 import { readFileSync } from "node:fs";
-import { blocks, floorPlan, floorRooms, nearest, PHONE_WIDTH, PLAN, placeName, route, starts } from "../../src/lib/floorPlan.js";
+import { floorPlan, floorRooms, nearest, PHONE_WIDTH, PLAN, placeName, route, starts } from "../../src/lib/floorPlan.js";
 
 const keys = ["floor-1", "floor-2"] as const;
 const plans = keys.map(floorPlan);
@@ -118,34 +118,5 @@ describe("name of a place", () => {
     expect(placeName("Nike", 240).size).toBe(34);
     expect(placeName("Mothercare Kids", 160).size).toBeLessThan(34);
     expect(placeName("x".repeat(80), 215).size).toBe(18);
-  });
-});
-
-describe("walls", () => {
-  it("every place inside the building has a door that opens to its own passage, where the pin stands", () => {
-    for (const key of keys) {
-      for (const place of [...floorPlan(key), ...floorRooms(key, uz.map.rooms)]) {
-        const { name, side, door, pin } = { name: "", ...place };
-        if (side === "outside") {
-          expect(door, name).toBeUndefined();
-          continue;
-        }
-        const [first, second] = [...door!.matchAll(/M([\d.]+),([\d.]+)/g)].map(([, x, y]) => ({ x: Number(x), y: Number(y) }));
-        const middle = { x: (first!.x + second!.x) / 2, y: (first!.y + second!.y) / 2 };
-        // The same wall as the pin, and nothing further away than the passage is wide.
-        expect(Math.hypot(middle.x - pin.x, middle.y - pin.y), name).toBeLessThan(105);
-      }
-    }
-  });
-
-  it("the groups that throw the shadows cover exactly the rooms", () => {
-    const area = (boxes: { width: number; height: number }[]) => boxes.reduce((sum, box) => sum + box.width * box.height, 0);
-    for (const key of keys) {
-      const inside = [...floorPlan(key), ...floorRooms(key, uz.map.rooms).filter((room) => room.side !== "outside")];
-      expect(area(inside)).toBe(area(blocks));
-      for (const place of inside) {
-        expect(blocks.some((block) => place.x >= block.x && place.y >= block.y && place.x + place.width <= block.x + block.width && place.y + place.height <= block.y + block.height), JSON.stringify(place)).toBe(true);
-      }
-    }
   });
 });

@@ -77,13 +77,13 @@ export function setUpMap(root) {
 
     for (const part of [pin, way, wayLegend]) part.toggleAttribute("hidden", !place);
     if (place) {
-      const lines = way.querySelectorAll("polyline");
+      const line = way.querySelector("polyline");
       const route = place.dataset.routes.split("|")[start - 1];
-      for (const line of lines) line.setAttribute("points", route);
+      line.setAttribute("points", route);
       const [x, y] = route.split(/[ ,]/);
       way.querySelector("circle").setAttribute("cx", x);
       way.querySelector("circle").setAttribute("cy", y);
-      lines[1].replaceWith(lines[1].cloneNode(true));
+      line.replaceWith(line.cloneNode(true));
       pin.setAttribute("transform", `translate(${place.dataset.pin})`);
       // A new copy starts the short "drop" movement again.
       pin.firstElementChild.replaceWith(pin.firstElementChild.cloneNode(true));
