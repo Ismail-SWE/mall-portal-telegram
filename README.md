@@ -2,10 +2,10 @@
 
 <p align="center">
   Savdo markazi uchun veb-portal, interaktiv qavat xaritasi, admin panel, Telegram bot va Mini App: xaridor kerakli do'konni 2–3 bosishda topadi.<br>
-  <sub>Version 0.3.3 · web + Telegram · Express 5, TypeScript, Handlebars, MongoDB, grammY</sub>
+  <sub>Version 0.3.4 · web + Telegram · Express 5, TypeScript, Handlebars, MongoDB, grammY</sub>
 </p>
 
-<p align="center"><b>Holat:</b> 0.3.3 (Stage 3) jonli: do'konlar katalogi, qidiruv, aksiyalar va interaktiv qavat xaritasi, o'zbek va rus tilida; Telegram bot saytni ochadi · <a href="#part-2-for-engineers">For engineers</a></p>
+<p align="center"><b>Holat:</b> 0.3.4 (Stage 3) jonli: do'konlar katalogi, qidiruv, aksiyalar va interaktiv qavat xaritasi, o'zbek va rus tilida; Telegram bot saytni ochadi · <a href="#part-2-for-engineers">For engineers</a></p>
 
 <p align="center">
   <a href="https://mall-portal-telegram.vercel.app/uz"><b>Jonli demo</b></a> · Telegram: <a href="https://t.me/MohirMall_bot">@MohirMall_bot</a> (<code>/start</code>)<br><br>

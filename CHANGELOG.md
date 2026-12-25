@@ -17,6 +17,12 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-25 — A clean first screen on a computer (0.3.4)
+Source: Khusniddin, 2026-12-25 (screenshot: the title of the stores shows at the bottom of the first screen)
+
+### Fixed
+- On a computer the home page opens with the banner and the categories only; the title of the stores no longer shows at the bottom without its stores.
+
 ## 2026-12-25 — The map stands higher on a computer (0.3.3)
 Source: Khusniddin, 2026-12-25 (screenshot: the bottom corners of the map frame touch the end of the screen)
 
