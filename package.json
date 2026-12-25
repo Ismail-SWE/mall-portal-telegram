@@ -19,17 +19,22 @@
     "check:transaction": "tsx scripts/check-transaction.ts"
   },
   "dependencies": {
+    "@node-rs/argon2": "^2.2.2",
     "@panzoom/panzoom": "^4.6.2",
+    "@vercel/functions": "^4.0.8",
     "express": "^5.3.0",
     "express-handlebars": "^9.0.6",
     "grammy": "^1.48.0",
     "gsap": "^3.15.1",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.6",
     "rate-limiter-flexible": "^11.9.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^24.19.5",
     "@types/supertest": "^7.2.1",
     "happy-dom": "^21.0.4",
