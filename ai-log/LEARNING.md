@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-25 — Telefon uchun kichraytirish emas, qayta joylashtirish
+- **Faza / stage:** 4 (Stage 3)
+- **Qaror / vaziyat:** Telefonda xarita keng emas, tik chiziladi. Server ikkala chizmani yuboradi, CSS bittasini ko'rsatadi.
+- **Nega:** Keng chizma telefon enidan 2,4 barobar katta edi. Shunchaki kichraytirilsa, do'kon nomlari taxminan 7 px bo'lib qolardi.
+- **Muqobil:** Bitta chizma va ko'p surish, yoki faqat kerakli chizmani JavaScript bilan olish. Ikkinchisi JavaScript'siz ishlamaydi, tejash esa atigi 1,6 KB.
+- **Tekshiruv savoli:** Nega ikkala chizmani ham sahifaga yozdik, faqat telefonga mosini emas?
+- **Holat:** needs review
+
 ## 2026-12-25 — `position: sticky` va `position: fixed`
 - **Faza / stage:** 4 (Stage 3)
 - **Qaror / vaziyat:** Telefonda do'kon kartochkasi xaritaning pastiga `sticky` bilan yopishadi.
