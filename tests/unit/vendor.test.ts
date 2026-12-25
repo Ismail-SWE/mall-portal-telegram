@@ -17,4 +17,5 @@ it.each(copies)("the $package file on the site is the installed version", ({ pac
 it("has no old copies, and the pages load the current ones", () => {
   expect(readdirSync("public/vendor").sort()).toEqual(copies.map((copy) => copy.name).sort());
   expect(readFileSync("views/partials/motion.hbs", "utf8")).toContain(`/vendor/${copies[0]!.name}`);
+  expect(readFileSync("views/map.hbs", "utf8")).toContain(`/vendor/${copies[1]!.name}`);
 });

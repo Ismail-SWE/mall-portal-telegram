@@ -93,3 +93,6 @@
 </section>
 {{#each stores}}<template data-details="{{slug}}">{{> map-store}}</template>
 {{/each}}
+{{!-- Our own copy of node_modules/@panzoom/panzoom; tests/unit/vendor.test.ts checks that it is the installed version. --}}
+<script src="/vendor/panzoom-4.6.2.min.js" defer></script>
+<script src="/js/map.js" type="module"></script>
