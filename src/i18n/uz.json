@@ -188,5 +188,14 @@
       "title": "So'rovlar juda ko'p",
       "text": "Bir daqiqadan keyin qayta urinib ko'ring."
     }
+  },
+  "helper": {
+    "name": "Yordamchi",
+    "hello": "Sizga qanday yordam bera olaman?",
+    "store": "Do'kon topish",
+    "promotions": "Hozirgi aksiyalar",
+    "bank": "Bankomat qayerda?",
+    "toilet": "Hojatxona qayerda?",
+    "visit": "Ish vaqti va manzil"
   }
 }

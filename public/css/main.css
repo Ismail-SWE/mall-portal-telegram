@@ -1812,6 +1812,146 @@ a.option {
   }
 }
 
+/* The robot that helps to find things. On a phone it stands above the menu. */
+.helper {
+  position: fixed;
+  right: 0.75rem;
+  bottom: calc(4.25rem + env(safe-area-inset-bottom));
+  z-index: 3;
+}
+
+.helper summary {
+  display: grid;
+  justify-items: end;
+  gap: 0.5rem;
+  list-style: none;
+  cursor: pointer;
+  border-radius: 1rem;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.helper summary::-webkit-details-marker {
+  display: none;
+}
+
+.helper img {
+  width: 4rem;
+  height: auto;
+  filter: drop-shadow(0 0.375rem 0.5rem rgb(10 66 54 / 0.28));
+}
+
+/* Only where there is room for it. */
+.helper-hello {
+  display: none;
+}
+
+.helper-panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.5rem);
+  width: min(17rem, 100vw - 1.5rem);
+  max-height: calc(100vh - 13rem);
+  overflow: auto;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem 1.25rem 0.375rem;
+  box-shadow: var(--lift);
+}
+
+.helper-panel p {
+  margin: 0 0 0.75rem;
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+.helper-panel ul {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.helper-panel a {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  color: var(--accent-dark);
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--tint);
+  border-radius: 0.75rem;
+}
+
+.helper-panel a:hover {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+.helper-panel .icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (max-width: 39.99rem) {
+  /* The robot never hides the last words of a page. */
+  .site-footer p {
+    padding-right: 5.5rem;
+  }
+
+  [data-map-buttons] .helper:not([open]) {
+    visibility: hidden;
+    opacity: 0;
+    translate: 100% 0;
+  }
+}
+
+@media (min-width: 40rem) {
+  .helper {
+    right: 1.5rem;
+    bottom: 1.25rem;
+  }
+
+  .helper img {
+    width: 6.5rem;
+  }
+
+  .helper-hello:not([hidden]) {
+    display: block;
+    max-width: 12rem;
+    padding: 0.625rem 1rem;
+    color: var(--accent-dark);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.35;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1rem 1rem 0.25rem;
+    box-shadow: var(--lift);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .helper {
+    transition: opacity 0.25s, translate 0.25s var(--ease), visibility 0.25s;
+  }
+
+  .helper img {
+    transform-origin: 50% 100%;
+    transition: rotate 0.25s var(--ease), scale 0.25s var(--ease);
+  }
+
+  .helper summary:hover img,
+  .helper[open] img {
+    rotate: -4deg;
+    scale: 1.05;
+  }
+}
+
 /* Large screens: less empty space on both sides. Not the whole window, or the cards would grow too big. */
 @media (min-width: 80rem) {
   .wrap {

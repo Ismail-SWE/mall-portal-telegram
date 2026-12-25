@@ -89,6 +89,10 @@ export function setUpMap(root) {
       panzoom.setOptions({ touchAction: zoomed ? "none" : "pan-y" });
     }
     box.hidden = false;
+    // On a phone the robot (helper.hbs) stands where these buttons pass by: it steps aside while they are in the lower part.
+    new IntersectionObserver(([entry]) => document.body.toggleAttribute("data-map-buttons", entry.isIntersecting), {
+      rootMargin: "-65% 0px 0px",
+    }).observe(box);
     plan.addEventListener("panzoomchange", update);
     update();
 

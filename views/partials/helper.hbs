@@ -1,0 +1,17 @@
+{{!-- The robot in the corner. A <details>, so it opens without JavaScript too; helper.js closes it and shows the greeting. --}}
+<details class="helper">
+  <summary aria-label="{{t.helper.name}}">
+    <span class="helper-hello" aria-hidden="true" hidden>{{t.helper.hello}}</span>
+    <img src="/img/robot.webp?v={{assets}}" alt="" width="240" height="300" loading="lazy">
+  </summary>
+  <nav class="helper-panel" aria-label="{{t.helper.name}}">
+    <p>{{t.helper.hello}}</p>
+    <ul>
+      <li><a href="/{{lang}}/stores">{{> icon id="stores"}}{{t.helper.store}}</a></li>
+      <li><a href="/{{lang}}/promotions">{{> icon id="promotions"}}{{t.helper.promotions}}</a></li>
+      <li><a href="/{{lang}}/map?floor=1&room=bank#map">{{> icon id="bank"}}{{t.helper.bank}}</a></li>
+      <li><a href="/{{lang}}/map?floor=1&room=toilet#map">{{> icon id="toilet"}}{{t.helper.toilet}}</a></li>
+      <li><a href="/{{lang}}/about">{{> icon id="clock"}}{{t.helper.visit}}</a></li>
+    </ul>
+  </nav>
+</details>

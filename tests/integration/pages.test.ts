@@ -396,6 +396,22 @@ describe("shared layout", () => {
     await mall.set({ mapUrl: "https://yandex.uz/maps/?text=mall" }).validate();
   });
 
+  it("has the robot on every page, and each of its answers leads to a real place", async () => {
+    expect(existsSync("public/img/robot.webp")).toBe(true);
+    for (const path of ["/uz", "/ru/stores/gucci", "/uz/map"]) expect(await page(path), path).toContain('<details class="helper">');
+    for (const lang of ["uz", "ru"]) {
+      const html = (await page(`/${lang}`)).replaceAll("&#x3D;", "=").replaceAll("&amp;", "&");
+      const panel = html.slice(html.indexOf('<nav class="helper-panel"'), html.indexOf("</details>"));
+      const links = [...panel.matchAll(/href="([^"#]+)(#map)?"/g)].map(([, link]) => link!);
+      expect(links).toHaveLength(5);
+      for (const link of links) {
+        const answer = (await page(link)).replaceAll("&#x3D;", "=");
+        // The room is really marked on the map.
+        if (link.includes("room=")) expect(answer).toMatch(new RegExp(`<a class="room"[^>]*${link.split("&")[1]}"[^>]*aria-current="true"`));
+      }
+    }
+  });
+
   it("has the map in the menu of every page", async () => {
     expect(await page("/uz")).toContain('href="/uz/map"');
   });
