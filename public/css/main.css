@@ -1895,9 +1895,26 @@ a.option {
   border-radius: 0.75rem;
 }
 
-.helper-panel a:hover {
+.helper-panel .helper-first {
+  min-height: 3.75rem;
   color: var(--on-accent);
   background: var(--accent);
+}
+
+.helper-panel .helper-first .icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.helper-panel small {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.helper-panel a:hover {
+  color: var(--on-accent);
+  background: var(--accent-dark);
 }
 
 .helper-panel .icon {

@@ -3,6 +3,11 @@ const helper = document.querySelector(".helper");
 const hello = helper.querySelector(".helper-hello");
 const button = helper.querySelector("summary");
 
+// Inside Telegram the visitor is already where this button leads (the same signs as in telegram-ready.hbs).
+if (window.TelegramWebviewProxy || (window.external && "notify" in window.external) || window.parent !== window) {
+  helper.querySelector("[data-telegram]")?.remove();
+}
+
 // The greeting stays until the robot is opened once, then it is gone until the tab is closed.
 hello.hidden = sessionStorage.getItem("helper") === "seen";
 helper.addEventListener("toggle", () => {

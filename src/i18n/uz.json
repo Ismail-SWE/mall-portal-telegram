@@ -192,6 +192,8 @@
   "helper": {
     "name": "Yordamchi",
     "hello": "Sizga qanday yordam bera olaman?",
+    "telegram": "Telegram'ga o'tish",
+    "telegramHint": "Mohir Mall boti",
     "store": "Do'kon topish",
     "promotions": "Hozirgi aksiyalar",
     "bank": "Bankomat qayerda?",

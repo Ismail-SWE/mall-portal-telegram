@@ -140,7 +140,8 @@ describe("store page", () => {
   it("shows no Telegram button for a store without a link, and the discount on the picture", async () => {
     const html = await page("/ru/stores/gucci");
     expect(html).toContain("Позвонить");
-    expect(html).not.toContain("https://t.me/");
+    // The robot of the page has the link of the mall; the store itself has none.
+    expect(html.slice(0, html.indexOf("<details"))).not.toContain("https://t.me/");
     expect(html).toContain('<p class="badge badge-large">−20%</p>');
     expect(html).toContain("+998\u00A055\u00A0500\u00A005\u00A007");
   });
@@ -404,7 +405,9 @@ describe("shared layout", () => {
     for (const lang of ["uz", "ru"]) {
       const html = (await page(`/${lang}`)).replaceAll("&#x3D;", "=").replaceAll("&amp;", "&");
       const panel = html.slice(html.indexOf('<nav class="helper-panel"'), html.indexOf("</details>"));
-      const links = [...panel.matchAll(/href="([^"#]+)(#map)?"/g)].map(([, link]) => link!);
+      const [bot, ...links] = [...panel.matchAll(/href="([^"#]+)(#map)?"/g)].map(([, link]) => link!);
+      // Telegram comes first, with the address from the mall settings.
+      expect(bot).toBe("https://t.me/MohirMall_bot");
       expect(links).toHaveLength(5);
       for (const link of links) {
         const answer = (await page(link)).replaceAll("&#x3D;", "=");

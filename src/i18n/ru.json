@@ -192,6 +192,8 @@
   "helper": {
     "name": "Помощник",
     "hello": "Чем я могу помочь?",
+    "telegram": "Перейти в Telegram",
+    "telegramHint": "Бот Mohir Mall",
     "store": "Найти магазин",
     "promotions": "Текущие акции",
     "bank": "Где банкомат?",

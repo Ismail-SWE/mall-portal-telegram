@@ -7,6 +7,7 @@
   <nav class="helper-panel" aria-label="{{t.helper.name}}">
     <p>{{t.helper.hello}}</p>
     <ul>
+      {{#if mallTelegram}}<li data-telegram><a class="helper-first" href="{{mallTelegram}}" rel="noopener">{{> icon id="telegram"}}<span>{{t.helper.telegram}}<small>{{t.helper.telegramHint}}</small></span></a></li>{{/if}}
       <li><a href="/{{lang}}/stores">{{> icon id="stores"}}{{t.helper.store}}</a></li>
       <li><a href="/{{lang}}/promotions">{{> icon id="promotions"}}{{t.helper.promotions}}</a></li>
       <li><a href="/{{lang}}/map?floor=1&room=bank#map">{{> icon id="bank"}}{{t.helper.bank}}</a></li>

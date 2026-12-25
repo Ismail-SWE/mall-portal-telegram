@@ -2,6 +2,7 @@ import { Router } from "express";
 import { showMap } from "../controllers/mapController.js";
 import { showAbout, showHome, showPromotions } from "../controllers/pageController.js";
 import { showStore, showStores } from "../controllers/storeController.js";
+import { mallTelegram } from "../middleware/mallTelegram.js";
 import { keepMinute, keepPage } from "../middleware/pageCache.js";
 import { limitCatalogSearch } from "../middleware/rateLimit.js";
 
@@ -9,6 +10,8 @@ import { limitCatalogSearch } from "../middleware/rateLimit.js";
 export const publicRouter = Router();
 
 publicRouter.use(keepPage);
+// Only for pages that exist: a wrong address must not cost a question to the database.
+publicRouter.get(["/", "/stores", "/stores/:slug", "/map", "/promotions", "/about"], mallTelegram);
 publicRouter.get("/", showHome);
 publicRouter.get("/stores", limitCatalogSearch, showStores);
 publicRouter.get("/stores/:slug", showStore);
