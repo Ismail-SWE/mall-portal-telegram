@@ -78,6 +78,7 @@ Sinov botiga tegmaydi. Main Mini App manzilini @BotFather'da qo'lda kiriting: `/
 
 **Chegaralari** ([Vercel Instant Rollback](https://vercel.com/docs/instant-rollback)): Hobby rejada faqat bevosita oldingi deploy'ga qaytadi.
 Rollback baza ma'lumotini, environment o'zgaruvchilarini va webhook sozlamasini qaytarmaydi.
+0.5.0 dan 0.4.0 ga qaytilsa, botda faqat `/start` va chatdagi menyu tugmasi ishlaydi, eski xabarlardagi tugmalar javob bermaydi.
 
 ## Zaxira va tiklash
 

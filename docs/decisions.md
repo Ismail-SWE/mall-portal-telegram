@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-26 — Forgetting a blocked chat gives up after 8 seconds and asks Telegram to repeat the message
+Why: grammY answers "received" after 10 s. A database that hangs longer lost the deletion, and its late error stopped the server and wrote the bot's token to the log (reproduced in a review with a paused MongoDB). Now the route answers 503 in time and Telegram sends the message again.
+Rejected: a time limit on the MongoDB query (`timeoutMS`): the reviewer tried it and the query still hung after 20 s.
+Revisit when: grammY catches late errors itself.
+
 ## 2026-12-25 — The site keeps its own colours in every Telegram theme; supersedes "in a dark one it takes Telegram's background and text"
 Why: the developer looked at the dark version and does not like it ("o'z dizaynimizda qolsin"). Only Telegram's bars above and below the page change: they take the colours of the page. This changes the "theme colour" part of F10 in the PRD. The dark version can be found in the history (commit 183f301).
 Rejected: a switch between light and dark (nobody asked for it).

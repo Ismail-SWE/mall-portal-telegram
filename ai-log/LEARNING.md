@@ -578,3 +578,11 @@
 - **Muqobil:** Faqat `SameSite` cookie: yaxshi, lekin bitta himoya qatlami.
 - **Tekshiruv savoli:** Begona sayt cookie'ni ishlata olsa ham, nega tokenni bila olmaydi?
 - **Holat:** needs review
+
+## 2026-12-26 — Osilib qolgan baza va kechikkan xato
+- **Faza / stage:** 4 (Stage 5)
+- **Qaror / vaziyat:** Botni bloklagan odamning yozuvini o'chirish 8 soniyadan oshsa, kutishni to'xtatamiz va Telegram'dan xabarni qayta yuborishni so'raymiz.
+- **Nega:** 10 soniyadan keyin javob allaqachon ketgan bo'ladi. Undan keyin chiqqan xatoni ushlaydigan kod qolmaydi, Node esa bunday xatoda serverni to'xtatadi.
+- **Muqobil:** Cheksiz kutish: o'chirish yo'qolib qolishi mumkin.
+- **Tekshiruv savoli:** Baza "o'chiq" bo'lishi bilan "osilib qolishi" orasida qanday farq bor?
+- **Holat:** needs review

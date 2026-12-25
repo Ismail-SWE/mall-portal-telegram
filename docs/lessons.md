@@ -8,6 +8,7 @@ that prevents it next time. Newest first.
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
 
+- 2026-12-26 — Ikkinchi review topdi: baza "osilib" qolsa, kech kelgan xatoni hech kim ushlamas, Node uni bot tokeni bilan jurnalga yozib, serverni to'xtatardi. Birinchi yozgan testim eski kodda ham o'tib ketdi, ya'ni hech narsani isbotlamagan → Rule: xato uchun yozilgan test avval eski kodda yiqilishi kerak; baza uchun "o'chiq" va "osilib qolgan" holatlari alohida sinaladi.
 - 2026-12-25 — Mustaqil review topdi: Mini App'dagi "Orqaga" tugmasi do'kon va katalog orasida cheksiz aylanardi; test buni ko'rmadi, chunki ikkinchi bosishda ham birinchi sahifaning manbasini (referrer) berib turgan → Rule: "Orqaga" har doim ketma-ket kamida ikki marta va haqiqiy brauzerda bosib sinaladi.
 - 2026-12-25 — Mustaqil review topdi: Telegram sekin javob bersa webhook 503 berar, Telegram esa o'sha xabarni qayta yuborib, bir xil javob takrorlanardi → Rule: webhook uchun uch holat sinaladi: javob keldi, rad etildi va umuman kelmadi.
 - 2026-12-25 — Mustaqil review topdi: yangi ochilgan serverda birinchi so'rov admin kirishi bo'lsa, u 10 soniyadan keyin 500 berardi, chunki urinishlar hisoblagichi bazaga ulanishni kutmasdi; testlar buni ko'rmadi, ular boshida o'zi ulanib olardi → Rule: bazaga murojaat qiladigan har bir yangi joy `requireDb()` bilan boshlanadi va "server endi yoqildi" holati alohida testda sinaladi.
