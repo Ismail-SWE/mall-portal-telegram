@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — Service rooms can be chosen on the map like stores, with an address of their own (/map?floor=1&room=bank)
+Why: the developer wants the way to a cash machine or a toilet too. A room gets the same way, pin and mark, and a small card with its name and floor. It has no hours and no phone: the rooms are invented, and invented contacts could mislead. The top row now has four stores between five rooms. An unknown room marks nothing and is not an error, because rooms are only in the drawing.
+Rejected: rooms in the database (a new model and admin screens before the deadline).
+Revisit when: the admin must change the rooms, or the client sends a real plan (OPEN_QUESTIONS #23).
+
 ## 2026-12-25 — Service rooms stand between the stores, in a building with two entrances (changes the 1600 x 1240 plan below)
 Why: the developer wants a visitor to really need the map; with all rooms along one wall the stores were easy to find. The plan is 2000 x 1250 with 46 rooms, and every store has a room beside it. With one entrance a phone could not show the beginning and the end of a way together, so there are two entrances and two pairs of escalators; the way begins at the one in the same half. The numbers of the 28 store places did not change.
 Rejected: a still wider plan with one entrance (on a phone the way would leave the screen).
