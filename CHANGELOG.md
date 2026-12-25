@@ -17,6 +17,16 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-25 — Wider pages and more promotions (0.2.8)
+Source: Khusniddin, 2026-12-25 ("ikki tomondan juda katta joy ochiq qolib ketyabdi", "aksiyalar sonini oshirish kerak")
+
+### Added
+- Four promotions: Season of sweets, Friday evening, Starbucks and LEGO. Each section of the promotions page now has four.
+### Changed
+- Pages are wider on large screens, with less empty space on both sides. Phones look the same.
+- Promotion photos are sharper on large screens; phones still download the small file.
+- The home page shows up to eight promotions instead of four.
+
 ## 2026-12-24 — The title without the hat (0.2.7)
 Source: Khusniddin, 2026-12-24 ("Mall ustidagi qalpoqni olib tashlab ko'rsat")
 
