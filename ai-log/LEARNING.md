@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-25 — Brauzerning o'zi ochadigan oyna: `popover`
+- **Faza / stage:** 4 (Stage 4)
+- **Qaror / vaziyat:** Telefondagi menyu va "O'chirilsinmi?" oynasi JavaScript'siz, HTML'dagi `popover` atributi bilan ochiladi.
+- **Nega:** Brauzer oynani o'zi ochadi, Escape yoki chetini bosganda yopadi. Skript yuklanmasa ham o'chirishdan oldin savol chiqadi.
+- **Muqobil:** Tayyor kutubxona (sayt og'irlashadi) yoki o'zimiz yozgan skript (yopish va klaviatura uchun ko'p kod).
+- **Tekshiruv savoli:** Nega "O'chirilsinmi?" oynasi faqat JavaScript bilan ishlasa xavfli bo'lardi?
+- **Holat:** needs review
+
 ## 2026-12-25 — Telefon uchun kichraytirish emas, qayta joylashtirish
 - **Faza / stage:** 4 (Stage 3)
 - **Qaror / vaziyat:** Telefonda xarita keng emas, tik chiziladi. Server ikkala chizmani yuboradi, CSS bittasini ko'rsatadi.

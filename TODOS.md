@@ -1,5 +1,5 @@
 ## Now
-Phase 4 (Build): Stage 4, the admin panel (0.4.0), is built and reviewed on branch claude/project-thread-riv03m; 0.3.4 is live. Next: the developer tries it, then the release.
+Phase 4 (Build): Stage 4, the admin panel (0.4.0), is built, reviewed and has its new design on branch claude/project-thread-riv03m; 0.3.4 is live. Next: the developer tries it, then the release.
 Before 2026-12-29: renew the temporary Atlas network access. Deadline: 2026-12-27 23:59 Tashkent.
 A 3D model of the building for Three.js is ready outside the repo (~/Desktop/mohir-mall-3d), not on the site.
 

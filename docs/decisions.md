@@ -11,6 +11,16 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — The admin panel gets one small script; every action still works without it (changes "The admin panel works without JavaScript")
+Why: the developer asked for a modern panel with convenient search, a visual picture chooser and messages. The browser itself opens the menu and the question before deleting (the popover attribute), so public/js/admin.js only filters the list without a reload, previews the picture, closes messages and shows the password. For that the panel may now fetch from its own address (connect-src 'self'); everything else in its CSP stays forbidden. Search, filters and order are done on the server in memory (24 stores), so no typed text reaches a database query.
+Rejected: an admin template or a table library (weight, and styles that the strict CSP blocks); filtering in the browser (the rules would be written twice).
+Revisit when: a list grows past a few hundred rows: then page it and filter in the database.
+
+## 2026-12-25 — The history names the changed fields, not their values
+Why: "who, when and what" was asked for, and "phone was changed" answers it. ASSUMPTION: old and new values are not needed.
+Rejected: keeping old and new values (longer records, and old phone numbers would stay forever, because the history cannot be deleted).
+Revisit when: the client wants to undo a change from the history.
+
 ## 2026-12-25 — The admin chooses from ready pictures; upload is left for later
 Why: the developer chose it on 2026-12-25 (deadline 2026-12-27), as docs/STAGES.md allows when Stage 4 is late. The list stands in src/lib/pictures.ts, because the live server cannot list its folders; a test compares it with the files. An address typed by hand is refused.
 Rejected: upload now (needs a Vercel Blob store, sharp and more security checks); a free address field (pictures from strangers' sites).
