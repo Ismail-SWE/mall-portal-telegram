@@ -16,3 +16,9 @@ export async function listFloors() {
   await requireDb();
   return Floor.find().sort({ number: 1 }).select("number name").lean();
 }
+
+// The same floors with their places, for the map.
+export async function listFloorPlans() {
+  await requireDb();
+  return Floor.find().sort({ number: 1 }).select("number name svgKey zones").lean();
+}

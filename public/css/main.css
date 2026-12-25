@@ -1014,6 +1014,331 @@ button:hover {
   background: var(--accent);
 }
 
+/* Floor map */
+.map-head {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.map-floors {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.map-floors .option {
+  flex: 1;
+  justify-content: center;
+}
+
+a.option {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.option[aria-current] {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.map {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+}
+
+.map-frame,
+.map-store {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) * 1.5);
+}
+
+/* map.js moves the drawing inside this box. */
+.map-view {
+  overflow: hidden;
+}
+
+.plan {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-weight: 700;
+  text-anchor: middle;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.plan-floor {
+  fill: var(--page);
+  stroke: var(--line);
+  stroke-width: 3;
+}
+
+.plan-hall {
+  fill: var(--sand);
+}
+
+.plan-hall-line {
+  fill: none;
+  stroke: #d9b878;
+  stroke-width: 2;
+}
+
+.plan-escalator rect {
+  fill: var(--surface);
+  stroke: #b8904f;
+  stroke-width: 2;
+}
+
+.plan-steps {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 3;
+}
+
+.plan-arrow {
+  fill: none;
+  stroke: var(--walnut);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.plan-text,
+.plan-entrance text {
+  font-size: 26px;
+  fill: var(--walnut);
+}
+
+.plan-service rect {
+  fill: var(--accent-dark);
+}
+
+.plan-service text {
+  font-size: 26px;
+  fill: #fff;
+}
+
+.plan-entrance path:first-child {
+  stroke: var(--walnut);
+  stroke-width: 14;
+}
+
+.plan-entrance text {
+  font-size: 30px;
+}
+
+.place {
+  cursor: pointer;
+  outline: none;
+}
+
+.place rect {
+  fill: var(--surface);
+  stroke: var(--accent-line);
+  stroke-width: 3;
+}
+
+.place-name {
+  fill: var(--ink);
+}
+
+.place-number {
+  font-size: 20px;
+  fill: var(--walnut);
+}
+
+.place circle {
+  fill: var(--sale);
+}
+
+.place:active rect {
+  fill: var(--tint);
+}
+
+.place:focus-visible rect {
+  stroke: var(--ink);
+  stroke-width: 9;
+}
+
+.place[aria-current] rect {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.place[aria-current]:focus-visible rect {
+  stroke: var(--ink);
+}
+
+.place[aria-current] text {
+  fill: var(--on-accent);
+}
+
+.place[aria-current] circle {
+  stroke: #fff;
+  stroke-width: 4;
+}
+
+.place-free rect {
+  fill: url("#free");
+  stroke: var(--line);
+  stroke-width: 3;
+}
+
+.place-free text {
+  font-size: 26px;
+  fill: var(--muted);
+}
+
+#free path {
+  stroke: var(--line);
+  stroke-width: 10;
+}
+
+.map-pin {
+  pointer-events: none;
+}
+
+.map-pin path {
+  fill: var(--sale);
+  stroke: #fff;
+  stroke-width: 5;
+}
+
+.map-pin circle {
+  fill: #fff;
+}
+
+.map-zoom {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.375rem;
+  display: flex;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+}
+
+.map-zoom button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  padding: 0;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+}
+
+.map-zoom button:hover {
+  background: var(--tint);
+}
+
+.map-zoom button:disabled {
+  color: var(--field-line);
+  background: none;
+  cursor: default;
+}
+
+.map-zoom .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: 0 1rem;
+  min-height: 3.5rem;
+  padding: 0.25rem 10rem 0.25rem 1rem;
+  font-size: 0.8125rem;
+  border-top: 1px solid var(--line);
+}
+
+.map-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-right: 0.375rem;
+  background: var(--sale);
+  border-radius: 50%;
+}
+
+.map-legend .legend-free::before {
+  background: var(--line);
+  border-radius: 0.125rem;
+}
+
+/* On a phone the picture stands beside the text, so a tap shows the name and the buttons at once. */
+.map-store:has(.picture) {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+}
+
+.map-store .button {
+  padding: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.map-store .picture img {
+  position: absolute;
+  inset: 0;
+}
+
+/* The menu at the bottom must not cover the details when the page scrolls to them. */
+.map-store,
+.map-view {
+  scroll-margin: 0.75rem 0 4.75rem;
+}
+
+.map-store-text {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+
+.map-store-text > .icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.625rem;
+  color: var(--accent);
+  background: var(--tint);
+  border-radius: 0.75rem;
+}
+
+.map-store h2 {
+  font-size: 2rem;
+  color: var(--accent-dark);
+}
+
+.map-place {
+  justify-self: start;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--walnut);
+  background: var(--sand);
+  border-radius: 2rem;
+}
+
+.map-hours {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.map-hours .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--accent);
+}
+
 @media (min-width: 40rem) {
   h1 {
     font-size: 2.625rem;
@@ -1140,6 +1465,35 @@ button:hover {
 }
 
 @media (min-width: 60rem) {
+  .map-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  .map-floors .option {
+    min-width: 7rem;
+  }
+
+  /* The whole floor stays visible on a laptop screen, with the store beside it. */
+  .map {
+    grid-template-columns: minmax(0, 40rem) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.25rem;
+  }
+
+  .map-store:has(.picture) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .map-store .picture {
+    aspect-ratio: 16 / 9;
+  }
+
+  .map-store-text {
+    gap: 0.75rem;
+    padding: 1.5rem;
+  }
+
   .site-nav {
     gap: 1.875rem;
   }
@@ -1224,6 +1578,13 @@ button:hover {
   }
 }
 
+@keyframes drop {
+  from {
+    opacity: 0;
+    translate: 0 -40px;
+  }
+}
+
 @keyframes freeze {
   from {
     opacity: 0;
@@ -1240,6 +1601,14 @@ button:hover {
 
   .site-nav a::after {
     transition: opacity 0.2s var(--ease);
+  }
+
+  .place rect {
+    transition: fill 0.2s;
+  }
+
+  .map-pin > g {
+    animation: drop 0.4s var(--ease);
   }
 
   .card,
@@ -1282,6 +1651,10 @@ button:hover {
 
     .tile:hover .icon {
       scale: 1.15;
+    }
+
+    .place:not([aria-current]):hover rect {
+      fill: var(--tint);
     }
   }
 }

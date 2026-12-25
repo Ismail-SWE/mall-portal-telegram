@@ -1,0 +1,16 @@
+{{!-- Details of one store beside the map. The server shows the chosen store, map.js copies the others from templates. --}}
+{{#if imageUrl}}
+<div class="picture">
+  <img src="{{imageUrl}}" alt="" width="800" height="600">
+  {{#if discount}}<p class="badge">{{discount}}</p>{{/if}}
+</div>
+{{/if}}
+<div class="map-store-text">
+  <p class="map-place">{{floor}}{{#if label}} · {{label}}{{/if}}</p>
+  <h2>{{name}}</h2>
+  <p class="muted">{{category}}</p>
+  {{#if promotion}}<p class="card-promotion">{{> icon id="promotions"}}{{promotion}}</p>{{/if}}
+  {{#if workingHours}}<p class="map-hours">{{> icon id="clock"}}<span class="visually-hidden">{{@root.t.store.hours}}:</span>{{workingHours}}</p>{{/if}}
+  {{> actions}}
+  <a class="back" href="{{url}}">{{@root.t.map.details}}</a>
+</div>

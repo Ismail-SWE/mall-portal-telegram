@@ -30,7 +30,8 @@ describe("floor plan", () => {
 });
 
 describe("name of a place", () => {
-  it("puts each word on its own line, three at most", () => {
+  it("keeps a name on one line if it fits, otherwise one word a line, three lines at most", () => {
+    expect(placeName("Tom Ford", 300).lines.map((line) => line.text)).toEqual(["Tom Ford"]);
     expect(placeName("Yves Rocher", 215).lines.map((line) => line.text)).toEqual(["Yves", "Rocher"]);
     expect(placeName("A very long name", 215).lines.map((line) => line.text)).toEqual(["A", "very", "long name"]);
   });

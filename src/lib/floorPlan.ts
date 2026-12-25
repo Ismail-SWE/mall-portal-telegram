@@ -27,6 +27,8 @@ export function floorPlan(svgKey: "floor-1" | "floor-2") {
     ...place,
     centre: { x: place.x + place.width / 2, y: place.y + place.height / 2 },
     pin: pin(place),
+    // The mark of a store with a promotion, in the top right corner.
+    mark: { x: place.x + place.width - 24, y: place.y + 24 },
   }));
 }
 
@@ -42,10 +44,13 @@ const SMALLEST = 18;
 // The average width of a letter compared with its height, a little generous.
 const LETTER = 0.62;
 
-// SVG text does not wrap by itself: each word gets its own line (three at most), and a long word a smaller size.
+// SVG text does not wrap by itself. A name that fits stays on one line; otherwise each word gets its own line
+// (three at most), and a long word a smaller size.
 export function placeName(name: string, width: number) {
   const words = name.trim().split(/\s+/);
-  const lines = words.length > 3 ? [words[0]!, words[1]!, words.slice(2).join(" ")] : words;
+  const whole = words.join(" ");
+  const fits = whole.length * LETTER * LARGEST <= width - 24;
+  const lines = fits ? [whole] : words.length > 3 ? [words[0]!, words[1]!, words.slice(2).join(" ")] : words;
   const longest = Math.max(...lines.map((line) => line.length));
   const size = Math.floor(Math.min(LARGEST, Math.max(SMALLEST, (width - 24) / (longest * LETTER))));
   // The name stands in the middle of the place, a little lower: the number is above it.

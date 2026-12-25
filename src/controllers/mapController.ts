@@ -1,0 +1,75 @@
+import type { RequestHandler } from "express";
+import type { Lang, messages } from "../i18n/index.js";
+import { floorPlan, PLAN, placeName } from "../lib/floorPlan.js";
+import { doNotKeep } from "../middleware/pageCache.js";
+import { findMall, listFloorPlans } from "../services/mallService.js";
+import { findActivePromotions } from "../services/promotionService.js";
+import { searchStores } from "../services/searchService.js";
+import { findActiveStore } from "../services/storeService.js";
+import { mapQuery } from "../validators/searchQuery.js";
+import { phoneText, storeCards } from "./present.js";
+
+// The map of one floor. The server draws everything, so the page also works without JavaScript:
+// each place is a link to the same page with that store chosen. public/js/map.js only makes it quicker and adds zoom.
+export const showMap: RequestHandler = async (req, res) => {
+  const lang = res.locals.lang as Lang;
+  const t = res.locals.t as (typeof messages)["uz"];
+  const query = mapQuery.parse(req.query);
+
+  const [floors, wanted] = await Promise.all([listFloorPlans(), query.store ? findActiveStore(query.store) : null]);
+  const missing = query.store !== "" && !wanted;
+  // The floor where the store really is wins over the floor in the address.
+  const number = wanted?.floorId.number ?? query.floor;
+  const floor = floors.find((item) => item.number === number) ?? floors[0];
+
+  const [records, promotions, mall] = await Promise.all([
+    floor ? searchStores({ q: "", floor: floor.number, lang }) : [],
+    findActivePromotions(),
+    findMall(),
+  ]);
+  const cards = storeCards(records, promotions, lang);
+  const stores = records.map((record, index) => ({
+    ...cards[index]!,
+    slug: record.slug,
+    zoneId: record.zoneId,
+    mapUrl: `/${lang}/map?store=${record.slug}`,
+    label: floor?.zones.find((zone) => zone.zoneId === record.zoneId)?.label ?? "",
+    workingHours: (record.workingHours ?? mall?.workingHours)?.[lang],
+    phone: record.phone,
+    phoneText: phoneText(record.phone),
+    telegramUrl: record.telegramUrl,
+    selected: record.slug === wanted?.slug,
+  }));
+
+  const places = floor
+    ? floorPlan(floor.svgKey).map((place) => {
+        const store = stores.find((item) => item.zoneId === place.zoneId);
+        return {
+          ...place,
+          label: floor.zones.find((zone) => zone.zoneId === place.zoneId)?.label ?? "",
+          store,
+          name: store && placeName(store.name, place.width),
+          spoken: store && [store.name, t.map.place.replace("{n}", store.label), store.promotion].filter(Boolean).join(", "),
+        };
+      })
+    : [];
+
+  if (missing) {
+    doNotKeep(res);
+    res.status(404);
+  }
+  res.render("map", {
+    title: `${t.map.title} | ${t.site.name}`,
+    description: t.map.description,
+    plan: PLAN,
+    planName: t.map.plan.replace("{floor}", floor?.name[lang] ?? ""),
+    // The entrance is on the ground floor only.
+    ground: floor?.number === floors[0]?.number,
+    floors: floors.map((item) => ({ url: `/${lang}/map?floor=${item.number}`, name: item.name[lang], selected: item === floor })),
+    missing,
+    places,
+    stores,
+    chosen: stores.find((store) => store.selected),
+    pin: places.find((place) => place.store?.selected)?.pin,
+  });
+};

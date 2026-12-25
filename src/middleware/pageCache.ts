@@ -13,6 +13,13 @@ export const keepPage: RequestHandler = (req, res, next) => {
   next();
 };
 
+// The map says where to walk, so it is never shown a day late: after a minute Vercel asks us again and the visitor waits
+// for the new answer. The price is a slower first opening after a quiet time.
+export const keepMinute: RequestHandler = (_req, res, next) => {
+  res.set(HEADER, `max-age=${FRESH}`);
+  next();
+};
+
 // For error pages: a wrong answer must not stay for the next visitors.
 export function doNotKeep(res: Response): void {
   res.removeHeader(HEADER);
