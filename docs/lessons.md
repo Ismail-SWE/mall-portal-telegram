@@ -8,6 +8,7 @@ that prevents it next time. Newest first.
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
 
+- 2026-12-26 — Mustaqil review topdi: ikki marta bosishdan himoya sahifa almashganda ochilardi, lekin admin sekin saqlashni to'xtatsa sahifa almashmaydi va "Saqlash" tugmasi jim qolardi → Rule: tugmani vaqtincha to'xtatadigan har bir himoyaning o'zi ochiladigan muddati bo'ladi va bu testda sinaladi.
 - 2026-12-25 — Mustaqil review topdi: yangi ochilgan serverda birinchi so'rov admin kirishi bo'lsa, u 10 soniyadan keyin 500 berardi, chunki urinishlar hisoblagichi bazaga ulanishni kutmasdi; testlar buni ko'rmadi, ular boshida o'zi ulanib olardi → Rule: bazaga murojaat qiladigan har bir yangi joy `requireDb()` bilan boshlanadi va "server endi yoqildi" holati alohida testda sinaladi.
 - 2026-12-24 — Merge'dan keyin `npm install` package-lock.json dan boshqa platformalar paketlarini o'chirib yubordi va testlar ishga tushmadi ("Cannot find native binding"). Qoida: branch almashgach yoki merge'dan keyin `npm ci` ishlatiladi; `npm install` faqat yangi kutubxona qo'shganda, undan keyin `git diff --stat package-lock.json` tekshiriladi.
 - 2026-12-24 — Bot orqali sayt sekin ochildi: sahifa brauzerda tez chizilardi, lekin Telegram `web_app_ready` signalini kutib, kutish ekranini hamma rasm yuklanguncha ushlab turardi → Rule: Mini App tezligi oddiy brauzerdagi o'lchov bilan emas, "ready" signali vaqti bilan ham tekshiriladi.

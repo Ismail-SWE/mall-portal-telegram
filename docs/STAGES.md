@@ -148,7 +148,7 @@ tuzatiladi (ARCHITECTURE 9 dagi "qayerda uzildi" tartibi bilan).
 - [ ] Jonli saytda F12 (4-stage): admin telefonni o'zgartiradi → baza, audit, sayt; Telegram ichida qayta ochilgan sahifada yangi raqam (bot handler hali yo'q bo'lsa, qo'lda ochilgan havola)
 - [x] Audit ataylab yiqitilganda o'zgarish saqlanmaydi (test)
 - [x] Logout'dan keyin eski cookie ishlamaydi
-- [ ] VERSION = 0.4.0, CHANGELOG, README, `git tag -a v0.4.0`
+- [x] VERSION = 0.4.0, CHANGELOG, README, `git tag -a v0.4.0`
 
 **Kechikish belgisi:** 25-dekabr tushgacha admin tugamasa, rasm yuklash o'rniga **tayyor demo rasmlardan tanlash** (Blob keyin);
 PRD F11 qabul mezoni ochiq o'zgartiriladi. Login, audit va CSRF qisqartirilmaydi.

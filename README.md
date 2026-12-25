@@ -2,10 +2,10 @@
 
 <p align="center">
   Savdo markazi uchun veb-portal, interaktiv qavat xaritasi, admin panel, Telegram bot va Mini App: xaridor kerakli do'konni 2–3 bosishda topadi.<br>
-  <sub>Version 0.3.4 · web + Telegram · Express 5, TypeScript, Handlebars, MongoDB, grammY</sub>
+  <sub>Version 0.4.0 · web + Telegram · Express 5, TypeScript, Handlebars, MongoDB, grammY</sub>
 </p>
 
-<p align="center"><b>Holat:</b> 0.3.4 (Stage 3) jonli: do'konlar katalogi, qidiruv, aksiyalar va interaktiv qavat xaritasi, o'zbek va rus tilida; Telegram bot saytni ochadi · <a href="#part-2-for-engineers">For engineers</a></p>
+<p align="center"><b>Holat:</b> 0.4.0 (Stage 4) jonli: do'konlar katalogi, qidiruv, aksiyalar va interaktiv qavat xaritasi, o'zbek va rus tilida; admin panel; Telegram bot saytni ochadi · <a href="#part-2-for-engineers">For engineers</a></p>
 
 <p align="center">
   <a href="https://mall-portal-telegram.vercel.app/uz"><b>Jonli demo</b></a> · Telegram: <a href="https://t.me/MohirMall_bot">@MohirMall_bot</a> (<code>/start</code>)<br><br>
@@ -13,7 +13,8 @@
   <img src="docs/screenshots/map-0.3.3.webp" alt="Qavat xaritasi: tanlangan do'kon, unga boradigan yo'l va do'kon ma'lumoti" width="720"><br>
   <img src="docs/screenshots/map-phone-0.3.2.webp" alt="Telefonda xarita va pastdan chiqqan do'kon kartochkasi" width="240">
   <img src="docs/screenshots/stores-0.2.5.webp" alt="Telefonda do'konlar katalogi va filtrlar" width="240">
-  <img src="docs/screenshots/carousel-0.2.5.webp" alt="Telefonda do'konlar karuseli" width="240">
+  <img src="docs/screenshots/carousel-0.2.5.webp" alt="Telefonda do'konlar karuseli" width="240"><br>
+  <img src="docs/screenshots/admin-home-0.4.0.webp" alt="Admin panel: do'konlar, aksiyalar va bo'sh joylar soni, ikki qavatdagi joylar" width="720">
 </p>
 
 > Bu README loyihaning **hozirgi** holatini aytadi; "(reja)" belgili bo'limlar hali qilinmagan.
@@ -48,10 +49,13 @@ boshqa xonalarni ham bosib topsa bo'ladi. Reja demo uchun o'ylab topilgan.
 
 Bot do'kon, aksiya, manzil va ish vaqtini topadi; "Xaritada ko'rish" tugmasi Mini App'ni (o'sha saytni Telegram ichida) ochadi.
 
-## Admin paneli va audit log (reja)
+## Admin paneli va audit log
 
-Admin do'konlar, kategoriyalar, qavat zonalari va aksiyalarni boshqaradi. Muddati o'tgan aksiya o'zi yopiladi; har bir
-o'zgarish kim, nima, qachon deb audit log'ga yoziladi.
+Admin do'konlar, kategoriyalar, aksiyalar, joylar va savdo markazi ma'lumotini bitta joydan boshqaradi; o'zgarish saytda keyingi
+so'rovda ko'rinadi. Muddati o'tgan aksiya o'zi yopiladi. Har bir o'zgarish kim, nima, qachon deb tarixga yoziladi: yozuv saqlanmasa,
+o'zgarish ham saqlanmaydi. Rasmlar hozircha tayyor ro'yxatdan tanlanadi. Yo'riqnoma: [docs/ADMIN_GUIDE.md](docs/ADMIN_GUIDE.md).
+
+<p align="center"><img src="docs/screenshots/admin-stores-0.4.0.webp" alt="Admin panelda do'konlar ro'yxati: qidiruv, filtrlar va holat" width="720"></p>
 
 ---
 
@@ -67,7 +71,7 @@ Bitta Express ilovasi, bitta deploy (Vercel), bitta baza (MongoDB Atlas). Batafs
 - **Bot** (`src/bot/`, `POST /bot/webhook`): grammY, webhook `secret_token` bilan.
 - **Xarita** (`src/lib/floorPlan.ts`, `views/map.hbs`, `public/js/map.js`): serverda chizilgan inline SVG + @panzoom/panzoom (telefonda pinch-zoom). JavaScript'siz ham do'kon tanlanadi.
 
-> Hozir bor: bosh sahifa, jonli qidiruvli do'konlar katalogi, do'kon, aksiyalar va "Biz haqimizda" sahifalari (uz, ru), `/health` va botning `/start` buyrug'i; ikki qavatli xarita. Admin `docs/STAGES.md` bo'yicha qo'shiladi.
+> Hozir bor: bosh sahifa, jonli qidiruvli do'konlar katalogi, do'kon, aksiyalar va "Biz haqimizda" sahifalari (uz, ru), `/health` va botning `/start` buyrug'i; ikki qavatli xarita; admin panel. To'liq bot va Mini App keyingi bosqichda (`docs/STAGES.md`).
 
 ## Run it locally
 
@@ -76,6 +80,7 @@ Node.js 24 kerak (`nvm use`).
 ```bash
 npm install
 npm run seed
+npm run seed:admin          # birinchi admin, .env dagi ADMIN_SEED_* dan
 npm run search:reindex      # qidiruv qoidalari o'zgarganda
 npm run check:transaction   # ixtiyoriy: Atlas tranzaksiyasini tekshiradi
 npm test                    # avtomatik testlar (Atlas'ga tegmaydi)

@@ -17,6 +17,17 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-26 — Admin panel (0.4.0)
+Source: docs/STAGES.md, Stage 4; the design as Khusniddin asked for it on 2026-12-25 ("minimalistik, premium va foydalanishga qulay admin panel")
+
+### Added
+- Admin panel at `/admin`: login with email and password, at most 5 wrong tries for one email in 15 minutes.
+- Stores, categories, promotions, names of floors and places, and the details of the mall can be added and changed there; the site shows a change at the next request.
+- The first page of the panel shows how many stores, categories, active promotions and free places there are, and every place of both floors; a tap on a free place opens a new store there.
+- Lists of stores and promotions with search (Latin and Cyrillic), filters and sorting; pictures are chosen from a gallery of ready ones.
+- History of changes: who changed what and when, saved together with the change itself.
+- `scripts/seed-admin.ts` creates the first admin; `docs/ADMIN_GUIDE.md` explains the panel.
+
 ## 2026-12-25 — A clean first screen on a computer (0.3.4)
 Source: Khusniddin, 2026-12-25 (screenshot: the title of the stores shows at the bottom of the first screen)
 

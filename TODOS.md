@@ -1,12 +1,11 @@
 ## Now
-Phase 4 (Build): Stage 4, the admin panel (0.4.0), is built, reviewed and has its new design on branch claude/project-thread-riv03m; 0.3.4 is live. Next: the developer tries it, then the release.
+Phase 4 (Build): 0.4.0, the admin panel, is being released; the full bot and Mini App (0.5.0) wait on their own branch. Next: the live check of 0.4.0, then 0.5.0.
 Before 2026-12-29: renew the temporary Atlas network access. Deadline: 2026-12-27 23:59 Tashkent.
 A 3D model of the building for Three.js is ready outside the repo (~/Desktop/mohir-mall-3d), not on the site.
 
 ## Open
 - [ ] Delete public/img/photos/promo-lego*.webp (the LEGO promotion is hidden since 0.3.0)
 - [ ] Stage 3: try pinch, drag and tap on a real phone, also inside Telegram
-- [ ] Stage 4: the developer tries the panel, then JWT_SECRET and CSRF_SECRET on Vercel and the release of 0.4.0
 - [ ] Stage 4: after the release, log in on the live site and check that a changed phone shows at once
 - [ ] Later: picture upload for the admin (Vercel Blob)
 - [ ] 0.2.6: open the bot on a real phone and check how fast it starts
@@ -22,6 +21,7 @@ A 3D model of the building for Three.js is ready outside the repo (~/Desktop/moh
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 4: admin panel with login, content, history and its own design (0.4.0)
 - [x] The first screen of the home page ends after the categories (0.3.4)
 - [x] The map frame ends above the bottom of the screen (0.3.3)
 - [x] The card on a phone shows the whole picture (0.3.2)

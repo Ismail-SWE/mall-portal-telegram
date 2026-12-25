@@ -41,7 +41,7 @@ Haqiqiy qiymatlar faqat Vercel'da va Git'ga tushmaydigan `.env*` fayllarida. Nam
 
 ## Birinchi admin va yangi parol
 
-Lokal: `npm run seed:admin`. Jonli bazada (0.4.0 dan keyin bir marta, avval zaxira):
+Lokal: `npm run seed:admin`. Jonli bazada (bir marta, avval zaxira):
 
 ```bash
 npx tsx --env-file=.env.live scripts/backup.ts
