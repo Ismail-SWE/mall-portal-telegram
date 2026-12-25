@@ -1910,6 +1910,9 @@ a.option {
 
   .hero {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    /* The first screen is the banner and the categories: 20.25rem is all of it that is not the banner. So the title of the
+       stores does not show at the bottom without its stores. */
+    min-height: min(48rem, 100dvh - 20.25rem);
   }
 
   .hero::after {
@@ -1918,6 +1921,7 @@ a.option {
 
   .hero-picture {
     order: 1;
+    place-self: stretch;
   }
 
   .hero-text {
