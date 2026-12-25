@@ -32,6 +32,7 @@ Source: Khusniddin, 2026-12-25 ("Xarita telefonda ham qulay ishlasin va dizayni 
 ### Changed
 - The promotions on the home page open with Family weekends instead of a store.
 - The pause button of the site also stops the moving line on the map.
+- More air between the parts of every page.
 ### Fixed
 - After a release the browser asks for the new icons at once.
 ### Removed
