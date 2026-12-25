@@ -205,6 +205,21 @@ describe("home and about", () => {
     expect(html).toContain('href="tel:+998555000507"');
   });
 
+  it("the promotions open with an event of the mall, not with a promotion of a shop", async () => {
+    const opening = async () => {
+      const html = await page("/uz");
+      const start = Number(html.match(/promotions-large" data-start="(\d+)"/)![1]);
+      const titles = [...html.matchAll(/<article class="promotion">[\s\S]*?<h3>([^<]+)<\/h3>/g)].map(([, title]) => title);
+      return titles[start];
+    };
+    expect(await opening()).toBe("Oilaviy dam olish kunlari");
+    // When it is over, the next event takes its place.
+    const family = { "title.uz": "Oilaviy dam olish kunlari" };
+    await Promotion.updateOne(family, { isActive: false });
+    expect(await opening()).toBe("Juma oqshomi");
+    await Promotion.updateOne(family, { isActive: true });
+  });
+
   it("home opens with Starbucks between BlackBerry and Gucci, and shows every store with a promotion", async () => {
     const html = await page("/uz");
     const found = cards(html);

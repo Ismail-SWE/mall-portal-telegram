@@ -72,7 +72,7 @@
     <h2>{{t.home.promotions}}</h2>
     <a href="/{{lang}}/promotions">{{t.home.allPromotions}}</a>
   </div>
-  <div class="carousel carousel-wide promotions-large" data-start="1" data-reveal>
+  <div class="carousel carousel-wide promotions-large" data-start="{{firstPromotion}}" data-reveal>
     <ul class="carousel-track">{{#each promotions}}<li>{{> promotion}}</li>{{/each}}</ul>
     {{> carousel-buttons}}
   </div>

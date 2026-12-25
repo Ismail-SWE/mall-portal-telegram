@@ -32,6 +32,10 @@ export const showHome: RequestHandler = async (_req, res) => {
 
   const heroImageUrl = mall?.heroImageUrl ?? MALL_PICTURE;
 
+  // An event of the mall itself stands in the middle: a promotion of a shop would look like the store cards above it.
+  const shown = promotions.slice(0, HOME_PROMOTIONS);
+  const event = shown.findIndex((promotion) => promotion.type === "mall" && !promotion.discountPercent);
+
   res.render("home", {
     title: res.locals.t.home.title,
     maxQuery: MAX_QUERY,
@@ -42,7 +46,9 @@ export const showHome: RequestHandler = async (_req, res) => {
     mall: mall && mallView(mall, lang),
     categories: categories.map((category) => ({ slug: category.slug, icon: categoryIcon(category.slug), name: category.name[lang] })),
     stores: [...storeCards(opening, promotions, lang), ...others.filter((card) => chosen.has(card))],
-    promotions: promotions.slice(0, HOME_PROMOTIONS).map((promotion) => promotionCard(promotion, lang)),
+    promotions: shown.map((promotion) => promotionCard(promotion, lang)),
+    // Without such an event the second card, so that there is one on each side of it.
+    firstPromotion: event === -1 ? 1 : event,
   });
 };
 
