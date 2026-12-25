@@ -136,7 +136,7 @@ describe("other rooms", () => {
     expect(pinHidden(html)).toBe(false);
     // The bank stands exactly in the middle: the circle must be at the entrance where the line begins.
     const [x, y] = attribute(marked[0]!, "data-route")!.split(/[ ,]/);
-    expect(html).toContain(`<circle cx="${x}" cy="${y}" r="13"/>`);
+    expect(html).toContain(`<circle cx="${x}" cy="${y}" r="14"/>`);
     expect(html.slice(html.indexOf('id="map-store"'))).toMatch(/^[\s\S]{0,900}<h2>Bank va bankomat<\/h2>/);
     expect(html).toContain('id="switch" href="/ru/map?floor=1&amp;room=bank"');
   });

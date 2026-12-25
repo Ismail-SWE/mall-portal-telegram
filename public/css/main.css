@@ -41,6 +41,7 @@
   --walnut: #7a4f2e;
   --sand: #f1e7da;
   --floor-line: #c9b697;
+  --wall: #54736a;
   --display: Cormorant, "Cormorant stand-in", Georgia, serif;
   --accent: #0f5c4a;
   --accent-dark: #0a4236;
@@ -1109,8 +1110,72 @@ a.option {
   -webkit-tap-highlight-color: transparent;
 }
 
-.plan-hall {
+/* The building, seen from above with the light from the upper left. Shadows are plain shapes: a blur would have to be
+   drawn again at every step of the zoom. */
+.plan-floor {
   fill: var(--surface);
+}
+
+.plan-tiles {
+  fill: url("#tiles");
+}
+
+#tiles path {
+  stroke: #f2efe8;
+  stroke-width: 3;
+}
+
+.plan-shadow {
+  fill: rgb(10 66 54 / 0.09);
+}
+
+.plan-shell {
+  fill: none;
+  stroke: var(--accent-dark);
+  stroke-width: 16;
+}
+
+.plan-hall {
+  fill: #f1eee6;
+}
+
+.plan .solid {
+  fill: none;
+  stroke: var(--wall);
+  stroke-width: 7;
+  stroke-linejoin: round;
+}
+
+.plan .inner {
+  fill: rgb(10 66 54 / 0.1);
+}
+
+.plan .glass {
+  stroke: #7fc4b0;
+  stroke-width: 7;
+}
+
+.plan .door {
+  stroke: var(--accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+/* Not open yet: a closed front without a door. */
+.place-free .glass {
+  stroke: var(--floor-line);
+}
+
+.place-free .door {
+  display: none;
+}
+
+.room .glass {
+  stroke: #d9b888;
+}
+
+.room .door {
+  stroke: var(--walnut);
 }
 
 /* Rooms that are not stores: no green edge, so that the stores come first. */
@@ -1226,9 +1291,15 @@ a.option {
   fill: #fff;
 }
 
-.plan-entrance path:first-child {
-  stroke: var(--walnut);
-  stroke-width: 14;
+.plan-gap {
+  stroke: var(--surface);
+  stroke-width: 18;
+}
+
+.plan-leaf {
+  stroke: var(--accent);
+  stroke-width: 8;
+  stroke-linecap: round;
 }
 
 .plan-entrance text {
@@ -1241,9 +1312,7 @@ a.option {
 }
 
 .place rect {
-  fill: var(--surface);
-  stroke: var(--accent-line);
-  stroke-width: 3;
+  fill: var(--tint);
 }
 
 .place-name {
@@ -1260,7 +1329,7 @@ a.option {
 }
 
 .place:active rect {
-  fill: var(--tint);
+  fill: var(--surface);
 }
 
 .place:focus-visible rect {
@@ -1270,11 +1339,6 @@ a.option {
 
 .place[aria-current] rect {
   fill: var(--accent);
-  stroke: var(--accent);
-}
-
-.place[aria-current]:focus-visible rect {
-  stroke: var(--ink);
 }
 
 .place[aria-current] text {
@@ -1288,8 +1352,6 @@ a.option {
 
 .place-free rect {
   fill: url("#free");
-  stroke: var(--floor-line);
-  stroke-width: 3;
 }
 
 .place-free text {
@@ -1310,10 +1372,17 @@ a.option {
 .route polyline {
   fill: none;
   stroke: var(--sale);
-  stroke-width: 8;
+  stroke-width: 9;
   stroke-dasharray: 22 16;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* A pale bed under the dashes: the whole way is seen at once, also over the shadows. */
+.route .route-bed {
+  stroke: #f6d5d1;
+  stroke-width: 24;
+  stroke-dasharray: none;
 }
 
 .route circle {
@@ -1755,9 +1824,10 @@ a.option {
     transition: fill 0.2s;
   }
 
-  /* The dashes walk to the store for a moment, then stand still. */
-  .route polyline {
-    animation: walk 3.6s linear;
+  /* The dashes walk to the store for a moment, then stand still. Steps: 20 pictures a second look the same at this speed
+     and need a third of the work. */
+  .route polyline:not(.route-bed) {
+    animation: walk 3.6s steps(72);
   }
 
   /* The way keeps moving while live.js allows it; the pause button of the site stops it too. */

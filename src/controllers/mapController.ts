@@ -1,6 +1,6 @@
 import type { RequestHandler } from "express";
 import type { Lang, messages } from "../i18n/index.js";
-import { floorPlan, floorRooms, PLAN, placeName, route, starts } from "../lib/floorPlan.js";
+import { blocks, floorPlan, floorRooms, PLAN, placeName, route, SHELL, starts } from "../lib/floorPlan.js";
 import { doNotKeep } from "../middleware/pageCache.js";
 import { findMall, listFloorPlans } from "../services/mallService.js";
 import { findActivePromotions } from "../services/promotionService.js";
@@ -84,6 +84,8 @@ export const showMap: RequestHandler = async (req, res) => {
     title: `${t.map.title} | ${t.site.name}`,
     description: t.map.description,
     plan: PLAN,
+    shell: SHELL,
+    blocks,
     planName: t.map.plan.replace("{floor}", floor?.name[lang] ?? ""),
     // The entrance is on the ground floor only.
     ground: floor?.number === floors[0]?.number,

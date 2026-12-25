@@ -31,13 +31,13 @@ export function setUpMap(root) {
     const place = inPlan(go);
     for (const part of [pin, way, wayLegend]) part.toggleAttribute("hidden", !place);
     if (place) {
-      const line = way.querySelector("polyline");
-      line.setAttribute("points", place.dataset.route);
+      const lines = way.querySelectorAll("polyline");
+      for (const line of lines) line.setAttribute("points", place.dataset.route);
       // The way begins at the nearer entrance or escalator.
       const [x, y] = place.dataset.route.split(/[ ,]/);
       way.querySelector("circle").setAttribute("cx", x);
       way.querySelector("circle").setAttribute("cy", y);
-      line.replaceWith(line.cloneNode(true));
+      lines[1].replaceWith(lines[1].cloneNode(true));
       pin.setAttribute("transform", `translate(${place.dataset.pin})`);
       // A new copy starts the short "drop" movement again.
       pin.firstElementChild.replaceWith(pin.firstElementChild.cloneNode(true));

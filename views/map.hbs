@@ -23,10 +23,21 @@
         <svg class="plan" viewBox="0 0 {{plan.width}} {{plan.height}}" role="group" aria-label="{{planName}}">
           <defs>
             <pattern id="free" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V22"/></pattern>
+            <pattern id="tiles" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M0 0H60M0 0V60"/></pattern>
           </defs>
+          {{!-- The building: its shadow on the ground, the floor, the shadows of the rooms, the outer wall --}}
+          <g aria-hidden="true">
+            <rect class="plan-shadow" x="44" y="48" width="{{shell.width}}" height="{{shell.height}}" rx="10"/>
+            <rect class="plan-floor" x="{{shell.x}}" y="{{shell.y}}" width="{{shell.width}}" height="{{shell.height}}"/>
+            <rect class="plan-tiles" x="{{shell.x}}" y="{{shell.y}}" width="{{shell.width}}" height="{{shell.height}}"/>
+            <path class="plan-shadow" d="{{#each blocks}}M{{x}} {{y}}m16 16h{{width}}v{{height}}h-{{width}}z{{/each}}"/>
+            <path class="plan-shadow" d="{{#each blocks}}M{{x}} {{y}}m8 8h{{width}}v{{height}}h-{{width}}z{{/each}}"/>
+            <rect class="plan-shell" x="{{shell.x}}" y="{{shell.y}}" width="{{shell.width}}" height="{{shell.height}}" rx="4"/>
+          </g>
           {{#each begin}}
           <g transform="translate({{x}} 0)" aria-hidden="true">
-            <rect class="plan-hall" x="-110" y="550" width="220" height="255" rx="28"/>
+            <rect class="plan-hall" x="-110" y="585" width="220" height="285"/>
+            <g transform="translate(0 42)">
             <g class="plan-service"><rect x="-58" y="564" width="116" height="46" rx="23"/><text y="596">{{@root.t.map.lift}}</text></g>
             {{!-- Two escalators, one up and one down --}}
             <g class="plan-escalator">
@@ -36,14 +47,16 @@
               <path class="plan-arrow" d="M-36 750V634m-13 14 13-14 13 14M36 634v116m-13-14 13 14 13-14"/>
             </g>
             <text class="plan-text" y="793">{{@root.t.map.escalator}}</text>
+            </g>
             {{#if @root.ground}}
-            <g class="plan-entrance"><path d="M-60 1120h120"/><path class="plan-arrow" d="M0 1242v-52m-22 22 22-22 22 22"/><text y="1170">{{@root.t.map.entrance}}</text></g>
+            <g class="plan-entrance"><path class="plan-gap" d="M-60 1163h120"/><path class="plan-leaf" d="M-60 1163l14 44M60 1163l-14 44"/><path class="plan-arrow" d="M0 1310v-44m-18 18 18-18 18 18"/><text y="1250">{{@root.t.map.entrance}}</text></g>
             {{/if}}
           </g>
           {{/each}}
           {{#each rooms}}
           <a class="room" href="/{{@root.lang}}/map?{{go}}" data-go="{{go}}" data-pin="{{pin.x}} {{pin.y}}" data-route="{{route}}" aria-label="{{name}}"{{#if selected}} aria-current="true"{{/if}}>
-            <rect x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}" rx="22"/>
+            <rect x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}"{{#unless solid}} rx="12"{{/unless}}/>
+            {{> map-walls}}
             <use href="/img/icons.svg?v={{@root.assets}}#{{room}}" x="{{icon.x}}" y="{{icon.y}}" width="{{icon.size}}" height="{{icon.size}}" aria-hidden="true"/>
             <text font-size="{{size}}" text-anchor="{{anchor}}">{{#each lines}}<tspan x="{{x}}" y="{{y}}">{{text}} </tspan>{{/each}}</text>
           </a>
@@ -51,7 +64,8 @@
           {{#each places}}
           {{#if store}}
           <a class="place" href="{{store.mapUrl}}" data-store="{{store.slug}}" data-go="store={{store.slug}}" data-zone="{{zoneId}}" data-pin="{{pin.x}} {{pin.y}}" data-route="{{route}}" aria-label="{{spoken}}"{{#if store.selected}} aria-current="true"{{/if}}>
-            <rect x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}" rx="22"/>
+            <rect x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}"/>
+            {{> map-walls}}
             <g transform="translate({{centre.x}} {{centre.y}})" aria-hidden="true">
               <text class="place-number" y="-38">{{label}}</text>
               <text class="place-name" font-size="{{name.size}}">{{#each name.lines}}<tspan x="0" y="{{y}}">{{text}}</tspan>{{/each}}</text>
@@ -60,14 +74,16 @@
           </a>
           {{else}}
           <g class="place-free" data-zone="{{zoneId}}">
-            <rect x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}" rx="22"/>
+            <rect x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}"/>
+            {{> map-walls}}
             <text x="{{centre.x}}" y="{{centre.y}}" dy="10">{{@root.t.map.empty}}</text>
           </g>
           {{/if}}
           {{/each}}
           <g class="route" aria-hidden="true"{{#unless target}} hidden{{/unless}}>
+            <polyline class="route-bed" points="{{target.route}}"/>
             <polyline points="{{target.route}}"/>
-            <circle cx="{{start.x}}" cy="{{start.y}}" r="13"/>
+            <circle cx="{{start.x}}" cy="{{start.y}}" r="14"/>
           </g>
           <g class="map-pin" transform="translate({{#if target}}{{target.pin.x}} {{target.pin.y}}{{else}}0 0{{/if}})" aria-hidden="true"{{#unless target}} hidden{{/unless}}>
             <g><path d="M0 0C-7-18-28-32-28-54a28 28 0 1 1 56 0C28-32 7-18 0 0Z"/><circle cy="-54" r="10"/></g>
