@@ -11,10 +11,15 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — Ten demo promotions, eight of them active, and two sizes of each promotion photo
+Why: the developer keeps two cards in a row and wants more promotions; four in each section fill the rows. The 640 px photos were soft at 680 px wide, so windows from 60rem get a copy of up to 1280 px; phones keep the small file, so the bot does not get slower. The new cards use pictures the project already had. The home carousel shows eight promotions instead of four.
+Rejected: three cards in a row (a gap on the right with two or four promotions); one large file for everybody (three to four times more data on a phone).
+Revisit when: the admin uploads own promotion pictures (Stage 4): they have only one size.
+
 ## 2026-12-25 — Pages are up to 88rem wide on large screens (on trial, not released)
 Why: at 70rem a third of a 1665 px window stayed empty, and the developer asked for less empty space. At 88rem the content fills about 83% of it. Windows under 80rem and phones do not change.
 Rejected: the whole window (cards grow too big on very wide monitors); a banner from edge to edge (it pushes the stores down).
-Revisit when: larger promotion pictures are ready: the 640 px ones look soft on the wide promotions page.
+Revisit when: the developer has seen it on a real wide screen.
 
 ## 2026-12-24 — No winter hat on the home title (supersedes the hat in the two title decisions below)
 Why: the developer asked to take it off after seeing it live. The title is calmer; the snow and the frost already give the season.
