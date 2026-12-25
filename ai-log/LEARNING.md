@@ -498,3 +498,11 @@
 - **Muqobil:** Eng qisqa yo'lni qidiruvchi algoritm (masalan, A*): murakkab binolar uchun kerak, bu yerda ortiqcha kod.
 - **Tekshiruv savoli:** 2-qavatda yo'l nega kirishdan emas, eskalatordan boshlanadi?
 - **Holat:** needs review
+
+## 2026-12-25 — Kerak bo'lganda yuklash (lazy loading)
+- **Faza / stage:** 4 (Stage 3)
+- **Qaror / vaziyat:** Bosh sahifadagi xarita foydalanuvchi unga yaqinlashgandagina xarita sahifasidan olinadi (`IntersectionObserver`).
+- **Nega:** Birinchi ekran xaritani kutmaydi. Bosh sahifa 1 kungacha saqlansa ham, xarita yangi bo'lib qoladi.
+- **Muqobil:** Xaritani bosh sahifaning ichiga yozish: soddaroq, lekin bosh sahifa bilan birga eskiradi.
+- **Tekshiruv savoli:** Bosh sahifa kechagi nusxa bo'lsa ham, undagi xarita nega yangi bo'ladi?
+- **Holat:** needs review

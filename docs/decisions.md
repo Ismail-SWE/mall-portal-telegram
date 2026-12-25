@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — The home page shows the same map under the stores, taken from the map page when the visitor comes near
+Why: the developer noticed that a visitor learns about the map only from the menu. The home page may be kept for a day, the map only for a minute, so the map is not written into the home page: public/js/home-map.js asks for it 500 px before it is on the screen. The first screen does not wait for it. Choosing a floor or a store works in place and does not change the address of the home page.
+Rejected: drawing the map in the home page on the server (old places for up to a day, or a home page kept for a minute only and slower); a picture with a link (the developer asked for the same map).
+Revisit when: the admin panel clears the kept pages on every change (Stage 4).
+
 ## 2026-12-25 — A wide building with 33 service rooms; a phone shows half of it and moves it sideways (changes "the map opens whole" and the seven rooms below)
 Why: the developer wants the mall to feel larger and real. The plan is 1600 x 1240 instead of 1000 x 1390. On a phone it is 1.9 times wider than the screen, so names are larger than before; it opens at the chosen store. One finger moves it sideways, up and down still scrolls the page. The 28 store places keep their numbers and only moved in the drawing.
 Rejected: the whole wide floor on a phone (stores would be 26 px high, too small for a finger).
