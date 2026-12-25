@@ -120,7 +120,9 @@ describe("brand search", () => {
   it("the sweets category has its four stores and its own icon", async () => {
     const html = await page("/uz/stores?category=sweets");
     expect(cards(html)).toEqual(["blackberry", "godiva", "safia", "starbucks"]);
-    expect(html).toContain("icons.svg#sweets");
+    expect(html).toMatch(/icons\.svg\?v(=|&#x3D;)dev#sweets/);
+    // Browsers keep pictures for days: without the version a new release would show old icons, or none.
+    for (const path of ["/uz", "/uz/map", "/uz/stores/gucci"]) expect(await page(path), path).not.toContain("icons.svg#");
     expect((await request(app).get("/img/icons.svg")).body.toString()).toContain('id="sweets"');
   });
 });

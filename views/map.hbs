@@ -44,7 +44,7 @@
           {{#each rooms}}
           <a class="room" href="/{{@root.lang}}/map?{{go}}" data-go="{{go}}" data-pin="{{pin.x}} {{pin.y}}" data-route="{{route}}" aria-label="{{name}}"{{#if selected}} aria-current="true"{{/if}}>
             <rect x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}" rx="22"/>
-            <use href="/img/icons.svg#{{room}}" x="{{icon.x}}" y="{{icon.y}}" width="{{icon.size}}" height="{{icon.size}}" aria-hidden="true"/>
+            <use href="/img/icons.svg?v={{@root.assets}}#{{room}}" x="{{icon.x}}" y="{{icon.y}}" width="{{icon.size}}" height="{{icon.size}}" aria-hidden="true"/>
             <text font-size="{{size}}" text-anchor="{{anchor}}">{{#each lines}}<tspan x="{{x}}" y="{{y}}">{{text}} </tspan>{{/each}}</text>
           </a>
           {{/each}}
