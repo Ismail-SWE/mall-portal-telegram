@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — The robot offers the Telegram bot first, with the address from the mall settings
+Why: the developer wants visitors to move to Telegram. The button stands above the others and is the only dark one. Its address is read from the mall settings, as on the "about" page, so it is changed in one place; that is one more small question to the database per page, and Vercel keeps the pages. Inside Telegram the button is removed, because the visitor is already there.
+Rejected: the address written in the template (it would be wrong after the bot changes).
+Revisit when: the bot can open one store or promotion directly (Stage 5).
+
 ## 2026-12-25 — The dashed way keeps moving instead of stopping after three rounds
 Why: the developer took the stop (after 3.6 seconds) for a fault. The movement also shows the direction to walk. A movement without an end needs a way to stop it (WCAG 2.2.2), so the pause button of the site stops it, and the map page keeps that button after the snow season. A visitor who asked the system for less movement sees a still line; a weak phone still gets three rounds. On this Mac it took about 7% of one processor core.
 Rejected: a movement that starts again from time to time (it would look like a fault again).
