@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — The map shows invented service rooms, and a free place says "Tez orada" (soon)
+Why: the developer asked for a gym, toilets and other rooms so that the map does not look like a demo. Seven rooms on each floor; the 28 store places keep their numbers, only their positions in the drawing moved. The rooms are part of the drawing, not of the database: they have no page, phone or hours. ASSUMPTION: the client has not sent a plan (OPEN_QUESTIONS #23).
+Rejected: rooms as records in the database (a new model and admin screens before the deadline); taking store places for rooms (24 stores would not fit).
+Revisit when: the client sends a real plan, or the admin must change the rooms.
+
 ## 2026-12-25 — The map page is kept for one minute only, not for a day
 Why: the developer asked that the map must not show old data. A wrong place sends a shopper to the wrong end of the mall. After a minute Vercel asks our server again and the visitor waits for the new answer. A page about an unknown store is not kept at all.
 Rejected: the one-day rule of the other pages (a store that moved could be shown in its old place); no keeping (each tap on a floor would cross the ocean again).
