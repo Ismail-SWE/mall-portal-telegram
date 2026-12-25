@@ -91,8 +91,8 @@
     "services": "Shu qavatdagi qulayliklar",
     "routeEntrance": "Kirishdan yo'l",
     "routeEscalator": "Eskalatordan yo'l",
-    "roomEntrance": "Qizil uzuq chiziq kirishdan shu yergacha yo'lni ko'rsatadi.",
-    "roomEscalator": "Qizil uzuq chiziq eskalatordan shu yergacha yo'lni ko'rsatadi.",
+    "roomEntrance": "Uzuq chiziq kirishdan shu yergacha yo'lni ko'rsatadi.",
+    "roomEscalator": "Uzuq chiziq eskalatordan shu yergacha yo'lni ko'rsatadi.",
     "rooms": {
       "pharmacy": "Dorixona",
       "bank": "Bank va bankomat",

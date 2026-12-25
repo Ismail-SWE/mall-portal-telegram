@@ -40,8 +40,11 @@
   --muted: #5a645f;
   --walnut: #7a4f2e;
   --sand: #f1e7da;
-  --floor: #e3d5c1;
-  --floor-line: #c9b697;
+  /* The map: burgundy beside the green of the site, and gold for the way, because red would not show on it. */
+  --floor: #6b2737;
+  --floor-line: #965566;
+  --floor-ink: #f8f5ef;
+  --way: #f2cf87;
   --display: Cormorant, "Cormorant stand-in", Georgia, serif;
   --accent: #0f5c4a;
   --accent-dark: #0a4236;
@@ -1087,7 +1090,7 @@ a.option {
   border-radius: calc(var(--radius) * 1.5);
 }
 
-/* One calm surface without lines, a little darker than the page: the white stores stand out on it. */
+/* One calm dark surface without lines: the white stores stand out on it. */
 .map-frame {
   background: var(--floor);
   border: 0;
@@ -1137,6 +1140,8 @@ a.option {
 
 .room[aria-current] rect {
   fill: var(--accent);
+  stroke: var(--way);
+  stroke-width: 6;
 }
 
 .room[aria-current] text {
@@ -1148,7 +1153,7 @@ a.option {
 }
 
 .room:focus-visible rect {
-  stroke: var(--ink);
+  stroke: var(--way);
   stroke-width: 9;
 }
 
@@ -1226,13 +1231,17 @@ a.option {
   fill: #fff;
 }
 
+.plan-entrance path {
+  stroke: var(--floor-ink);
+}
+
 .plan-entrance path:first-child {
-  stroke: var(--walnut);
   stroke-width: 14;
 }
 
 .plan-entrance text {
   font-size: 30px;
+  fill: var(--floor-ink);
 }
 
 .place {
@@ -1264,17 +1273,18 @@ a.option {
 }
 
 .place:focus-visible rect {
-  stroke: var(--ink);
+  stroke: var(--way);
   stroke-width: 9;
 }
 
 .place[aria-current] rect {
   fill: var(--accent);
-  stroke: var(--accent);
+  stroke: var(--way);
+  stroke-width: 6;
 }
 
 .place[aria-current]:focus-visible rect {
-  stroke: var(--ink);
+  stroke-width: 12;
 }
 
 .place[aria-current] text {
@@ -1294,7 +1304,7 @@ a.option {
 
 .place-free text {
   font-size: 26px;
-  fill: var(--walnut);
+  fill: var(--floor-ink);
 }
 
 #free path {
@@ -1309,7 +1319,7 @@ a.option {
 
 .route polyline {
   fill: none;
-  stroke: var(--sale);
+  stroke: var(--way);
   stroke-width: 8;
   stroke-dasharray: 22 16;
   stroke-linecap: round;
@@ -1318,18 +1328,18 @@ a.option {
 
 .route circle {
   fill: var(--surface);
-  stroke: var(--sale);
+  stroke: var(--way);
   stroke-width: 7;
 }
 
 .map-pin path {
-  fill: var(--sale);
+  fill: var(--way);
   stroke: #fff;
   stroke-width: 5;
 }
 
 .map-pin circle {
-  fill: #fff;
+  fill: var(--floor);
 }
 
 .map-zoom {
@@ -1376,7 +1386,7 @@ a.option {
   gap: 0 1rem;
   min-height: 3.5rem;
   padding: 0.25rem 10rem 0.25rem 1rem;
-  color: var(--ink);
+  color: var(--floor-ink);
   font-size: 0.8125rem;
 }
 
@@ -1390,12 +1400,16 @@ a.option {
   border-radius: 50%;
 }
 
+.map-legend .legend-sale::before {
+  box-shadow: 0 0 0 1.5px #fff;
+}
+
 .map-legend .legend-route::before {
   width: 1.25rem;
   height: 0;
   vertical-align: middle;
   background: none;
-  border-top: 2px dashed var(--sale);
+  border-top: 2px dashed var(--way);
   border-radius: 0;
 }
 
