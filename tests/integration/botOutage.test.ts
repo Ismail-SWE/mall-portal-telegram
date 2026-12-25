@@ -1,9 +1,16 @@
 import type { Bot } from "grammy";
 import express from "express";
 import request from "supertest";
-import { afterEach, beforeEach, expect, it } from "vitest";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { createBot } from "../../src/bot/bot.js";
+import { requireDb } from "../../src/db.js";
+import { BotChat } from "../../src/models/BotChat.js";
 import { botRouter } from "../../src/routes/bot.js";
+
+vi.mock("../../src/db.js", async (original) => {
+  const real = await original<typeof import("../../src/db.js")>();
+  return { ...real, requireDb: vi.fn(real.requireDb) };
+});
 
 const token = `1:${"a".repeat(35)}`;
 const secret = "s".repeat(40);
@@ -39,14 +46,35 @@ it("says that the service is down when the database is, in the language of the v
   expect(sent[0].text).toContain("Сервис временно недоступен");
 });
 
+const member = (status: string) => ({ status, user: botInfo });
+const blocked = { my_chat_member: { chat, from, date: 0, old_chat_member: member("member"), new_chat_member: member("kicked") } };
+
 it("is told again about a visitor who blocked the bot, and does not write to them", async () => {
-  const member = (status: string) => ({ status, user: botInfo });
-  const update = { my_chat_member: { chat, from, date: 0, old_chat_member: member("member"), new_chat_member: member("kicked") } };
-  expect((await deliver(update)).status).toBe(503);
+  expect((await deliver(blocked)).status).toBe(503);
   expect(sent).toEqual([]);
 });
 
 it("does not ask for the same message again when Telegram answers too slowly", async () => {
   const slow = () => new Promise((resolve) => setTimeout(resolve, 11_000, { ok: true, result: true }));
   expect((await deliver(message, slow)).status).toBe(200);
+}, 15_000);
+
+it("gives up on a database that hangs while Telegram still waits, and leaves no error without an owner", async () => {
+  const orphans: unknown[] = [];
+  const note = (error: unknown) => orphans.push(error);
+  process.on("unhandledRejection", note);
+  // Connected, but the answer does not come.
+  vi.mocked(requireDb).mockResolvedValueOnce(undefined as any);
+  const hangs = new Promise((_, reject) => setTimeout(reject, 11_000, new Error("too late")));
+  const remove = vi.spyOn(BotChat, "deleteOne").mockReturnValue(hangs as any);
+  try {
+    expect((await deliver(blocked)).status).toBe(503);
+    await hangs.catch(() => {});
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(remove).toHaveBeenCalledOnce();
+    expect(orphans).toEqual([]);
+  } finally {
+    process.off("unhandledRejection", note);
+    remove.mockRestore();
+  }
 }, 15_000);

@@ -30,7 +30,7 @@ export function botRouter(makeBot: MakeBot = createBot) {
   const router = Router();
   let handle: RequestHandler | null = null;
 
-  router.post("/bot/webhook", onlyTelegram, express.json({ limit: "100kb" }), async (req, res, next) => {
+  router.post("/bot/webhook", onlyTelegram, express.json({ limit: "1mb" }), async (req, res, next) => {
     if (typeof req.body?.update_id !== "number") throw new HttpError(400, "Not a Telegram update");
     try {
       handle ??= await startWebhook(makeBot);

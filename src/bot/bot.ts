@@ -23,6 +23,16 @@ const typeOf = (error: unknown) => (error instanceof Error ? error.name : "unkno
 // The database does not answer (src/db.ts).
 const isUnavailable = (error: unknown) => isDbOutage(error) || (error instanceof HttpError && error.status === 503);
 
+// Fails before grammY's 10 second webhook limit. Later than that Telegram has already heard "received", and an error
+// thrown then has nobody to catch it: Node would print it with the bot's token inside, and stop the server.
+function inTime<T>(work: Promise<T>): Promise<T> {
+  let timer: NodeJS.Timeout;
+  const late = new Promise<never>((_, reject) => {
+    timer = setTimeout(reject, 8000, new HttpError(503, "The database is too slow"));
+  });
+  return Promise.race([work, late]).finally(() => clearTimeout(timer));
+}
+
 // What the bot does. The same bot is used by the webhook (live) and by long polling (local).
 // It reads the same services as the site, so both always show the same data (PRD F12).
 export function createBot(token: string, baseUrl: string, config?: BotConfig<BotContext>) {
@@ -49,7 +59,7 @@ export function createBot(token: string, baseUrl: string, config?: BotConfig<Bot
 
   // The visitor blocked the bot: nothing about the chat is kept.
   chat.on("my_chat_member", async (ctx) => {
-    if (ctx.myChatMember.new_chat_member.status === "kicked") await forgetChat(ctx.chat.id);
+    if (ctx.myChatMember.new_chat_member.status === "kicked") await inTime(forgetChat(ctx.chat.id));
   });
 
   chat.use(async (ctx, next) => {
