@@ -155,6 +155,8 @@ describe("promotions page", () => {
     const html = await page("/ru/promotions");
     for (const text of ["Новогодний праздник", "Скидка 20% на шарфы", "Gucci", "−20%", "Осталось"]) expect(html).toContain(text);
     for (const text of ["Осенние скидки", "Скидка 15% на косметику"]) expect(html).not.toContain(text);
+    // A phone downloads the small photo, a large screen the big one.
+    expect(html).toContain('<source media="(min-width: 60rem)" srcset="/img/photos/promo-gift-large.webp?v&#x3D;dev"><img src="/img/photos/promo-gift.webp?v&#x3D;dev"');
   });
 
   it("hides the promotion of a closed store", async () => {

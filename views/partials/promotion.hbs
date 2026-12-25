@@ -1,6 +1,6 @@
 <article class="promotion">
   <div class="picture">
-    {{#if imageUrl}}<img src="{{imageUrl}}" alt="" width="640" height="480" loading="lazy">{{/if}}
+    {{#if imageUrl}}<picture>{{#if largeImageUrl}}<source media="(min-width: 60rem)" srcset="{{largeImageUrl}}">{{/if}}<img src="{{imageUrl}}" alt="" width="640" height="480" loading="lazy"></picture>{{/if}}
     {{#if discount}}<p class="badge">{{discount}}</p>{{/if}}
   </div>
   <div class="promotion-text">

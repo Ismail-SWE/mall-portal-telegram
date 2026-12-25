@@ -7,7 +7,7 @@ import { searchStores } from "../services/searchService.js";
 import { MAX_QUERY } from "../validators/searchQuery.js";
 import { categoryIcon, mallView, promotionCard, storeCards } from "./present.js";
 
-const HOME_PROMOTIONS = 4;
+const HOME_PROMOTIONS = 8;
 const HOME_STORES = 8;
 const MALL_PICTURE = "/img/3d/mall.webp";
 // The same building from a moving camera, then shops inside a mall. The first frame is MALL_PICTURE, so the change is not visible.
