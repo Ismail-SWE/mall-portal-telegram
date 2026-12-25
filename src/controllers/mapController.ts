@@ -32,7 +32,6 @@ export const showMap: RequestHandler = async (req, res) => {
     ...cards[index]!,
     slug: record.slug,
     zoneId: record.zoneId,
-    mapUrl: `/${lang}/map?store=${record.slug}`,
     label: floor?.zones.find((zone) => zone.zoneId === record.zoneId)?.label ?? "",
     workingHours: (record.workingHours ?? mall?.workingHours)?.[lang],
     phone: record.phone,

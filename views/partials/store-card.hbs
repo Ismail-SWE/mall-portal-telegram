@@ -9,5 +9,6 @@
     <p class="muted" data-field="category">{{category}}</p>
     <p class="muted" data-field="floor">{{floor}}</p>
     <p class="card-promotion" data-optional="promotion"{{#unless promotion}} hidden{{/unless}}>{{> icon id="promotions"}}<span data-field="promotion">{{promotion}}</span></p>
+    <a class="card-map" href="{{mapUrl}}" data-map>{{> icon id="pin"}}{{@root.t.actions.map}}<span class="visually-hidden">: <span data-field="name">{{name}}</span></span></a>
   </div>
 </li>

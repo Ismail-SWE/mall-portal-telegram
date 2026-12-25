@@ -59,7 +59,8 @@ function show(stores, filters) {
 // textContent never runs HTML, so a store name cannot inject code.
 function makeCard(store) {
   const item = card.cloneNode(true);
-  item.querySelector("a").href = store.url;
+  item.querySelector(".card-link").href = store.url;
+  item.querySelector("[data-map]").href = store.mapUrl;
   for (const field of item.querySelectorAll("[data-field]")) field.textContent = store[field.dataset.field];
   for (const box of item.querySelectorAll("[data-optional]")) box.hidden = !store[box.dataset.optional];
   const image = item.querySelector("img");

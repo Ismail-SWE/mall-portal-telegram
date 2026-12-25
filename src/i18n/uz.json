@@ -11,8 +11,10 @@
     "home": "Bosh sahifa",
     "main": "Asosiy",
     "stores": "Do'konlar",
+    "map": "Xarita",
     "promotions": "Aksiyalar",
-    "about": "Biz haqimizda"
+    "about": "Biz haqimizda",
+    "aboutShort": "Haqimizda"
   },
   "language": {
     "switch": "Русский"
@@ -50,6 +52,8 @@
     "failed": "Natijalar yangilanmadi. Birozdan keyin «Topish» tugmasini bosing."
   },
   "actions": {
+    "map": "Xaritada",
+    "showOnMap": "Xaritada ko'rish",
     "call": "Qo'ng'iroq qilish",
     "telegram": "Telegram"
   },

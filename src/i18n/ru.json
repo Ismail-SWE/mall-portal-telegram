@@ -11,8 +11,10 @@
     "home": "Главная",
     "main": "Главная",
     "stores": "Магазины",
+    "map": "Карта",
     "promotions": "Акции",
-    "about": "О нас"
+    "about": "О нас",
+    "aboutShort": "О нас"
   },
   "language": {
     "switch": "O'zbekcha"
@@ -50,6 +52,8 @@
     "failed": "Не удалось обновить результаты. Немного позже нажмите «Найти»."
   },
   "actions": {
+    "map": "На карте",
+    "showOnMap": "Показать на карте",
     "call": "Позвонить",
     "telegram": "Telegram"
   },

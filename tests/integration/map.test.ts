@@ -90,6 +90,23 @@ describe("address of the map", () => {
   });
 });
 
+describe("ways to the map", () => {
+  it("the catalogue and the store page lead to the store's own place", async () => {
+    const catalogue = await page("/uz/stores");
+    for (const slug of Object.keys(mapZones)) expect(catalogue).toContain(`href="/uz/map?store=${slug}" data-map`);
+    expect(await page("/ru/stores/dior")).toContain('href="/ru/map?store=dior"');
+  });
+
+  it("live search knows the address too", async () => {
+    const { body } = await request(app).get("/api/search?q=dior&lang=ru");
+    expect(body.stores[0].mapUrl).toBe("/ru/map?store=dior");
+  });
+
+  it("the menu marks the map as the current page", async () => {
+    expect((await page("/uz/map")).match(/href="\/uz\/map" aria-current="true"/g)).toHaveLength(2);
+  });
+});
+
 describe("fresh data", () => {
   it("Vercel keeps the map for a minute and never longer", async () => {
     expect((await request(app).get("/uz/map?floor=2")).headers[CACHE]).toBe("max-age=60");

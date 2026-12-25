@@ -51,6 +51,7 @@ describe("/api/search", () => {
     expect(await api("q=gucci&lang=ru")).toEqual([
       {
         url: "/ru/stores/gucci",
+        mapUrl: "/ru/map?store=gucci",
         name: "Gucci",
         category: "Женская одежда",
         floor: "1 этаж",

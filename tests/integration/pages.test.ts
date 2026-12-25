@@ -379,7 +379,7 @@ describe("shared layout", () => {
     await mall.set({ mapUrl: "https://yandex.uz/maps/?text=mall" }).validate();
   });
 
-  it("has no link to the map before Stage 3", async () => {
-    expect(await page("/uz")).not.toContain('href="/uz/map');
+  it("has the map in the menu of every page", async () => {
+    expect(await page("/uz")).toContain('href="/uz/map"');
   });
 });

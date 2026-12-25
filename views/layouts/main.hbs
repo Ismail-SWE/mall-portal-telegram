@@ -36,6 +36,7 @@
         <nav class="site-nav" aria-label="{{t.site.nav}}">
           <a href="/{{lang}}"{{#if section.home}} aria-current="page"{{/if}}>{{t.nav.main}}</a>
           <a href="/{{lang}}/stores"{{#if section.stores}} aria-current="true"{{/if}}>{{t.nav.stores}}</a>
+          <a href="/{{lang}}/map"{{#if section.map}} aria-current="true"{{/if}}>{{t.nav.map}}</a>
           <a href="/{{lang}}/promotions"{{#if section.promotions}} aria-current="true"{{/if}}>{{t.nav.promotions}}</a>
           <a href="/{{lang}}/about"{{#if section.about}} aria-current="true"{{/if}}>{{t.nav.about}}</a>
         </nav>
@@ -55,8 +56,9 @@
     <nav class="tab-bar" aria-label="{{t.site.nav}}">
       <a href="/{{lang}}"{{#if section.home}} aria-current="page"{{/if}}>{{> icon id="home"}}{{t.nav.home}}</a>
       <a href="/{{lang}}/stores"{{#if section.stores}} aria-current="true"{{/if}}>{{> icon id="stores"}}{{t.nav.stores}}</a>
+      <a href="/{{lang}}/map"{{#if section.map}} aria-current="true"{{/if}}>{{> icon id="map"}}{{t.nav.map}}</a>
       <a href="/{{lang}}/promotions"{{#if section.promotions}} aria-current="true"{{/if}}>{{> icon id="promotions"}}{{t.nav.promotions}}</a>
-      <a href="/{{lang}}/about"{{#if section.about}} aria-current="true"{{/if}}>{{> icon id="about"}}{{t.nav.about}}</a>
+      <a href="/{{lang}}/about"{{#if section.about}} aria-current="true"{{/if}}>{{> icon id="about"}}{{t.nav.aboutShort}}</a>
     </nav>
     {{#if snow}}<script src="/js/snow.js" type="module" fetchpriority="low"></script>{{/if}}
   </body>

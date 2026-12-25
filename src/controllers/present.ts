@@ -18,6 +18,7 @@ export const categoryIcon = (slug: string) => (CATEGORY_ICONS.includes(slug) ? s
 export function storeCard(store: StoreRecord, lang: Lang, promotion?: PromotionRecord) {
   return {
     url: `/${lang}/stores/${store.slug}`,
+    mapUrl: `/${lang}/map?store=${store.slug}`,
     name: store.name[lang],
     category: store.categoryId.name[lang],
     floor: store.floorId.name[lang],
