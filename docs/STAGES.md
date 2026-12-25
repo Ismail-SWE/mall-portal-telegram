@@ -118,7 +118,8 @@ tuzatiladi (ARCHITECTURE 9 dagi "qayerda uzildi" tartibi bilan).
 **Tayyor:**
 - [x] 24/24 do'kon testi o'tadi; noma'lum do'kon hech qaysi zonani belgilamaydi
 - [ ] Telefonda pinch-zoom va pan ishlaydi
-- [ ] VERSION = 0.3.0, CHANGELOG, README skrinshoti, `git tag -a v0.3.0`
+- [x] VERSION = 0.3.0, CHANGELOG, README skrinshoti
+- [ ] Jonli saytda tekshirish va `git tag -a v0.3.0`
 
 **Kechikish belgisi:** 23-dekabr oxirida 24/24 chiqmasa, oddiy to'rtburchak zonalar bilan yakunlanadi, chiroyi Stage 6 da (agar vaqt bo'lsa).
 

@@ -32,6 +32,8 @@ Haqiqiy qiymatlar faqat Vercel'da va Git'ga tushmaydigan `.env*` fayllarida. Nam
    Undan oldin yangi versiyaning `seed.ts` faylini ishga tushirmang: joylar band bo'lgani uchun u xato bilan to'xtaydi. Orqaga qaytarish: shu zaxirani tiklash (pastda).
    24 do'konli relizdan (0.2.5) **keyin** bir marta: `npx tsx --env-file=.env.live scripts/more-stores.ts --live`.
    U yangi zonalar va 12 do'konni qo'shadi. Avval zaxira oladi va tekshiradi, qayta ishga tushirilsa hech narsa ikki marta qo'shilmaydi.
+   0.3.0 dan **keyin** bir marta: `npx tsx --env-file=.env.live scripts/hide-promotions.ts --live`. U LEGO aksiyasini yashiradi (o'chirmaydi), avval zaxira oladi va tekshiradi.
+   Orqaga qaytarish: shu aksiyada `isActive` ni yana `true` qilish.
 4. Vercel: GitHub repo'ni import qiling (Express preset), to'rtta o'zgaruvchini **Production** ga kiriting. Sozlamalar `vercel.json` da.
 5. Release gate va webhook'ni sozlang (pastda). `/health` 200 va `db: ok` ekanini tekshiring.
 

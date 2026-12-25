@@ -17,6 +17,26 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-25 — Interactive floor map and a helper robot (0.3.0)
+Source: Khusniddin, 2026-12-25 ("Xarita telefonda ham qulay ishlasin va dizayni hozirgi saytimizga mos bo'lsin")
+
+### Added
+- Floor map: two floors with all 24 stores. A tap on a store shows the way to it, the pin and its details.
+- Service rooms on the map (bank, toilets, pharmacy, gym and others). They can be tapped too.
+- The way can begin at either of the two entrances, on the second floor at either escalator. The nearer one is chosen first.
+- Zoom with two fingers or with buttons. One finger moves the map sideways and scrolls the page.
+- On a phone the chosen store comes up from the bottom as a small card.
+- The same map on the home page, under the stores.
+- "On the map" buttons in the catalogue and on the store pages, and the map in both menus.
+- A helper robot in the corner of every page: the Telegram bot, stores, promotions, bank, toilet, opening hours.
+### Changed
+- The promotions on the home page open with Family weekends instead of a store.
+- The pause button of the site also stops the moving line on the map.
+### Fixed
+- After a release the browser asks for the new icons at once.
+### Removed
+- The LEGO promotion in the demo data. On the live site it disappears after scripts/hide-promotions.ts is run there. The LEGO store stays.
+
 ## 2026-12-25 — The home page opens with calm store pictures (0.2.9)
 Source: Khusniddin, 2026-12-25 ("Lego do'koni rasmi juda ko'zni qamashtiradigan holatda")
 

@@ -2,14 +2,16 @@
 
 <p align="center">
   Savdo markazi uchun veb-portal, interaktiv qavat xaritasi, admin panel, Telegram bot va Mini App: xaridor kerakli do'konni 2–3 bosishda topadi.<br>
-  <sub>Version 0.2.9 · web + Telegram · Express 5, TypeScript, Handlebars, MongoDB, grammY</sub>
+  <sub>Version 0.3.0 · web + Telegram · Express 5, TypeScript, Handlebars, MongoDB, grammY</sub>
 </p>
 
-<p align="center"><b>Holat:</b> 0.2.9 (Stage 2) jonli: do'konlar katalogi, qidiruv va aksiyalar, o'zbek va rus tilida; Telegram bot saytni ochadi · <a href="#part-2-for-engineers">For engineers</a></p>
+<p align="center"><b>Holat:</b> 0.3.0 (Stage 3): do'konlar katalogi, qidiruv, aksiyalar va interaktiv qavat xaritasi, o'zbek va rus tilida; Telegram bot saytni ochadi · <a href="#part-2-for-engineers">For engineers</a></p>
 
 <p align="center">
   <a href="https://mall-portal-telegram.vercel.app/uz"><b>Jonli demo</b></a> · Telegram: <a href="https://t.me/MohirMall_bot">@MohirMall_bot</a> (<code>/start</code>)<br><br>
-  <img src="docs/screenshots/home-0.2.9.webp" alt="Bosh sahifa: Mohir Mall binosi, qidiruv, kategoriyalar" width="720"><br>
+  <img src="docs/screenshots/home-0.3.0.webp" alt="Bosh sahifa: Mohir Mall binosi, qidiruv, kategoriyalar" width="720"><br>
+  <img src="docs/screenshots/map-0.3.0.webp" alt="Qavat xaritasi: tanlangan do'kon, unga boradigan yo'l va do'kon ma'lumoti" width="720"><br>
+  <img src="docs/screenshots/map-phone-0.3.0.webp" alt="Telefonda xarita va pastdan chiqqan do'kon kartochkasi" width="240">
   <img src="docs/screenshots/stores-0.2.5.webp" alt="Telefonda do'konlar katalogi va filtrlar" width="240">
   <img src="docs/screenshots/carousel-0.2.5.webp" alt="Telefonda do'konlar karuseli" width="240">
 </p>
@@ -36,10 +38,11 @@ ma'muriyat esa hammasini bitta admin paneldan boshqaradi.
 aynan mos natijani birinchi qo'yadi. 2027-yil aprelidan eski lotin, yangi lotin (Ş, Ç, Ö, Ğ) va kirill yozuvlari birga
 ishlatiladi, shuning uchun bu qulaylik emas, zarurat.
 
-## Do'konni tanlang, xarita to'g'ri qavatni ochadi (reja)
+## Do'konni tanlang, xarita to'g'ri qavatni ochadi
 
-Katalogda yoki botda do'kon tanlanganda xaritada uning qavati ochiladi va joyi belgilanadi. Xaritani telefonda
-kattalashtirish va qavatlarni almashtirish mumkin.
+Katalogda do'kon tanlanganda xaritada uning qavati ochiladi, joyi belgilanadi va unga boradigan yo'l chiziladi. Yo'lni ikki
+kirishdan biridan boshlash, xaritani telefonda kattalashtirish va qavatlarni almashtirish mumkin. Bankomat, hojatxona va
+boshqa xonalarni ham bosib topsa bo'ladi. Reja demo uchun o'ylab topilgan.
 
 ## Telegram'dan chiqmasdan (reja)
 
@@ -62,9 +65,9 @@ Bitta Express ilovasi, bitta deploy (Vercel), bitta baza (MongoDB Atlas). Batafs
 - **Services** (`src/services/`): qidiruv, aksiyalar, audit log; sayt ham, bot ham shularni chaqiradi. Admin o'zgarishi va audit yozuvi bitta tranzaksiyada saqlanadi.
 - **Admin** (`/admin`): JWT `httpOnly` cookie, Argon2id, CSRF token, rate limit.
 - **Bot** (`src/bot/`, `POST /bot/webhook`): grammY, webhook `secret_token` bilan.
-- **Xarita** (`views/partials/floors/`, `src/client/map.ts`): inline SVG + @panzoom/panzoom (telefonda pinch-zoom).
+- **Xarita** (`src/lib/floorPlan.ts`, `views/map.hbs`, `public/js/map.js`): serverda chizilgan inline SVG + @panzoom/panzoom (telefonda pinch-zoom). JavaScript'siz ham do'kon tanlanadi.
 
-> Hozir bor: bosh sahifa, jonli qidiruvli do'konlar katalogi, do'kon, aksiyalar va "Biz haqimizda" sahifalari (uz, ru), `/health` va botning `/start` buyrug'i. Xarita va admin `docs/STAGES.md` bo'yicha qo'shiladi.
+> Hozir bor: bosh sahifa, jonli qidiruvli do'konlar katalogi, do'kon, aksiyalar va "Biz haqimizda" sahifalari (uz, ru), `/health` va botning `/start` buyrug'i; ikki qavatli xarita. Admin `docs/STAGES.md` bo'yicha qo'shiladi.
 
 ## Run it locally
 
