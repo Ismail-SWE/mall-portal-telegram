@@ -56,9 +56,33 @@ describe("stores on the map", () => {
         expected.map(([slug, [, zone]]) => [slug, zone]).sort(),
       );
       expect(drawing(html).match(/class="place-free"/g)).toHaveLength(14 - expected.length);
-      expect(chosen(html)).toEqual([]);
-      expect(pinHidden(html)).toBe(true);
     }
+  });
+});
+
+describe("a visitor who has not chosen anything", () => {
+  it("sees Chanel chosen, with the way, the pin and the details, at the plain address", async () => {
+    for (const path of ["/uz/map", "/ru/map", "/uz/map?floor=1"]) {
+      const html = await page(path);
+      expect(chosen(html), path).toEqual([["chanel", mapZones.chanel![1]]]);
+      expect(pinHidden(html), path).toBe(false);
+      expect(html.slice(html.indexOf('id="map-store"'), html.indexOf("<template"))).toContain("<h2>Chanel</h2>");
+    }
+  });
+
+  it("sees the hint on the other floor, where Chanel is not", async () => {
+    const html = await page("/uz/map?floor=2");
+    expect(chosen(html)).toEqual([]);
+    expect(pinHidden(html)).toBe(true);
+    expect(html).toContain("Joy tanlanmagan");
+  });
+
+  it("sees the hint when Chanel has closed", async () => {
+    await Store.updateOne({ slug: "chanel" }, { isActive: false });
+    const html = await page("/uz/map");
+    await Store.updateOne({ slug: "chanel" }, { isActive: true });
+    expect(chosen(html)).toEqual([]);
+    expect(html).toContain("Joy tanlanmagan");
   });
 });
 

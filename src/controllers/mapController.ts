@@ -9,6 +9,10 @@ import { findActiveStore } from "../services/storeService.js";
 import { mapQuery } from "../validators/searchQuery.js";
 import { phoneText, storeCards } from "./present.js";
 
+// The map opens with this store chosen, so that a visitor sees at once what it can do: the way, the pin and the details.
+// If it closes or moves to another floor, the map simply opens with nothing chosen.
+const FIRST_STORE = "chanel";
+
 // The map of one floor. The server draws everything, so the page also works without JavaScript:
 // each place is a link to the same page with that store chosen. public/js/map.js only makes it quicker and adds zoom.
 export const showMap: RequestHandler = async (req, res) => {
@@ -18,6 +22,8 @@ export const showMap: RequestHandler = async (req, res) => {
 
   const [floors, wanted] = await Promise.all([listFloorPlans(), query.store ? findActiveStore(query.store) : null]);
   const missing = query.store !== "" && !wanted;
+  // Only when the address asks for no place at all: after a wrong link another store would be misleading.
+  const shown = wanted?.slug ?? (query.store === "" && query.room === undefined ? FIRST_STORE : undefined);
   // The floor where the store really is wins over the floor in the address.
   const number = wanted?.floorId.number ?? query.floor;
   const floor = floors.find((item) => item.number === number) ?? floors[0];
@@ -37,7 +43,7 @@ export const showMap: RequestHandler = async (req, res) => {
     phone: record.phone,
     phoneText: phoneText(record.phone),
     telegramUrl: record.telegramUrl,
-    selected: record.slug === wanted?.slug,
+    selected: record.slug === shown,
   }));
 
   // Corner by corner, as an SVG line wants it.

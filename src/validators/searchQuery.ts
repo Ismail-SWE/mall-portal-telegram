@@ -16,6 +16,6 @@ export const searchQuery = z.object({
 export const mapQuery = z.object({
   floor,
   store: z.string().regex(/^[a-z0-9-]{0,50}$/).nullable().default("").catch(null),
-  // A service room of that floor. Unknown = none is chosen: rooms belong to the drawing, nobody has an old link to them.
-  room: z.string().regex(/^[a-z0-9-]{1,50}$/).optional().catch(undefined),
+  // A service room of that floor. Unknown or impossible ("") = none is chosen: rooms belong to the drawing, nobody has an old link to them.
+  room: z.string().regex(/^[a-z0-9-]{1,50}$/).optional().catch(""),
 });
