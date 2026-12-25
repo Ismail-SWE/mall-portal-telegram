@@ -1760,6 +1760,15 @@ a.option {
     animation: walk 1.2s linear 3;
   }
 
+  /* The way keeps moving while live.js allows it; the pause button of the site stops it too. */
+  [data-motion] .route polyline {
+    animation-iteration-count: infinite;
+  }
+
+  [data-motion="paused"] .route polyline {
+    animation-play-state: paused;
+  }
+
   .map-pin > g {
     animation: drop 0.4s var(--ease);
   }

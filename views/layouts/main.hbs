@@ -42,7 +42,7 @@
         </nav>
         <div class="header-end">
           {{!-- live.js shows it when something on the page may move. --}}
-          {{#if snow}}{{> pause}}{{/if}}
+          {{#if snow}}{{> pause}}{{else if section.map}}{{> pause}}{{/if}}
           <a id="switch" href="{{switchUrl}}" lang="{{otherLang}}" hreflang="{{otherLang}}">{{t.language.switch}}</a>
         </div>
       </div>

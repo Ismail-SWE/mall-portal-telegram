@@ -370,6 +370,8 @@ describe("shared layout", () => {
       const html = await page("/uz/stores");
       expect(html).not.toContain("snow.js");
       expect(html).not.toContain('data-pause="');
+      // The way on the map moves all year, so its page keeps the button.
+      expect(await page("/uz/map")).toMatch(/<div class="header-end">.*?data-pause="[^"]+"/s);
     } finally {
       app.locals.snow = true;
     }

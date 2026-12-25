@@ -1,5 +1,7 @@
 // Quicker map: choosing a store or a room without loading the page again, and zoom. Without this file every place is still a link.
 // "root" is what holds the map: the whole map page, or a box on the home page (home-map.js), where the address stays as it is.
+import "./live.js";
+
 export function setUpMap(root) {
   const view = root.querySelector(".map-view");
   const plan = view.querySelector(".plan");

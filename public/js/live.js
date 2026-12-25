@@ -9,6 +9,8 @@ export let paused = sessionStorage.getItem("paused") === "yes";
 const buttons = document.querySelectorAll("[data-pause]");
 
 function label() {
+  // For movements that are written in the CSS: "on", "paused", or nothing on a weak phone.
+  if (mayMove) document.documentElement.dataset.motion = paused ? "paused" : "on";
   for (const button of buttons) {
     button.hidden = !mayMove;
     button.setAttribute("aria-label", paused ? button.dataset.play : button.dataset.pause);
