@@ -17,6 +17,14 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-25 — The whole floor on a phone screen (0.3.1)
+Source: Khusniddin, 2026-12-25, after trying the map in Telegram on a phone ("xaritadagi elementlar juda katta", "qo'l bilan surishga sabab bo'lmoqda")
+
+### Changed
+- On a phone the map is drawn high instead of wide: all of the floor is on the screen and nothing has to be moved sideways.
+- On a phone the service rooms show only their icon; a tap tells the name and draws the way.
+- The robot steps aside while the map is in the lower part of a phone screen.
+
 ## 2026-12-25 — Interactive floor map and a helper robot (0.3.0)
 Source: Khusniddin, 2026-12-25 ("Xarita telefonda ham qulay ishlasin va dizayni hozirgi saytimizga mos bo'lsin")
 

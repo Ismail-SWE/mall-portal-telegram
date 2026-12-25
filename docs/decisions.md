@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — A phone gets its own drawing of the floor, high instead of wide
+Why: the wide drawing was 2.4 times as wide as a phone, and the developer had to move it all the time in Telegram. Made to fit, its names would be about 7 px high. The high drawing (src/lib/phonePlan.ts) keeps every store and room in the same half of the building and shows all of it at 326 x 489 px on a 360 px phone, with store names of 9 px or more. The server writes both drawings into the page and CSS shows one, so it also works without JavaScript.
+Rejected: only a smaller wide drawing (names too small, still moved sideways); names in the service rooms on a phone (too small to read, the icon and the card tell enough).
+Revisit when: the client sends a real plan of the building.
+
 ## 2026-12-25 — The map is drawn again with separate rounded places; supersedes "The map is drawn as a building"
 Why: the developer saw the walls, doors and shadows on localhost and did not like them. The entrance and floor switches in the frame stay ("ajoyib"), with the thin border, the card on phones and the snow behind the map. The commit was reverted, so the building drawing can still be found in the history (449b710).
 Rejected: a mix of the two drawings, which nobody asked for.
