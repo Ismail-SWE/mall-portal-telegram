@@ -60,6 +60,8 @@ export const showMap: RequestHandler = async (req, res) => {
     doNotKeep(res);
     res.status(404);
   }
+  const target = places.find((place) => place.store?.selected);
+  const begin = floor ? starts[floor.svgKey] : [];
   res.render("map", {
     title: `${t.map.title} | ${t.site.name}`,
     description: t.map.description,
@@ -75,7 +77,10 @@ export const showMap: RequestHandler = async (req, res) => {
     services: rooms.filter((room, index) => rooms.findIndex((item) => item.name === room.name) === index),
     stores,
     chosen: stores.find((store) => store.selected),
-    start: floor && starts[floor.svgKey],
-    target: places.find((place) => place.store?.selected),
+    // Two entrances, or upstairs two pairs of escalators at the same places.
+    begin,
+    // The way to a store on the right begins at the right one. Without a store a phone shows the left one.
+    start: target && target.centre.x > PLAN.width / 2 ? begin[1] : begin[0],
+    target,
   });
 };

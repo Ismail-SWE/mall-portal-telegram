@@ -8,7 +8,7 @@ it("shows the way, the pin and the details of the store that was tapped", async 
     `<a class="place" data-store="${slug}" data-pin="${pin}" data-route="${route}" href="/uz/map?store=${slug}"><rect/></a>`;
   document.body.innerHTML = `<a id="switch" href="/ru/map">Русский</a><div class="map-view"><svg class="plan">
     ${place("dior", "310 380", "800,1100 310,380")}${place("lego", "1137 500", "800,1100 1137,500")}
-    <g class="route" hidden><polyline points=""/><circle/></g><g class="map-pin" hidden><g></g></g></svg></div>
+    <g class="route" hidden><polyline points=""/><circle cx="0" cy="0"/></g><g class="map-pin" hidden><g></g></g></svg></div>
     <span class="legend-route" hidden></span><div id="map-store"></div>
     <template data-details="dior"><h2>Dior</h2></template><template data-details="lego"><h2>LEGO</h2></template>`;
   await import("../../public/js/map.js");
@@ -21,6 +21,7 @@ it("shows the way, the pin and the details of the store that was tapped", async 
     expect(tap.defaultPrevented).toBe(true);
     expect(document.querySelectorAll("[aria-current]")).toHaveLength(1);
     expect(link.getAttribute("aria-current")).toBe("true");
+    expect(document.querySelector(".route circle").getAttribute("cx")).toBe("800");
     expect(document.querySelector(".route polyline").getAttribute("points")).toBe(link.dataset.route);
     expect(document.querySelector(".map-pin").getAttribute("transform")).toBe(`translate(${end})`);
     for (const part of [".route", ".map-pin", ".legend-route"]) expect(document.querySelector(part).hasAttribute("hidden")).toBe(false);

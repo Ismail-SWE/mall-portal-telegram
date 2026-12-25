@@ -121,7 +121,17 @@
       "books": "Kitob burchagi",
       "coworking": "Kovorking",
       "terrace": "Yozgi terrasa",
-      "sweets": "Yozgi kafe"
+      "sweets": "Yozgi kafe",
+      "atelier": "Atelye",
+      "optics": "Optika",
+      "travel": "Sayohat agentligi",
+      "gifts": "Sovg'a o'rash",
+      "billiards": "Bilyard",
+      "dance": "Raqs studiyasi",
+      "courses": "O'quv markazi",
+      "gaming": "O'yin klubi",
+      "charging": "Quvvat olish",
+      "expo": "Ko'rgazma zali"
     }
   },
   "promotions": {

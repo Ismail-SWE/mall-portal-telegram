@@ -29,6 +29,10 @@ export function setUpMap(root) {
     if (place) {
       const line = way.querySelector("polyline");
       line.setAttribute("points", place.dataset.route);
+      // The way begins at the nearer entrance or escalator.
+      const [x, y] = place.dataset.route.split(/[ ,]/);
+      way.querySelector("circle").setAttribute("cx", x);
+      way.querySelector("circle").setAttribute("cy", y);
       line.replaceWith(line.cloneNode(true));
       pin.setAttribute("transform", `translate(${place.dataset.pin})`);
       // A new copy starts the short "drop" movement again.
@@ -90,7 +94,7 @@ export function setUpMap(root) {
     into.addEventListener("click", () => panzoom.zoomIn());
     reset.addEventListener("click", () => lookAt(plan.querySelector("a[aria-current]"), true));
 
-    // On a phone the drawing is wider than the screen: show the part with this place, or the middle with the entrance.
+    // On a phone the drawing is wider than the screen: show the part with this place, or the entrance.
     // Zoomed in, the visitor has chosen the view, so it changes only when asked ("whole").
     lookAt = (place, whole, animate = !calm) => {
       if (panzoom.getScale() > 1.01) {
@@ -98,7 +102,7 @@ export function setUpMap(root) {
         panzoom.zoom(1, { animate });
       }
       const box = place?.querySelector("rect");
-      const middle = box ? box.x.baseVal.value + box.width.baseVal.value / 2 : plan.viewBox.baseVal.width / 2;
+      const middle = box ? box.x.baseVal.value + box.width.baseVal.value / 2 : way.querySelector("circle").cx.baseVal.value;
       const width = plan.clientWidth;
       panzoom.pan(view.clientWidth / 2 - (middle / plan.viewBox.baseVal.width) * width, 0, { animate });
     };

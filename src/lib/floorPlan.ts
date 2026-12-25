@@ -1,28 +1,47 @@
 import type { messages } from "../i18n/index.js";
 
 // The drawing of a floor, in its own units: the template puts these numbers into an SVG that fits any screen.
-// It is wide, like a real building: a phone shows about half of it and moves it sideways (public/js/map.js).
-// The 14 store places stand along the walls and at the top. Their numbers go clockwise from the entrance, the same on
-// both floors. Service rooms fill the rest.
-export const PLAN = { width: 1600, height: 1240 };
+// It is wide, like a real building: a phone shows a part of it and moves it sideways (public/js/map.js).
+// Stores and service rooms stand mixed along the walls and in the islands between the passages. The 14 store places have
+// the same numbers on both floors, about clockwise from the left entrance.
+export const PLAN = { width: 2000, height: 1250 };
 // How much wider than a phone screen the drawing is. The same number is in public/css/main.css (.plan).
-export const PHONE_WIDTH = 1.9;
+export const PHONE_WIDTH = 2.375;
 
 type FloorKey = "floor-1" | "floor-2";
-type Side = "left" | "right" | "top" | "bottom";
+// Which passage a place opens to.
+type Side = "left" | "right" | "top" | "island" | "bottom";
 type Point = { x: number; y: number };
 type Box = Point & { width: number; height: number };
 type Place = Box & { side: Side };
 
-const left = (row: number): Place => ({ x: 40, y: 280 + 150 * row, width: 220, height: 130, side: "left" });
-const right = (row: number): Place => ({ ...left(row), x: 1340, side: "right" });
-const top = (column: number): Place => ({ x: 360 + 225 * column, y: 280, width: 205, height: 130, side: "top" });
-const bottom = (x: number): Place => ({ x, y: 950, width: 250, height: 130, side: "bottom" });
+// Every spot of the building. A store and a room can stand in any of them.
+const top = (column: number): Place => ({ x: 40 + 242 * column, y: 40, width: 225, height: 140, side: "top" });
+const left = (row: number): Place => ({ x: 40, y: 300 + 150 * row, width: 220, height: row === 3 ? 115 : 130, side: "left" });
+const right = (row: number): Place => ({ ...left(row), x: 1740, side: "right" });
+const island = (column: number): Place => ({ x: [380, 670, 1060, 1350][column]!, y: 300, width: 270, height: 130, side: "island" });
+const bottom = (x: number, width: number): Place => ({ x, y: 965, width, height: 130, side: "bottom" });
 
-const places = [bottom(310), bottom(40), ...[2, 1, 0].map(left), ...[0, 1, 2, 3].map(top), ...[0, 1, 2].map(right), bottom(1310), bottom(1040)];
+const places = [
+  bottom(550, 210),
+  bottom(40, 220),
+  left(2),
+  left(0),
+  top(1),
+  top(3),
+  island(0),
+  island(3),
+  top(5),
+  right(0),
+  right(2),
+  bottom(1740, 220),
+  bottom(1010, 210),
+  bottom(1240, 210),
+];
 
-// The passages between the rooms, where a visitor walks: two across the building and one along each side wall.
-const passage = { upper: 500, lower: 905, left: 310, right: 1290 };
+// The passages, where a visitor walks: three across the building and three along it.
+const across = { top: 285, island: 520, bottom: 905 };
+const along = { left: 320, middle: 1000, right: 1680 };
 
 // Zone IDs are the ones stores have in the database; they never change (scripts/seed-data.ts).
 export function floorPlan(svgKey: FloorKey) {
@@ -39,22 +58,26 @@ export function floorPlan(svgKey: FloorKey) {
 
 // Where the tip of the pin stands: in the passage, in front of the place, so it does not cover the name.
 function pin({ x, y, width, height, side }: Place): Point {
-  if (side === "top") return { x: x + width / 2, y: passage.upper };
-  if (side === "bottom") return { x: x + width / 2, y: y - 10 };
-  return { x: passage[side], y: y + height / 2 + 35 };
+  if (side === "left" || side === "right") return { x: along[side], y: y + height / 2 + 35 };
+  return { x: x + width / 2, y: side === "bottom" ? y - 10 : across[side] };
 }
 
-// Where the way to a store begins: at the entrance, and upstairs at the escalators.
-export const starts: Record<FloorKey, Point> = { "floor-1": { x: 800, y: 1100 }, "floor-2": { x: 800, y: 810 } };
+// Where the ways begin: at the two entrances, and upstairs at the two escalators. The left one comes first.
+export const starts: Record<FloorKey, [Point, Point]> = {
+  "floor-1": [{ x: 490, y: 1110 }, { x: 1510, y: 1110 }],
+  "floor-2": [{ x: 490, y: 820 }, { x: 1510, y: 820 }],
+};
 
-// The way to a place through the passages, corner by corner. Its end is the tip of the pin.
+// The way to a place through the passages, corner by corner, from the start in the same half of the building.
+// Its end is the tip of the pin.
 export function route(svgKey: FloorKey, { side, pin: end }: { side: Side; pin: Point }): Point[] {
-  const start = starts[svgKey];
-  const crossing = { x: start.x, y: passage.lower };
-  if (side === "bottom") return [start, crossing, { x: end.x, y: passage.lower }, end];
-  const wall = passage[side === "top" ? (end.x < start.x ? "left" : "right") : side];
-  const corner = { x: wall, y: passage.lower };
-  return side === "top" ? [start, crossing, corner, { x: wall, y: passage.upper }, end] : [start, crossing, corner, end];
+  const start = starts[svgKey][end.x < PLAN.width / 2 ? 0 : 1];
+  const crossing = { x: start.x, y: across.bottom };
+  if (side === "bottom" || side === "left" || side === "right") return [start, crossing, { x: end.x, y: across.bottom }, end];
+  // To the upper passages: along the one that makes the way shortest.
+  const length = (x: number) => Math.abs(x - start.x) + Math.abs(x - end.x);
+  const x = Object.values(along).reduce((best, next) => (length(next) < length(best) ? next : best));
+  return [start, crossing, { x, y: across.bottom }, { x, y: end.y }, end];
 }
 
 const LARGEST = 34;
@@ -81,37 +104,43 @@ export function placeName(name: string, width: number) {
 // ASSUMPTION: invented for the demo, the client has not sent a plan.
 export type Room = keyof (typeof messages)["uz"]["map"]["rooms"];
 
-// Rooms of the same size side by side along the top wall.
-const topWall = (...names: Room[]) => {
-  const width = (1520 - 20 * (names.length - 1)) / names.length;
-  return names.map((room, index) => ({ room, x: 40 + index * (width + 20), y: 40, width, height: 140 }));
-};
-// Three rooms on each side of the escalators.
-const centre = (...names: Room[]) =>
-  names.map((room, index) => ({ room, x: index < 3 ? 380 : 930, y: 540 + 90 * (index % 3), width: 290, height: 75 }));
-// Under the stores of the side walls.
-const sides = (first: Room, second: Room) => [first, second].map((room, index) => ({ room, x: index ? 1340 : 40, y: 730, width: 220, height: 115 }));
+const at = (room: Room, { x, y, width, height }: Box) => ({ room, x, y, width, height });
+// Three rooms beside each pair of escalators.
+const middle = (...names: Room[]) =>
+  names.map((room, index) => ({ room, x: index < 3 ? 620 : 1060, y: 550 + 90 * (index % 3), width: 320, height: 75 }));
 // Outside the building.
-const outside = (room: Room, x: number, width: number) => ({ room, x, y: 1130, width, height: 100 });
+const outside = (room: Room, x: number, width: number) => ({ room, x, y: 1140, width, height: 100 });
+
+// The spots that the stores leave free, in the same order on both floors.
+const between = (...names: Room[]) => {
+  const spots = [top(0), top(2), top(4), top(6), top(7), left(1), left(3), right(1), right(3), island(1), island(2)];
+  return [...spots, bottom(280, 150), bottom(780, 210), bottom(1570, 150)].map((spot, index) => at(names[index]!, spot));
+};
 
 const rooms: Record<FloorKey, (Box & { room: Room })[]> = {
   "floor-1": [
-    ...topWall("supermarket", "pharmacy", "bank", "cosmetics", "cleaning"),
-    ...centre("toilet", "baby", "lockers", "exchange", "phone", "flowers"),
-    ...sides("medical", "shoes"),
-    { room: "info", x: 580, y: 950, width: 150, height: 130 },
-    { room: "security", x: 870, y: 950, width: 150, height: 130 },
-    outside("parking", 40, 660),
-    outside("taxi", 900, 320),
-    outside("bus", 1240, 320),
+    ...between(
+      "supermarket", "pharmacy", "bank", "cosmetics", "cleaning",
+      "toilet", "medical", "shoes", "toilet",
+      "flowers", "exchange",
+      "info", "gifts", "security",
+    ),
+    ...middle("baby", "lockers", "phone", "atelier", "optics", "travel"),
+    outside("parking", 40, 370),
+    outside("taxi", 570, 420),
+    outside("bus", 1010, 420),
+    outside("parking", 1590, 370),
   ],
   "floor-2": [
-    ...topWall("gym", "cinema", "bowling", "playground"),
-    ...centre("toilet", "prayer", "baby", "photo", "books", "office"),
-    ...sides("coworking", "toilet"),
-    { room: "food", x: 580, y: 950, width: 440, height: 130 },
-    outside("terrace", 40, 750),
-    outside("sweets", 810, 750),
+    ...between(
+      "gym", "cinema", "playground", "bowling", "billiards",
+      "toilet", "coworking", "dance", "toilet",
+      "food", "books",
+      "gaming", "expo", "charging",
+    ),
+    ...middle("prayer", "baby", "photo", "office", "courses", "lockers"),
+    outside("terrace", 40, 950),
+    outside("sweets", 1010, 950),
   ],
 };
 

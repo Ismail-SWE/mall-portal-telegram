@@ -1094,7 +1094,7 @@ a.option {
 .plan {
   display: block;
   /* Wider than a phone, so that names stay readable; one finger moves it sideways (PHONE_WIDTH in floorPlan.ts). */
-  width: 190%;
+  width: 237.5%;
   height: auto;
   font-weight: 700;
   text-anchor: middle;
@@ -1213,7 +1213,7 @@ a.option {
 }
 
 .place-number {
-  font-size: 20px;
+  font-size: 24px;
   fill: var(--walnut);
 }
 
@@ -1566,7 +1566,7 @@ a.option {
 
 @media (min-width: 60rem) {
   .map-wait {
-    aspect-ratio: 5 / 3;
+    aspect-ratio: 11 / 6;
   }
 
   .map-head {

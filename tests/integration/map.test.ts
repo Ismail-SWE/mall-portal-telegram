@@ -97,8 +97,8 @@ describe("other rooms", () => {
     expect(first).toContain("Dorixona</li>");
     expect(first).not.toContain("Sport zal");
     expect(second).toContain("Sport zal</li>");
-    expect(first.match(/class="room"/g)).toHaveLength(18);
-    expect(second.match(/class="room"/g)).toHaveLength(15);
+    expect(first.match(/class="room"/g)).toHaveLength(24);
+    expect(second.match(/class="room"/g)).toHaveLength(22);
     // Two toilets upstairs, one line in the list.
     expect(second.match(/Hojatxona<\/li>/g)).toHaveLength(1);
     expect(second).not.toMatch(/<a[^>]*>\s*<g class="room"/);

@@ -36,8 +36,12 @@ describe("floor plan", () => {
       const boxes = [...plan.map((place) => ({ ...place, name: place.zoneId })), ...floorRooms(key, uz.map.rooms)];
       for (const place of plan) {
         const points = route(key, place);
-        expect(points[0]).toEqual(starts[key]);
+        expect(starts[key]).toContainEqual(points[0]);
         expect(points.at(-1)).toEqual(place.pin);
+        // A phone that shows the store in the middle, or the edge of the building, shows the beginning of the way too.
+        const seen = PLAN.width / PHONE_WIDTH;
+        const from = Math.min(Math.max(place.centre.x - seen / 2, 0), PLAN.width - seen);
+        for (const { x } of points) expect(x > from && x < from + seen, `way to ${place.zoneId} on a phone`).toBe(true);
         for (const [index, b] of points.slice(1).entries()) {
           const a = points[index]!;
           expect(a.x === b.x || a.y === b.y, `${place.zoneId}: a straight line`).toBe(true);
@@ -59,6 +63,19 @@ describe("floor plan", () => {
 });
 
 describe("other rooms", () => {
+  it("stand among the stores: every place with a store has a room right beside it", () => {
+    for (const key of keys) {
+      // Places 07 and 14 are free.
+      for (const place of floorPlan(key).filter(({ zoneId }) => !/-(07|14)$/.test(zoneId))) {
+        const near = floorRooms(key, uz.map.rooms).some(
+          (room) =>
+            room.x <= place.x + place.width + 25 && place.x <= room.x + room.width + 25 && room.y <= place.y + place.height + 25 && place.y <= room.y + room.height + 25,
+        );
+        expect(near, place.zoneId).toBe(true);
+      }
+    }
+  });
+
   it("have a name that fits into the room in both languages, and an icon", () => {
     const icons = readFileSync("public/img/icons.svg", "utf8");
     for (const names of [uz.map.rooms, ru.map.rooms]) {

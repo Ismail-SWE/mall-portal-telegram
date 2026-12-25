@@ -24,22 +24,24 @@
           <defs>
             <pattern id="free" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V22"/></pattern>
           </defs>
-          <rect class="plan-floor" x="10" y="10" width="1580" height="1100" rx="44"/>
-          <g aria-hidden="true">
-            <rect class="plan-hall" x="690" y="540" width="220" height="255" rx="28"/>
-            <g class="plan-service"><rect x="742" y="554" width="116" height="46" rx="23"/><text x="800" y="586">{{t.map.lift}}</text></g>
+          <rect class="plan-floor" x="10" y="10" width="1980" height="1110" rx="44"/>
+          {{#each begin}}
+          <g transform="translate({{x}} 0)" aria-hidden="true">
+            <rect class="plan-hall" x="-110" y="550" width="220" height="255" rx="28"/>
+            <g class="plan-service"><rect x="-58" y="564" width="116" height="46" rx="23"/><text y="596">{{@root.t.map.lift}}</text></g>
             {{!-- Two escalators, one up and one down --}}
             <g class="plan-escalator">
-              <rect x="736" y="612" width="56" height="140" rx="10"/>
-              <rect x="808" y="612" width="56" height="140" rx="10"/>
-              <path class="plan-steps" d="M740 636h48M740 659h48M740 682h48M740 705h48M740 728h48M812 636h48M812 659h48M812 682h48M812 705h48M812 728h48"/>
-              <path class="plan-arrow" d="M764 740V624m-13 14 13-14 13 14M836 624v116m-13-14 13 14 13-14"/>
+              <rect x="-64" y="622" width="56" height="140" rx="10"/>
+              <rect x="8" y="622" width="56" height="140" rx="10"/>
+              <path class="plan-steps" d="M-60 646h48M-60 669h48M-60 692h48M-60 715h48M-60 738h48M12 646h48M12 669h48M12 692h48M12 715h48M12 738h48"/>
+              <path class="plan-arrow" d="M-36 750V634m-13 14 13-14 13 14M36 634v116m-13-14 13 14 13-14"/>
             </g>
-            <text class="plan-text" x="800" y="783">{{t.map.escalator}}</text>
-            {{#if ground}}
-            <g class="plan-entrance"><path d="M740 1110h120"/><path class="plan-arrow" d="M800 1232v-52m-22 22 22-22 22 22"/><text x="800" y="1160">{{t.map.entrance}}</text></g>
+            <text class="plan-text" y="793">{{@root.t.map.escalator}}</text>
+            {{#if @root.ground}}
+            <g class="plan-entrance"><path d="M-60 1120h120"/><path class="plan-arrow" d="M0 1242v-52m-22 22 22-22 22 22"/><text y="1170">{{@root.t.map.entrance}}</text></g>
             {{/if}}
           </g>
+          {{/each}}
           {{#each rooms}}
           <g class="room">
             <rect x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}" rx="22"/>
