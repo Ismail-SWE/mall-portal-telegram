@@ -1,5 +1,5 @@
 ## Now
-Phase 4 (Build): 0.3.1 is live. 0.3.2 (the whole picture in the card on a phone) is ready and waits for the developer's OK to release. Next: Stage 4, the admin panel (0.4.0). Deadline: 2026-12-27 23:59 Tashkent.
+Phase 4 (Build): 0.3.2 is live, Stage 3 is finished. Next: Stage 4, the admin panel (0.4.0), in its own thread. Deadline: 2026-12-27 23:59 Tashkent; renew the Atlas network access before 2026-12-29.
 A 3D model of the building for Three.js is ready outside the repo (~/Desktop/mohir-mall-3d), not on the site.
 Before 2026-12-29: renew the temporary Atlas network access.
 
