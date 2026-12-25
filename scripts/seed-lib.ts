@@ -2,7 +2,7 @@ import type mongoose from "mongoose";
 import { addDays, startOfDay, tashkentDay } from "../src/lib/tashkentTime.js";
 import * as models from "../src/models/index.js";
 import { searchFields } from "../src/services/searchFields.js";
-import { categories, floors, mallSettings, PHONE, promotions, stores, zoneId } from "./seed-data.js";
+import { categories, floors, mallSettings, PHONE, promotions, REMOVED_PROMOTIONS, stores, zoneId } from "./seed-data.js";
 
 // $setOnInsert writes only when the record is new; timestamps are set by hand for the same reason.
 async function addIfMissing(model: mongoose.Model<any>, key: object, data: object): Promise<number> {
@@ -58,6 +58,11 @@ export async function addPromotions(now = new Date()): Promise<number> {
   let added = 0;
   for (const { id, data } of records) added += await addIfMissing(models.Promotion, { _id: id }, data);
   return added;
+}
+
+// Switches off the demo promotions that are no longer wanted and returns how many it changed. Nothing is deleted.
+export async function hidePromotions(): Promise<number> {
+  return (await models.Promotion.updateMany({ _id: { $in: REMOVED_PROMOTIONS }, isActive: true }, { isActive: false })).modifiedCount;
 }
 
 // Adds the missing demo records and returns how many it added. The database must be connected.

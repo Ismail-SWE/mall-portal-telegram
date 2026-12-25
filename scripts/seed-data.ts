@@ -125,9 +125,7 @@ export const promotions: DemoPromotion[] = [
     title: { uz: "Ikkinchi qahva sovg'a", ru: "Второй кофе в подарок" },
     terms: { uz: "Har kuni 10:00 dan 12:00 gacha amal qiladi", ru: "Действует каждый день с 10:00 до 12:00" },
   },
-  {
-    id: "de300000000000000000000a", store: "lego", firstDay: -2, lastDay: 26, image: "promo-lego", discountPercent: 15,
-    title: { uz: "Konstruktorlarga 15% chegirma", ru: "Скидка 15% на конструкторы" },
-    terms: { uz: "Katta to'plamlar uchun amal qiladi", ru: "Действует на большие наборы" },
-  },
 ];
+
+// Demo promotions that the developer took off the site. scripts/hide-promotions.ts switches them off where they were already added.
+export const REMOVED_PROMOTIONS = ["de300000000000000000000a"]; // LEGO, 15% off

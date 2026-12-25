@@ -233,10 +233,9 @@ describe("home and about", () => {
       .flatMap(([card]) => cards(card));
     expect(promoted.length).toBeGreaterThan(0);
     expect(found).toEqual(expect.arrayContaining(promoted));
-    // The carousel starts at the third card. The bright LEGO picture stays far from it.
+    // The carousel starts at the third card.
     expect(html).toContain('data-start="2"');
     expect(found.slice(1, 4)).toEqual(["blackberry", "starbucks", "gucci"]);
-    expect(found.at(-1)).toBe("lego");
     // The buttons need the script, so the page itself keeps them hidden.
     expect(html).toContain('<div class="carousel-buttons" hidden>');
   });

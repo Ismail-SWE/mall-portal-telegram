@@ -6,7 +6,7 @@ import { updateContacts } from "../../scripts/contacts-lib.js";
 import { updatePictures } from "../../scripts/pictures-lib.js";
 import { addMoreStores } from "../../scripts/more-stores-lib.js";
 import { mallSettings } from "../../scripts/seed-data.js";
-import { addPromotions, seedDemo } from "../../scripts/seed-lib.js";
+import { addPromotions, hidePromotions, seedDemo } from "../../scripts/seed-lib.js";
 import { connectDb } from "../../src/db.js";
 import { AuditLog, Category, Floor, MallSettings, Promotion, Store } from "../../src/models/index.js";
 import { findActivePromotions } from "../../src/services/promotionService.js";
@@ -23,8 +23,8 @@ afterAll(async () => stop());
 
 describe("seed", () => {
   it("can run twice without copies and keeps edited data", async () => {
-    // 6 categories + 2 floors + 24 stores + 1 mall + 10 promotions
-    expect(await seedDemo(new Date("2026-12-23T12:00:00Z"))).toBe(43);
+    // 6 categories + 2 floors + 24 stores + 1 mall + 9 promotions
+    expect(await seedDemo(new Date("2026-12-23T12:00:00Z"))).toBe(42);
     await Store.updateOne({ slug: "tom-ford" }, { phone: "+998901112233" });
     await MallSettings.updateOne({}, { phone: "+998901112244" });
     const promotion = await Promotion.findOne().orFail();
@@ -32,7 +32,7 @@ describe("seed", () => {
     // Another day: the dates differ, but nothing may be added or changed.
     expect(await seedDemo(new Date("2026-12-24T12:00:00Z"))).toBe(0);
     expect(await MallSettings.countDocuments()).toBe(1);
-    expect(await Promotion.countDocuments()).toBe(10);
+    expect(await Promotion.countDocuments()).toBe(9);
     expect((await MallSettings.findOne().orFail()).phone).toBe("+998901112244");
     const after = await Promotion.findById(promotion._id).orFail();
     expect(after.title.uz).toBe("Tahrirlangan");
@@ -46,10 +46,10 @@ describe("seed", () => {
   it("has active, future and expired promotions of both types", async () => {
     const typesOn = async (now: string) =>
       (await findActivePromotions({ now: new Date(now) })).map((promotion) => promotion.type).sort();
-    const four = (type: string) => Array(4).fill(type);
-    expect(await typesOn("2026-12-23T12:00:00Z")).toEqual([...four("mall"), ...four("store")]);
+    const active = [...Array(4).fill("mall"), ...Array(3).fill("store")];
+    expect(await typesOn("2026-12-23T12:00:00Z")).toEqual(active);
     // Late on 10 January 2027 in Tashkent, while the project is being reviewed.
-    expect(await typesOn("2027-01-10T18:59:59Z")).toEqual([...four("mall"), ...four("store")]);
+    expect(await typesOn("2027-01-10T18:59:59Z")).toEqual(active);
     expect(await Promotion.countDocuments({ startsAt: { $gt: new Date("2027-01-10T19:00:00Z") } })).toBe(1);
     expect(await Promotion.countDocuments({ endsAt: { $lte: new Date("2026-12-23T12:00:00Z") } })).toBe(1);
   });
@@ -62,9 +62,22 @@ describe("newer promotions", () => {
     const before = await Promotion.find().sort({ _id: 1 }).lean();
     expect(before).toHaveLength(6);
     const day = new Date("2026-12-23T12:00:00Z");
-    expect(await addPromotions(day)).toBe(4);
+    expect(await addPromotions(day)).toBe(3);
     expect(await addPromotions(day)).toBe(0);
     expect(await Promotion.find().sort({ _id: 1 }).limit(6).lean()).toEqual(before);
+  });
+
+  it("one that was taken off the site is switched off once, and the others stay", async () => {
+    const lego = await Promotion.create({
+      _id: "de300000000000000000000a", type: "mall", title: { uz: "LEGO", ru: "LEGO" }, terms: { uz: "-", ru: "-" },
+      startsAt: new Date("2026-12-20T19:00:00Z"), endsAt: new Date("2027-01-20T19:00:00Z"),
+    });
+    const others = await Promotion.countDocuments({ isActive: true, _id: { $ne: lego._id } });
+    expect(await hidePromotions()).toBe(1);
+    expect(await hidePromotions()).toBe(0);
+    expect((await Promotion.findById(lego._id).orFail()).isActive).toBe(false);
+    expect(await Promotion.countDocuments({ isActive: true })).toBe(others);
+    await lego.deleteOne();
   });
 });
 
@@ -91,7 +104,7 @@ describe("demo pictures", () => {
   it("are different for every store, and every file exists", async () => {
     const records = [...(await Store.find().lean()), ...(await Promotion.find().lean())];
     const pictures = [...records.map((record) => record.imageUrl), (await MallSettings.findOne().orFail()).heroImageUrl];
-    expect(new Set(pictures).size).toBe(35);
+    expect(new Set(pictures).size).toBe(34);
     expect(pictures.filter((picture) => !existsSync(`public${picture}`))).toEqual([]);
     // Large screens get a bigger copy of every promotion photo.
     const large = (await Promotion.find().lean()).map((promotion) => promotion.imageUrl!.replace(".webp", "-large.webp"));
@@ -105,13 +118,13 @@ describe("demo pictures", () => {
     await Promotion.updateMany({}, { imageUrl: "/img/demo/women.svg", $unset: { discountPercent: 1 } });
     await MallSettings.updateOne({}, { heroImageUrl: "/img/demo/mall.svg" });
 
-    expect(await updatePictures()).toBe(23 + 10 + 1);
+    expect(await updatePictures()).toBe(23 + 9 + 1);
     expect(await updatePictures()).toBe(0);
     expect((await Store.findOne({ slug: "nike" }).orFail()).imageUrl).toBe("/img/stores/nike.webp");
     expect((await Store.findOne({ slug: "safia" }).orFail()).imageUrl).toBe("/img/stores/safia.webp");
     expect((await Store.findOne({ slug: "chanel" }).orFail()).imageUrl).toBe("https://example.com/own.webp");
     expect((await Promotion.findOne({ "title.ru": "Скидка 20% на шарфы" }).orFail()).discountPercent).toBe(20);
-    expect(await Promotion.countDocuments({ discountPercent: { $exists: true } })).toBe(4);
+    expect(await Promotion.countDocuments({ discountPercent: { $exists: true } })).toBe(3);
   });
 });
 
