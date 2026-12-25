@@ -11,9 +11,10 @@ export const publicRouter = Router();
 
 publicRouter.use(keepPage);
 // Only for pages that exist: a wrong address must not cost a question to the database.
-publicRouter.get(["/", "/stores", "/stores/:slug", "/map", "/promotions", "/about"], mallTelegram);
+publicRouter.get(["/", "/stores/:slug", "/map", "/promotions", "/about"], mallTelegram);
 publicRouter.get("/", showHome);
-publicRouter.get("/stores", limitCatalogSearch, showStores);
+// The limit first: a refused search must not cost a question either.
+publicRouter.get("/stores", limitCatalogSearch, mallTelegram, showStores);
 publicRouter.get("/stores/:slug", showStore);
 publicRouter.get("/map", keepMinute, showMap);
 publicRouter.get("/promotions", showPromotions);

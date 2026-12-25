@@ -120,6 +120,8 @@ export function setUpMap(root) {
   // How far the page has to move: the switches at the top of the screen, and on a low screen further, until the whole way
   // is above the card.
   function aboveCard() {
+    // A store that is not in the drawing has only its card.
+    if (!inPlan(chosen)) return 0;
     const frame = view.parentElement.getBoundingClientRect().top - 8;
     const drawing = plan.getBoundingClientRect();
     const unit = drawing.height / plan.viewBox.baseVal.height;
@@ -222,7 +224,16 @@ export function setUpMap(root) {
       shown = view.clientWidth;
     });
     plan.addEventListener("focusin", (event) => {
-      if (event.target.matches(":focus-visible")) lookAt(event.target.closest("a"), true);
+      if (event.target === plan || !event.target.matches(":focus-visible")) return;
+      clearTimeout(glide);
+      // The keyboard reached a place outside the box: move it to the middle, at the zoom the visitor has now.
+      const frame = view.getBoundingClientRect();
+      const place = event.target.getBoundingClientRect();
+      if (place.left >= frame.left && place.right <= frame.right && place.top >= frame.top && place.bottom <= frame.bottom) return;
+      const scale = panzoom.getScale();
+      const x = (frame.left + frame.right - place.left - place.right) / 2 / scale;
+      const y = (frame.top + frame.bottom - place.top - place.bottom) / 2 / scale;
+      panzoom.pan(x, y, { relative: true });
     });
 
     // Two fingers always belong to the map: otherwise the browser would start to scroll the page and stop the zoom.

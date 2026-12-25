@@ -2,7 +2,7 @@ import type { RequestHandler } from "express";
 import type { Lang, messages } from "../i18n/index.js";
 import { floorPlan, floorRooms, nearest, PLAN, placeName, route, starts } from "../lib/floorPlan.js";
 import { doNotKeep } from "../middleware/pageCache.js";
-import { findMall, listFloorPlans } from "../services/mallService.js";
+import { type findMall, listFloorPlans } from "../services/mallService.js";
 import { findActivePromotions } from "../services/promotionService.js";
 import { searchStores } from "../services/searchService.js";
 import { findActiveStore } from "../services/storeService.js";
@@ -28,11 +28,11 @@ export const showMap: RequestHandler = async (req, res) => {
   const number = wanted?.floorId.number ?? query.floor;
   const floor = floors.find((item) => item.number === number) ?? floors[0];
 
-  const [records, promotions, mall] = await Promise.all([
+  const [records, promotions] = await Promise.all([
     floor ? searchStores({ q: "", floor: floor.number, lang }) : [],
     findActivePromotions(),
-    findMall(),
   ]);
+  const mall = res.locals.mallRecord as Awaited<ReturnType<typeof findMall>>;
   const cards = storeCards(records, promotions, lang);
   const stores = records.map((record, index) => ({
     ...cards[index]!,
