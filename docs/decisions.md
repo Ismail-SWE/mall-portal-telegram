@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — The LEGO promotion is off the site; the LEGO store stays
+Why: the developer does not like its very bright picture among the promotions. It is gone from the demo data. In a database that already has it, scripts/hide-promotions.ts switches it off and deletes nothing, so it can come back. Without a promotion LEGO also leaves the home page carousel of stores; the catalogue and the map still show it. The section of store promotions now has three cards.
+Rejected: deleting the record (it could not be undone).
+Revisit when: the developer chooses a fourth store promotion.
+
 ## 2026-12-25 — The robot offers the Telegram bot first, with the address from the mall settings
 Why: the developer wants visitors to move to Telegram. The button stands above the others and is the only dark one. Its address is read from the mall settings, as on the "about" page, so it is changed in one place; that is one more small question to the database per page, and Vercel keeps the pages. Inside Telegram the button is removed, because the visitor is already there.
 Rejected: the address written in the template (it would be wrong after the bot changes).

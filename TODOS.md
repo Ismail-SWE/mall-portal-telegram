@@ -4,6 +4,7 @@ A 3D model of the building for Three.js is ready outside the repo (~/Desktop/moh
 Before 2026-12-29: renew the temporary Atlas network access.
 
 ## Open
+- [ ] After 0.3.0 is live, with the developer's OK: hide the LEGO promotion in the live database (scripts/hide-promotions.ts --live), then delete public/img/photos/promo-lego*.webp
 - [ ] Stage 3: try pinch, drag and tap on a real phone, also inside Telegram
 - [ ] Stage 3: release 0.3.0 (VERSION, CHANGELOG, README with a screenshot, tag)
 - [ ] Stage 4: clear the kept pages when the admin saves a change
