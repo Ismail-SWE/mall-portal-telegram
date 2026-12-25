@@ -1,1 +1,30 @@
-{{> admin/rows}}
+{{> admin/title add="Yangi do'kon"}}
+<form class="filters" method="get" action="{{home}}" role="search">
+  <label class="search"><span class="hidden">Qidiruv</span>{{> admin/icon id="search"}}<input name="q" type="search" value="{{params.q}}" maxlength="100" placeholder="Do'kon nomi yoki so'z" autocomplete="off"></label>
+  {{> admin/select name="category" label="Kategoriya" all="Hammasi" list=filters.categories}}
+  {{> admin/select name="floor" label="Qavat" all="Hammasi" list=filters.floors}}
+  {{> admin/select name="status" label="Holati" all="Hammasi" list=filters.statuses}}
+  {{> admin/select name="sort" label="Saralash" list=filters.sorts}}
+  <button class="button quiet">Ko'rsatish</button>
+</form>
+<div id="list" aria-live="polite">
+  <p class="count">{{#if filtered}}{{total}} tadan {{rows.length}} tasi topildi. <a href="{{home}}">Filtrlarni tozalash</a>{{else}}Jami {{total}} ta{{/if}}</p>
+  {{#if rows.length}}
+  <table class="table">
+    <thead><tr>{{> admin/column column=columns.name}}{{> admin/column column=columns.category}}{{> admin/column column=columns.place}}<th scope="col">Holati</th><th scope="col"><span class="hidden">Amallar</span></th></tr></thead>
+    <tbody>
+      {{#each rows}}
+      <tr{{#if hidden}} class="row-hidden"{{/if}}>
+        <td class="name"><a href="{{@root.home}}/{{id}}{{@root.keep}}">{{#if picture}}<img src="{{picture}}" alt="" width="64" height="48" loading="lazy">{{else}}<span class="blank"></span>{{/if}} <span>{{name}}</span></a></td>
+        <td class="second">{{category}}</td>
+        <td class="third">{{#if place}}{{place.floor}}, {{place.label}}{{else}}Joyi topilmadi{{/if}}</td>
+        <td class="state">{{> admin/status}}</td>
+        {{> admin/actions}}
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  {{else}}
+  {{> admin/nothing}}
+  {{/if}}
+</div>

@@ -1,0 +1,10 @@
+{{#if problems}}
+<div class="problem" role="alert">
+  {{> admin/icon id="alert"}}
+  <div>
+    <strong>Saqlanmadi.</strong>
+    {{#if problems.form}}{{problems.form}}{{/if}}
+    {{#if problems.links}}Tuzatish kerak: {{#each problems.links}}<a href="#{{field}}">{{label}}</a>{{#unless @last}}, {{/unless}}{{/each}}.{{/if}}
+  </div>
+</div>
+{{/if}}

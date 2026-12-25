@@ -294,16 +294,79 @@ describe("history", () => {
   it("shows who changed what and when, the newest first, page by page", async () => {
     const adminId = new mongoose.Types.ObjectId();
     await AuditLog.insertMany(
-      Array.from({ length: 35 }, (_, n) => ({ adminId, adminName: "Kim", action: "update", entityType: "store", entityName: `Yozuv ${n}`, createdAt: new Date(Date.UTC(2026, 11, 25, 17, n)) })),
+      Array.from({ length: 35 }, (_, n) => ({ adminId, adminName: "Kim", action: "update", entityType: "store", entityName: `Yozuv ${n}`, createdAt: new Date(Date.UTC(2026, 10, 25, 17, n)) })),
     );
     const first = (await admin.get("/admin/audit")).text;
     expect(first.indexOf("Yozuv 34")).toBeLessThan(first.indexOf("Yozuv 33"));
-    expect(first).toContain("25.12.2026, 22:34:00");
-    expect(first).toContain("/admin/audit?page=2");
+    expect(first).toMatch(/<h3>25-noyabr, 2026<\/h3>/);
+    expect(first).toContain('datetime="2026-11-25T17:34:00.000Z">22:34<');
+    expect(first).toContain("/admin/audit?page&#x3D;2");
     expect(first).not.toContain("Yozuv 4»");
     const second = (await admin.get("/admin/audit?page=2")).text;
     expect(second).toContain("Yozuv 4»");
-    expect(second).not.toContain("page=3");
+    expect(second).not.toContain("page&#x3D;3");
     expect((await admin.get("/admin/audit?page[$gt]=1")).status).toBe(200);
+  });
+
+  it("says which fields were changed, without their values, and can be filtered", async () => {
+    const { _id } = await store("nike");
+    await admin.post(`/admin/stores/${_id}`, { ...(await formOf(`/admin/stores/${_id}`)), phone: "+998901112233", description_uz: "Yangi tavsif" }).expect(303);
+    await admin.post(`/admin/stores/${_id}/hide`).expect(303);
+    await admin.post(`/admin/stores/${_id}/show`).expect(303);
+    const [change] = await AuditLog.find({ action: "update" }).lean();
+    expect(change!.fields?.toSorted()).toEqual(["description", "phone"]);
+    const page = (await admin.get("/admin/audit?entity=store&action=update")).text;
+    expect(page).toContain("telefon");
+    expect(page).toContain("tahrirlandi");
+    expect(page).not.toContain("yashirildi");
+    expect(page).not.toContain("998901112233");
+    expect((await admin.get("/admin/audit?entity=floor")).text).toContain("Hozircha yozuv yo'q");
+    expect((await admin.get("/admin/audit?action[$ne]=update&entity=x")).text).toContain("yashirildi");
+  });
+});
+
+describe("lists and the first page", () => {
+  const names = (html: string) => [...html.matchAll(/<td class="name">[\s\S]*?<span>([^<]*)<\/span><\/a>/g)].map(([, name]) => name!);
+  const list = async (query: string) => names((await admin.get(`/admin/stores${query}`)).text);
+
+  it("stores are found by name in any script, and filtered by category, floor and state", async () => {
+    expect(await list("")).toHaveLength(24);
+    expect(await list(`?q=${encodeURIComponent("НАЙК")}`)).toEqual(["Nike"]);
+    const [shoes, floor] = await Promise.all([Category.findOne({ slug: "shoes" }).orFail(), Floor.findOne({ number: 2 }).orFail()]);
+    const both = await Store.find({ categoryId: shoes._id, floorId: floor._id });
+    expect((await list(`?category=${shoes._id}&floor=${floor._id}`)).sort()).toEqual(both.map((item) => item.name.uz).sort());
+    expect(await list("?status=hidden")).toEqual([]);
+    expect((await admin.get("/admin/stores?q=zzzz")).text).toContain("Bunday yozuv topilmadi");
+  });
+
+  it("are sorted both ways, and a wrong address shows the whole list", async () => {
+    const up = await list("?sort=name");
+    expect(up[0]).toBe("Adidas");
+    expect(await list("?sort=-name")).toEqual(up.toReversed());
+    for (const query of ["?sort=__proto__", "?sort=price&floor=1", "?q[$ne]=1&category[]=x"]) expect(await list(query)).toHaveLength(24);
+  });
+
+  it("promotions are filtered by their state", async () => {
+    const page = async (query: string) => names((await admin.get(`/admin/promotions${query}`)).text);
+    const now = new Date();
+    expect(await page("?status=now")).toHaveLength(await Promotion.countDocuments({ isActive: true, startsAt: { $lte: now }, endsAt: { $gt: now } }));
+    expect(await page("?owner=mall")).toHaveLength(await Promotion.countDocuments({ type: "mall" }));
+  });
+
+  it("the filters are still there after a change, and nothing else gets into the address", async () => {
+    const { _id } = await store("nike");
+    const change = (back: string) => admin.post(`/admin/stores/${_id}/show`, { back });
+    expect((await change("q=nike&sort=-name")).headers.location).toBe("/admin/stores?q=nike&sort=-name&done=shown");
+    for (const back of ["//evil.example", "q=1\r\nX: y", "q=#x"]) expect((await change(back)).headers.location).toBe("/admin/stores?done=shown");
+  });
+
+  it("the first page counts what shoppers see, and a free place opens a new store there", async () => {
+    const page = (await admin.get("/admin")).text;
+    const numbers = [...page.matchAll(/<strong>(\d+)<\/strong> <small>/g)].map(([, number]) => Number(number));
+    expect([numbers[0], numbers[1], numbers[3]]).toEqual([24, 6, 4]);
+    expect(page).toContain("/admin/stores/new?zoneId=z-1-07");
+    expect(await formOf("/admin/stores/new?zoneId=z-1-07")).toMatchObject({ zoneId: "z-1-07" });
+    // A taken place is not offered.
+    expect(await formOf("/admin/stores/new?zoneId=z-1-01")).toMatchObject({ zoneId: "" });
   });
 });

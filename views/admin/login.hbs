@@ -1,9 +1,19 @@
-<section class="panel login">
-  <h1>Admin panelga kirish</h1>
-  {{#if failed}}<p class="problem" role="alert">Email yoki parol noto'g'ri.</p>{{/if}}
-  <form method="post" action="/admin/login">
-    <p class="field"><label for="email">Email</label><input id="email" name="email" type="email" value="{{email}}" autocomplete="username" maxlength="254" required autofocus></p>
-    <p class="field"><label for="password">Parol</label><input id="password" name="password" type="password" autocomplete="current-password" maxlength="200" required></p>
-    <button>Kirish</button>
-  </form>
-</section>
+<div class="gate">
+  <div class="gate-front">
+    <div class="gate-brand"><strong>Mohir Mall</strong> <span>Savdo markazi boshqaruvi</span></div>
+    {{!-- The arches of the logo as a gallery of shop windows. --}}
+    <svg class="arches" viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g fill="none" stroke-linecap="round"><path class="arch" d="M20 180V60a30 30 0 0 1 60 0v120M80 60a30 30 0 0 1 60 0v120M140 60a30 30 0 0 1 60 0v120M200 60a30 30 0 0 1 60 0v120M260 60a30 30 0 0 1 60 0v120M320 60a30 30 0 0 1 60 0v120"/><path class="ground" d="M0 187h400"/></g>
+    </svg>
+  </div>
+  <div class="gate-form">
+    <h1>Kirish</h1>
+    {{#if failed}}<p class="problem" role="alert">{{> admin/icon id="alert"}} <span>Email yoki parol noto'g'ri.</span></p>{{/if}}
+    <form method="post" action="/admin/login">
+      <p class="field"><label for="email">Email</label><input id="email" name="email" type="email" value="{{email}}" autocomplete="username" maxlength="254" required{{#unless failed}} autofocus{{/unless}}></p>
+      <p class="field"><label for="password">Parol</label><input id="password" name="password" type="password" autocomplete="current-password" maxlength="200" required{{#if failed}} autofocus{{/if}}></p>
+      <button class="button">Kirish</button>
+    </form>
+    <p><a href="/uz">Saytga qaytish</a></p>
+  </div>
+</div>

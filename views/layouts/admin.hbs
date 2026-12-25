@@ -4,38 +4,55 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0a3a30">
     <title>{{title}} | Mohir Mall admin</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/admin.css?v={{assets}}">
   </head>
-  <body>
+  {{#if admin}}
+  <body class="with-side">
     <a class="skip" href="#content">Asosiy qismga o'tish</a>
-    <header class="top">
-      <a class="brand" href="/admin"><img src="/img/logo.svg" alt="" width="32" height="32"> Mohir Mall <small>admin</small></a>
-      {{#if admin}}
-      <div class="top-end">
-        <a href="/uz">Sayt</a>
+    <header class="bar">
+      {{> admin/brand}}
+      <button class="icon-button" popovertarget="menu" aria-label="Menyuni ochish">{{> admin/icon id="menu"}}</button>
+    </header>
+    {{!-- On a phone a popover: the browser opens it, closes it on a tap outside or Escape. On a wide screen always there (admin.css). --}}
+    <div class="side" id="menu" popover>
+      <div class="side-top">
+        {{> admin/brand}}
+        <button class="icon-button side-close" popovertarget="menu" popovertargetaction="hide" aria-label="Menyuni yopish">{{> admin/icon id="close"}}</button>
+      </div>
+      <nav aria-label="Bo'limlar"><ul>
+        <li><a href="/admin"{{#if section.home}} aria-current="page"{{/if}}>{{> admin/icon id="dashboard"}} Bosh sahifa</a></li>
+        <li><a href="/admin/stores"{{#if section.stores}} aria-current="true"{{/if}}>{{> admin/icon id="stores"}} Do'konlar</a></li>
+        <li><a href="/admin/categories"{{#if section.categories}} aria-current="true"{{/if}}>{{> admin/icon id="categories"}} Kategoriyalar</a></li>
+        <li><a href="/admin/promotions"{{#if section.promotions}} aria-current="true"{{/if}}>{{> admin/icon id="promotions"}} Aksiyalar</a></li>
+        <li><a href="/admin/floors"{{#if section.floors}} aria-current="true"{{/if}}>{{> admin/icon id="floors"}} Qavatlar</a></li>
+        <li><a href="/admin/settings"{{#if section.settings}} aria-current="true"{{/if}}>{{> admin/icon id="settings"}} Sozlamalar</a></li>
+        <li><a href="/admin/audit"{{#if section.audit}} aria-current="true"{{/if}}>{{> admin/icon id="history"}} Tarix</a></li>
+      </ul></nav>
+      <div class="side-end">
+        <a href="/uz" target="_blank" rel="noopener">{{> admin/icon id="open"}} Saytni ochish</a>
         <form method="post" action="/admin/logout">
           <input type="hidden" name="csrf" value="{{csrf}}">
-          <button class="quiet">Chiqish</button>
+          <button>{{> admin/icon id="logout"}} Chiqish</button>
         </form>
+        <p>{{admin.name}}</p>
       </div>
-      {{/if}}
-    </header>
-    {{#if admin}}
-    <nav class="menu" aria-label="Bo'limlar">
-      <a href="/admin"{{#if section.home}} aria-current="page"{{/if}}>Bosh sahifa</a>
-      <a href="/admin/stores"{{#if section.stores}} aria-current="true"{{/if}}>Do'konlar</a>
-      <a href="/admin/categories"{{#if section.categories}} aria-current="true"{{/if}}>Kategoriyalar</a>
-      <a href="/admin/promotions"{{#if section.promotions}} aria-current="true"{{/if}}>Aksiyalar</a>
-      <a href="/admin/floors"{{#if section.floors}} aria-current="true"{{/if}}>Qavatlar</a>
-      <a href="/admin/settings"{{#if section.settings}} aria-current="true"{{/if}}>Sozlamalar</a>
-      <a href="/admin/audit"{{#if section.audit}} aria-current="true"{{/if}}>Tarix</a>
-    </nav>
-    {{/if}}
+    </div>
     <main id="content">
-      {{#if notice}}<p class="notice" role="status">{{notice}}</p>{{/if}}
+      {{{body}}}
+    </main>
+    {{#if notice}}
+    <p class="toast" role="status">{{> admin/icon id="check"}} <span>{{notice}}</span></p>
+    {{/if}}
+  </body>
+  {{else}}
+  <body class="outside">
+    <main id="content">
       {{{body}}}
     </main>
   </body>
+  {{/if}}
 </html>

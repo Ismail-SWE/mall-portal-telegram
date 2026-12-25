@@ -1,1 +1,21 @@
-{{> admin/rows}}
+{{> admin/title add="Yangi kategoriya"}}
+<p class="muted">Saytda shu tartibda turadi. Tartibni o'zgartirish uchun kategoriyaning tartib raqamini o'zgartiring.</p>
+{{#if rows.length}}
+<table class="table">
+  <thead><tr><th scope="col">Tartibi</th><th scope="col">Nomi</th><th scope="col">Ruscha nomi</th><th scope="col">Faol do'konlar</th><th scope="col">Holati</th><th scope="col"><span class="hidden">Amallar</span></th></tr></thead>
+  <tbody>
+    {{#each rows}}
+    <tr{{#if hidden}} class="row-hidden"{{/if}}>
+      <td class="order">{{order}}</td>
+      <td class="name"><a href="{{@root.home}}/{{id}}"><span>{{name}}</span></a></td>
+      <td class="second">{{nameRu}}</td>
+      <td class="third"><a href="/admin/stores?category={{id}}">{{stores}} ta do'kon</a></td>
+      <td class="state">{{> admin/status}}</td>
+      {{> admin/actions}}
+    </tr>
+    {{/each}}
+  </tbody>
+</table>
+{{else}}
+{{> admin/nothing}}
+{{/if}}

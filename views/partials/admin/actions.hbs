@@ -1,0 +1,12 @@
+{{!-- The buttons at the end of a row. A press on "delete" first opens the question below it. --}}
+<td class="actions">
+  <div>
+  <a class="icon-button" href="{{@root.home}}/{{id}}{{@root.keep}}" title="Tahrirlash" aria-label="Tahrirlash: {{name}}">{{> admin/icon id="edit"}}</a>
+  <form method="post" action="{{@root.home}}/{{id}}/{{#if hidden}}show{{else}}hide{{/if}}">
+    <input type="hidden" name="csrf" value="{{@root.csrf}}"><input type="hidden" name="back" value="{{@root.back}}">
+    {{#if hidden}}<button class="icon-button" title="Saytda ko'rsatish" aria-label="Saytda ko'rsatish: {{name}}">{{> admin/icon id="show"}}</button>{{else}}<button class="icon-button" title="Saytdan yashirish" aria-label="Saytdan yashirish: {{name}}">{{> admin/icon id="hide"}}</button>{{/if}}
+  </form>
+  <button class="icon-button bad" type="button" popovertarget="delete-{{id}}" title="O'chirish" aria-label="O'chirish: {{name}}">{{> admin/icon id="delete"}}</button>
+  {{> admin/confirm}}
+  </div>
+</td>

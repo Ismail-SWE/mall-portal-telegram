@@ -1,9 +1,28 @@
-<h1>Xush kelibsiz, {{admin.name}}</h1>
-<ul class="cards">
-  {{#each cards}}<li><a href="{{url}}"><strong>{{number}}</strong> {{name}}{{#if more}}<br><small>{{more}}</small>{{/if}}</a></li>{{/each}}
+<div class="head">
+  <h1>{{title}}</h1>
+  <a class="button" href="/admin/stores/new">{{> admin/icon id="plus"}} Yangi do'kon</a>
+</div>
+<ul class="figures">
+  {{#each figures}}
+  <li><a href="{{url}}">{{> admin/icon id=icon}} <span class="figure-name">{{name}}</span> <strong>{{number}}</strong> <small>{{more}}</small></a></li>
+  {{/each}}
 </ul>
-<section class="panel">
-  <h2>Oxirgi o'zgarishlar</h2>
+<section id="joylar">
+  <h2>Joylar</h2>
+  <p class="muted">Do'konni ochish uchun uning joyini bosing. Bo'sh joyni bossangiz, o'sha joyga yangi do'kon qo'shiladi.</p>
+  {{#each plans}}
+  <h3>{{name}} <small>{{total}} ta joydan {{taken}} tasi band</small></h3>
+  <ul class="plan">
+    {{#each places}}
+    <li>{{#if id}}<a href="/admin/stores/{{id}}"><b>{{label}}</b> <span>{{name}}</span></a>{{else}}<a class="free" href="/admin/stores/new?zoneId={{zoneId}}"><b>{{label}}</b> <span>Bo'sh</span></a>{{/if}}</li>
+    {{/each}}
+  </ul>
+  {{/each}}
+</section>
+<section>
+  <div class="head">
+    <h2>Oxirgi o'zgarishlar</h2>
+    <a href="/admin/audit">Hammasini ko'rish</a>
+  </div>
   {{> admin/entries}}
-  <p><a href="/admin/audit">Hammasini ko'rish</a></p>
 </section>
