@@ -25,7 +25,8 @@ async function page(path: string, status = 200) {
   return response.text.replaceAll("&#x3D;", "=");
 }
 
-const drawing = (html: string) => html.slice(html.indexOf('<svg class="plan"'), html.indexOf('<div class="map-zoom"'));
+// The wide drawing; the one for a phone comes after it.
+const drawing = (html: string, shape = "wide") => html.slice(html.indexOf(`<svg class="plan plan-${shape}"`)).split("</svg>")[0]!;
 const placesOf = (html: string) => [...drawing(html).matchAll(/<a class="place" [^>]*>/g)].map(([tag]) => tag);
 const attribute = (tag: string, name: string) => tag.match(new RegExp(`${name}="([^"]*)"`))?.[1];
 // [store, zone] of every highlighted place.
@@ -114,6 +115,17 @@ describe("address of the map", () => {
   });
 });
 
+describe("the drawing for a phone", () => {
+  it("has the same stores and rooms as the wide one, and the same choice", async () => {
+    for (const query of ["store=dior", "store=nike", "floor=1&room=bank", "floor=2"]) {
+      const html = await page(`/uz/map?${query}`);
+      const links = (shape: string) => [...drawing(html, shape).matchAll(/<a class="(?:place|room)"[^>]*>/g)].map(([tag]) => [attribute(tag, "data-go"), attribute(tag, "data-near"), tag.includes("aria-current")]);
+      expect(links("phone"), query).toEqual(links("wide"));
+      expect(/class="map-pin"[^>]* hidden/.test(drawing(html, "phone")), query).toBe(query === "floor=2");
+    }
+  });
+});
+
 describe("other rooms", () => {
   it("each floor shows its own rooms, in the drawing and in the list, and each of them can be chosen", async () => {
     const first = await page("/uz/map?floor=1");
@@ -121,8 +133,10 @@ describe("other rooms", () => {
     expect(first).toContain("Dorixona</a></li>");
     expect(first).not.toContain("Sport zal");
     expect(second).toContain("Sport zal</a></li>");
-    expect(first.match(/class="room"/g)).toHaveLength(25);
-    expect(second.match(/class="room"/g)).toHaveLength(23);
+    for (const shape of ["wide", "phone"]) {
+      expect(drawing(first, shape).match(/class="room"/g)).toHaveLength(25);
+      expect(drawing(second, shape).match(/class="room"/g)).toHaveLength(23);
+    }
     // Two toilets upstairs, one line in the list.
     expect(second.match(/Hojatxona<\/a><\/li>/g)).toHaveLength(1);
   });

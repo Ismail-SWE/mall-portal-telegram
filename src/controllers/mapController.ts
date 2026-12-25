@@ -1,6 +1,6 @@
 import type { RequestHandler } from "express";
 import type { Lang, messages } from "../i18n/index.js";
-import { floorPlan, floorRooms, nearest, PLAN, placeName, route, starts } from "../lib/floorPlan.js";
+import { floorPlan, floorRooms, nearest, placeName, route, type Shape, sizes, starts } from "../lib/floorPlan.js";
 import { doNotKeep } from "../middleware/pageCache.js";
 import { type findMall, listFloorPlans } from "../services/mallService.js";
 import { findActivePromotions } from "../services/promotionService.js";
@@ -46,67 +46,71 @@ export const showMap: RequestHandler = async (req, res) => {
     selected: record.slug === shown,
   }));
 
-  // Corner by corner, as an SVG line wants it.
-  const way = (key: Parameters<typeof route>[0], place: Parameters<typeof route>[1], from: 0 | 1) =>
-    route(key, place, from).map(({ x, y }) => `${x},${y}`).join(" ");
-  // Both ways to a place, for map.js, and the one that is shown now: from the chosen entrance or from the nearer one.
-  const ways = (key: Parameters<typeof route>[0], place: Parameters<typeof route>[1]) => {
-    const near = nearest(place);
-    const from = query.from ? (query.from === "1" ? 0 : 1) : near;
-    const both = [way(key, place, 0), way(key, place, 1)] as const;
-    return { near, from, routes: both.join("|"), route: both[from] };
+  const ground = floor?.number === floors[0]?.number;
+  // Everything in the drawing of the floor. It is drawn twice, wide and high for a phone; CSS shows one of the two.
+  const draw = (floor: (typeof floors)[number], shape: Shape) => {
+    const key = floor.svgKey;
+    // Corner by corner, as an SVG line wants it.
+    const way = (place: Parameters<typeof route>[1], from: 0 | 1) => route(key, place, from, shape).map(({ x, y }) => `${x},${y}`).join(" ");
+    // Both ways to a place, for map.js, and the one that is shown now: from the chosen entrance or from the nearer one.
+    const ways = (place: Parameters<typeof route>[1]) => {
+      const near = nearest(place, shape);
+      const from = query.from ? (query.from === "1" ? 0 : 1) : near;
+      const both = [way(place, 0), way(place, 1)] as const;
+      return { near, from, routes: both.join("|"), route: both[from] };
+    };
+    const places = floorPlan(key, shape).map((place) => {
+      const store = stores.find((item) => item.zoneId === place.zoneId);
+      return {
+        ...place,
+        ...ways(place),
+        label: floor.zones.find((zone) => zone.zoneId === place.zoneId)?.label ?? "",
+        store,
+        name: store && (shape === "phone" ? placeName(store.name, place.width + 10, 0) : placeName(store.name, place.width)),
+        spoken: store && [store.name, t.map.place.replace("{n}", store.label), store.promotion].filter(Boolean).join(", "),
+      };
+    });
+    const rooms = floorRooms(key, t.map.rooms, shape).map((room) => ({
+      ...room,
+      ...ways(room),
+      go: `floor=${floor.number}&room=${room.id}`,
+      // A store in the address wins.
+      selected: query.store === "" && query.room === room.id,
+    }));
+    const target = places.find((place) => place.store?.selected) ?? rooms.find((room) => room.selected);
+    const startsAt = target?.from ?? (query.from && Number(query.from) - 1);
+    // The address of what is chosen now, for the links that change only the start of the way.
+    const go = target ? ("go" in target ? target.go : `store=${target.store!.slug}`) : `floor=${floor.number}`;
+    // Two entrances, or upstairs two pairs of escalators at the same places.
+    const begin = starts[shape][key].map((point, index) => ({
+      ...point,
+      // On a phone the escalators stand beside the passage, not in it.
+      hall: index ? -140 : 140,
+      number: index + 1,
+      name: (ground ? t.map.entranceNumber : t.map.escalatorNumber).replace("{n}", String(index + 1)),
+      url: `/${lang}/map?${go}&from=${index + 1}`,
+      selected: startsAt === index,
+    }));
+    // The circle stands where the drawn way begins.
+    return { shape, phone: shape === "phone", ...sizes[shape], places, rooms, target, begin, start: begin[startsAt || 0] };
   };
-  const places = floor
-    ? floorPlan(floor.svgKey).map((place) => {
-        const store = stores.find((item) => item.zoneId === place.zoneId);
-        return {
-          ...place,
-          ...ways(floor.svgKey, place),
-          label: floor.zones.find((zone) => zone.zoneId === place.zoneId)?.label ?? "",
-          store,
-          name: store && placeName(store.name, place.width),
-          spoken: store && [store.name, t.map.place.replace("{n}", store.label), store.promotion].filter(Boolean).join(", "),
-        };
-      })
-    : [];
-
-  const rooms = floor
-    ? floorRooms(floor.svgKey, t.map.rooms).map((room) => ({
-        ...room,
-        ...ways(floor.svgKey, room),
-        go: `floor=${floor.number}&room=${room.id}`,
-        // A store in the address wins.
-        selected: query.store === "" && query.room === room.id,
-      }))
-    : [];
+  const drawings = floor ? [draw(floor, "wide"), draw(floor, "phone")] : [];
+  const rooms = drawings[0]?.rooms ?? [];
 
   if (missing) {
     doNotKeep(res);
     res.status(404);
   }
   const chosenRoom = rooms.find((room) => room.selected);
-  const target = places.find((place) => place.store?.selected) ?? chosenRoom;
-  const ground = floor?.number === floors[0]?.number;
-  const startsAt = target?.from ?? (query.from && Number(query.from) - 1);
-  // The address of what is chosen now, for the links that change only the start of the way.
-  const go = target ? ("go" in target ? target.go : `store=${target.store!.slug}`) : `floor=${floor?.number}`;
-  const begin = (floor ? starts[floor.svgKey] : []).map((point, index) => ({
-    ...point,
-    number: index + 1,
-    name: (ground ? t.map.entranceNumber : t.map.escalatorNumber).replace("{n}", String(index + 1)),
-    url: `/${lang}/map?${go}&from=${index + 1}`,
-    selected: startsAt === index,
-  }));
   res.render("map", {
     title: `${t.map.title} | ${t.site.name}`,
     description: t.map.description,
-    plan: PLAN,
     planName: t.map.plan.replace("{floor}", floor?.name[lang] ?? ""),
     // The entrance is on the ground floor only.
     ground,
     floors: floors.map((item) => ({ url: `/${lang}/map?floor=${item.number}${query.from ? `&from=${query.from}` : ""}`, name: item.name[lang], selected: item === floor })),
     missing,
-    places,
+    drawings,
     rooms,
     // A floor can have two toilets; the list under the map names them once.
     services: rooms.filter((room, index) => rooms.findIndex((item) => item.name === room.name) === index),
@@ -114,11 +118,8 @@ export const showMap: RequestHandler = async (req, res) => {
     chosen: stores.find((store) => store.selected),
     chosenRoom,
     floorName: floor?.name[lang],
-    // Two entrances, or upstairs two pairs of escalators at the same places.
-    begin,
+    begin: drawings[0]?.begin,
     from: query.from,
-    // The circle stands where the drawn way begins. Without a chosen place a phone shows the left entrance.
-    start: begin[startsAt || 0],
-    target,
+    target: drawings[0]?.target,
   });
 };

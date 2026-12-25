@@ -1,19 +1,20 @@
 import type { messages } from "../i18n/index.js";
+import { PHONE, phonePin, phonePlaces, phoneRooms, phoneRoute, phoneStarts } from "./phonePlan.js";
 
 // The drawing of a floor, in its own units: the template puts these numbers into an SVG that fits any screen.
-// It is wide, like a real building: a phone shows a part of it and moves it sideways (public/js/map.js).
+// It is wide, like a real building. A phone gets the same floor drawn high (phonePlan.ts): shape "phone" in the functions below.
 // Stores and service rooms stand mixed along the walls and in the islands between the passages. The 14 store places have
 // the same numbers on both floors, about clockwise from the left entrance.
 export const PLAN = { width: 2000, height: 1250 };
-// How much wider than a phone screen the drawing is. The same number is in public/css/main.css (.plan).
-export const PHONE_WIDTH = 2.375;
+export type Shape = "wide" | "phone";
+export const sizes: Record<Shape, typeof PLAN> = { wide: PLAN, phone: PHONE };
 
-type FloorKey = "floor-1" | "floor-2";
+export type FloorKey = "floor-1" | "floor-2";
 // Which passage a place opens to.
 type Side = "left" | "right" | "top" | "island" | "bottom" | "middle" | "outside";
-type Point = { x: number; y: number };
+export type Point = { x: number; y: number };
 type Box = Point & { width: number; height: number };
-type Place = Box & { side: Side };
+export type Place = Box & { side: Side };
 
 // Every spot of the building. A store and a room can stand in any of them.
 const top = (column: number): Place => ({ x: 40 + 215 * column, y: 40, width: 200, height: 140, side: "top" });
@@ -46,20 +47,22 @@ const along = { left: 320, middle: 1000, right: 1680 };
 const street = 1130;
 
 // Zone IDs are the ones stores have in the database; they never change (scripts/seed-data.ts).
-export function floorPlan(svgKey: FloorKey) {
+export function floorPlan(svgKey: FloorKey, shape: Shape = "wide") {
   const floor = svgKey.slice("floor-".length);
-  return places.map((place, index) => ({
+  return (shape === "phone" ? phonePlaces : places).map((place, index) => ({
     zoneId: `z-${floor}-${String(index + 1).padStart(2, "0")}`,
     ...place,
     centre: { x: place.x + place.width / 2, y: place.y + place.height / 2 },
-    pin: pin(place),
+    pin: pin(place, shape),
     // The mark of a store with a promotion, in the top right corner.
     mark: { x: place.x + place.width - 24, y: place.y + 24 },
   }));
 }
 
 // Where the tip of the pin stands: in the passage, in front of the place, so it does not cover the name.
-function pin({ x, y, width, height, side }: Place): Point {
+function pin(place: Place, shape: Shape): Point {
+  if (shape === "phone") return phonePin(place);
+  const { x, y, width, height, side } = place;
   if (side === "left" || side === "right") return { x: along[side], y: y + height / 2 + 35 };
   // Two rooms look at each other across the middle passage: each has the pin on its own side.
   if (side === "middle") return { x: x < along.middle ? along.middle - 25 : along.middle + 25, y: y + height / 2 + 35 };
@@ -69,18 +72,22 @@ function pin({ x, y, width, height, side }: Place): Point {
 }
 
 // Where the ways begin: at the two entrances, and upstairs at the two escalators. The left one comes first.
-export const starts: Record<FloorKey, [Point, Point]> = {
-  "floor-1": [{ x: 490, y: 1110 }, { x: 1510, y: 1110 }],
-  "floor-2": [{ x: 490, y: 820 }, { x: 1510, y: 820 }],
+export const starts: Record<Shape, Record<FloorKey, [Point, Point]>> = {
+  wide: {
+    "floor-1": [{ x: 490, y: 1110 }, { x: 1510, y: 1110 }],
+    "floor-2": [{ x: 490, y: 820 }, { x: 1510, y: 820 }],
+  },
+  phone: phoneStarts,
 };
 
 // Which of the two is nearer to a place: the one in the same half of the building.
-export const nearest = ({ pin }: { pin: Point }): 0 | 1 => (pin.x < PLAN.width / 2 ? 0 : 1);
+export const nearest = ({ pin }: { pin: Point }, shape: Shape = "wide"): 0 | 1 => (pin.x < sizes[shape].width / 2 ? 0 : 1);
 
 // The way to a place through the passages, corner by corner, from one of the two starts. Its end is the tip of the pin.
-export function route(svgKey: FloorKey, place: { side: Side; pin: Point }, from: 0 | 1 = nearest(place)): Point[] {
+export function route(svgKey: FloorKey, place: { side: Side; pin: Point }, from: 0 | 1, shape: Shape = "wide"): Point[] {
+  if (shape === "phone") return phoneRoute(svgKey, place, from);
   const { side, pin: end } = place;
-  const start = starts[svgKey][from];
+  const start = starts.wide[svgKey][from];
   const crossing = { x: start.x, y: across.bottom };
   if (side === "outside") return [start, { x: start.x, y: street }, { x: end.x, y: street }, end];
   if (side !== "top" && side !== "island") return [start, crossing, { x: end.x, y: across.bottom }, end];
@@ -97,16 +104,16 @@ const LETTER = 0.62;
 
 // SVG text does not wrap by itself. A name that fits stays on one line; otherwise each word gets its own line
 // (three at most), and a long word a smaller size.
-export function placeName(name: string, width: number) {
+// "low" is how far under the middle of the place it stands: on the wide drawing the number is above it.
+export function placeName(name: string, width: number, low = 12) {
   const words = name.trim().split(/\s+/);
   const whole = words.join(" ");
   const fits = whole.length * LETTER * LARGEST <= width - 24;
   const lines = fits ? [whole] : words.length > 3 ? [words[0]!, words[1]!, words.slice(2).join(" ")] : words;
   const longest = Math.max(...lines.map((line) => line.length));
   const size = Math.floor(Math.min(LARGEST, Math.max(SMALLEST, (width - 24) / (longest * LETTER))));
-  // The name stands in the middle of the place, a little lower: the number is above it.
   const step = size * 1.1;
-  return { size, lines: lines.map((text, index) => ({ text, y: Math.round((index - (lines.length - 1) / 2) * step + size * 0.35 + 12) })) };
+  return { size, lines: lines.map((text, index) => ({ text, y: Math.round((index - (lines.length - 1) / 2) * step + size * 0.35 + low) })) };
 }
 
 // Rooms that are not stores. They can be chosen too: the map then shows the way to them. Each name is an icon in
@@ -155,13 +162,16 @@ const rooms: Record<FloorKey, (Place & { room: Room })[]> = {
 };
 
 // A high room has its icon above the name, a low one beside it.
-export function floorRooms(svgKey: FloorKey, names: Record<Room, string>) {
-  return rooms[svgKey].map((box, index, all) => {
+// On a phone the names would be too small to read: there a room shows only its icon, and a tap tells its name.
+export function floorRooms(svgKey: FloorKey, names: Record<Room, string>, shape: Shape = "wide") {
+  const phone = shape === "phone";
+  return rooms[svgKey].map((spot, index, all) => {
+    const box = phone ? { ...phoneRooms[svgKey][index]!, room: spot.room } : spot;
     const high = box.height > 120;
     const space = high ? box.width - 24 : box.width - 92;
     const { size, lines } = wrap(names[box.room], space, high ? 60 : box.height - 12, high ? 30 : 28);
     const step = size * 1.1;
-    const icon = 48;
+    const icon = phone ? 58 : 48;
     const middleY = box.y + box.height / 2 + (high ? 30 : 0);
     // The second toilet of a floor is "toilet-2" in the address.
     const same = all.slice(0, index).filter(({ room }) => room === box.room).length;
@@ -169,13 +179,15 @@ export function floorRooms(svgKey: FloorKey, names: Record<Room, string>) {
       ...box,
       id: same ? `${box.room}-${same + 1}` : box.room,
       name: names[box.room],
-      pin: pin(box),
-      icon: high
-        ? { size: icon, x: box.x + (box.width - icon) / 2, y: box.y + 14 }
-        : { size: icon, x: box.x + 18, y: box.y + (box.height - icon) / 2 },
+      pin: pin(box, shape),
+      icon: phone
+        ? { size: icon, x: box.x + (box.width - icon) / 2, y: box.y + (box.height - icon) / 2 }
+        : high
+          ? { size: icon, x: box.x + (box.width - icon) / 2, y: box.y + 14 }
+          : { size: icon, x: box.x + 18, y: box.y + (box.height - icon) / 2 },
       size,
       anchor: high ? "middle" : "start",
-      lines: lines.map((text, index) => ({
+      lines: phone ? [] : lines.map((text, index) => ({
         text,
         x: high ? box.x + box.width / 2 : box.x + 80,
         y: Math.round(middleY + (index - (lines.length - 1) / 2) * step + size * 0.35),

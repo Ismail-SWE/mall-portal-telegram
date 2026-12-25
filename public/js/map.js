@@ -2,8 +2,8 @@
 // "root" is what holds the map: the whole map page, or a box on the home page (home-map.js), where the address stays as it is.
 import "./live.js";
 
-// On a phone the robot (helper.hbs) stands where the zoom buttons and the card pass by: it steps aside while one of them is
-// in the lower part of the screen. One watcher for the page: on the home page another floor brings new buttons and a new card.
+// On a phone the robot (helper.hbs) stands where the stores, the zoom buttons and the card pass by: it steps aside while one of
+// them is in the lower part of the screen. One watcher for the page: on the home page another floor brings new buttons and a new card.
 const low = new Set();
 let watch;
 function robotStepsAside(...parts) {
@@ -19,9 +19,11 @@ function robotStepsAside(...parts) {
 
 export function setUpMap(root) {
   const view = root.querySelector(".map-view");
-  const plan = view.querySelector(".plan");
-  const pin = plan.querySelector(".map-pin");
-  const way = plan.querySelector(".route");
+  // The floor is there twice, wide and high for a phone (floorPlan.ts); the screen shows one of them.
+  const plans = [...view.querySelectorAll(".plan")];
+  if (plans.length === 0) return;
+  const broad = matchMedia("(min-width: 40rem)");
+  let plan = plans[broad.matches ? 0 : 1] ?? plans[0];
   const wayLegend = root.querySelector(".legend-route");
   const details = root.querySelector("#map-store");
   const card = root.querySelector(".map-card");
@@ -30,17 +32,14 @@ export function setUpMap(root) {
   const languageSwitch = document.getElementById("switch");
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Where an entrance or an escalator stands in the drawing.
-  const begins = (number) => plan.querySelector(`a[data-from="${number}"]`).parentNode.closest("[data-x]").dataset.x;
-
-  // Moves the drawing sideways to a place; the zoom below fills it in.
-  let lookAt = () => {};
+  // Shows the whole floor again; the zoom below fills it in.
+  let showAll = () => {};
 
   // Choosing a store or a room. "go" is the end of its address: "store=dior", "floor=1&room=bank".
   let chosen = root.querySelector("a[data-go][aria-current]")?.dataset.go;
   // "1" or "2" after the visitor has said where they are; until then every way begins at the nearer entrance or escalator.
   let from = root.querySelector(".map").dataset.from;
-  const inPlan = (go) => [...plan.querySelectorAll("a[data-go]")].find((link) => link.dataset.go === go);
+  const inPlan = (go, drawing = plan) => [...drawing.querySelectorAll("a[data-go]")].find((link) => link.dataset.go === go);
 
   function choose(go) {
     const template = [...root.querySelectorAll("template[data-details]")].find((item) => item.dataset.details === go);
@@ -75,16 +74,22 @@ export function setUpMap(root) {
       link.setAttribute("href", `${link.getAttribute("href").split("?")[0]}?${now.replace(/&from=\d/, "")}&from=${link.dataset.from}`);
     }
 
-    for (const part of [pin, way, wayLegend]) part.toggleAttribute("hidden", !place);
-    if (place) {
+    wayLegend.toggleAttribute("hidden", !place);
+    // In both drawings, so that turning the phone keeps the way.
+    for (const drawing of plans) {
+      const pin = drawing.querySelector(".map-pin");
+      const way = drawing.querySelector(".route");
+      for (const part of [pin, way]) part.toggleAttribute("hidden", !place);
+      if (!place) continue;
+      const { routes, pin: tip } = inPlan(chosen, drawing).dataset;
       const line = way.querySelector("polyline");
-      const route = place.dataset.routes.split("|")[start - 1];
+      const route = routes.split("|")[start - 1];
       line.setAttribute("points", route);
       const [x, y] = route.split(/[ ,]/);
       way.querySelector("circle").setAttribute("cx", x);
       way.querySelector("circle").setAttribute("cy", y);
       line.replaceWith(line.cloneNode(true));
-      pin.setAttribute("transform", `translate(${place.dataset.pin})`);
+      pin.setAttribute("transform", `translate(${tip})`);
       // A new copy starts the short "drop" movement again.
       pin.firstElementChild.replaceWith(pin.firstElementChild.cloneNode(true));
     }
@@ -109,7 +114,7 @@ export function setUpMap(root) {
     }
     drawWay();
     keepAddress();
-    lookAt(chosen && inPlan(chosen), true);
+    showAll();
   }
 
   // On a phone the details come up from the bottom of the screen, over the map; closed, they are back under it.
@@ -127,7 +132,7 @@ export function setUpMap(root) {
     const unit = drawing.height / plan.viewBox.baseVal.height;
     // The way with the store itself, and a little air around them.
     const store = inPlan(chosen).querySelector("rect").getBoundingClientRect();
-    const ys = way.querySelector("polyline").getAttribute("points").split(" ").map((point) => drawing.top + point.split(",")[1] * unit);
+    const ys = plan.querySelector(".route polyline").getAttribute("points").split(" ").map((point) => drawing.top + point.split(",")[1] * unit);
     const highest = Math.min(store.top, ...ys) - 8;
     const lowest = Math.max(store.bottom, ...ys) + 12;
     const free = innerHeight - card.offsetHeight - 76;
@@ -146,7 +151,8 @@ export function setUpMap(root) {
     }
     if (!choose(link.dataset.go)) return;
     event.preventDefault();
-    lookAt(inPlan(link.dataset.go), !plan.contains(link));
+    // Zoomed in, a tap on the drawing keeps the view that the visitor has made.
+    if (!plan.contains(link)) showAll();
     // On a phone the map goes to the top of the screen and the card stands at the bottom, so the way and the name of the
     // store are visible together. On a wide screen they stand side by side and the page moves only if it has to.
     if (!wide.matches) showCard(true);
@@ -157,7 +163,7 @@ export function setUpMap(root) {
 
   // Zoom. public/vendor/panzoom is loaded before this file; without it the map simply stays at one size.
   if (window.Panzoom) {
-    const panzoom = window.Panzoom(plan, {
+    const zooms = plans.map((drawing) => window.Panzoom(drawing, {
       minScale: 1,
       maxScale: 4,
       step: 0.5,
@@ -165,10 +171,11 @@ export function setUpMap(root) {
       pinchAndPan: true,
       cursor: "",
       animate: !calm,
-      // At normal size one finger scrolls the page up and down, as everywhere else, and moves a wide map sideways.
+      // At normal size one finger scrolls the page, as everywhere else.
       touchAction: "pan-y",
       handleStartEvent: () => {},
-    });
+    }));
+    let panzoom = zooms[plans.indexOf(plan)];
     const box = root.querySelector(".map-zoom");
     const [out, reset, into] = box.children;
 
@@ -181,51 +188,30 @@ export function setUpMap(root) {
       panzoom.setOptions({ touchAction: zoomed ? "none" : "pan-y" });
     }
     box.hidden = false;
-    robotStepsAside(box, card);
-    plan.addEventListener("panzoomchange", update);
+    robotStepsAside(view, box, card);
+    for (const drawing of plans) drawing.addEventListener("panzoomchange", update);
     update();
 
     out.addEventListener("click", () => panzoom.zoomOut());
     into.addEventListener("click", () => panzoom.zoomIn());
-    reset.addEventListener("click", () => lookAt(plan.querySelector("a[aria-current]"), true));
+    reset.addEventListener("click", () => showAll());
 
-    // On a phone the drawing is wider than the screen: show the part with this place, or the entrance.
-    // Zoomed in, the visitor has chosen the view, so it changes only when asked ("whole").
-    let glide;
-    lookAt = (place, whole, animate = !calm) => {
-      clearTimeout(glide);
-      if (panzoom.getScale() > 1.01) {
-        if (!whole) return;
-        panzoom.zoom(1, { animate });
-      }
-      // The middle between the two ends of the way, so that all of it is on the screen.
-      const route = way.querySelector("polyline").getAttribute("points");
-      const start = begins(from ?? 1);
-      const xs = place ? route.split(" ").map((point) => Number.parseFloat(point)) : [start];
-      const unit = plan.clientWidth / plan.viewBox.baseVal.width;
-      const show = (x, options) => panzoom.pan(view.clientWidth / 2 - x * unit, 0, options);
-      const long = (Math.max(...xs) - Math.min(...xs)) * unit > view.clientWidth - 40;
-      if (!long) return show((Math.min(...xs) + Math.max(...xs)) / 2, { animate });
-      // From the far entrance the way is wider than a phone: the map shows where it begins, then goes along it to the place.
-      if (!animate) return show(xs.at(-1), { animate });
-      show(xs[0], { animate });
-      glide = setTimeout(() => show(xs.at(-1), { animate, duration: 1400 }), 700);
+    showAll = (animate = !calm) => {
+      panzoom.zoom(1, { animate });
+      panzoom.pan(0, 0, { animate });
     };
     // "clip" instead of "hidden": otherwise the browser itself could scroll the box to a link with the focus.
     view.scrollLeft = 0;
     view.style.overflow = "clip";
-    const show = () => lookAt(plan.querySelector("a[aria-current]"), true, false);
-    // The library goes to its own start position in a timer of its own; this one comes after it.
-    setTimeout(show);
-    let shown = view.clientWidth;
-    // Turning the phone changes the width; a height change (the address bar) must not move the map.
-    addEventListener("resize", () => {
-      if (view.isConnected && view.clientWidth !== shown) show();
-      shown = view.clientWidth;
+    // The phone was turned: the other drawing, from its beginning.
+    broad.addEventListener?.("change", () => {
+      plan = plans[broad.matches ? 0 : 1] ?? plans[0];
+      panzoom = zooms[plans.indexOf(plan)];
+      showAll(false);
+      update();
     });
-    plan.addEventListener("focusin", (event) => {
+    view.addEventListener("focusin", (event) => {
       if (event.target === plan || !event.target.matches(":focus-visible")) return;
-      clearTimeout(glide);
       // The keyboard reached a place outside the box: move it to the middle, at the zoom the visitor has now.
       const frame = view.getBoundingClientRect();
       const place = event.target.getBoundingClientRect();
@@ -256,8 +242,6 @@ export function setUpMap(root) {
     let start;
     let dragged = false;
     view.addEventListener("pointerdown", (event) => {
-      // The finger is stronger than our own movement.
-      clearTimeout(glide);
       dragged = !event.isPrimary;
       if (event.isPrimary) start = event;
     });

@@ -24,59 +24,7 @@
         </nav>
       </div>
       <div class="map-view">
-        <svg class="plan" viewBox="0 0 {{plan.width}} {{plan.height}}" role="group" aria-label="{{planName}}">
-          <defs>
-            <pattern id="free" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V22"/></pattern>
-          </defs>
-          {{#each begin}}
-          <g transform="translate({{x}} 0)" data-x="{{x}}" aria-hidden="true">
-            <rect class="plan-hall" x="-110" y="550" width="220" height="255" rx="28"/>
-            <g class="plan-service"><rect x="-58" y="564" width="116" height="46" rx="23"/><text y="596">{{@root.t.map.lift}}</text></g>
-            {{!-- Two escalators, one up and one down --}}
-            <g class="plan-escalator">
-              <rect x="-64" y="622" width="56" height="140" rx="10"/>
-              <rect x="8" y="622" width="56" height="140" rx="10"/>
-              <path class="plan-steps" d="M-60 646h48M-60 669h48M-60 692h48M-60 715h48M-60 738h48M12 646h48M12 669h48M12 692h48M12 715h48M12 738h48"/>
-              <path class="plan-arrow" d="M-36 750V634m-13 14 13-14 13 14M36 634v116m-13-14 13 14 13-14"/>
-            </g>
-            {{#if @root.ground}}<text class="plan-text" y="793">{{@root.t.map.escalator}}</text>{{else}}<a class="plan-start" href="{{url}}" data-from="{{number}}" tabindex="-1"><rect x="-110" y="550" width="220" height="255"/><text class="plan-text" y="793">{{name}}</text></a>{{/if}}
-            {{#if @root.ground}}
-            <a class="plan-start plan-entrance" href="{{url}}" data-from="{{number}}" tabindex="-1"><rect x="-75" y="1100" width="150" height="150"/><path class="plan-door" d="M-60 1120h120"/><path class="plan-arrow" d="M0 1242v-52m-22 22 22-22 22 22"/><text y="1170">{{name}}</text></a>
-            {{/if}}
-          </g>
-          {{/each}}
-          {{#each rooms}}
-          <a class="room" href="/{{@root.lang}}/map?{{go}}" data-go="{{go}}" data-pin="{{pin.x}} {{pin.y}}" data-near="{{near}}" data-routes="{{routes}}" aria-label="{{name}}"{{#if selected}} aria-current="true"{{/if}}>
-            <rect x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}" rx="22"/>
-            <use href="/img/icons.svg?v={{@root.assets}}#{{room}}" x="{{icon.x}}" y="{{icon.y}}" width="{{icon.size}}" height="{{icon.size}}" aria-hidden="true"/>
-            <text font-size="{{size}}" text-anchor="{{anchor}}">{{#each lines}}<tspan x="{{x}}" y="{{y}}">{{text}} </tspan>{{/each}}</text>
-          </a>
-          {{/each}}
-          {{#each places}}
-          {{#if store}}
-          <a class="place" href="{{store.mapUrl}}" data-store="{{store.slug}}" data-go="store={{store.slug}}" data-zone="{{zoneId}}" data-pin="{{pin.x}} {{pin.y}}" data-near="{{near}}" data-routes="{{routes}}" aria-label="{{spoken}}"{{#if store.selected}} aria-current="true"{{/if}}>
-            <rect x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}" rx="22"/>
-            <g transform="translate({{centre.x}} {{centre.y}})" aria-hidden="true">
-              <text class="place-number" y="-38">{{label}}</text>
-              <text class="place-name" font-size="{{name.size}}">{{#each name.lines}}<tspan x="0" y="{{y}}">{{text}}</tspan>{{/each}}</text>
-            </g>
-            {{#if store.promotion}}<circle cx="{{mark.x}}" cy="{{mark.y}}" r="10"/>{{/if}}
-          </a>
-          {{else}}
-          <g class="place-free" data-zone="{{zoneId}}">
-            <rect x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}" rx="22"/>
-            <text x="{{centre.x}}" y="{{centre.y}}" dy="10">{{@root.t.map.empty}}</text>
-          </g>
-          {{/if}}
-          {{/each}}
-          <g class="route" aria-hidden="true"{{#unless target}} hidden{{/unless}}>
-            <polyline points="{{target.route}}"/>
-            <circle cx="{{start.x}}" cy="{{start.y}}" r="13"/>
-          </g>
-          <g class="map-pin" transform="translate({{#if target}}{{target.pin.x}} {{target.pin.y}}{{else}}0 0{{/if}})" aria-hidden="true"{{#unless target}} hidden{{/unless}}>
-            <g><path d="M0 0C-7-18-28-32-28-54a28 28 0 1 1 56 0C28-32 7-18 0 0Z"/><circle cy="-54" r="10"/></g>
-          </g>
-        </svg>
+        {{#each drawings}}{{> map-plan}}{{/each}}
       </div>
       <div class="map-zoom" hidden>
         <button type="button" data-zoom="out" aria-label="{{t.map.zoomOut}}">{{> icon id="minus"}}</button>

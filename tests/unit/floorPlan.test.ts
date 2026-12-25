@@ -1,29 +1,30 @@
 import { describe, expect, it } from "vitest";
-import { floors } from "../../scripts/seed-data.js";
+import { floors, stores } from "../../scripts/seed-data.js";
 import ru from "../../src/i18n/ru.json" with { type: "json" };
 import uz from "../../src/i18n/uz.json" with { type: "json" };
 import { readFileSync } from "node:fs";
-import { floorPlan, floorRooms, nearest, PHONE_WIDTH, PLAN, placeName, route, starts } from "../../src/lib/floorPlan.js";
+import { floorPlan, floorRooms, nearest, placeName, route, type Shape, sizes, starts } from "../../src/lib/floorPlan.js";
 
 const keys = ["floor-1", "floor-2"] as const;
-const plans = keys.map(floorPlan);
+const shapes: Shape[] = ["wide", "phone"];
+// Both floors, each drawn wide and high for a phone.
+const plans = shapes.flatMap((shape) => keys.map((key) => ({ shape, key, plan: floorPlan(key, shape), rooms: floorRooms(key, uz.map.rooms, shape) })));
 
 describe("floor plan", () => {
   it("draws exactly the places that the database has", () => {
-    expect(plans.map((plan) => plan.map((place) => place.zoneId))).toEqual(
-      floors.map((floor) => floor.zones.map((zone) => zone.zoneId)),
-    );
+    const zones = floors.map((floor) => floor.zones.map((zone) => zone.zoneId));
+    expect(plans.map(({ plan }) => plan.map((place) => place.zoneId))).toEqual([...zones, ...zones]);
   });
 
   it("keeps stores, rooms and pins inside the drawing, and none of them covers another", () => {
-    for (const [floor, plan] of plans.entries()) {
+    for (const { shape, plan, rooms } of plans) {
       // The pin is about 60 wide and 85 high, with its tip at the bottom.
       // Outside it stands on its own place.
-      const targets = [...plan.map(({ zoneId, pin }) => ({ name: zoneId, pin })), ...floorRooms(keys[floor]!, uz.map.rooms)];
+      const targets = [...plan.map(({ zoneId, pin }) => ({ name: zoneId, pin })), ...rooms];
       const pins = targets.map(({ name, pin }) => ({ name: `pin ${name}`, x: pin.x - 30, y: pin.y - 85, width: 60, height: 85 }));
-      const boxes = [...plan.map((place) => ({ ...place, name: place.zoneId })), ...floorRooms(keys[floor]!, uz.map.rooms)];
+      const boxes = [...plan.map((place) => ({ ...place, name: place.zoneId })), ...rooms];
       for (const [index, a] of boxes.entries()) {
-        expect(a.x >= 0 && a.y >= 0 && a.x + a.width <= PLAN.width && a.y + a.height <= PLAN.height, a.name).toBe(true);
+        expect(a.x >= 0 && a.y >= 0 && a.x + a.width <= sizes[shape].width && a.y + a.height <= sizes[shape].height, a.name).toBe(true);
         for (const b of [...boxes.slice(index + 1), ...pins.filter((pin) => pin.name !== `pin ${a.name}`)]) {
           const apart = a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y;
           expect(apart, `${a.name} and ${b.name}`).toBe(true);
@@ -33,28 +34,21 @@ describe("floor plan", () => {
   });
 
   it("leads to every place through the passages, never through a store or a room", () => {
-    for (const [floor, plan] of plans.entries()) {
-      const key = keys[floor]!;
+    for (const { shape, key, plan, rooms } of plans) {
       // No two places share a pin.
       const places = new Set<string>();
-      const boxes = [...plan.map((place) => ({ ...place, name: place.zoneId })), ...floorRooms(key, uz.map.rooms)];
+      const boxes = [...plan.map((place) => ({ ...place, name: place.zoneId })), ...rooms];
       for (const place of boxes) {
-        const points = route(key, place);
+        const near = nearest(place, shape);
+        const points = route(key, place, near, shape);
         // From the other entrance too: it begins there and ends at the same pin.
-        const other = route(key, place, nearest(place) === 0 ? 1 : 0);
-        expect(new Set([points[0], other[0]])).toEqual(new Set(starts[key]));
+        const other = route(key, place, near === 0 ? 1 : 0, shape);
+        expect(new Set([points[0], other[0]])).toEqual(new Set(starts[shape][key]));
         expect(other.at(-1)).toEqual(place.pin);
-        expect(starts[key]).toContainEqual(points[0]);
+        expect(starts[shape][key]).toContainEqual(points[0]);
         expect(points.at(-1)).toEqual(place.pin);
         expect(places.has(place.pin.x + " " + place.pin.y), place.name).toBe(false);
         places.add(place.pin.x + " " + place.pin.y);
-        // A phone shows the middle of the way (map.js): both its ends and the whole store must be on the screen.
-        const seen = PLAN.width / PHONE_WIDTH;
-        const xs = points.map(({ x }) => x);
-        const from = Math.min(Math.max((Math.min(...xs) + Math.max(...xs)) / 2 - seen / 2, 0), PLAN.width - seen);
-        // The places outside are long; there the pin is enough.
-        const edges = place.side === "outside" ? [] : [place.x, place.x + place.width];
-        for (const x of [...xs, ...edges]) expect(x >= from && x <= from + seen, `way to ${place.name} on a phone`).toBe(true);
         const parts = [points, other].flatMap((line) => line.slice(1).map((b, index) => [line[index]!, b] as const));
         for (const [a, b] of parts) {
           expect(a.x === b.x || a.y === b.y, `${place.name}: a straight line`).toBe(true);
@@ -70,10 +64,25 @@ describe("floor plan", () => {
     }
   });
 
-  it("makes places large enough for a finger on a 360 px phone", () => {
-    expect(readFileSync("public/css/main.css", "utf8")).toContain(`width: ${PHONE_WIDTH * 100}%;`);
-    const scale = (326 * PHONE_WIDTH) / PLAN.width;
-    for (const place of plans[0]!) expect(Math.min(place.width, place.height) * scale).toBeGreaterThanOrEqual(44);
+  it("shows the whole floor on a 360 px phone, with places that a finger can hit and names that can be read", () => {
+    const scale = 326 / sizes.phone.width;
+    expect(sizes.phone.height * scale).toBeLessThan(500);
+    const names = stores.map((store) => store[1]);
+    for (const { plan, rooms } of plans.slice(2)) {
+      for (const place of [...plan, ...rooms]) {
+        expect(place.width * scale).toBeGreaterThanOrEqual(44);
+        expect((place.height + 10) * scale).toBeGreaterThanOrEqual(30);
+      }
+    }
+    for (const name of names) expect(placeName(name, 210, 0).size * scale, name).toBeGreaterThanOrEqual(9);
+  });
+
+  it("has every place in the same half in both drawings, so the nearer entrance is the same", () => {
+    for (const [index, { plan, rooms }] of plans.slice(0, 2).entries()) {
+      const phone = plans[index + 2]!;
+      const halves = (items: Parameters<typeof nearest>[0][], shape: Shape) => items.map((item) => nearest(item, shape));
+      expect(halves([...phone.plan, ...phone.rooms], "phone")).toEqual(halves([...plan, ...rooms], "wide"));
+    }
   });
 });
 

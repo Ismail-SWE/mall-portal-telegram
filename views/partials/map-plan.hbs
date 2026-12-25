@@ -1,0 +1,53 @@
+{{!-- One drawing of the floor (mapController.ts): wide, or high for a phone. --}}
+<svg class="plan plan-{{shape}}" viewBox="0 0 {{width}} {{height}}" role="group" aria-label="{{@root.planName}}">
+  <defs>
+    <pattern id="free-{{shape}}" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V22"/></pattern>
+  </defs>
+  {{#each begin}}
+  <g transform="translate({{x}} 0)" aria-hidden="true">
+    {{#if ../phone}}
+    {{!-- The same escalators, smaller, in the middle of the building beside the passage --}}
+    <g transform="translate({{hall}} 568) scale(0.77 0.8) translate(0 -550)">{{> map-hall}}</g>
+    {{#if @root.ground}}
+    <a class="plan-start plan-entrance" href="{{url}}" data-from="{{number}}" tabindex="-1"><rect x="-90" y="1325" width="180" height="78"/><path class="plan-door" d="M-48 1335h96"/><text y="1379">{{name}}</text></a>
+    {{/if}}
+    {{else}}
+    {{> map-hall}}
+    {{#if @root.ground}}
+    <a class="plan-start plan-entrance" href="{{url}}" data-from="{{number}}" tabindex="-1"><rect x="-75" y="1100" width="150" height="150"/><path class="plan-door" d="M-60 1120h120"/><path class="plan-arrow" d="M0 1242v-52m-22 22 22-22 22 22"/><text y="1170">{{name}}</text></a>
+    {{/if}}
+    {{/if}}
+  </g>
+  {{/each}}
+  {{#each rooms}}
+  <a class="room" href="/{{@root.lang}}/map?{{go}}" data-go="{{go}}" data-pin="{{pin.x}} {{pin.y}}" data-near="{{near}}" data-routes="{{routes}}" aria-label="{{name}}"{{#if selected}} aria-current="true"{{/if}}>
+    <rect x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}" rx="22"/>
+    <use href="/img/icons.svg?v={{@root.assets}}#{{room}}" x="{{icon.x}}" y="{{icon.y}}" width="{{icon.size}}" height="{{icon.size}}" aria-hidden="true"/>
+    {{#if lines}}<text font-size="{{size}}" text-anchor="{{anchor}}">{{#each lines}}<tspan x="{{x}}" y="{{y}}">{{text}} </tspan>{{/each}}</text>{{/if}}
+  </a>
+  {{/each}}
+  {{#each places}}
+  {{#if store}}
+  <a class="place" href="{{store.mapUrl}}" data-store="{{store.slug}}" data-go="store={{store.slug}}" data-zone="{{zoneId}}" data-pin="{{pin.x}} {{pin.y}}" data-near="{{near}}" data-routes="{{routes}}" aria-label="{{spoken}}"{{#if store.selected}} aria-current="true"{{/if}}>
+    <rect x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}" rx="22"/>
+    <g transform="translate({{centre.x}} {{centre.y}})" aria-hidden="true">
+      {{#unless ../phone}}<text class="place-number" y="-38">{{label}}</text>{{/unless}}
+      <text class="place-name" font-size="{{name.size}}">{{#each name.lines}}<tspan x="0" y="{{y}}">{{text}}</tspan>{{/each}}</text>
+    </g>
+    {{#if store.promotion}}<circle cx="{{mark.x}}" cy="{{mark.y}}" r="10"/>{{/if}}
+  </a>
+  {{else}}
+  <g class="place-free" data-zone="{{zoneId}}">
+    <rect x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}" rx="22" fill="url(#free-{{../shape}})"/>
+    <text x="{{centre.x}}" y="{{centre.y}}" dy="10">{{@root.t.map.empty}}</text>
+  </g>
+  {{/if}}
+  {{/each}}
+  <g class="route" aria-hidden="true"{{#unless target}} hidden{{/unless}}>
+    <polyline points="{{target.route}}"/>
+    <circle cx="{{start.x}}" cy="{{start.y}}" r="13"/>
+  </g>
+  <g class="map-pin" transform="translate({{#if target}}{{target.pin.x}} {{target.pin.y}}{{else}}0 0{{/if}})" aria-hidden="true"{{#unless target}} hidden{{/unless}}>
+    <g><path d="M0 0C-7-18-28-32-28-54a28 28 0 1 1 56 0C28-32 7-18 0 0Z"/><circle cy="-54" r="10"/></g>
+  </g>
+</svg>
