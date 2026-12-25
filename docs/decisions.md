@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — A robot in the corner of every page answers with ready buttons, without AI
+Why: the developer liked the helper on the mohirdev platform and gave a picture of an own robot; from three versions they chose the one with the burgundy tie. It opens five links that already work: stores, promotions, the way to the cash machine and to the toilet, hours and address. That costs nothing and cannot give a wrong answer. It is a <details> element, so it opens without JavaScript. On a phone it steps aside while the zoom buttons of the map pass under it.
+Rejected: a chat with an AI model (paid, needs a secret key, limits and checks; the PRD has no AI in the first version); a round button for phones (the developer chose the whole robot).
+Revisit when: 1.0.0 is out and visitors ask things that the buttons do not answer.
+
 ## 2026-12-25 — The band around the map is thin and green, and the map opens with Dior (replaces the burgundy band and Chanel)
 Why: the developer chose both after seeing them on the page. The band is 4 px in the green of the site (#0f5c4a), so the map, the buttons and the chosen store share one colour. The rest of "The map opens with Chanel chosen" stays as it was.
 Rejected: burgundy (too heavy beside the light page).

@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-25 — `<details>`: JavaScript'siz ochiladigan oyna
+- **Faza / stage:** 4 (Stage 3)
+- **Qaror / vaziyat:** Robotcha oynasi `<details>` va `<summary>` bilan qilindi. `helper.js` faqat qulaylik qo'shadi: Esc yoki chetga bosganda yopadi.
+- **Nega:** Ochish va yopishni brauzerning o'zi biladi, klaviatura va ekran o'quvchi dastur ham tushunadi. Skript yuklanmasa ham tugmalar ishlaydi.
+- **Muqobil:** `<div>` va o'z skriptimiz: to'liq erkinlik, lekin klaviatura va fokusni o'zimiz yozamiz. Sahifani to'sadigan oynaga `<dialog>` mosroq.
+- **Tekshiruv savoli:** `helper.js` yuklanmasa, robotchada nima ishlaydi va nima ishlamaydi?
+- **Holat:** needs review
+
 ## 2026-12-24 — Autoplay siyosati: brauzer videoni rad etishi mumkin
 - **Faza / stage:** 4 (Stage 2 tuzatishi)
 - **Qaror / vaziyat:** `play()` rad etilsa, kod qayta urinadi va shu orada harakatli WebP rasm ko'rsatadi.
