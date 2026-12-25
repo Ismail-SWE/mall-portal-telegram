@@ -203,6 +203,7 @@ Har bir P0 talab qaysi stage'da qilinadi va qachon "tayyor" hisoblanadi (`STAGES
 - A11. Aksiya sanalari Toshkent kalendar kunlarida kiritiladi; aksiya tugash kuni oxirigacha, ya'ni keyingi kun 00:00 (Toshkent) gacha ko'rinadi (`endsAt` chegaraga kirmaydi) (Planning, `decisions.md`).
 - A12. Bot tilni eslab qolishi uchun faqat Telegram chat ID, tanlangan til va oxirgi faollik vaqti saqlanadi (dasturchi tasdiqladi 2026-12-20); ism, telefon va xabarlar saqlanmaydi. 180 kun faol bo'lmasa avtomatik o'chadi; foydalanuvchi so'rasa ("Ma'lumotimni o'chirish", `/delete`) o'chiriladi; bloklansa o'chiriladi. Bu A6 ga aniqlik kiritadi (`OPEN_QUESTIONS.md` #17).
 - A13. Admin panel interfeysi faqat o'zbek tilida; F13 xaridor interfeysi uchun (admin bitta, savdo markazi xodimi).
+- A15. Admin rasmni o'zi yuklamaydi, tayyor rasmlardan tanlaydi (dasturchi qarori, 2026-12-25); yuklash keyingi versiyada.
 - A14. Yuklama maqsadi: 1 demo admin va bir vaqtda ~10 sinovchi; pullik servis xarajati 0 (bu buyurtmachining trafik bashorati emas).
 - A15. Demo aksiyalar (6 ta: 4 faol, 1 boshlanmagan, 1 tugagan) va savdo markazi ma'lumotlari (tavsif, "Namuna ko'chasi, 1", `+998900000000`, ish vaqti 10:00–22:00) o'ylab topilgan (A8 ning davomi); chegirma va shartlar hech qaysi haqiqiy do'konga tegishli emas.
 

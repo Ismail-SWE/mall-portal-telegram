@@ -530,3 +530,27 @@
 - **Muqobil:** Xaritani bosh sahifaning ichiga yozish: soddaroq, lekin bosh sahifa bilan birga eskiradi.
 - **Tekshiruv savoli:** Bosh sahifa kechagi nusxa bo'lsa ham, undagi xarita nega yangi bo'ladi?
 - **Holat:** needs review
+
+## 2026-12-25 — Tranzaksiya: o'zgarish va uning tarixi birga saqlanadi
+- **Faza / stage:** 4 (Stage 4)
+- **Qaror / vaziyat:** Admin telefonni o'zgartirsa, bazaga ikki yozuv tushadi: yangi telefon va "kim, qachon o'zgartirdi". Ikkalasi bitta tranzaksiyada.
+- **Nega:** Oraliqda internet uzilsa, "telefon o'zgargan, lekin kim o'zgartirgani noma'lum" degan holat bo'lmaydi: yo ikkalasi saqlanadi, yo hech biri.
+- **Muqobil:** Avval telefonni, keyin tarixni alohida yozish: soddaroq, lekin tarix yo'qolib qolishi mumkin.
+- **Tekshiruv savoli:** Tarix yozuvi saqlanmasa, yangi telefon raqami bilan nima bo'ladi?
+- **Holat:** needs review
+
+## 2026-12-25 — Parol o'rniga xesh (Argon2id)
+- **Faza / stage:** 4 (Stage 4)
+- **Qaror / vaziyat:** Bazada parol emas, uning xeshi turadi. Kirishda yozilgan parol yana xeshlanib solishtiriladi.
+- **Nega:** Baza o'g'irlansa ham parol ko'rinmaydi. Argon2id ataylab sekin va ko'p xotira oladi, shuning uchun parolni taxmin qilib topish juda qimmat.
+- **Muqobil:** SHA-256 kabi tez xesh: videokarta soniyasiga milliardlab variantni sinaydi.
+- **Tekshiruv savoli:** Nega parolni unutgan adminga eski parolini aytib bera olmaymiz?
+- **Holat:** needs review
+
+## 2026-12-25 — CSRF: begona sayt sizning nomingizdan tugma bosishi
+- **Faza / stage:** 4 (Stage 4)
+- **Qaror / vaziyat:** Har bir admin formasida yashirin token bor va so'rov faqat o'z saytimizdan qabul qilinadi (`Origin`).
+- **Nega:** Brauzer cookie'ni o'zi qo'shib yuboradi. Himoya bo'lmasa, siz kirib turganingizda begona sahifa yashirin forma bilan do'konni o'chirib yuborishi mumkin edi. U tokenni bilmaydi.
+- **Muqobil:** Faqat `SameSite` cookie: yaxshi, lekin bitta himoya qatlami.
+- **Tekshiruv savoli:** Begona sayt cookie'ni ishlata olsa ham, nega tokenni bila olmaydi?
+- **Holat:** needs review

@@ -65,10 +65,10 @@ Bu buyurtmachining trafik bashorati emas. Haqiqiy savdo markaziga topshirishda t
 | Xarita | Inline SVG + **`@panzoom/panzoom`** (pinch-zoom o'zida bor, MIT, ~3.7 kB) | **Audit'dan keyin o'zgardi** (6-bo'lim) |
 | Baza | MongoDB Atlas Free + Mongoose; tranzaksiyalar | MVP stack + audit |
 | Validatsiya | `zod` | Planning |
-| Auth | JWT (HS256, 8 soat) `httpOnly` cookie + `sessionVersion`; parol `@node-rs/argon2` | Planning + audit |
+| Auth | JWT (HS256, 8 soat, `jsonwebtoken`) `httpOnly` cookie + `sessionVersion`; parol `@node-rs/argon2` | Planning + audit |
 | CSRF | Sessiyaga bog'langan HMAC token + `SameSite=Strict` + `Origin` tekshiruvi | Planning |
 | Rate limit | `rate-limiter-flexible` (MongoDB'da) | RESEARCH 6.1 |
-| Fayl yuklash | `multer` (xotirada, 1 fayl, ≤ 2 MB) + `sharp` bilan haqiqiy rasm tekshiruvi → `@vercel/blob` | Planning + audit |
+| Fayl yuklash (hali yo'q: tayyor rasmlardan tanlanadi, `src/lib/pictures.ts`, `decisions.md` 2026-12-25) | `multer` (xotirada, 1 fayl, ≤ 2 MB) + `sharp` bilan haqiqiy rasm tekshiruvi → `@vercel/blob` | Planning + audit |
 | Bot | grammY, webhook; lokalda **alohida test bot** bilan long polling | Planning + audit |
 | Xavfsizlik sarlavhalari | `helmet` (CSP: Telegram SDK va Blob domeniga aniq ruxsat) | Planning + audit |
 | Testlar | Vitest + Supertest + `mongodb-memory-server` (`MongoMemoryReplSet`) | Planning + audit |
@@ -232,7 +232,7 @@ zona belgilanmaydi, "Do'kon topilmadi" xabari va katalogga havola, sahifa 404 ho
 |---|---|---|
 | `GET/POST /admin/login`, `POST /admin/logout` | Kirish / chiqish | F11 |
 | `GET /admin` | Boshqaruv paneli | F11 |
-| `/admin/stores`, `/admin/categories`, `/admin/promotions` | Ro'yxat, `new`, `:id/edit`, `POST :id/delete`, `POST :id/toggle` | F11 |
+| `/admin/stores`, `/admin/categories`, `/admin/promotions` | Ro'yxat, `new`, `:id` (tahrir), `POST :id/show`, `POST :id/hide`, `POST :id/delete` | F11 |
 | `/admin/floors` | Qavat nomi va zona yorliqlari, zonalar bandligi | F11 (toraytirilgan, #18) |
 | `GET/POST /admin/settings` | Savdo markazi ma'lumotlari | F11 |
 | `GET /admin/audit` | Audit log (sahifalangan, eng yangisi tepada) | F17 |
@@ -274,10 +274,10 @@ sequenceDiagram
    Bular o'tmaguncha Blob yoki bazaga hech narsa yozilmaydi.
 3. Rasm bo'lsa: fayl **haqiqatan ochiladi** (`sharp` metadata: JPEG/PNG/WebP), o'lchami ≤ 4000×4000 px va hajmi ≤ 2 MB; faqat dastlabki baytlarga tayanilmaydi → Blob'ga yangi nom bilan yuklash. Vaqt yetmasa: tayyor demo rasmlardan tanlash (STAGES 4).
 4. **Tranzaksiya** (`withAudit(session => ...)` yordamchisi): do'kon saqlanadi **va** audit yozuvi qo'shiladi, ikkalasi bir
-   `session` bilan. Biri yiqilsa ikkalasi bekor ([MongoDB transactions](https://www.mongodb.com/docs/manual/core/transactions/),
+   `session` bilan (`src/services/auditService.ts`, `contentService.ts`). Biri yiqilsa ikkalasi bekor ([MongoDB transactions](https://www.mongodb.com/docs/manual/core/transactions/),
    [Mongoose](https://mongoosejs.com/docs/transactions.html)). Atlas Free klasteri 3 nodali replica set, tranzaksiyalar ishlaydi.
 5. Tranzaksiya yiqilsa va yangi rasm yuklangan bo'lsa, u Blob'dan o'chiriladi; eski rasm o'z joyida qoladi.
-6. Keyingi so'rovda sayt, bot va Mini App yangi qiymatni ko'radi (xaridor sahifalari Vercel keshida 1 daqiqa yangi hisoblanadi, uzoq tanaffusdan keyin birinchi mehmon 1 kungacha eski nusxani ko'rishi mumkin; API va bot keshlanmaydi). Avval yuborilgan Telegram xabarlari va ochiq
+6. Keyingi so'rovda sayt, bot va Mini App yangi qiymatni ko'radi (har saqlashdan keyin `forgetPages()` Vercel'dagi saqlangan sahifalarni `pages` tegi bo'yicha o'chiradi; API va bot keshlanmaydi). Avval yuborilgan Telegram xabarlari va ochiq
    sahifalar o'zi yangilanmaydi (bu alohida funksiya, MVP da yo'q).
 
 ### 5.3 Admin kirishi

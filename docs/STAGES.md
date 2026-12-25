@@ -130,24 +130,24 @@ tuzatiladi (ARCHITECTURE 9 dagi "qayerda uzildi" tartibi bilan).
 **Maqsad:** admin xavfsiz kiradi va kontentni boshqaradi; har o'zgarish va uning audit yozuvi birga saqlanadi.
 
 **Vazifalar (avval bitta o'zgarishni oxirigacha, keyin qolganlarini shu usulda):**
-- [ ] `scripts/seed-admin.ts` (Argon2id)
-- [ ] Login / logout: JWT cookie + `sessionVersion`, rate limit (email 5/15 daq, IP 20/15 daq), avval audit keyin cookie
-- [ ] `requireAdmin`, qat'iy `Origin` tekshiruvi (yo'q, `null` yoki begona rad etiladi; login faqat Origin bilan), CSRF middleware: noto'g'ri token 403 va ma'lumot o'zgarmaydi (test)
-- [ ] `withAudit()` tranzaksiya yordamchisi + **bitta** do'konni tahrirlash oxirigacha (forma, validatsiya, audit, test)
-- [ ] Qolgan CRUD: do'konlar (bo'sh zona tanlash), kategoriyalar, aksiyalar (ikki tur, sana tekshiruvi, ixtiyoriy chegirma foizi 1–90), qavatlar (nom va zona yorliqlari, #18), savdo markazi sozlamalari
-- [ ] O'chirish qoidalari: do'koni bor kategoriyani o'chirib ham, faolsizlantirib ham bo'lmaydi; aksiyasi bor do'kon o'chirilmaydi; faolsizlantirish / qayta yoqish (zona band bo'lsa yangi zona kerak)
-- [ ] Telefon, Telegram, URL lar uchun normallashtirish va ruxsat etilgan domenlar
-- [ ] Rasm yuklash: auth → Origin → multer (1 fayl, ≤ 2 MB) → CSRF → `sharp` metadata bilan haqiqiy dekodlash (≤ 4000×4000 px) → Blob; xatoda yangi fayl o'chiriladi (`sharp` muammo qilsa: tayyor demo rasmlardan tanlash)
-- [ ] `/admin/audit` sahifasi
-- [ ] Testlar (ARCHITECTURE 10: admin, audit tranzaksiyasi, zona bandligi, upload, F12) + 25-do'kon, bitta zonaga ikki parallel so'rov, faolsizlantirish → boshqasini joylash → qayta yoqish (yangi zona talab qilinadi)
-- [ ] Admin uchun qisqa yo'riqnoma `docs/ADMIN_GUIDE.md` shu stage davomida yoziladi
-- [ ] **Mustaqil review**: auth, CSRF, upload; topilganlar tuzatiladi va `docs/lessons.md` ga
+- [x] `scripts/seed-admin.ts` (Argon2id)
+- [x] Login / logout: JWT cookie + `sessionVersion`, rate limit (email 5/15 daq, IP 20/15 daq), avval audit keyin cookie
+- [x] `requireAdmin`, qat'iy `Origin` tekshiruvi (yo'q, `null` yoki begona rad etiladi; login faqat Origin bilan), CSRF middleware: noto'g'ri token 403 va ma'lumot o'zgarmaydi (test)
+- [x] `withAudit()` tranzaksiya yordamchisi + **bitta** do'konni tahrirlash oxirigacha (forma, validatsiya, audit, test)
+- [x] Qolgan CRUD: do'konlar (bo'sh zona tanlash), kategoriyalar, aksiyalar (ikki tur, sana tekshiruvi, ixtiyoriy chegirma foizi 1–90), qavatlar (nom va zona yorliqlari, #18), savdo markazi sozlamalari
+- [x] O'chirish qoidalari: do'koni bor kategoriyani o'chirib ham, faolsizlantirib ham bo'lmaydi; aksiyasi bor do'kon o'chirilmaydi; faolsizlantirish / qayta yoqish (zona band bo'lsa yangi zona kerak)
+- [x] Telefon, Telegram, URL lar uchun normallashtirish va ruxsat etilgan domenlar
+- [ ] Rasm yuklash (keyinga qoldirildi, hozir tayyor rasmlardan tanlanadi, `decisions.md`, 2026-12-25): auth → Origin → multer (1 fayl, ≤ 2 MB) → CSRF → `sharp` metadata bilan haqiqiy dekodlash (≤ 4000×4000 px) → Blob; xatoda yangi fayl o'chiriladi (`sharp` muammo qilsa: tayyor demo rasmlardan tanlash)
+- [x] `/admin/audit` sahifasi
+- [x] Testlar (ARCHITECTURE 10: admin, audit tranzaksiyasi, zona bandligi, F12; upload hozircha yo'q) + 25-do'kon, bitta zonaga ikki parallel so'rov, faolsizlantirish → boshqasini joylash → qayta yoqish (yangi zona talab qilinadi)
+- [x] Admin uchun qisqa yo'riqnoma `docs/ADMIN_GUIDE.md` shu stage davomida yoziladi
+- [x] **Mustaqil review**: auth, CSRF (upload hali yo'q); topilganlar tuzatiladi va `docs/lessons.md` ga
 
 **Tayyor:**
-- [ ] Admin bo'sh zonaga 25-do'konni qo'shadi → sayt va xaritada keyingi so'rovda ko'rinadi
-- [ ] F12 (4-stage): admin telefonni o'zgartiradi → baza, audit, sayt; Telegram ichida qayta ochilgan sahifada yangi raqam (bot handler hali yo'q bo'lsa, qo'lda ochilgan havola)
-- [ ] Audit ataylab yiqitilganda o'zgarish saqlanmaydi (test)
-- [ ] Logout'dan keyin eski cookie ishlamaydi
+- [x] Admin bo'sh zonaga 25-do'konni qo'shadi → sayt va xaritada keyingi so'rovda ko'rinadi
+- [ ] Jonli saytda F12 (4-stage): admin telefonni o'zgartiradi → baza, audit, sayt; Telegram ichida qayta ochilgan sahifada yangi raqam (bot handler hali yo'q bo'lsa, qo'lda ochilgan havola)
+- [x] Audit ataylab yiqitilganda o'zgarish saqlanmaydi (test)
+- [x] Logout'dan keyin eski cookie ishlamaydi
 - [ ] VERSION = 0.4.0, CHANGELOG, README, `git tag -a v0.4.0`
 
 **Kechikish belgisi:** 25-dekabr tushgacha admin tugamasa, rasm yuklash o'rniga **tayyor demo rasmlardan tanlash** (Blob keyin);

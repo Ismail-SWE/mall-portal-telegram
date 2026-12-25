@@ -11,6 +11,26 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — The admin chooses from ready pictures; upload is left for later
+Why: the developer chose it on 2026-12-25 (deadline 2026-12-27), as docs/STAGES.md allows when Stage 4 is late. The list stands in src/lib/pictures.ts, because the live server cannot list its folders; a test compares it with the files. An address typed by hand is refused.
+Rejected: upload now (needs a Vercel Blob store, sharp and more security checks); a free address field (pictures from strangers' sites).
+Revisit when: Stage 5 and 6 are done and time is left, or the client has their own photos.
+
+## 2026-12-25 — After a change the kept shopper pages are deleted by tag, with @vercel/functions
+Why: Vercel keeps shopper pages for a minute as fresh and up to a day as old (0.2.6), and the admin must see a change at the next request (F12). All kept pages have the tag "pages"; each save deletes them with dangerouslyDeleteByTag. Purging by tag is free on all plans (https://vercel.com/docs/caching/cdn-cache/purge, checked 2026-12-25). A failed deletion does not undo the save; saving again repeats it.
+Rejected: invalidateByTag (one visitor per page would still see the old text); shorter keeping (slower first opening for every shopper).
+Revisit when: changes are so frequent that the pages are hardly ever kept.
+
+## 2026-12-25 — Five wrong passwords block the email for 15 minutes, also for the real admin
+Why: this is the approved plan (docs/ARCHITECTURE.md 5.3). The independent review showed its price: a stranger who knows the email can keep the admin from logging in. An open login is not affected, and the email is not shown anywhere on the site.
+Rejected: counting by email and address together, with a larger limit for the email alone (weaker against guessing from many addresses; possible later).
+Revisit when: somebody really blocks the admin this way.
+
+## 2026-12-25 — The admin panel works without JavaScript
+Why: forms, redirects and a <details> element for the delete question are enough, and the page can forbid every script except our own files. Nothing to build or to break on a phone.
+Rejected: a React panel (a second application and an API to protect).
+Revisit when: the admin needs something a form cannot do, for example moving stores on the map with the mouse.
+
 ## 2026-12-25 — The map opens with Prada and the first entrance; supersedes the opening with Dior
 Why: the developer asked for it and sent a screenshot. The second entrance is nearer to Prada, so the opening is an exception to the rule "begin at the nearer entrance": it holds only while the address names no place. A tap on any store, Prada too, still draws the shorter way.
 Rejected: a fixed first entrance for every store, which would send visitors the long way.

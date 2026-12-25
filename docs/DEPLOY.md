@@ -11,7 +11,9 @@
 | `MONGODB_URI` | Atlas satri, host'dan keyin baza nomi bilan | Vercel, `.env.live` (`mohirmall`); `.env` (`mohirmall_dev`) |
 | `BOT_TOKEN` | @BotFather tokeni | Vercel, `.env.live` (jonli bot); `.env` (sinov bot) |
 | `BOT_WEBHOOK_SECRET` | 32+ tasodifiy belgi (`openssl rand -hex 32`) | Vercel, `.env.live` |
-| `PUBLIC_BASE_URL` | Saytning `https://` manzili | Vercel, `.env.live`, `.env` |
+| `PUBLIC_BASE_URL` | Saytning `https://` manzili (admin formalari ham faqat shu manzildan qabul qilinadi) | Vercel, `.env.live`, `.env` |
+| `JWT_SECRET`, `CSRF_SECRET` | Ikki xil tasodifiy matn (`openssl rand -hex 32`). Bo'lmasa `/admin` 503 beradi, sayt ishlayveradi | Vercel (jonli), `.env` (lokal, boshqa qiymatlar) |
+| `ADMIN_SEED_EMAIL`, `ADMIN_SEED_PASSWORD` | Birinchi admin, parol 12+ belgi. Faqat `seed:admin` skripti o'qiydi | `.env`, `.env.live`; Vercel'ga **kiritilmaydi** |
 
 Haqiqiy qiymatlar faqat Vercel'da va Git'ga tushmaydigan `.env*` fayllarida. Namuna: `.env.example`.
 
@@ -36,6 +38,19 @@ Haqiqiy qiymatlar faqat Vercel'da va Git'ga tushmaydigan `.env*` fayllarida. Nam
    Orqaga qaytarish: shu aksiyada `isActive` ni yana `true` qilish.
 4. Vercel: GitHub repo'ni import qiling (Express preset), to'rtta o'zgaruvchini **Production** ga kiriting. Sozlamalar `vercel.json` da.
 5. Release gate va webhook'ni sozlang (pastda). `/health` 200 va `db: ok` ekanini tekshiring.
+
+## Birinchi admin va yangi parol
+
+Lokal: `npm run seed:admin`. Jonli bazada (0.4.0 dan keyin bir marta, avval zaxira):
+
+```bash
+npx tsx --env-file=.env.live scripts/backup.ts
+npx tsx --env-file=.env.live scripts/seed-admin.ts --live
+```
+
+Mavjud adminga tegmaydi. Parol unutilsa yoki almashtirilsa: faylda yangi `ADMIN_SEED_PASSWORD` yozing va buyruq oxiriga
+`--reset-password` qo'shing; hamma ochiq kirishlar tugaydi. Ish bitgach parolni fayldan o'chirib tashlash mumkin.
+`JWT_SECRET` almashsa ham hamma qaytadan kiradi.
 
 ## Release gate (tekshirilgan 2026-12-22)
 

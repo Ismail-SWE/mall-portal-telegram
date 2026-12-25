@@ -9,5 +9,6 @@
 |---|---|---|---|---|---|---|
 | 2026-12-20 | Claude Code (Claude ilovasi loyiha thread'i), Claude Pro obunasi | 1 | unknown (jurnal 01:01 dan 17:53 gacha, orada uzun tanaffuslar) | unknown | unknown | Token va narx hozircha noma'lum, hech narsa taxmin qilinmadi. Aniq raqamlar olinsa shu qatorga yoziladi |
 | 2026-12-25 | Claude Code (Claude ilovasi loyiha thread'i) | 4 (Stage 3) | unknown (jurnal 14:22 dan 22:11 gacha, orada tanaffuslar) | unknown | unknown | 0.3.0 dan 0.3.4 gacha chiqarildi. Token va narx noma'lum, taxmin qilinmadi |
+| 2026-12-25 | Claude Code (Claude ilovasi loyiha thread'i, bulut) | 4 (Stage 4) | unknown (22:23 dan) | unknown | unknown | Admin panel yozildi va tekshirildi. Token va narx noma'lum, taxmin qilinmadi |
 
 **Jami:** unknown soat · unknown token · unknown narx (2026-12-25 holatida; Claude Pro obunasi ishlatilgan)
