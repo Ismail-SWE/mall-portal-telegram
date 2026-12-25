@@ -61,7 +61,7 @@ Bu buyurtmachining trafik bashorati emas. Haqiqiy savdo markaziga topshirishda t
 | Til va runtime | Node.js LTS + TypeScript (strict), `"type": "module"` | MVP stack |
 | Web framework | Express 5 | MVP stack |
 | Sahifalar | Handlebars (`express-handlebars`), layout + partials | MVP stack |
-| Brauzer JS | Jonli qidiruv: oddiy JavaScript, `public/js/search.js`, build'siz (`decisions.md`, 2026-12-23). Harakat: `motion.js` (GSAP, `public/vendor/`), `carousel.js`, `hero.js`, umumiy pauza `live.js`. Xarita: TypeScript + esbuild kerakligi Stage 3 da hal qilinadi | Planning |
+| Brauzer JS | Jonli qidiruv: oddiy JavaScript, `public/js/search.js`, build'siz (`decisions.md`, 2026-12-23). Harakat: `motion.js` (GSAP, `public/vendor/`), `carousel.js`, `hero.js`, umumiy pauza `live.js`. Xarita: `map.js` (build'siz, `decisions.md`, 2026-12-25) | Planning |
 | Xarita | Inline SVG + **`@panzoom/panzoom`** (pinch-zoom o'zida bor, MIT, ~3.7 kB) | **Audit'dan keyin o'zgardi** (6-bo'lim) |
 | Baza | MongoDB Atlas Free + Mongoose; tranzaksiyalar | MVP stack + audit |
 | Validatsiya | `zod` | Planning |
@@ -311,8 +311,8 @@ qanday huquq berilmaydi. Kelajakda shaxsiy amal qo'shilsa, avval serverda `initD
 ishonchli manba emas ([Telegram](https://core.telegram.org/bots/webapps#validating-data-received-via-the-mini-app)). PRD NFR shu bilan moslandi.
 
 ### 5.6 Xarita (F4, F5)
-- Server to'g'ri qavat SVG sini render qiladi va tanlangan zonaga `is-selected` + `aria-current` qo'shadi (JS siz ham ishlaydi).
-- `client/map.ts`: `@panzoom/panzoom` (pan, pinch, g'ildirak), **± va "markazga" tugmalari**, tanlangan zonaga yaqinlashish.
+- Server to'g'ri qavat SVG sini render qiladi va tanlangan zonaga `aria-current` qo'shadi (JS siz ham ishlaydi). Joylar o'lchami `src/lib/floorPlan.ts` da, chizma `views/map.hbs` da. Sahifa Vercel'da faqat 1 daqiqa saqlanadi.
+- `public/js/map.js`: `@panzoom/panzoom` (pan, pinch, Ctrl + g'ildirak), **± va "boshlang'ich holat" tugmalari**, do'konni sahifani yangilamasdan tanlash. Oddiy holatda bitta barmoq sahifani suradi, kattalashtirilganda xaritani. Tanlangan do'konga o'zi yaqinlashmaydi (`decisions.md`, 2026-12-25).
 - Foydalanuvchi qavatni qo'lda almashtirsa, `store` parametri URL'dan olib tashlanadi (aks holda yangilashda eski tanlov uni avvalgi qavatga qaytaradi); tanlangan zona faqat o'z qavatida ko'rinadi.
 - Zonalar `<a>` elementlari: klaviatura bilan tanlanadi, ko'rinadigan fokus, `aria-label` = do'kon nomi. Xarita ostida qavatdagi do'konlar ro'yxati.
 - Bo'sh zona kulrang, bosilmaydi.
@@ -391,7 +391,7 @@ mall-portal-telegram/
 │   ├── lib/tashkentTime.ts   # Toshkent kunlari ↔ UTC
 │   ├── bot/                  # grammY
 │   ├── i18n/                 # uz.json, ru.json
-│   └── client/               # map.ts, telegram.ts (brauzer, Stage 3 va 5)
+│   └── client/               # telegram.ts (brauzer, Stage 5)
 ├── views/  layouts/  partials/floors/floor-1.hbs, floor-2.hbs  public/  admin/
 ├── public/                   # css/, js/search.js, fonts/, img/photos/, img/icons.svg (img/demo/ eski, jonli baza yangilangach o'chiriladi)
 ├── scripts/                  # seed.ts, seed-admin.ts, set-webhook.ts, search-reindex.ts, demo-pictures.ts (+ shablon skriptlari)
@@ -470,7 +470,7 @@ To'liq qadamlar Stage 1 da `docs/DEPLOY.md` da.
 | `normalize()`, `simplify()` | Jadval: do'kon / doʻkon / do‘kon / dokon / дўкон / dökon / dõkon; sharf / şarf / шарф; ç/ch, ğ/g'; katta harf; NFC va NFD; ruscha nom | F3 |
 | Qidiruv tartibi va filtrlar | Daraja tartibi (5.1): "Nur" so'rovida "Nur" do'koni "Nuron" dan oldin; aynan mos birinchi, takror yo'q; `floor=2` + "sharf" 1-qavatni qaytarmaydi; tahrirdan keyin yangi nom topiladi | F2, F3 |
 | Faol aksiya | 3.6 dagi jadval, soat aniq qiymatga qo'yiladi | F8 |
-| Xarita | `tests/fixtures/map-zones.ts` dagi **qo'lda yozilgan** 24 juftlik (do'kon → qavat, zona); har sahifada aynan bitta `is-selected`; noma'lum do'konda hech biri | F5 |
+| Xarita | `tests/fixtures/map-zones.ts` dagi **qo'lda yozilgan** 24 juftlik (do'kon → qavat, zona); har sahifada aynan bitta belgilangan zona (`aria-current`); noma'lum do'konda hech biri | F5 |
 | Seed | Ikki marta: 24 do'kon, 6 kategoriya, 2 qavat; tahrirlangan nom saqlanadi; yangi bazada `searchKey` bir xil qoida bilan | Ma'lumot yaxlitligi |
 | Tranzaksiya (Atlas, Stage 1) | Alohida Atlas sinov bazasida demo do'kon telefoni va sinov jurnali bitta tranzaksiyada: 1-urinish ikkalasini saqlaydi; 2-urinishda jurnal ataylab yiqitiladi → telefon avvalgidek, ortiqcha jurnal yozuvi yo'q | F17 |
 | `/health` | Baza bor: 200 `db: ok`; baza uzilgan: 503 `db: down`; tiklanganda 200 | Ishga tushirish |

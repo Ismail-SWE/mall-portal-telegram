@@ -106,17 +106,17 @@ tuzatiladi (ARCHITECTURE 9 dagi "qayerda uzildi" tartibi bilan).
 
 **Vazifalar:**
 - [ ] **Kun boshida** oddiy to'rtburchak SVG bilan `@panzoom/panzoom` ni telefonda sinash: pan, pinch, bitta bosish, sahifani surish
-- [ ] 2 qavatning SVG rejasi, zona ID lari Stage 1 dagi ro'yxat bilan aynan bir xil; lift, eskalator, kirish belgilari
-- [ ] `/{uz,ru}/map?floor=&store=`: server to'g'ri qavat va zonani render qiladi; zid parametrlar va noma'lum do'kon qoidalari (ARCHITECTURE 4.1)
-- [ ] `client/map.ts`: panzoom, ± va "markazga" tugmalari, tanlangan zonaga yaqinlashish, zona bosilganda qisqa kartochka
-- [ ] Telefondagi pastki menyuga Xarita bo'limi
-- [ ] Katalogdagi "Xaritada" tugmasi (kartada joyi tayyor: havola kartani o'rab turmaydi) va kartochkadagi "Xaritada ko'rish" (F5)
-- [ ] Qavat qo'lda almashtirilganda `store` parametri olib tashlanadi (ARCHITECTURE 5.6); A11 matni (aksiya 00:00 gacha) sahifada to'g'ri
-- [ ] Accessibility: zonalar klaviatura bilan, ko'rinadigan fokus, `aria-label`; xarita ostida qavatdagi do'konlar ro'yxati
-- [ ] `tests/fixtures/map-zones.ts`: 24 juftlik qo'lda yozilgan; test har do'kon uchun aynan bitta to'g'ri zona
+- [x] 2 qavatning SVG rejasi, zona ID lari Stage 1 dagi ro'yxat bilan aynan bir xil; lift, eskalator, kirish belgilari
+- [x] `/{uz,ru}/map?floor=&store=`: server to'g'ri qavat va zonani render qiladi; zid parametrlar va noma'lum do'kon qoidalari (ARCHITECTURE 4.1)
+- [x] `public/js/map.js`: panzoom, ± va "boshlang'ich holat" tugmalari, tanlangan zonada belgi (yaqinlashish yo'q, `decisions.md`), zona bosilganda qisqa kartochka
+- [x] Telefondagi pastki menyuga Xarita bo'limi
+- [x] Katalogdagi "Xaritada" tugmasi (kartada joyi tayyor: havola kartani o'rab turmaydi) va kartochkadagi "Xaritada ko'rish" (F5)
+- [x] Qavat qo'lda almashtirilganda `store` parametri olib tashlanadi (ARCHITECTURE 5.6); A11 matni (aksiya 00:00 gacha) sahifada to'g'ri
+- [x] Accessibility: zonalar klaviatura bilan, ko'rinadigan fokus, `aria-label`; xarita ostida qavatdagi do'konlar ro'yxati
+- [x] `tests/fixtures/map-zones.ts`: 24 juftlik qo'lda yozilgan; test har do'kon uchun aynan bitta to'g'ri zona
 
 **Tayyor:**
-- [ ] 24/24 do'kon testi o'tadi; noma'lum do'kon hech qaysi zonani belgilamaydi
+- [x] 24/24 do'kon testi o'tadi; noma'lum do'kon hech qaysi zonani belgilamaydi
 - [ ] Telefonda pinch-zoom va pan ishlaydi
 - [ ] VERSION = 0.3.0, CHANGELOG, README skrinshoti, `git tag -a v0.3.0`
 

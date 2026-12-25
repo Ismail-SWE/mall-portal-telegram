@@ -474,3 +474,19 @@
 - **Tekshiruv savoli:** Nega telefonga ham katta rasmni yubormaymiz?
 - **Javob (2026-12-25):** "Chunki telefon ekrani kichkina, shunga katta hajmdagi rasmni yuklash shartmas. Kichikroq rasm ham yaxshi ko‘rinadi va sayt tezroq ochiladi." To'g'ri. Qo'shimcha: mobil internet trafigi ham tejaladi.
 - **Holat:** understood
+
+## 2026-12-25 — SVG xarita va `viewBox`
+- **Faza / stage:** 4 (Stage 3)
+- **Qaror / vaziyat:** Qavat rejasi 1000 × 1060 birlikda bir marta chizilgan. `viewBox` uni istalgan ekranga moslab kattalashtiradi yoki kichraytiradi.
+- **Nega:** SVG rasm emas, shakllar ro'yxati: kattalashtirilganda xiralashmaydi va har bir do'kon alohida bosiladigan havola bo'la oladi.
+- **Muqobil:** Oddiy rasm (PNG) ustiga ko'rinmas tugmalar: kattalashganda xira, do'kon ko'chsa rasmni qayta chizish kerak.
+- **Tekshiruv savoli:** Do'kon boshqa joyga ko'chsa, nega chizmani o'zgartirish shart emas?
+- **Holat:** needs review
+
+## 2026-12-25 — Ma'lumotga qarab har xil kesh muddati
+- **Faza / stage:** 4 (Stage 3)
+- **Qaror / vaziyat:** Boshqa sahifalar 1 kungacha eski nusxani ko'rsatishi mumkin, xarita esa ko'pi bilan 1 daqiqa.
+- **Nega:** Eski aksiya kichik noqulaylik, noto'g'ri joy esa xaridorni savdo markazining boshqa chetiga yuboradi.
+- **Muqobil:** Xaritani umuman saqlamaslik: doim yangi, lekin har ochilish sekinroq.
+- **Tekshiruv savoli:** Admin panel tayyor bo'lgach, nega xaritani ham uzoqroq saqlash mumkin bo'ladi?
+- **Holat:** needs review

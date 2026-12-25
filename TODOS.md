@@ -1,9 +1,12 @@
 ## Now
-Phase 4 (Build): 0.2.9 is released: 24 stores, 8 active promotions, wider pages on large screens, frost on the banner, and pages kept near the visitor so the bot opens faster. Next: Stage 3, the interactive floor map (0.3.0). Deadline: 2026-12-27 23:59 Tashkent.
+Phase 4 (Build): 0.2.9 is live. Stage 3, the interactive floor map (0.3.0), works on a local branch; it waits for the developer's look, a real phone test and the OK to release. Deadline: 2026-12-27 23:59 Tashkent.
 A 3D model of the building for Three.js is ready outside the repo (~/Desktop/mohir-mall-3d), not on the site.
 Before 2026-12-29: renew the temporary Atlas network access.
 
 ## Open
+- [ ] Stage 3: try pinch, drag and tap on a real phone, also inside Telegram
+- [ ] Stage 3: the developer chooses whether the map also draws the way from the entrance
+- [ ] Stage 3: release 0.3.0 (VERSION, CHANGELOG, README with a screenshot, tag)
 - [ ] Stage 4: clear the kept pages when the admin saves a change
 - [ ] 0.2.6: open the bot on a real phone and check how fast it starts
 - [ ] After the winter: set SNOW to false in src/app.ts

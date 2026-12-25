@@ -11,6 +11,21 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — The map page is kept for one minute only, not for a day
+Why: the developer asked that the map must not show old data. A wrong place sends a shopper to the wrong end of the mall. After a minute Vercel asks our server again and the visitor waits for the new answer. A page about an unknown store is not kept at all.
+Rejected: the one-day rule of the other pages (a store that moved could be shown in its old place); no keeping (each tap on a floor would cross the ocean again).
+Revisit when: the admin panel clears the kept pages on every change (Stage 4): then the map can use the common rule.
+
+## 2026-12-25 — The floor plan is numbers in one TypeScript file, and the map script is plain JavaScript (changes the map lines of the architecture)
+Why: both floors have the same 14 places, so src/lib/floorPlan.ts holds the sizes once and one template draws both; tests can check that places do not overlap and are at least 44 px on a 360 px phone. The developer agreed to plain JavaScript on 2026-12-25: no build step. Panzoom is served from public/vendor, like GSAP.
+Rejected: two hand-drawn SVG files (the same shapes twice, and tests would have to read drawings); TypeScript with esbuild for one file.
+Revisit when: the client sends real floor plans with different shapes.
+
+## 2026-12-25 — The map opens whole, with a pin, and does not zoom to the chosen store by itself (changes a task of Stage 3)
+Why: the whole floor with readable names fits a 360 px screen, so the pin shows the way better than a close-up without its surroundings. Zoomed in, one finger moves the map instead of the page, so a visitor coming from the catalogue could not scroll past it.
+Rejected: zooming to the store on opening.
+Revisit when: a floor has so many stores that the names are too small.
+
 ## 2026-12-25 — The home carousel opens with chosen stores: BlackBerry, Starbucks (middle), Gucci
 Why: the order came from the promotions, and the new LEGO promotion put its very bright picture in the middle of the opening screen. The developer chose the calm pictures. LEGO stays in the carousel, as the last card.
 Rejected: a new picture for LEGO (its page and promotion are fine with it); hiding LEGO (it has a promotion).
