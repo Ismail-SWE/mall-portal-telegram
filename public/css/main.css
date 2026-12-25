@@ -40,8 +40,6 @@
   --muted: #5a645f;
   --walnut: #7a4f2e;
   --sand: #f1e7da;
-  /* The band around the map. Inside it the map is as light as the page. */
-  --frame: #6b2737;
   --floor-line: #c9b697;
   --display: Cormorant, "Cormorant stand-in", Georgia, serif;
   --accent: #0f5c4a;
@@ -1070,7 +1068,7 @@ a.option {
   place-items: center;
   aspect-ratio: 9 / 20;
   background: var(--page);
-  border: 0.625rem solid var(--frame);
+  border: 0.25rem solid var(--accent);
   border-radius: calc(var(--radius) * 1.5);
 }
 
@@ -1089,10 +1087,10 @@ a.option {
   border-radius: calc(var(--radius) * 1.5);
 }
 
-/* A light map without lines inside, in a burgundy band. */
+/* A light map without lines inside, in a thin band of the site's green. */
 .map-frame {
   background: var(--page);
-  border: 0.625rem solid var(--frame);
+  border: 0.25rem solid var(--accent);
 }
 
 /* map.js moves the drawing inside this box. */
