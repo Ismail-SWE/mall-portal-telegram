@@ -208,7 +208,7 @@ Express 5 da `/:lang(uz|ru)` kabi regex yozuv ham yo'q. Shuning uchun:
 | `GET /{uz,ru}` | Bosh sahifa | F1 |
 | `GET /{uz,ru}/stores?q=&category=&floor=` | Katalog + qidiruv + filtrlar (filtrlar URL'da) | F2, F3 |
 | `GET /{uz,ru}/stores/:slug` | Do'kon kartochkasi | F6 |
-| `GET /{uz,ru}/map?floor=&store=` | Xarita | F4, F5 |
+| `GET /{uz,ru}/map?floor=&store=&room=&from=` | Xarita | F4, F5 |
 | `GET /{uz,ru}/promotions` | Faol aksiyalar | F7, F8 |
 | `GET /{uz,ru}/about`, `/{uz,ru}/help` | Biz haqimizda; qisqa yo'riqnoma | F1, F24 |
 | `GET /api/search?q=&category=&floor=&lang=` | Jonli qidiruv JSON; **katalog bilan bir xil parametrlar** | F3 |
@@ -224,7 +224,8 @@ qisqartiriladi. `canonical` va `hreflang` filtrsiz manzilni `PUBLIC_BASE_URL` da
 ochadi (bitta bosish). Kartochkada ham shu tugma. Xaritada zona bosilsa qisqa kartochka chiqadi.
 
 **`/map` qoidalari:** `store` va `floor` zid bo'lsa do'konning haqiqiy qavati ustun. Noma'lum yoki faolsiz do'kon: hech qaysi
-zona belgilanmaydi, "Do'kon topilmadi" xabari va katalogga havola, sahifa 404 holat kodi bilan.
+zona belgilanmaydi, "Do'kon topilmadi" xabari va katalogga havola, sahifa 404 holat kodi bilan. `from=1|2`: yo'l qaysi kirishdan
+(2-qavatda eskalatordan) boshlanadi; berilmasa, joyga yaqinrog'i.
 
 ### 4.2 Admin panel (`/admin`)
 | Marshrut | Vazifa | PRD |
@@ -311,10 +312,10 @@ qanday huquq berilmaydi. Kelajakda shaxsiy amal qo'shilsa, avval serverda `initD
 ishonchli manba emas ([Telegram](https://core.telegram.org/bots/webapps#validating-data-received-via-the-mini-app)). PRD NFR shu bilan moslandi.
 
 ### 5.6 Xarita (F4, F5)
-- Server to'g'ri qavat SVG sini render qiladi va tanlangan zonaga `aria-current` qo'shadi (JS siz ham ishlaydi). Joylar o'lchami `src/lib/floorPlan.ts` da, chizma `views/map.hbs` da. Sahifa Vercel'da faqat 1 daqiqa saqlanadi.
+- Server to'g'ri qavat SVG sini render qiladi va tanlangan zonaga `aria-current` qo'shadi (JS siz ham ishlaydi). Joylar o'lchami `src/lib/floorPlan.ts` da, chizma `views/map.hbs` da. Devor, vitrina va eshiklar ham shu fayldagi `walls` dan chiqadi; soyalar oddiy shakl, SVG filtr yo'q. Sahifa Vercel'da faqat 1 daqiqa saqlanadi.
 - `public/js/home-map.js`: bosh sahifada do'konlar ostida shu xaritaning o'zi. Xarita sahifasidan foydalanuvchi yaqinlashganda olinadi, shuning uchun u ham ko'pi bilan 1 daqiqalik (`decisions.md`, 2026-12-25). JS siz o'rnida xaritaga havola turadi.
 - `views/partials/helper.hbs`, `public/js/helper.js`: har sahifa burchagidagi robotcha. `<details>` ichida beshta tayyor havola (do'konlar, aksiyalar, bankomat va hojatxona yo'li, ish vaqti), AI yo'q.
-- `public/js/map.js`: `@panzoom/panzoom` (pan, pinch, Ctrl + g'ildirak), **± va "boshlang'ich holat" tugmalari**, do'konni sahifani yangilamasdan tanlash. Oddiy holatda bitta barmoq sahifani yuqoriga va pastga, telefonda keng xaritani esa yonga suradi; kattalashtirilganda xaritani har tomonga. Do'kongacha yo'l nuqtalari serverda hisoblanadi (`route`, `src/lib/floorPlan.ts`). Tanlangan do'konga o'zi yaqinlashmaydi (`decisions.md`, 2026-12-25).
+- `public/js/map.js`: `@panzoom/panzoom` (pan, pinch, Ctrl + g'ildirak), **± va "boshlang'ich holat" tugmalari**, do'konni sahifani yangilamasdan tanlash. Oddiy holatda bitta barmoq sahifani yuqoriga va pastga, telefonda keng xaritani esa yonga suradi; kattalashtirilganda xaritani har tomonga. Do'kongacha yo'l nuqtalari serverda hisoblanadi (`route`, `src/lib/floorPlan.ts`). Tanlangan do'konga o'zi yaqinlashmaydi (`decisions.md`, 2026-12-25). Telefonda tanlangan joy ma'lumoti pastdan chiqadigan kartochkada (`.map-card[data-open]`, `position: sticky`).
 - Foydalanuvchi qavatni qo'lda almashtirsa, `store` parametri URL'dan olib tashlanadi (aks holda yangilashda eski tanlov uni avvalgi qavatga qaytaradi); tanlangan zona faqat o'z qavatida ko'rinadi.
 - Zonalar `<a>` elementlari: klaviatura bilan tanlanadi, ko'rinadigan fokus, `aria-label` = do'kon nomi. Xarita ostida qavatdagi do'konlar ro'yxati.
 - Bo'sh zona kulrang, bosilmaydi.

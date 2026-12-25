@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-25 — `position: sticky` va `position: fixed`
+- **Faza / stage:** 4 (Stage 3)
+- **Qaror / vaziyat:** Telefonda do'kon kartochkasi xaritaning pastiga `sticky` bilan yopishadi.
+- **Nega:** `sticky` element sahifadagi o'z joyini saqlaydi: ochilganda sahifa sakramaydi, xarita tugaganda kartochka ham u bilan ketadi. `fixed` esa butun sahifa bo'ylab ekranda qolib ketardi.
+- **Muqobil:** `fixed` va qachon yashirishni hisoblaydigan skript. Har sahifada doim turadigan narsaga (masalan, robotcha) `fixed` mosroq.
+- **Tekshiruv savoli:** Bosh sahifada xaritadan pastga tushsangiz, kartochka nega ekranda qolib ketmaydi?
+- **Holat:** needs review
+
 ## 2026-12-25 — `<details>`: JavaScript'siz ochiladigan oyna
 - **Faza / stage:** 4 (Stage 3)
 - **Qaror / vaziyat:** Robotcha oynasi `<details>` va `<summary>` bilan qilindi. `helper.js` faqat qulaylik qo'shadi: Esc yoki chetga bosganda yopadi.

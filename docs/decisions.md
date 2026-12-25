@@ -11,6 +11,21 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — The map is drawn as a building: shared walls, glass fronts, open doors, shadows from plain shapes
+Why: the developer found that stores looked like buttons. Rooms now stand wall to wall in blocks, and each has a glass front with a door on the side of its passage. Depth comes from offset shapes, because an SVG blur would be drawn again at every step of the zoom. The map page grew from 13.0 to 15.8 KB (compressed); no new library or picture.
+Rejected: Three.js (a large download for Telegram); SVG filters and blurred shadows.
+Revisit when: the client sends real floor plans.
+
+## 2026-12-25 — The visitor can choose which of the two entrances the way begins at
+Why: the developer asked for it. The nearer one stays the default; a chosen one is kept for the next stores and the other floor (?from=2), and works without JavaScript. Upstairs the same switch chooses between the two escalators (ASSUMPTION). From the far entrance the way is wider than a phone, so the map shows its beginning and then moves along it.
+Rejected: asking for the entrance before showing any way.
+Revisit when: the real building has another number of entrances.
+
+## 2026-12-25 — On a phone the chosen store is a card over the bottom of the map
+Why: the developer asked for it. It is "position: sticky", not "fixed": it keeps its place in the page, so nothing jumps, and it leaves together with the map. It opens only after a tap, so Dior, which is chosen at the start, does not cover the map. The map also lies above the falling snow.
+Rejected: a full-screen dialog (it would hide the way).
+Revisit when: a test on real phones shows that the card is in the way.
+
 ## 2026-12-25 — The LEGO promotion is off the site; the LEGO store stays
 Why: the developer does not like its very bright picture among the promotions. It is gone from the demo data. In a database that already has it, scripts/hide-promotions.ts switches it off and deletes nothing, so it can come back. Without a promotion LEGO also leaves the home page carousel of stores; the catalogue and the map still show it. The section of store promotions now has three cards.
 Rejected: deleting the record (it could not be undone).
