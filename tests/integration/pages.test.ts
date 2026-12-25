@@ -406,7 +406,9 @@ describe("shared layout", () => {
 
   it("has the robot on every page, and each of its answers leads to a real place", async () => {
     expect(existsSync("public/img/robot.webp")).toBe(true);
-    for (const path of ["/uz", "/ru/stores/gucci", "/uz/map"]) expect(await page(path), path).toContain('<details class="helper">');
+    for (const path of ["/ru/stores/gucci", "/uz/map"]) expect(await page(path), path).toContain('<details class="helper">');
+    // On the home page it waits for the first scrolling (helper.js).
+    expect(await page("/uz")).toContain('<details class="helper" data-late>');
     for (const lang of ["uz", "ru"]) {
       const html = (await page(`/${lang}`)).replaceAll("&#x3D;", "=").replaceAll("&amp;", "&");
       const panel = html.slice(html.indexOf('<nav class="helper-panel"'), html.indexOf("</details>"));

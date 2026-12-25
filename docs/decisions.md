@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — On the home page the robot appears only after a little scrolling
+Why: the developer asked for it: at the opening it covered the categories. It comes after 120 px and is away again at the top. The other pages keep it from the start. Without JavaScript it is always there, so nobody loses it.
+Rejected: hiding it at the opening of every page (the request names the home page only).
+Revisit when: the developer wants the same on other pages.
+
 ## 2026-12-25 — Until a language is chosen, the bot follows the visitor's Telegram, also after /delete
 Why: the plan said "Uzbek after /delete". A visitor with a Russian Telegram would then get Uzbek answers right after asking to be forgotten. The language of Telegram comes with each message, so nothing has to be stored. A record appears only when a language is chosen. The time stamps of Mongoose are off, because the PRD allows only the chat, the language and the last activity.
 Rejected: always Uzbek (simpler, worse for Russian speakers); a record for each visitor.

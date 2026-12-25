@@ -2159,6 +2159,20 @@ a.option {
   z-index: 3;
 }
 
+/* On the home page the first screen belongs to the banner: the robot comes after a little scrolling (helper.js).
+   data-late stands in the page itself, so the robot does not flash before the script. Without scripts it is simply there. */
+.helper[data-away]:not([open]) {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 1rem;
+}
+
+@media (scripting: enabled) {
+  .helper[data-late] {
+    visibility: hidden;
+  }
+}
+
 .helper summary {
   display: grid;
   justify-items: end;

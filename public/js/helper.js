@@ -8,6 +8,14 @@ if (window.TelegramWebviewProxy || (window.external && "notify" in window.extern
   helper.querySelector("[data-telegram]")?.remove();
 }
 
+// On the home page the robot waits until the visitor has scrolled a little, and is away again at the top.
+if (helper.hasAttribute("data-late")) {
+  const place = () => helper.toggleAttribute("data-away", scrollY < 120);
+  place();
+  helper.removeAttribute("data-late");
+  addEventListener("scroll", place, { passive: true });
+}
+
 // The greeting stays until the robot is opened once, then it is gone until the tab is closed.
 const seen = () => sessionStorage.getItem("helper") === "seen";
 hello.hidden = seen();

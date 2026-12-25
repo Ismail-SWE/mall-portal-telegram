@@ -1,5 +1,5 @@
 {{!-- The robot in the corner. A <details>, so it opens without JavaScript too; helper.js closes it and shows the greeting. --}}
-<details class="helper">
+<details class="helper"{{#if section.home}} data-late{{/if}}>
   <summary aria-label="{{t.helper.name}}">
     <span class="helper-hello" aria-hidden="true" hidden>{{t.helper.hello}}</span>
     <img src="/img/robot.webp?v={{assets}}" alt="" width="240" height="300" loading="lazy">
