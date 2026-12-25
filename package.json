@@ -19,6 +19,7 @@
     "check:transaction": "tsx scripts/check-transaction.ts"
   },
   "dependencies": {
+    "@panzoom/panzoom": "^4.6.2",
     "express": "^5.3.0",
     "express-handlebars": "^9.0.6",
     "grammy": "^1.48.0",
