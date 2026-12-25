@@ -16,7 +16,7 @@ type Box = Point & { width: number; height: number };
 type Place = Box & { side: Side };
 
 // Every spot of the building. A store and a room can stand in any of them.
-const top = (column: number): Place => ({ x: 40 + 242 * column, y: 40, width: 225, height: 140, side: "top" });
+const top = (column: number): Place => ({ x: 40 + 215 * column, y: 40, width: 200, height: 140, side: "top" });
 const left = (row: number): Place => ({ x: 40, y: 300 + 150 * row, width: 220, height: row === 3 ? 115 : 130, side: "left" });
 const right = (row: number): Place => ({ ...left(row), x: 1740, side: "right" });
 const island = (column: number): Place => ({ x: [380, 670, 1060, 1350][column]!, y: 300, width: 270, height: 130, side: "island" });
@@ -30,8 +30,8 @@ const places = [
   top(1),
   top(3),
   island(0),
-  island(3),
   top(5),
+  top(7),
   right(0),
   right(2),
   bottom(1740, 220),
@@ -113,7 +113,7 @@ const outside = (room: Room, x: number, width: number) => ({ room, x, y: 1140, w
 
 // The spots that the stores leave free, in the same order on both floors.
 const between = (...names: Room[]) => {
-  const spots = [top(0), top(2), top(4), top(6), top(7), left(1), left(3), right(1), right(3), island(1), island(2)];
+  const spots = [top(0), top(2), top(4), top(6), top(8), left(1), left(3), right(1), right(3), island(1), island(2), island(3)];
   return [...spots, bottom(280, 150), bottom(780, 210), bottom(1570, 150)].map((spot, index) => at(names[index]!, spot));
 };
 
@@ -122,7 +122,7 @@ const rooms: Record<FloorKey, (Box & { room: Room })[]> = {
     ...between(
       "supermarket", "pharmacy", "bank", "cosmetics", "cleaning",
       "toilet", "medical", "shoes", "toilet",
-      "flowers", "exchange",
+      "flowers", "exchange", "clock",
       "info", "gifts", "security",
     ),
     ...middle("baby", "lockers", "phone", "atelier", "optics", "travel"),
@@ -135,7 +135,7 @@ const rooms: Record<FloorKey, (Box & { room: Room })[]> = {
     ...between(
       "gym", "cinema", "playground", "bowling", "billiards",
       "toilet", "coworking", "dance", "toilet",
-      "food", "books",
+      "food", "books", "lounge",
       "gaming", "expo", "charging",
     ),
     ...middle("prayer", "baby", "photo", "office", "courses", "lockers"),

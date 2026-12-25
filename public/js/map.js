@@ -101,8 +101,9 @@ export function setUpMap(root) {
         if (!whole) return;
         panzoom.zoom(1, { animate });
       }
-      const box = place?.querySelector("rect");
-      const middle = box ? box.x.baseVal.value + box.width.baseVal.value / 2 : way.querySelector("circle").cx.baseVal.value;
+      // The middle between the two ends of the way, so that all of it is on the screen.
+      const xs = place ? place.dataset.route.split(" ").map((point) => Number.parseFloat(point)) : [way.querySelector("circle").cx.baseVal.value];
+      const middle = (Math.min(...xs) + Math.max(...xs)) / 2;
       const width = plan.clientWidth;
       panzoom.pan(view.clientWidth / 2 - (middle / plan.viewBox.baseVal.width) * width, 0, { animate });
     };

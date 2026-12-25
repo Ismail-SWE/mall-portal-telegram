@@ -38,10 +38,11 @@ describe("floor plan", () => {
         const points = route(key, place);
         expect(starts[key]).toContainEqual(points[0]);
         expect(points.at(-1)).toEqual(place.pin);
-        // A phone that shows the store in the middle, or the edge of the building, shows the beginning of the way too.
+        // A phone shows the middle of the way (map.js): both its ends and the whole store must be on the screen.
         const seen = PLAN.width / PHONE_WIDTH;
-        const from = Math.min(Math.max(place.centre.x - seen / 2, 0), PLAN.width - seen);
-        for (const { x } of points) expect(x > from && x < from + seen, `way to ${place.zoneId} on a phone`).toBe(true);
+        const xs = points.map(({ x }) => x);
+        const from = Math.min(Math.max((Math.min(...xs) + Math.max(...xs)) / 2 - seen / 2, 0), PLAN.width - seen);
+        for (const x of [...xs, place.x, place.x + place.width]) expect(x >= from && x <= from + seen, `way to ${place.zoneId} on a phone`).toBe(true);
         for (const [index, b] of points.slice(1).entries()) {
           const a = points[index]!;
           expect(a.x === b.x || a.y === b.y, `${place.zoneId}: a straight line`).toBe(true);

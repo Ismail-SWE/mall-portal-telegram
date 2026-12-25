@@ -59,4 +59,5 @@
 <symbol id="gaming" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h8a5 5 0 0 1 5 5c0 3-1 4.5-2.5 4.5S16 15.5 15 15.5H9c-1 0-2 2-3.5 2S3 16 3 13a5 5 0 0 1 5-5zM8 10.5v3M6.5 12h3M15 11v.01M17 13v.01"/></symbol>
 <symbol id="charging" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="15" height="9" rx="2"/><path d="M21 10.5v3M11.5 9L9 12.5h4L10.5 15.5"/></symbol>
 <symbol id="expo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="12" rx="1.5"/><path d="M6.5 15.5l3.5-4 2.5 2.5 2-2 3 3.5M15.5 9v.01M12 3.5V6"/></symbol>
+<symbol id="lounge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3M4 11a2 2 0 0 1 2 2v1.5h12V13a2 2 0 1 1 3 1.700V17.5H3v-2.800A2 2 0 0 1 4 11zM5.5 17.5V19M18.5 17.5V19"/></symbol>
 </svg>
