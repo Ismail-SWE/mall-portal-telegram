@@ -111,6 +111,14 @@ describe("one change of a store", () => {
     expect(await journal()).toEqual([]);
   });
 
+  it("a name without a letter is refused, and control characters are not saved", async () => {
+    const { _id } = await store("nike");
+    const fields = await formOf(`/admin/stores/${_id}`);
+    for (const name_uz of ["'''", "\u200b"]) expect((await admin.post(`/admin/stores/${_id}`, { ...fields, name_uz })).status).toBe(422);
+    await admin.post(`/admin/stores/${_id}`, { ...fields, description_uz: "Sport\u0000\n kiyimi" }).expect(303);
+    expect((await store("nike")).description.uz).toBe("Sport kiyimi");
+  });
+
   it("fields that are not in the form are ignored", async () => {
     const { _id } = await store("nike");
     await admin.post(`/admin/stores/${_id}`, { ...(await formOf(`/admin/stores/${_id}`)), slug: "hacked", isActive: "", searchKey: "x" }).expect(303);

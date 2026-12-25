@@ -76,6 +76,8 @@ const emailKey = (email: string) => createHash("sha256").update(email).digest("b
 // Counted before the password is checked, so many tries at the same moment are counted too.
 // There is no backup counter here: when the store fails, nobody can log in.
 export async function countLogin(req: Request, res: Response, email: string): Promise<void> {
+  // The login may be the first thing this copy of the server is asked for.
+  await requireDb();
   try {
     // The address first: a refused address must not use up the tries of somebody's email.
     await (await sharedLimiter(LOGIN_ADDRESS)).consume(addressKey(req.ip ?? "unknown"));

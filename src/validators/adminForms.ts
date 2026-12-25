@@ -6,8 +6,8 @@ import { MAP_URL } from "../models/MallSettings.js";
 
 const FILL = "To'ldiring";
 
-// One line of text: several spaces or line breaks become one space.
-const line = z.string({ error: FILL }).transform((text) => text.replace(/\s+/g, " ").trim());
+// One line of text: several spaces, line breaks and invisible control characters become one space.
+const line = z.string({ error: FILL }).transform((text) => text.replace(/[\s\p{Cc}]+/gu, " ").trim());
 const text = (max: number) => line.pipe(z.string().min(1, FILL).max(max, `Ko'pi bilan ${max} ta belgi`));
 // An empty field means "not given".
 const orNothing = <T extends z.ZodType<unknown, string>>(schema: T) =>
@@ -58,7 +58,9 @@ const day = z.string({ error: "Sanani tanlang" }).refine((value) => {
   }
 }, "Sanani tanlang");
 
-const names = { name_uz: text(80), name_ru: text(80) };
+// A name of apostrophes or invisible signs could be neither seen nor searched.
+const name = text(80).refine((value) => /[\p{L}\p{N}]/u.test(value), "Kamida bitta harf yoki raqam yozing");
+const names = { name_uz: name, name_ru: name };
 
 export const storeForm = (currentPicture?: string | null) =>
   z

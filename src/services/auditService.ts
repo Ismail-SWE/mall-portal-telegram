@@ -21,7 +21,8 @@ export async function withAudit(actor: Actor, work: (session: ClientSession) => 
     if (entry) await AuditLog.create([{ adminId: actor._id, adminName: actor.name, ...entry }], { session });
   });
   const saved = entry as Entry | null;
-  if (saved && saved.entityType !== "admin") await forgetPages();
+  // Also when nothing was different: saving again is how the admin repairs a site that still shows the old text.
+  if (saved?.entityType !== "admin") await forgetPages();
   return saved;
 }
 

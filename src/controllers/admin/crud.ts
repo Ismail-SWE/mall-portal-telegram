@@ -26,7 +26,7 @@ type Section<R> = {
 };
 
 const NOTICES: Record<string, string> = {
-  saved: "Saqlandi. Saytda ham yangilandi.",
+  saved: "Saqlandi. Saytda eski ma'lumot ko'rinib tursa, yana bir marta «Saqlash»ni bosing.",
   deleted: "O'chirildi.",
   shown: "Yoqildi. Endi saytda ko'rinadi.",
   hidden: "Yashirildi. Endi saytda ko'rinmaydi.",
