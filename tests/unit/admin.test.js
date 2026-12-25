@@ -46,5 +46,10 @@ it("filters the list without a reload, shows the chosen picture and the password
     document.querySelector("#save").dispatchEvent(event);
     return event.defaultPrevented;
   };
+  vi.useFakeTimers();
   expect([send(), send()]).toEqual([false, true]);
+  // A save that was stopped must not leave the button dead.
+  vi.advanceTimersByTime(10_000);
+  expect(send()).toBe(false);
+  vi.useRealTimers();
 });

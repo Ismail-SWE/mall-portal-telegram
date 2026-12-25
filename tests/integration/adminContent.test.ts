@@ -336,6 +336,7 @@ describe("lists and the first page", () => {
     const both = await Store.find({ categoryId: shoes._id, floorId: floor._id });
     expect((await list(`?category=${shoes._id}&floor=${floor._id}`)).sort()).toEqual(both.map((item) => item.name.uz).sort());
     expect(await list("?status=hidden")).toEqual([]);
+    expect((await admin.get("/admin/stores?q='")).text).toContain("Jami 24 ta");
     expect((await admin.get("/admin/stores?q=zzzz")).text).toContain("Bunday yozuv topilmadi");
   });
 
@@ -350,6 +351,15 @@ describe("lists and the first page", () => {
     const page = async (query: string) => names((await admin.get(`/admin/promotions${query}`)).text);
     const now = new Date();
     expect(await page("?status=now")).toHaveLength(await Promotion.countDocuments({ isActive: true, startsAt: { $lte: now }, endsAt: { $gt: now } }));
+    // An upcoming promotion of a hidden store will not be seen either, and the list says so.
+    const nike = await store("nike");
+    const day = 86_400_000;
+    const soon = await Promotion.create({ type: "store", storeId: nike._id, title: { uz: "Tez orada", ru: "Скоро" }, terms: { uz: "a", ru: "b" }, startsAt: new Date(Date.now() + day), endsAt: new Date(Date.now() + 2 * day), isActive: true });
+    expect(await page("?status=soon")).toContain("Tez orada");
+    await admin.post(`/admin/stores/${nike._id}/hide`).expect(303);
+    expect(await page("?status=hidden")).toContain("Tez orada");
+    await admin.post(`/admin/stores/${nike._id}/show`).expect(303);
+    await soon.deleteOne();
     expect(await page("?owner=mall")).toHaveLength(await Promotion.countDocuments({ type: "mall" }));
   });
 

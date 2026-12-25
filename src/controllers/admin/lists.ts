@@ -11,9 +11,10 @@ export function address(params: Params): string {
   return new URLSearchParams(Object.fromEntries(filled.map(([key, value]) => [key, String(value)]))).toString();
 }
 
-// "Do'kon", "дўкон" and "dokon" find the same, as on the site.
+// "Do'kon", "дўкон" and "dokon" find the same, as on the site. Undefined when there is nothing to search for, also for "'".
 export const matcher = (q: string) => {
   const wanted = normalize(q.replace(/\s+/g, " "));
+  if (!wanted) return undefined;
   return (...texts: string[]) => texts.some((text) => normalize(text).includes(wanted));
 };
 
