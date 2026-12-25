@@ -24,7 +24,8 @@ const MAX_MESSAGE = 4096;
 // Texts from the database and from the visitor must not become markup.
 export const escapeHtml = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const bold = (text: string) => `<b>${escapeHtml(text)}</b>`;
-const cut = (text: string, max: number) => (text.length <= max ? text : `${[...text].slice(0, max - 1).join("")}…`);
+// Telegram counts as JavaScript does: an emoji is two. Half of one becomes a replacement sign.
+const cut = (text: string, max: number) => (text.length <= max ? text : `${text.slice(0, max - 1).toWellFormed()}…`);
 
 // The buttons and texts of one language. baseUrl is the public address: Telegram opens only whole https:// addresses.
 export function screens(lang: Lang, baseUrl: string) {

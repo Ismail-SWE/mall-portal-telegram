@@ -52,7 +52,7 @@ function show(stores, filters) {
   results.querySelector("[data-clear]").hidden = filters.size === 0;
 
   const query = filters.size ? `?${filters}` : "";
-  history.replaceState(null, "", location.pathname + query);
+  history.replaceState(history.state, "", location.pathname + query);
   languageSwitch.href = languageSwitch.pathname + query;
 }
 

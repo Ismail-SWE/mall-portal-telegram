@@ -1,4 +1,4 @@
-import { Bot, type BotConfig, type Context, GrammyError } from "grammy";
+import { Bot, type BotConfig, type Context, GrammyError, HttpError as NoAnswer } from "grammy";
 import { RateLimiterMemory, type RateLimiterRes } from "rate-limiter-flexible";
 import { isDbOutage } from "../db.js";
 import { type Lang, messages } from "../i18n/index.js";
@@ -35,7 +35,10 @@ export function createBot(token: string, baseUrl: string, config?: BotConfig<Bot
     const { error, ctx } = failure;
     // Only the error type: a network error message can contain the request address with the token.
     console.error("Bot handler failed:", typeOf(error));
-    if (error instanceof GrammyError || !ctx.chat) return;
+    // A block that could not be noted: the route then answers 503, and Telegram tells us again when the database is back.
+    if (ctx.myChatMember) throw error;
+    // Telegram refused or did not answer; one more message would have the same end and take time.
+    if (error instanceof GrammyError || error instanceof NoAnswer || !ctx.chat) return;
     const { unavailable, server } = messages[ctx.lang ?? guess(ctx)].errors;
     const { title, text } = isUnavailable(error) ? unavailable : server;
     await ctx.reply(`${title}. ${text}`).catch(() => {});
@@ -117,8 +120,9 @@ export function createBot(token: string, baseUrl: string, config?: BotConfig<Bot
   });
 
   // Any other text is a search, with the same service as the catalogue page. A wrong command is not.
+  // toWellFormed: Telegram refuses an emoji that was cut in the middle.
   chat.on("message:text", async (ctx) => {
-    const q = ctx.message.text.trim().slice(0, MAX_QUERY);
+    const q = ctx.message.text.trim().slice(0, MAX_QUERY).toWellFormed();
     if (!q || q.startsWith("/")) return open.menu(ctx);
     const stores = await searchStores({ q, lang: ctx.lang });
     await show(ctx, say(ctx).results(q, stores, stores.length ? [] : await listCategories()));

@@ -13,6 +13,10 @@ function isMiniApp() {
 }
 
 if (isMiniApp()) {
+  // This page took the place of the first one (goBack). The mark stays with this place in the history, whatever is opened later.
+  if (sessionStorage.getItem("nothing-before") === location.pathname) history.replaceState({ ...history.state, first: true }, "");
+  sessionStorage.removeItem("nothing-before");
+
   const script = document.createElement("script");
   script.src = SDK;
   script.onload = () => setUp(window.Telegram.WebApp);
@@ -80,11 +84,14 @@ export function setUp(app) {
 }
 
 // The page before this one, with its filters. The bot can also open a store or the map directly: then there is no page before,
-// and the button leads to the catalogue (from the catalogue to the home page).
+// and the button leads to the catalogue, from there to the home page. The new page takes the place of this one:
+// otherwise the next Back would return here, and the two would send the visitor to each other without end.
 export function goBack(lang) {
-  if (cameFromOurPage()) return history.back();
+  if (!history.state?.first && cameFromOurPage()) return history.back();
   const catalogue = `/${lang}/stores`;
-  location.assign(location.pathname === catalogue ? `/${lang}` : catalogue);
+  const next = location.pathname === catalogue ? `/${lang}` : catalogue;
+  sessionStorage.setItem("nothing-before", next);
+  location.replace(next);
 }
 
 function cameFromOurPage() {

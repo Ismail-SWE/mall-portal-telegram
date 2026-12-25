@@ -67,6 +67,11 @@ describe("theme", () => {
   it("keeps Telegram's data for the next page, which has none in its address", () => {
     openWith(DARK);
     expect(JSON.parse(sessionStorage.getItem("__telegram__initParams")).tgWebAppVersion).toBe("8.0");
+    // A quick tap, before Telegram's own script has arrived: the next page is dark too.
+    root.removeAttribute("data-dark");
+    window.happyDOM.setURL("https://mall.example/uz/map");
+    new Function(themeScript)();
+    expect(root.hasAttribute("data-dark")).toBe(true);
   });
 });
 
@@ -113,7 +118,7 @@ describe("Mini App", () => {
   it("goes back to our page before, or to the catalogue when the bot opened this page", async () => {
     const { goBack } = await load();
     const back = vi.spyOn(history, "back").mockImplementation(() => {});
-    const go = vi.spyOn(location, "assign").mockImplementation(() => {});
+    const go = vi.spyOn(location, "replace").mockImplementation(() => {});
     const referrer = vi.spyOn(document, "referrer", "get");
 
     referrer.mockReturnValue("https://mall.example/uz/stores?q=sharf");
@@ -127,9 +132,15 @@ describe("Mini App", () => {
     }
     expect(back).toHaveBeenCalledTimes(1);
 
+    // The catalogue has now taken the place of the first page. Its referrer is our own page, but there is nothing to go back to.
+    referrer.mockReturnValue("https://mall.example/uz/map?store=nike");
     window.happyDOM.setURL("https://mall.example/uz/stores");
+    sessionStorage.setItem("__telegram__initParams", '{"tgWebAppVersion":"8.0"}');
+    await load();
     goBack("uz");
+    expect(back).toHaveBeenCalledTimes(1);
     expect(go).toHaveBeenLastCalledWith("/uz");
+    history.replaceState(null, "");
     vi.restoreAllMocks();
   });
 

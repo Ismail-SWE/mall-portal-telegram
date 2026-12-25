@@ -21,7 +21,9 @@ async function startWebhook(makeBot: MakeBot): Promise<RequestHandler> {
   const bot = makeBot(config.token, config.baseUrl, { client: { timeoutSeconds: 8 } });
   // Without a limit grammY would retry for as long as Telegram is unreachable.
   await bot.init(AbortSignal.timeout(5000) as Parameters<Bot["init"]>[0]);
-  return webhookCallback(bot, "express") as RequestHandler;
+  // An update that has begun counts as received, even when Telegram's own answers are slow: sent again,
+  // it would show the visitor the same store twice, or bring back a language that was deleted in between.
+  return webhookCallback(bot, "express", { onTimeout: "return" }) as RequestHandler;
 }
 
 export function botRouter(makeBot: MakeBot = createBot) {

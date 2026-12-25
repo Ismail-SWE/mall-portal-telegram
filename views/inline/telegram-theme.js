@@ -42,7 +42,8 @@ window.useTelegramTheme = (theme) => {
   try {
     // Where Telegram's own script keeps them for the next pages. That script arrives later; a quick tap must not lose them.
     if (sent.has("tgWebAppVersion")) sessionStorage.setItem("__telegram__initParams", JSON.stringify(Object.fromEntries(sent)));
-    theme = JSON.parse(sent.get("tgWebAppThemeParams") ?? sessionStorage.getItem("__telegram__themeParams"));
+    const kept = JSON.parse(sessionStorage.getItem("__telegram__initParams"))?.tgWebAppThemeParams ?? null;
+    theme = JSON.parse(sent.get("tgWebAppThemeParams") ?? sessionStorage.getItem("__telegram__themeParams") ?? kept);
   } catch {
     // A broken address or a closed storage: the ordinary colours.
   }

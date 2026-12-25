@@ -169,6 +169,10 @@ describe("stores", () => {
     expect(answer.data.filter((item) => item.startsWith("category:"))).toHaveLength(await Category.countDocuments({ isActive: true }));
   });
 
+  it("does not send half an emoji, which Telegram would refuse", async () => {
+    expect((await write(`${"x".repeat(99)}😀`)).text.isWellFormed()).toBe(true);
+  });
+
   it("lists every store of a category", async () => {
     const category = (await Category.findOne({ slug: "shoes" }).lean())!;
     const expected = await Store.find({ categoryId: category._id, isActive: true }).distinct("slug");
@@ -197,6 +201,14 @@ describe("stores", () => {
 
   it("keeps within the length of a picture's text and lets no markup in", async () => {
     const long = { uz: "<i>&".repeat(125), ru: "x" };
+    for (const text of [long.uz, "😀".repeat(250)]) {
+      await Store.updateOne({ slug: "nike" }, { description: { uz: text, ru: "x" }, workingHours: { uz: "<".repeat(80), ru: "x" } });
+      await Promotion.updateMany({ storeId: (await Store.findOne({ slug: "nike" }).lean())!._id }, { "title.uz": "&".repeat(120) });
+      const { text: answer } = await tap("store:nike");
+      const shown = answer.replace(/<\/?b>/g, "");
+      expect(shown).not.toContain("<");
+      expect(shown.replace(/&(amp|lt|gt);/g, "x").length).toBeLessThanOrEqual(1024);
+    }
     await Store.updateOne({ slug: "nike" }, { description: long, workingHours: { uz: "<".repeat(80), ru: "x" } });
     const { text } = await tap("store:nike");
     const shown = text.replace(/<\/?b>/g, "");
