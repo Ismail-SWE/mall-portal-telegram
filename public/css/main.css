@@ -1867,6 +1867,22 @@ a.option {
     gap: 2.25rem;
   }
 
+  /* The map page: the frame stands higher and ends above the bottom of the screen. */
+  .section:has(> .map-head h1) {
+    gap: 0.75rem;
+    margin-top: -0.75rem;
+  }
+
+  .map-head h1 {
+    font-size: 2.5rem;
+  }
+
+  /* 17.25rem is all that is not the drawing: the header, the title, the two bars of the frame and the air under it. The drawing
+     is 1.6 times as wide as high. On a very low screen it stops at 46rem, so that the names stay readable. */
+  .section:has(> .map-head h1) > .map {
+    grid-template-columns: min(100% - 21.25rem, max(46rem, (100dvh - 17.25rem) * 1.6)) minmax(16rem, 24rem);
+  }
+
   .map-store:has(.picture) {
     grid-template-columns: minmax(0, 1fr);
   }
