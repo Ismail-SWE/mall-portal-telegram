@@ -1,0 +1,28 @@
+// Which store stands where, written by hand from the demo plan. It is not read from seed-data.ts on purpose:
+// a mistake there must not change what the test expects.
+export const mapZones: Record<string, [floor: number, zoneId: string]> = {
+  "tom-ford": [1, "z-1-01"],
+  gucci: [1, "z-1-02"],
+  mothercare: [1, "z-1-03"],
+  adidas: [1, "z-1-04"],
+  dior: [1, "z-1-05"],
+  chanel: [1, "z-1-06"],
+  prada: [1, "z-1-08"],
+  lego: [1, "z-1-09"],
+  chicco: [1, "z-1-10"],
+  ecco: [1, "z-1-11"],
+  geox: [1, "z-1-12"],
+  loccitane: [1, "z-1-13"],
+  "max-mara": [2, "z-2-01"],
+  nike: [2, "z-2-02"],
+  starbucks: [2, "z-2-03"],
+  blackberry: [2, "z-2-04"],
+  saber: [2, "z-2-05"],
+  safia: [2, "z-2-06"],
+  "hugo-boss": [2, "z-2-08"],
+  pandora: [2, "z-2-09"],
+  carters: [2, "z-2-10"],
+  timberland: [2, "z-2-11"],
+  "yves-rocher": [2, "z-2-12"],
+  godiva: [2, "z-2-13"],
+};
