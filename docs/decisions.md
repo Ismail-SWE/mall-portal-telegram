@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — The promotions on the home page open with an event of the mall (now "Oilaviy dam olish kunlari")
+Why: the developer saw the coffee promotion in the middle right after Starbucks in the stores above, and the two rows looked the same. The middle card is now the first promotion of the whole mall without a discount: an event has no store card, so it cannot repeat one. When this event ends, the next one takes its place by itself.
+Rejected: naming this one promotion in the code (it ends on 18 January, and then the coffee could come back); moving it to the front of the list (the list stays in the order of the end date, and the first card has no neighbour on its left).
+Revisit when: the admin panel can choose the promotion to show first.
+
 ## 2026-12-25 — The map opens with Chanel chosen
 Why: the developer finds the empty "nothing chosen" card dull. With a store chosen, a visitor sees at once what the map does: the way, the pin and the details. The server does it when the address names no store and no room, so the home page gets it too. The address stays /map. After a wrong link nothing else is chosen, because another store would mislead.
 Rejected: choosing it in the browser (the empty card would flash first, and nothing would show without JavaScript).
