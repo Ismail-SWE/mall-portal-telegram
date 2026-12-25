@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — Pages are up to 88rem wide on large screens (on trial, not released)
+Why: at 70rem a third of a 1665 px window stayed empty, and the developer asked for less empty space. At 88rem the content fills about 83% of it. Windows under 80rem and phones do not change.
+Rejected: the whole window (cards grow too big on very wide monitors); a banner from edge to edge (it pushes the stores down).
+Revisit when: larger promotion pictures are ready: the 640 px ones look soft on the wide promotions page.
+
 ## 2026-12-24 — No winter hat on the home title (supersedes the hat in the two title decisions below)
 Why: the developer asked to take it off after seeing it live. The title is calmer; the snow and the frost already give the season.
 Rejected: hiding it in CSS (the picture would still be downloaded).

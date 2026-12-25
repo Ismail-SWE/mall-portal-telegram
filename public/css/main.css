@@ -1285,3 +1285,14 @@ button:hover {
     }
   }
 }
+
+/* Large screens: less empty space on both sides. Not the whole window, or the cards would grow too big. */
+@media (min-width: 80rem) {
+  .wrap {
+    max-width: 88rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.75rem, 13cqi, 4rem);
+  }
+}

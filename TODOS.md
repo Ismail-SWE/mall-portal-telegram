@@ -4,6 +4,7 @@ A 3D model of the building for Three.js is ready outside the repo (~/Desktop/moh
 Before 2026-12-29: renew the temporary Atlas network access.
 
 ## Open
+- [ ] Wider desktop page (88rem): release with the developer's OK; decide about sharper pictures for the promotions page
 - [ ] Stage 4: clear the kept pages when the admin saves a change
 - [ ] 0.2.6: open the bot on a real phone and check how fast it starts
 - [ ] After the winter: set SNOW to false in src/app.ts
