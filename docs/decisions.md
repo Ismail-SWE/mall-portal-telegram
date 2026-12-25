@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — The map opens with Chanel chosen
+Why: the developer finds the empty "nothing chosen" card dull. With a store chosen, a visitor sees at once what the map does: the way, the pin and the details. The server does it when the address names no store and no room, so the home page gets it too. The address stays /map. After a wrong link nothing else is chosen, because another store would mislead.
+Rejected: choosing it in the browser (the empty card would flash first, and nothing would show without JavaScript).
+Revisit when: Chanel leaves the mall (the map then opens with nothing chosen), or the admin wants to pick the store.
+
 ## 2026-12-25 — The map stands on burgundy, and the way is gold instead of red
 Why: the developer asked for a darker background and named burgundy. Four colours were compared on the real page. On burgundy (#6b2737) the white stores are clearest and it goes well with the emerald and gold of the site. The red way would not show on it, so the way, the pin and the edge of the chosen place are gold (#f2cf87).
 Rejected: dark green (the chosen store is green too and gets lost); mocha brown (calm, but dull beside the photos); dusty rose (white text on it is hard to read).
