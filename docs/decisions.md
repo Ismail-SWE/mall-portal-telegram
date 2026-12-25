@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — Only the band around the map is burgundy; the map itself is light (replaces "The map stands on burgundy")
+Why: the developer meant the edge around the map, not its whole surface, and did not like the dark map. The inside is now the colour of the page (#f8f5ef), and the way is red again, which is clear on a light surface.
+Rejected: burgundy also behind the parking and the legend at the bottom (again a large dark area).
+Revisit when: the brand colours of the site change.
+
 ## 2026-12-25 — The promotions on the home page open with an event of the mall (now "Oilaviy dam olish kunlari")
 Why: the developer saw the coffee promotion in the middle right after Starbucks in the stores above, and the two rows looked the same. The middle card is now the first promotion of the whole mall without a discount: an event has no store card, so it cannot repeat one. When this event ends, the next one takes its place by itself.
 Rejected: naming this one promotion in the code (it ends on 18 January, and then the coffee could come back); moving it to the front of the list (the list stays in the order of the end date, and the first card has no neighbour on its left).
