@@ -22,6 +22,7 @@ Source: Khusniddin, 2026-12-25, after opening 0.3.1 on a phone ("rasm to'liq ko'
 
 ### Fixed
 - On a phone the card of a chosen store shows the whole picture, not a narrow part of it.
+- The card under the map, before a tap and after it is closed, has the same low form; it was still the large one.
 
 ## 2026-12-25 — The whole floor on a phone screen (0.3.1)
 Source: Khusniddin, 2026-12-25, after trying the map in Telegram on a phone ("xaritadagi elementlar juda katta", "qo'l bilan surishga sabab bo'lmoqda")
