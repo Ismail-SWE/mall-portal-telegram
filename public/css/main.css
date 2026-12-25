@@ -1926,15 +1926,15 @@ a.option {
   }
 
   .helper img {
-    width: 6.5rem;
+    width: 4.75rem;
   }
 
   .helper-hello:not([hidden]) {
     display: block;
-    max-width: 12rem;
-    padding: 0.625rem 1rem;
+    max-width: 11rem;
+    padding: 0.5rem 0.875rem;
     color: var(--accent-dark);
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
     font-weight: 600;
     line-height: 1.35;
     background: var(--surface);
