@@ -305,14 +305,21 @@ main.wrap {
   display: grid;
   /* minmax(0, ...) stops wide content from stretching the page sideways. */
   grid-template-columns: minmax(0, 1fr);
-  gap: 2rem;
+  /* Air between the parts of a page: much more than inside a part, so that each one is seen as a whole. */
+  gap: 3.5rem;
   padding-top: 1.25rem;
 }
 
 .section {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--gap);
+  gap: 1.125rem;
+}
+
+/* The title of a page and the filters belong to what comes right after them. */
+main > h1 + .section,
+.section:has(> .filters) + .section {
+  margin-top: -1.75rem;
 }
 
 .section-head {
@@ -1761,9 +1768,9 @@ a.option {
 
   /* The whole floor stays visible on a laptop screen, with the store beside it. */
   .map {
-    grid-template-columns: minmax(0, 1fr) minmax(18rem, 25rem);
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 19rem);
     align-items: start;
-    gap: 1.25rem;
+    gap: 2.25rem;
   }
 
   .map-store:has(.picture) {
@@ -1775,8 +1782,11 @@ a.option {
   }
 
   .map-store-text {
-    gap: 0.75rem;
-    padding: 1.5rem;
+    padding: 1.25rem;
+  }
+
+  .map-store h2 {
+    font-size: 1.75rem;
   }
 
   .site-nav {
@@ -1820,8 +1830,17 @@ a.option {
   }
 
   main.wrap {
-    gap: 3rem;
+    gap: 5.5rem;
     padding-top: 1.75rem;
+  }
+
+  .section {
+    gap: 1.5rem;
+  }
+
+  main > h1 + .section,
+  .section:has(> .filters) + .section {
+    margin-top: -3rem;
   }
 }
 
