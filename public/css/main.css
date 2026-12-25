@@ -1757,7 +1757,7 @@ a.option {
 
   /* The dashes walk to the store for a moment, then stand still. */
   .route polyline {
-    animation: walk 1.2s linear 3;
+    animation: walk 3.6s linear;
   }
 
   /* The way keeps moving while live.js allows it; the pause button of the site stops it too. */
