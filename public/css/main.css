@@ -40,6 +40,8 @@
   --muted: #5a645f;
   --walnut: #7a4f2e;
   --sand: #f1e7da;
+  --floor: #e3d5c1;
+  --floor-line: #c9b697;
   --display: Cormorant, "Cormorant stand-in", Georgia, serif;
   --accent: #0f5c4a;
   --accent-dark: #0a4236;
@@ -1066,7 +1068,7 @@ a.option {
   display: grid;
   place-items: center;
   aspect-ratio: 9 / 20;
-  background: var(--sand);
+  background: var(--floor);
   border-radius: calc(var(--radius) * 1.5);
 }
 
@@ -1085,6 +1087,12 @@ a.option {
   border-radius: calc(var(--radius) * 1.5);
 }
 
+/* One calm surface without lines, a little darker than the page: the white stores stand out on it. */
+.map-frame {
+  background: var(--floor);
+  border: 0;
+}
+
 /* map.js moves the drawing inside this box. */
 .map-view {
   overflow-x: auto;
@@ -1101,16 +1109,8 @@ a.option {
   -webkit-tap-highlight-color: transparent;
 }
 
-.plan-floor {
-  fill: var(--page);
-  stroke: var(--line);
-  stroke-width: 3;
-}
-
 .plan-hall {
   fill: var(--surface);
-  stroke: #d9b878;
-  stroke-width: 2;
 }
 
 /* Rooms that are not stores: no green edge, because they cannot be chosen. */
@@ -1250,17 +1250,17 @@ a.option {
 
 .place-free rect {
   fill: url("#free");
-  stroke: var(--line);
+  stroke: var(--floor-line);
   stroke-width: 3;
 }
 
 .place-free text {
   font-size: 26px;
-  fill: var(--muted);
+  fill: var(--walnut);
 }
 
 #free path {
-  stroke: var(--line);
+  stroke: var(--floor-line);
   stroke-width: 10;
 }
 
@@ -1338,8 +1338,8 @@ a.option {
   gap: 0 1rem;
   min-height: 3.5rem;
   padding: 0.25rem 10rem 0.25rem 1rem;
+  color: var(--ink);
   font-size: 0.8125rem;
-  border-top: 1px solid var(--line);
 }
 
 .map-legend span::before {
@@ -1362,7 +1362,7 @@ a.option {
 }
 
 .map-legend .legend-free::before {
-  background: var(--line);
+  background: var(--floor-line);
   border-radius: 0.125rem;
 }
 
