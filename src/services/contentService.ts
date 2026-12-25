@@ -1,4 +1,4 @@
-import type { ClientSession, Model, Types } from "mongoose";
+import type { ClientSession, Document, Model, Types } from "mongoose";
 import { requireDb } from "../db.js";
 import { FormError } from "../lib/formError.js";
 import { HttpError } from "../lib/httpError.js";
@@ -26,6 +26,10 @@ async function take<T>(model: Model<T>, id: string, session: ClientSession) {
   if (!record) throw new HttpError(404, "Record not found");
   return record;
 }
+
+// The parts of the record that are different now, for the history. Asked before saving. The rest follows from these by itself.
+const FOLLOWS = ["searchText", "searchKey", "floorId", "type"];
+const changed = (record: Document) => [...new Set(record.directModifiedPaths().map((path) => path.split(".")[0]!))].filter((path) => !FOLLOWS.includes(path));
 
 // Two admins at the same moment: the unique rules of the database let only one through.
 function explainDuplicate(error: unknown): never {
@@ -62,8 +66,9 @@ export async function saveStore(actor: Actor, id: string | null, input: StoreInp
     store.set({ ...input, floorId: floor._id, ...searchFields(input) });
     await checkPlace(store, session);
     if (!store.isModified()) return null;
+    const fields = id ? changed(store) : undefined;
     await store.save({ session });
-    return { action: id ? "update" : "create", entityType: "store", entityId: store._id, entityName: store.name.uz };
+    return { fields, action: id ? "update" : "create", entityType: "store", entityId: store._id, entityName: store.name.uz };
   }).catch(explainDuplicate);
 }
 
@@ -96,8 +101,9 @@ export async function saveCategory(actor: Actor, id: string | null, input: Categ
     const category = id ? await take(Category, id, session) : new Category({ slug: await freeSlug(Category, input.name.uz, session) });
     category.set(input);
     if (!category.isModified()) return null;
+    const fields = id ? changed(category) : undefined;
     await category.save({ session });
-    return { action: id ? "update" : "create", entityType: "category", entityId: category._id, entityName: category.name.uz };
+    return { fields, action: id ? "update" : "create", entityType: "category", entityId: category._id, entityName: category.name.uz };
   }).catch(explainDuplicate);
 }
 
@@ -141,8 +147,9 @@ export async function savePromotion(actor: Actor, id: string | null, input: Prom
       endsAt: startOfDay(addDays(lastDay, 1)),
     });
     if (!promotion.isModified()) return null;
+    const fields = id ? changed(promotion) : undefined;
     await promotion.save({ session });
-    return { action: id ? "update" : "create", entityType: "promotion", entityId: promotion._id, entityName: promotion.title.uz };
+    return { fields, action: id ? "update" : "create", entityType: "promotion", entityId: promotion._id, entityName: promotion.title.uz };
   });
 }
 
@@ -173,8 +180,9 @@ export async function saveFloor(actor: Actor, id: string, input: FloorInput): Pr
     floor.set("name", input.name);
     for (const zone of floor.zones) zone.label = input.labels.get(zone.zoneId) ?? zone.label;
     if (!floor.isModified()) return null;
+    const fields = changed(floor);
     await floor.save({ session });
-    return { action: "update", entityType: "floor", entityId: floor._id, entityName: floor.name.uz };
+    return { fields, action: "update", entityType: "floor", entityId: floor._id, entityName: floor.name.uz };
   });
 }
 
@@ -184,8 +192,9 @@ export async function saveSettings(actor: Actor, input: SettingsInput): Promise<
     const isNew = mall.isNew;
     mall.set(input);
     if (!mall.isModified()) return null;
+    const fields = isNew ? undefined : changed(mall);
     await mall.save({ session });
-    return { action: isNew ? "create" : "update", entityType: "settings", entityId: mall._id, entityName: mall.name.uz };
+    return { fields, action: isNew ? "create" : "update", entityType: "settings", entityId: mall._id, entityName: mall.name.uz };
   });
 }
 

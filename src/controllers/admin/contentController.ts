@@ -7,8 +7,10 @@ import { actor } from "../../middleware/adminSession.js";
 import * as content from "../../services/contentService.js";
 import { findMall } from "../../services/mallService.js";
 import { categoryForm, floorForm, promotionForm, readForm, settingsForm, storeForm } from "../../validators/adminForms.js";
+import { promotionList, storeList } from "../../validators/adminLists.js";
 import { promotionDates } from "../present.js";
-import { crud, notice, submit, type Values } from "./crud.js";
+import { crud, notice, problems, submit, type Values } from "./crud.js";
+import { address, column, matcher, options, sorted } from "./lists.js";
 
 type Item<T extends (...args: any) => Promise<any[]>> = Awaited<ReturnType<T>>[number];
 type Store = Item<typeof content.readStores>;
@@ -17,36 +19,74 @@ type Promotion = Item<typeof content.readPromotions>;
 
 const byId = async <T extends { _id: unknown }>(list: Promise<T[]>, id: string) => (await list).find((item) => String(item._id) === id);
 
-// The ready pictures, and the present one of the record if it is not among them.
+// The ready pictures in two groups, and before them the present one of the record if it is not among them.
 function pictures(chosen: unknown, current?: string | null) {
-  const list = current && !PICTURES.includes(current) ? [current, ...PICTURES] : PICTURES;
-  return list.map((value) => ({
-    value,
-    url: fresh(value),
-    name: value.split("/").at(-1)!.replace(/^promo-|\.\w+$/g, ""),
-    selected: value === chosen,
-  }));
+  const tile = (value: string) => ({ value, url: fresh(value), name: value.split("/").at(-1)!.replace(/^promo-|\.\w+$/g, ""), selected: value === chosen });
+  const group = (title: string, list: string[]) => ({ title, pictures: list.map(tile) });
+  return {
+    chosenPicture: PICTURES.includes(String(chosen)) || chosen === current ? chosen && fresh(String(chosen)) : undefined,
+    pictureGroups: [
+      ...(current && !PICTURES.includes(current) ? [group("Hozirgi rasm", [current])] : []),
+      group("Umumiy suratlar", PICTURES.filter((picture) => picture.startsWith("/img/photos/"))),
+      group("Do'kon suratlari", PICTURES.filter((picture) => picture.startsWith("/img/stores/"))),
+    ],
+  };
 }
 
 export const storesAdmin = crud<Store>({
   path: "stores",
   title: "Do'konlar",
   newTitle: "Yangi do'kon",
-  list: async () => {
+  one: "Do'kon",
+  list: async (query) => {
+    const params = storeList.parse(query);
     const [stores, categories, floors] = await Promise.all([content.readStores(), content.readCategories(), content.readFloors()]);
-    const labels = new Map(floors.flatMap((floor) => floor.zones.map((zone) => [zone.zoneId, `${floor.name.uz}, ${zone.label}`])));
-    return stores.map((store) => ({
-      id: store._id,
-      name: store.name.uz,
-      picture: store.imageUrl && fresh(store.imageUrl),
-      details: [categories.find((category) => category._id.equals(store.categoryId))?.name.uz, labels.get(store.zoneId)].filter(Boolean).join(" · "),
-      hidden: !store.isActive,
-    }));
+    const places = new Map(floors.flatMap((floor) => floor.zones.map((zone) => [zone.zoneId, { floor: floor.name.uz, label: zone.label }])));
+    const matches = matcher(params.q);
+    const rows = stores
+      .map((store) => ({
+        store,
+        id: store._id,
+        name: store.name.uz,
+        picture: store.imageUrl && fresh(store.imageUrl),
+        category: categories.find((category) => category._id.equals(store.categoryId))?.name.uz ?? "",
+        place: places.get(store.zoneId),
+        hidden: !store.isActive,
+      }))
+      .filter(
+        ({ store, category }) =>
+          matches(store.name.uz, store.name.ru, category, ...store.keywords) &&
+          (!params.category || String(store.categoryId) === params.category) &&
+          (!params.floor || String(store.floorId) === params.floor) &&
+          (!params.status || store.isActive === (params.status === "shown")),
+      );
+    return {
+      params,
+      back: address({ ...params, sort: params.sort === "place" ? "" : params.sort }),
+      filtered: Boolean(params.q || params.category || params.floor || params.status),
+      total: stores.length,
+      rows: sorted(rows, params.sort, {
+        place: ({ store }) => store.zoneId,
+        name: ({ name }) => name,
+        category: ({ category }) => category,
+        changed: ({ store }) => store.updatedAt.getTime(),
+      }).map(({ store: _store, ...row }) => row),
+      columns: { name: column(params, "name", "Do'kon"), category: column(params, "category", "Kategoriya"), place: column(params, "place", "Joyi") },
+      filters: {
+        categories: categories.map((category) => ({ value: category._id, name: category.name.uz, selected: String(category._id) === params.category })),
+        floors: floors.map((floor) => ({ value: floor._id, name: floor.name.uz, selected: String(floor._id) === params.floor })),
+        statuses: options({ shown: "Saytda", hidden: "Yashirilgan" }, params.status),
+        sorts: options(
+          { place: "Joyi bo'yicha", "-place": "Joyi, teskari", name: "Nomi, A dan Z ga", "-name": "Nomi, Z dan A ga", category: "Kategoriya bo'yicha", "-category": "Kategoriya, teskari", "-changed": "Oxirgi o'zgarganlar" },
+          params.sort,
+        ),
+      },
+    };
   },
   find: (id) => byId(content.readStores(), id),
   name: (store) => store.name.uz,
   isActive: (store) => store.isActive,
-  values: (store) => ({
+  values: (store, query) => ({
     name_uz: store?.name.uz,
     name_ru: store?.name.ru,
     description_uz: store?.description.uz,
@@ -54,7 +94,8 @@ export const storesAdmin = crud<Store>({
     hours_uz: store?.workingHours?.uz,
     hours_ru: store?.workingHours?.ru,
     categoryId: store && String(store.categoryId),
-    zoneId: store?.zoneId,
+    // From a free place on the first page of the panel. The list of the form holds only free places, so any other text chooses nothing.
+    zoneId: store ? store.zoneId : (query as Values | undefined)?.zoneId,
     keywords: store?.keywords.join(", "),
     phone: store?.phone,
     telegramUrl: store?.telegramUrl,
@@ -71,11 +112,11 @@ export const storesAdmin = crud<Store>({
         name: floor.name.uz,
         places: floor.zones
           .filter((zone) => !taken.has(zone.zoneId))
-          .map((zone) => ({ value: zone.zoneId, name: zone.label, selected: zone.zoneId === values.zoneId })),
+          .map((zone) => ({ value: zone.zoneId, name: `${zone.label} (${floor.name.uz})`, selected: zone.zoneId === values.zoneId })),
       })),
       // A hidden store whose place was given to another one.
       lostPlace: Boolean(record && taken.has(record.zoneId)),
-      pictures: pictures(values.imageUrl, record?.imageUrl),
+      ...pictures(values.imageUrl, record?.imageUrl),
     };
   },
   save: async (who, id, body, record) => content.saveStore(who, id, readForm(storeForm(record?.imageUrl), body)),
@@ -87,14 +128,19 @@ export const categoriesAdmin = crud<Category>({
   path: "categories",
   title: "Kategoriyalar",
   newTitle: "Yangi kategoriya",
+  one: "Kategoriya",
   list: async () => {
     const [categories, stores] = await Promise.all([content.readCategories(), content.readStores()]);
-    return categories.map((category) => ({
-      id: category._id,
-      name: category.name.uz,
-      details: `${stores.filter((store) => store.isActive && category._id.equals(store.categoryId)).length} ta faol do'kon`,
-      hidden: !category.isActive,
-    }));
+    return {
+      rows: categories.map((category) => ({
+        id: category._id,
+        name: category.name.uz,
+        nameRu: category.name.ru,
+        order: category.order,
+        stores: stores.filter((store) => store.isActive && category._id.equals(store.categoryId)).length,
+        hidden: !category.isActive,
+      })),
+    };
   },
   find: (id) => byId(content.readCategories(), id),
   name: (category) => category.name.uz,
@@ -108,33 +154,59 @@ export const categoriesAdmin = crud<Category>({
 // endsAt is the first moment after the promotion.
 const lastDay = (promotion: Promotion) => tashkentDay(new Date(promotion.endsAt.getTime() - 1));
 
-function promotionState(promotion: Promotion, now = new Date()): string {
-  if (promotion.endsAt <= now) return "tugagan";
-  return promotion.startsAt > now ? "hali boshlanmagan" : "hozir ko'rinadi";
+const STATES = { now: "Hozir ko'rinadi", soon: "Boshlanmagan", over: "Tugagan", hidden: "Yashirilgan" };
+
+function promotionState(promotion: Promotion, now = new Date()): keyof typeof STATES {
+  if (!promotion.isActive) return "hidden";
+  if (promotion.endsAt <= now) return "over";
+  return promotion.startsAt > now ? "soon" : "now";
 }
 
 export const promotionsAdmin = crud<Promotion>({
   path: "promotions",
   title: "Aksiyalar",
   newTitle: "Yangi aksiya",
-  list: async () => {
+  one: "Aksiya",
+  list: async (query) => {
+    const params = promotionList.parse(query);
     const [promotions, stores] = await Promise.all([content.readPromotions(), content.readStores()]);
-    return promotions.map((promotion) => {
-      const store = stores.find((item) => promotion.storeId?.equals(item._id));
-      return {
-        id: promotion._id,
-        name: promotion.title.uz,
-        picture: promotion.imageUrl && fresh(promotion.imageUrl),
-        details: [
-          promotion.type === "store" ? (store?.name.uz ?? "Do'kon topilmadi") : "Savdo markazi",
-          promotionDates(promotion.startsAt, promotion.endsAt, "uz"),
-          promotion.isActive && store && !store.isActive ? "do'koni yashirilgan" : promotion.isActive && promotionState(promotion),
-        ]
-          .filter(Boolean)
-          .join(" · "),
-        hidden: !promotion.isActive,
-      };
-    });
+    const matches = matcher(params.q);
+    const rows = promotions
+      .map((promotion) => {
+        const store = stores.find((item) => promotion.storeId?.equals(item._id));
+        const state = promotionState(promotion);
+        // Its store is hidden, so shoppers do not see the promotion either.
+        const storeHidden = state === "now" && store?.isActive === false;
+        return {
+          promotion,
+          state: storeHidden ? "hidden" : state,
+          id: promotion._id,
+          name: promotion.title.uz,
+          picture: promotion.imageUrl && fresh(promotion.imageUrl),
+          owner: promotion.type === "store" ? (store?.name.uz ?? "Do'kon topilmadi") : "Savdo markazi",
+          discount: promotion.discountPercent && `−${promotion.discountPercent}%`,
+          dates: promotionDates(promotion.startsAt, promotion.endsAt, "uz"),
+          status: storeHidden ? "Do'koni yashirilgan" : STATES[state],
+          hidden: !promotion.isActive,
+        };
+      })
+      .filter(
+        ({ promotion, owner, state }) =>
+          matches(promotion.title.uz, promotion.title.ru, owner) && (!params.owner || promotion.type === params.owner) && (!params.status || state === params.status),
+      );
+    return {
+      params,
+      back: address({ ...params, sort: params.sort === "-end" ? "" : params.sort }),
+      filtered: Boolean(params.q || params.owner || params.status),
+      total: promotions.length,
+      rows: sorted(rows, params.sort, { end: ({ promotion }) => promotion.endsAt.getTime(), name: ({ name }) => name }).map(({ promotion: _promotion, ...row }) => ({ ...row, live: row.state === "now" })),
+      columns: { name: column(params, "name", "Aksiya"), end: column(params, "end", "Muddati") },
+      filters: {
+        owners: options({ mall: "Savdo markazi", store: "Do'konlar" }, params.owner),
+        statuses: options(STATES, params.status),
+        sorts: options({ "-end": "Kech tugaydigan", end: "Tez tugaydigan", name: "Nomi, A dan Z ga", "-name": "Nomi, Z dan A ga" }, params.sort),
+      },
+    };
   },
   find: (id) => byId(content.readPromotions(), id),
   name: (promotion) => promotion.title.uz,
@@ -156,7 +228,7 @@ export const promotionsAdmin = crud<Promotion>({
       name: store.isActive ? store.name.uz : `${store.name.uz} (yashirilgan)`,
       selected: String(store._id) === values.storeId,
     })),
-    pictures: pictures(values.imageUrl, record?.imageUrl),
+    ...pictures(values.imageUrl, record?.imageUrl),
   }),
   save: async (who, id, body, record) => content.savePromotion(who, id, readForm(promotionForm(record?.imageUrl), body)),
   setActive: content.setPromotionActive,
@@ -185,11 +257,14 @@ async function floorsPage(failed?: { id: string; values: Values; errors: Record<
         title: floor.name.uz,
         values,
         errors: mine?.errors ?? {},
+        problems: mine && problems(mine.errors, `f${floor.number}-`),
+        prefix: `f${floor.number}-`,
         places: floor.zones.map((zone) => ({
           field: `label_${zone.zoneId}`,
+          prefix: `f${floor.number}-`,
           label: values[`label_${zone.zoneId}`],
           error: mine?.errors[`label_${zone.zoneId}`],
-          store: stores.find((store) => store.isActive && store.zoneId === zone.zoneId)?.name.uz ?? "Bo'sh joy",
+          store: stores.find((store) => store.isActive && store.zoneId === zone.zoneId)?.name.uz,
         })),
       };
     }),
@@ -197,7 +272,7 @@ async function floorsPage(failed?: { id: string; values: Values; errors: Record<
 }
 
 export const showFloors: RequestHandler = async (req, res) => {
-  res.render("admin/floors", { ...(await floorsPage()), notice: notice(req) });
+  res.render("admin/floors", { ...(await floorsPage()), notice: notice(req, "Qavat") });
 };
 
 export const sendFloor: RequestHandler<{ id: string }> = async (req, res) => {
@@ -215,7 +290,7 @@ export const sendFloor: RequestHandler<{ id: string }> = async (req, res) => {
 /* The mall itself */
 
 const settingsPage = (values: Values, errors: Record<string, string> = {}) => ({
-  layout: "admin", title: "Savdo markazi sozlamalari", section: { settings: true }, values, errors,
+  layout: "admin", title: "Savdo markazi sozlamalari", section: { settings: true }, values, errors, problems: problems(errors),
 });
 
 export const showSettings: RequestHandler = async (req, res) => {
@@ -233,7 +308,7 @@ export const showSettings: RequestHandler = async (req, res) => {
     telegramUrl: mall?.telegramUrl,
     mapUrl: mall?.mapUrl,
   };
-  res.render("admin/settings", { ...settingsPage(values), notice: notice(req) });
+  res.render("admin/settings", { ...settingsPage(values), notice: notice(req, "Sozlamalar") });
 };
 
 export const sendSettings: RequestHandler = (req, res) =>

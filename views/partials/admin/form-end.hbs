@@ -1,18 +1,13 @@
 {{!-- After the main form: hiding and deleting are separate forms with their own buttons. --}}
 {{#if existing}}
-<section class="panel state">
-  <h2>Holati: {{#if isActive}}saytda ko'rinadi{{else}}yashirilgan{{/if}}</h2>
+<aside class="state-panel">
+  <h2>Saytdagi holati</h2>
+  <p>{{#if isActive}}<span class="status">Saytda ko'rinadi</span>{{else}}<span class="status off">Yashirilgan</span>{{/if}}</p>
   <form method="post" action="{{action}}/{{#if isActive}}hide{{else}}show{{/if}}">
-    <input type="hidden" name="csrf" value="{{@root.csrf}}">
-    <button class="quiet">{{#if isActive}}Saytdan yashirish{{else}}Saytda ko'rsatish{{/if}}</button>
+    <input type="hidden" name="csrf" value="{{@root.csrf}}"><input type="hidden" name="back" value="{{back}}">
+    <button class="button quiet">{{#if isActive}}{{> admin/icon id="hide"}} Saytdan yashirish{{else}}{{> admin/icon id="show"}} Saytda ko'rsatish{{/if}}</button>
   </form>
-  <details>
-    <summary>Butunlay o'chirish</summary>
-    <p>«{{title}}» bazadan o'chadi. Buni ortga qaytarib bo'lmaydi. Vaqtincha kerak bo'lmasa, yashirish yetarli.</p>
-    <form method="post" action="{{action}}/delete">
-      <input type="hidden" name="csrf" value="{{@root.csrf}}">
-      <button class="danger">Ha, o'chirilsin</button>
-    </form>
-  </details>
-</section>
+  <button class="button quiet bad" type="button" popovertarget="delete-{{id}}">{{> admin/icon id="delete"}} O'chirish</button>
+  {{> admin/confirm name=title}}
+</aside>
 {{/if}}

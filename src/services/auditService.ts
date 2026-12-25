@@ -5,8 +5,8 @@ import { forgetPages } from "./pageCache.js";
 
 export type Actor = { _id: Types.ObjectId; name: string };
 export type EntityType = "admin" | "store" | "category" | "promotion" | "floor" | "settings";
-type Action = "create" | "update" | "delete" | "deactivate" | "activate" | "login" | "logout";
-export type Entry = { action: Action; entityType: EntityType; entityId?: Types.ObjectId; entityName?: string };
+export type Action = "create" | "update" | "delete" | "deactivate" | "activate" | "login" | "logout";
+export type Entry = { action: Action; entityType: EntityType; entityId?: Types.ObjectId; entityName?: string; fields?: string[] };
 
 const PAGE = 30;
 
@@ -27,9 +27,9 @@ export async function withAudit(actor: Actor, work: (session: ClientSession) => 
 }
 
 // The newest first. One more than a page is read, to know whether there is a next page.
-export async function listAudit(page = 1, size = PAGE) {
+export async function listAudit({ page = 1, size = PAGE, entityType, action }: { page?: number; size?: number; entityType?: EntityType; action?: Action } = {}) {
   await requireDb();
-  const entries = await AuditLog.find()
+  const entries = await AuditLog.find({ ...(entityType && { entityType }), ...(action && { action }) })
     .sort({ createdAt: -1, _id: -1 })
     .skip((page - 1) * size)
     .limit(size + 1)

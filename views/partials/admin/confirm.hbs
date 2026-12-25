@@ -1,0 +1,9 @@
+<div class="confirm" id="delete-{{id}}" popover role="dialog" aria-labelledby="delete-{{id}}-title">
+  <h2 id="delete-{{id}}-title">«{{name}}» o'chirilsinmi?</h2>
+  <p>U bazadan butunlay o'chadi, ortga qaytarib bo'lmaydi. Vaqtincha kerak bo'lmasa, yashirish yetarli.</p>
+  <form method="post" action="{{@root.home}}/{{id}}/delete">
+    <input type="hidden" name="csrf" value="{{@root.csrf}}"><input type="hidden" name="back" value="{{@root.back}}">
+    <button class="button quiet" type="button" popovertarget="delete-{{id}}" popovertargetaction="hide" autofocus>Bekor qilish</button>
+    <button class="button danger">Ha, o'chirilsin</button>
+  </form>
+</div>

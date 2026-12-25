@@ -38,6 +38,8 @@ const securityHeaders = helmet({
       styleSrc: ["'self'"],
       imgSrc: ["'self'"],
       fontSrc: ["'self'"],
+      // The lists are filtered without reloading the page (public/js/admin.js).
+      connectSrc: ["'self'"],
       formAction: ["'self'"],
       baseUri: ["'none'"],
       frameAncestors: ["'none'"],

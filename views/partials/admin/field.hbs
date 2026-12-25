@@ -1,5 +1,5 @@
 <p class="field{{#if error}} wrong{{/if}}">
-  <label for="{{id}}{{name}}">{{label}}{{#unless required}} <small>ixtiyoriy</small>{{/unless}}</label>
-  <input id="{{id}}{{name}}" name="{{name}}" type="{{#if type}}{{type}}{{else}}text{{/if}}" value="{{value}}"{{#if max}} maxlength="{{max}}"{{/if}}{{#if required}} required{{/if}}{{#if mode}} inputmode="{{mode}}"{{/if}} aria-describedby="{{id}}{{name}}-note"{{#if error}} aria-invalid="true"{{/if}}>
-  <span class="note" id="{{id}}{{name}}-note">{{#if error}}{{error}}{{else}}{{hint}}{{/if}}</span>
+  <label for="{{prefix}}{{name}}">{{label}}{{#unless required}} <small>ixtiyoriy</small>{{/unless}}</label>
+  <input id="{{prefix}}{{name}}" name="{{name}}" type="{{#if type}}{{type}}{{else}}text{{/if}}" value="{{value}}"{{#if max}} maxlength="{{max}}"{{/if}}{{#if required}} required{{/if}}{{#if mode}} inputmode="{{mode}}"{{/if}} aria-describedby="{{prefix}}{{name}}-note"{{#if error}} aria-invalid="true"{{/if}}>
+  <span class="note" id="{{prefix}}{{name}}-note">{{#if error}}{{error}}{{else}}{{hint}}{{/if}}</span>
 </p>

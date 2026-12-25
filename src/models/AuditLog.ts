@@ -12,6 +12,8 @@ const auditLogSchema = new Schema(
     entityType: { type: String, required: true },
     entityId: { type: Schema.Types.ObjectId },
     entityName: String,
+    // Which parts were different after an edit: names only ("phone"), never the values.
+    fields: { type: [String], default: undefined },
   },
   // Records are only added, never edited.
   { timestamps: { createdAt: true, updatedAt: false } },

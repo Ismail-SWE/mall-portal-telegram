@@ -1,36 +1,57 @@
-<p><a href="{{home}}">← Ro'yxatga qaytish</a></p>
-<h1>{{title}}</h1>
-{{#if errors.form}}<p class="problem" role="alert">{{errors.form}}</p>{{/if}}
+{{> admin/form-start}}
+<div class="edit">
 <form class="panel" method="post" action="{{action}}">
   <input type="hidden" name="csrf" value="{{csrf}}">
-  <div class="pair">
-    {{> admin/field name="name_uz" label="Nomi, o'zbekcha" value=values.name_uz error=errors.name_uz max=80 required=true}}
-    {{> admin/field name="name_ru" label="Nomi, ruscha" value=values.name_ru error=errors.name_ru max=80 required=true}}
-    {{> admin/area name="description_uz" label="Tavsif, o'zbekcha" value=values.description_uz error=errors.description_uz max=500 required=true}}
-    {{> admin/area name="description_ru" label="Tavsif, ruscha" value=values.description_ru error=errors.description_ru max=500 required=true}}
-    <p class="field{{#if errors.categoryId}} wrong{{/if}}">
-      <label for="categoryId">Kategoriya</label>
-      <select id="categoryId" name="categoryId" required aria-describedby="categoryId-note">
-        <option value="">Tanlang</option>
-        {{#each categories}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{name}}</option>{{/each}}
-      </select>
-      <span class="note" id="categoryId-note">{{errors.categoryId}}</span>
-    </p>
-    <p class="field{{#if errors.zoneId}} wrong{{/if}}">
-      <label for="zoneId">Xaritadagi joyi</label>
-      <select id="zoneId" name="zoneId" required aria-describedby="zoneId-note">
-        <option value="">Tanlang</option>
-        {{#each floors}}<optgroup label="{{name}}">{{#each places}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{name}}</option>{{/each}}</optgroup>{{/each}}
-      </select>
-      <span class="note" id="zoneId-note">{{#if errors.zoneId}}{{errors.zoneId}}{{else if lostPlace}}Avvalgi joyini boshqa do'kon egallagan, yangisini tanlang{{else}}Faqat bo'sh joylar ko'rsatiladi{{/if}}</span>
-    </p>
-    {{> admin/field name="phone" label="Telefon" value=values.phone error=errors.phone type="tel" max=30 hint="+998 90 123 45 67"}}
-    {{> admin/field name="telegramUrl" label="Telegram" value=values.telegramUrl error=errors.telegramUrl max=100 hint="@nom yoki https://t.me/nom"}}
-    {{> admin/field name="hours_uz" label="Ish vaqti, o'zbekcha" value=values.hours_uz error=errors.hours_uz max=80 hint="Bo'sh bo'lsa, savdo markazining ish vaqti"}}
-    {{> admin/field name="hours_ru" label="Ish vaqti, ruscha" value=values.hours_ru error=errors.hours_ru max=80}}
-  </div>
-  {{> admin/area name="keywords" label="Qidiruv so'zlari" value=values.keywords error=errors.keywords max=1000 hint="Vergul bilan ajrating: krossovka, sport, кроссовки"}}
+  <input type="hidden" name="back" value="{{back}}">
+  <section class="part">
+    <h2>Asosiy ma'lumot</h2>
+    <div class="pair">
+      {{> admin/field name="name_uz" label="Nomi, o'zbekcha" value=values.name_uz error=errors.name_uz max=80 required=true}}
+      {{> admin/field name="name_ru" label="Nomi, ruscha" value=values.name_ru error=errors.name_ru max=80 required=true}}
+      {{> admin/area name="description_uz" label="Tavsif, o'zbekcha" value=values.description_uz error=errors.description_uz max=500 required=true}}
+      {{> admin/area name="description_ru" label="Tavsif, ruscha" value=values.description_ru error=errors.description_ru max=500 required=true}}
+    </div>
+  </section>
+  <section class="part">
+    <h2>Qayerda</h2>
+    <div class="pair">
+      <p class="field{{#if errors.categoryId}} wrong{{/if}}">
+        <label for="categoryId">Kategoriya</label>
+        <select id="categoryId" name="categoryId" required aria-describedby="categoryId-note"{{#if errors.categoryId}} aria-invalid="true"{{/if}}>
+          <option value="">Tanlang</option>
+          {{#each categories}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{name}}</option>{{/each}}
+        </select>
+        <span class="note" id="categoryId-note">{{errors.categoryId}}</span>
+      </p>
+      <p class="field{{#if errors.zoneId}} wrong{{/if}}">
+        <label for="zoneId">Xaritadagi joyi</label>
+        <select id="zoneId" name="zoneId" required aria-describedby="zoneId-note"{{#if errors.zoneId}} aria-invalid="true"{{/if}}>
+          <option value="">Tanlang</option>
+          {{#each floors}}<optgroup label="{{name}}">{{#each places}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{name}}</option>{{/each}}</optgroup>{{/each}}
+        </select>
+        <span class="note" id="zoneId-note">{{#if errors.zoneId}}{{errors.zoneId}}{{else if lostPlace}}Avvalgi joyini boshqa do'kon egallagan, yangisini tanlang{{else}}Faqat bo'sh joylar ko'rsatiladi{{/if}}</span>
+      </p>
+    </div>
+  </section>
+  <section class="part">
+    <h2>Aloqa va ish vaqti</h2>
+    <div class="pair">
+      {{> admin/field name="phone" label="Telefon" value=values.phone error=errors.phone type="tel" max=30 hint="+998 90 123 45 67"}}
+      {{> admin/field name="telegramUrl" label="Telegram" value=values.telegramUrl error=errors.telegramUrl max=100 hint="@nom yoki https://t.me/nom"}}
+      {{> admin/field name="hours_uz" label="Ish vaqti, o'zbekcha" value=values.hours_uz error=errors.hours_uz max=80 hint="Bo'sh bo'lsa, savdo markazining ish vaqti"}}
+      {{> admin/field name="hours_ru" label="Ish vaqti, ruscha" value=values.hours_ru error=errors.hours_ru max=80}}
+    </div>
+  </section>
+  <section class="part">
+    <h2>Qidiruv</h2>
+    <p class="muted">Mehmon shu so'zlarni yozsa ham do'kon topiladi.</p>
+      {{> admin/area name="keywords" label="Qidiruv so'zlari" value=values.keywords error=errors.keywords max=1000 hint="Vergul bilan ajrating: krossovka, sport, кроссовки"}}
+  </section>
   {{> admin/pictures}}
-  <button>Saqlash</button>
+  <div class="save">
+    <button class="button">Saqlash</button>
+    <a class="button quiet" href="{{listUrl}}">Bekor qilish</a>
+  </div>
 </form>
 {{> admin/form-end}}
+</div>

@@ -1,0 +1,101 @@
+// The admin panel works without this file: forms are sent, filters have a button, menus and questions are opened by the
+// browser itself. Here only what makes it quicker. No library, and only addresses of this site (see adminSession.ts).
+
+// The files of one release have the same "?v=...".
+const version = new URL(document.querySelector('link[rel="stylesheet"]').href).search;
+const icon = (id) => `<svg class="icon" aria-hidden="true"><use href="/img/admin-icons.svg${version}#${id}"></use></svg>`;
+
+function button(name, id, press) {
+  const made = document.createElement("button");
+  made.type = "button";
+  made.className = "icon-button";
+  made.setAttribute("aria-label", name);
+  made.innerHTML = icon(id);
+  made.addEventListener("click", press);
+  return made;
+}
+
+/* The message after a change: can be closed, goes away by itself, and does not come back after a refresh. */
+const toast = document.querySelector(".toast");
+if (toast) {
+  toast.append(button("Xabarni yopish", "close", () => toast.remove()));
+  let timer;
+  const wait = () => (timer = setTimeout(() => toast.remove(), 9000));
+  toast.addEventListener("pointerenter", () => clearTimeout(timer));
+  toast.addEventListener("pointerleave", wait);
+  wait();
+  const address = new URL(location.href);
+  address.searchParams.delete("done");
+  history.replaceState(null, "", address);
+}
+
+/* The list follows the search and the filters. The server draws it, so the rules are only there. */
+const filters = document.querySelector(".filters");
+if (filters) {
+  let timer;
+  let last;
+  const show = async () => {
+    clearTimeout(timer);
+    last?.abort();
+    last = new AbortController();
+    const given = [...new FormData(filters)].filter(([, value]) => value !== "");
+    const address = `${filters.getAttribute("action")}?${new URLSearchParams(given)}`;
+    const list = document.querySelector("#list");
+    list.setAttribute("aria-busy", "true");
+    try {
+      const answer = await fetch(address, { signal: last.signal });
+      const fresh = new DOMParser().parseFromString(await answer.text(), "text/html").querySelector("#list");
+      // Logged out meanwhile, or an error: the page itself tells more.
+      if (!answer.ok || !fresh) return location.assign(address);
+      list.replaceWith(fresh);
+      history.replaceState(null, "", address);
+    } catch (error) {
+      if (error.name !== "AbortError") location.assign(address);
+    }
+  };
+  filters.addEventListener("submit", (event) => {
+    event.preventDefault();
+    show();
+  });
+  filters.addEventListener("input", (event) => {
+    clearTimeout(timer);
+    timer = setTimeout(show, event.target.name === "q" ? 250 : 0);
+  });
+}
+
+/* The chosen picture is shown large, and the list opens at it. */
+const pictures = document.querySelector(".pictures");
+if (pictures) {
+  const now = pictures.querySelector(".picture-now img");
+  pictures.addEventListener("change", (event) => {
+    const picture = event.target.closest("label").querySelector("img");
+    now.hidden = !picture;
+    if (picture) now.src = picture.src;
+  });
+  const chosen = pictures.querySelector(".picture-list :checked");
+  if (chosen) pictures.querySelector(".picture-scroll").scrollTop = chosen.closest("label").offsetTop - 48;
+}
+
+/* A second press on the same button must not send the form twice. */
+document.addEventListener("submit", (event) => {
+  if (event.defaultPrevented) return;
+  if (event.target.dataset.sent) return event.preventDefault();
+  event.target.dataset.sent = "true";
+});
+// The page can come back from the memory of the browser, with the form as it was left.
+window.addEventListener("pageshow", () => {
+  for (const form of document.querySelectorAll("[data-sent]")) delete form.dataset.sent;
+});
+
+/* Shows the password while it is typed. */
+const password = document.querySelector("#password");
+if (password) {
+  password.parentElement.classList.add("password");
+  const eye = button("Parolni ko'rsatish", "show", () => {
+    const seen = password.type === "text";
+    password.type = seen ? "password" : "text";
+    eye.setAttribute("aria-label", seen ? "Parolni ko'rsatish" : "Parolni yashirish");
+    eye.innerHTML = icon(seen ? "show" : "hide");
+  });
+  password.after(eye);
+}

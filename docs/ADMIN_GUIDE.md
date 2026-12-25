@@ -13,6 +13,7 @@ Manzil: `https://mall-portal-telegram.vercel.app/admin` (0.4.0 dan boshlab). Tel
 
 | Bo'lim | Nima qilish mumkin |
 |---|---|
+| Bosh sahifa | Do'konlar, kategoriyalar, faol aksiyalar va bo'sh joylar soni; ikki qavatdagi joylar; oxirgi o'zgarishlar |
 | Do'konlar | Qo'shish, tahrirlash, yashirish, o'chirish; xaritadagi bo'sh joyni tanlash |
 | Kategoriyalar | Qo'shish, nomi va tartibini o'zgartirish, yashirish, o'chirish |
 | Aksiyalar | Butun savdo markazi yoki bitta do'kon uchun; birinchi va oxirgi kuni bilan |
@@ -22,7 +23,7 @@ Manzil: `https://mall-portal-telegram.vercel.app/admin` (0.4.0 dan boshlab). Tel
 
 ## Yangi do'kon qo'shish
 
-1. **Do'konlar → + Qo'shish**.
+1. **Do'konlar → Yangi do'kon**. Yoki bosh sahifada bo'sh joyni bosing: joyi tanlangan forma ochiladi.
 2. Nomi va tavsifini ikki tilda yozing, kategoriya va xaritadagi joyni tanlang. Faqat bo'sh joylar ko'rinadi.
 3. Telefonni istalgan ko'rinishda yozing (`90 123 45 67`), Telegram'ni `@nom` deb yozish yetarli.
 4. Ish vaqti bo'sh qolsa, savdo markazining ish vaqti ko'rsatiladi.
@@ -30,6 +31,12 @@ Manzil: `https://mall-portal-telegram.vercel.app/admin` (0.4.0 dan boshlab). Tel
 6. Rasmni tayyor ro'yxatdan tanlang va **Saqlash**ni bosing.
 
 Do'kon manzili (`/uz/stores/nomi`) bir marta beriladi. Keyin nomi o'zgarsa ham eski havolalar ishlayveradi.
+
+## Ro'yxatdan topish
+
+Do'konlar va aksiyalar ro'yxatida nomini yozing (lotin yoki kirill), yoki kategoriya, qavat va holatni tanlang. Ustun sarlavhasini bossangiz, ro'yxat shu ustun bo'yicha saralanadi. Tahrirlagandan keyin filtrlar joyida qoladi.
+
+Qatordagi tugmalar: qalam tahrirlaydi, ko'z saytda ko'rsatadi yoki yashiradi, savatcha o'chiradi (avval tasdiqlashni so'raydi).
 
 ## Yashirish yoki o'chirish?
 

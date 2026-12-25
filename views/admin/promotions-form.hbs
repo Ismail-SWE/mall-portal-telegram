@@ -1,26 +1,43 @@
-<p><a href="{{home}}">← Ro'yxatga qaytish</a></p>
-<h1>{{title}}</h1>
-{{#if errors.form}}<p class="problem" role="alert">{{errors.form}}</p>{{/if}}
+{{> admin/form-start}}
+<div class="edit">
 <form class="panel" method="post" action="{{action}}">
   <input type="hidden" name="csrf" value="{{csrf}}">
-  <div class="pair">
-    {{> admin/field name="title_uz" label="Sarlavha, o'zbekcha" value=values.title_uz error=errors.title_uz max=120 required=true}}
-    {{> admin/field name="title_ru" label="Sarlavha, ruscha" value=values.title_ru error=errors.title_ru max=120 required=true}}
-    {{> admin/area name="terms_uz" label="Shartlari, o'zbekcha" value=values.terms_uz error=errors.terms_uz max=500 required=true}}
-    {{> admin/area name="terms_ru" label="Shartlari, ruscha" value=values.terms_ru error=errors.terms_ru max=500 required=true}}
-    <p class="field{{#if errors.storeId}} wrong{{/if}}">
-      <label for="storeId">Kimning aksiyasi</label>
-      <select id="storeId" name="storeId" aria-describedby="storeId-note">
-        <option value="">Butun savdo markazi</option>
-        {{#each stores}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{name}}</option>{{/each}}
-      </select>
-      <span class="note" id="storeId-note">{{errors.storeId}}</span>
-    </p>
-    {{> admin/field name="discountPercent" label="Chegirma, %" value=values.discountPercent error=errors.discountPercent mode="numeric" max=2 hint="Masalan 20. Foiz bo'lmasa, bo'sh qoldiring"}}
-    {{> admin/field name="firstDay" label="Birinchi kuni" value=values.firstDay error=errors.firstDay type="date" required=true}}
-    {{> admin/field name="lastDay" label="Oxirgi kuni" value=values.lastDay error=errors.lastDay type="date" required=true hint="Shu kun oxirigacha (Toshkent vaqti) ko'rinadi"}}
-  </div>
+  <input type="hidden" name="back" value="{{back}}">
+  <section class="part">
+    <h2>Asosiy ma'lumot</h2>
+    <div class="pair">
+      {{> admin/field name="title_uz" label="Sarlavha, o'zbekcha" value=values.title_uz error=errors.title_uz max=120 required=true}}
+      {{> admin/field name="title_ru" label="Sarlavha, ruscha" value=values.title_ru error=errors.title_ru max=120 required=true}}
+      {{> admin/area name="terms_uz" label="Shartlari, o'zbekcha" value=values.terms_uz error=errors.terms_uz max=500 required=true}}
+      {{> admin/area name="terms_ru" label="Shartlari, ruscha" value=values.terms_ru error=errors.terms_ru max=500 required=true}}
+    </div>
+  </section>
+  <section class="part">
+    <h2>Kim va qancha</h2>
+    <div class="pair">
+      <p class="field{{#if errors.storeId}} wrong{{/if}}">
+        <label for="storeId">Kimning aksiyasi</label>
+        <select id="storeId" name="storeId" aria-describedby="storeId-note"{{#if errors.storeId}} aria-invalid="true"{{/if}}>
+          <option value="">Butun savdo markazi</option>
+          {{#each stores}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{name}}</option>{{/each}}
+        </select>
+        <span class="note" id="storeId-note">{{errors.storeId}}</span>
+      </p>
+      {{> admin/field name="discountPercent" label="Chegirma, %" value=values.discountPercent error=errors.discountPercent mode="numeric" max=2 hint="Masalan 20. Foiz bo'lmasa, bo'sh qoldiring"}}
+    </div>
+  </section>
+  <section class="part">
+    <h2>Muddati</h2>
+    <div class="pair">
+      {{> admin/field name="firstDay" label="Birinchi kuni" value=values.firstDay error=errors.firstDay type="date" required=true}}
+      {{> admin/field name="lastDay" label="Oxirgi kuni" value=values.lastDay error=errors.lastDay type="date" required=true hint="Shu kun oxirigacha (Toshkent vaqti) ko'rinadi"}}
+    </div>
+  </section>
   {{> admin/pictures}}
-  <button>Saqlash</button>
+  <div class="save">
+    <button class="button">Saqlash</button>
+    <a class="button quiet" href="{{listUrl}}">Bekor qilish</a>
+  </div>
 </form>
 {{> admin/form-end}}
+</div>

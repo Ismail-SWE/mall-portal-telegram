@@ -1,0 +1,27 @@
+import { z } from "zod";
+
+// The search, filters and order of the lists, from the address. As on the site, anything invalid counts as "not given".
+const words = z.string().transform((text) => text.trim().slice(0, 100)).catch("");
+const oneOf = <const T extends string[]>(values: T) => z.enum(values).optional().catch(undefined);
+const id = z.string().regex(/^[0-9a-f]{24}$/).optional().catch(undefined);
+
+export const storeList = z.object({
+  q: words,
+  category: id,
+  floor: id,
+  status: oneOf(["shown", "hidden"]),
+  sort: z.enum(["place", "-place", "name", "-name", "category", "-category", "-changed"]).catch("place"),
+});
+
+export const promotionList = z.object({
+  q: words,
+  owner: oneOf(["mall", "store"]),
+  status: oneOf(["now", "soon", "over", "hidden"]),
+  sort: z.enum(["-end", "end", "name", "-name"]).catch("-end"),
+});
+
+export const auditList = z.object({
+  page: z.string().regex(/^[1-9]\d{0,4}$/).transform(Number).catch(1),
+  entity: oneOf(["store", "category", "promotion", "floor", "settings", "admin"]),
+  action: oneOf(["create", "update", "activate", "deactivate", "delete", "login", "logout"]),
+});

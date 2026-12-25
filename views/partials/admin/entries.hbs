@@ -1,7 +1,15 @@
+{{#each days}}
+<h3>{{title}}</h3>
 <ul class="entries">
   {{#each entries}}
-  <li><time>{{time}}</time> <strong>{{admin}}</strong> <span>{{entity}}{{#if name}} «{{name}}»{{/if}} {{action}}</span></li>
-  {{else}}
-  <li>Hozircha yozuv yo'q.</li>
+  <li class="{{tone}}">
+    <time datetime="{{exact}}">{{time}}</time>
+    {{> admin/icon id=icon}}
+    <p>{{#if entity}}{{entity}} <strong>«{{name}}»</strong> {{text}}{{#if fields}}<small>O'zgargan: {{fields}}</small>{{/if}}{{else}}{{text}}{{/if}}</p>
+    <span class="who">{{admin}}</span>
+  </li>
   {{/each}}
 </ul>
+{{else}}
+<p class="muted">Hozircha yozuv yo'q.</p>
+{{/each}}

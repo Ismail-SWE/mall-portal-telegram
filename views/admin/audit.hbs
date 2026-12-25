@@ -1,7 +1,15 @@
 <h1>{{title}}</h1>
-<p class="muted">Kim, nimani va qachon o'zgartirgani. Bu ro'yxatni paneldan tahrirlab yoki o'chirib bo'lmaydi.</p>
-<div class="panel">{{> admin/entries}}</div>
-<p class="pager">
-  {{#if newer}}<a class="button quiet" href="/admin/audit?page={{newer}}">← Yangiroqlari</a>{{/if}}
-  {{#if older}}<a class="button quiet" href="/admin/audit?page={{older}}">Eskiroqlari →</a>{{/if}}
-</p>
+<p class="muted">Kim, qachon va nimani o'zgartirgani. Bu yozuvlarni paneldan tahrirlab yoki o'chirib bo'lmaydi.</p>
+<form class="filters" method="get" action="/admin/audit">
+  {{> admin/select name="entity" label="Nima" all="Hammasi" list=filters.entities}}
+  {{> admin/select name="action" label="Qanday amal" all="Hammasi" list=filters.actions}}
+  <button class="button quiet">Ko'rsatish</button>
+</form>
+<div id="list" aria-live="polite">
+  {{#if filtered}}<p class="count"><a href="/admin/audit">Filtrlarni tozalash</a></p>{{/if}}
+  {{> admin/entries}}
+  <p class="pager">
+    {{#if newer}}<a class="button quiet" href="/admin/audit{{newer}}">Yangiroqlari</a>{{/if}}
+    {{#if older}}<a class="button quiet" href="/admin/audit{{older}}">Eskiroqlari</a>{{/if}}
+  </p>
+</div>
