@@ -17,6 +17,12 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-25 — The whole picture in the card on a phone (0.3.2)
+Source: Khusniddin, 2026-12-25, after opening 0.3.1 on a phone ("rasm to'liq ko'rinmasdan noto'g'ri joyi kesilib ko'rinyabdi")
+
+### Fixed
+- On a phone the card of a chosen store shows the whole picture, not a narrow part of it.
+
 ## 2026-12-25 — The whole floor on a phone screen (0.3.1)
 Source: Khusniddin, 2026-12-25, after trying the map in Telegram on a phone ("xaritadagi elementlar juda katta", "qo'l bilan surishga sabab bo'lmoqda")
 
