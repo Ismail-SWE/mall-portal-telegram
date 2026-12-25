@@ -17,8 +17,11 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
-## 2026-12-25 — The whole picture in the card on a phone (0.3.2)
+## 2026-12-25 — The whole picture in the card on a phone, the map opens with Prada (0.3.2)
 Source: Khusniddin, 2026-12-25, after opening 0.3.1 on a phone ("rasm to'liq ko'rinmasdan noto'g'ri joyi kesilib ko'rinyabdi")
+
+### Changed
+- The map opens with the way from the first entrance to Prada, not to Dior.
 
 ### Fixed
 - On a phone the card of a chosen store shows the whole picture, not a narrow part of it.

@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — The map opens with Prada and the first entrance; supersedes the opening with Dior
+Why: the developer asked for it and sent a screenshot. The second entrance is nearer to Prada, so the opening is an exception to the rule "begin at the nearer entrance": it holds only while the address names no place. A tap on any store, Prada too, still draws the shorter way.
+Rejected: a fixed first entrance for every store, which would send visitors the long way.
+Revisit when: the mall wants to show another store first, for example one that pays for it.
+
 ## 2026-12-25 — "Visit us" shows each contact once; the note about the demo stands in the footer
 Why: the developer asked for a simple, minimal section. The phone and Telegram stood there twice, as text and as buttons. Now the text itself is the link, with the whole line as its target. The note that the mall is invented and the brands are not connected with it must stay visible, so the footer of every page says it in full.
 Rejected: removing the note (visitors could take the brands for real tenants); keeping the buttons and removing the text (the number must be readable on a computer).
