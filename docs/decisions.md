@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — The map is drawn again with separate rounded places; supersedes "The map is drawn as a building"
+Why: the developer saw the walls, doors and shadows on localhost and did not like them. The entrance and floor switches in the frame stay ("ajoyib"), with the thin border, the card on phones and the snow behind the map. The commit was reverted, so the building drawing can still be found in the history (449b710).
+Rejected: a mix of the two drawings, which nobody asked for.
+Revisit when: the developer shows an example of the look they want.
+
 ## 2026-12-25 — The map is drawn as a building: shared walls, glass fronts, open doors, shadows from plain shapes
 Why: the developer found that stores looked like buttons. Rooms now stand wall to wall in blocks, and each has a glass front with a door on the side of its passage. Depth comes from offset shapes, because an SVG blur would be drawn again at every step of the zoom. The map page grew from 13.0 to 15.8 KB (compressed); no new library or picture.
 Rejected: Three.js (a large download for Telegram); SVG filters and blurred shadows.
