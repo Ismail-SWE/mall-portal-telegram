@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — The home carousel opens with chosen stores: BlackBerry, Starbucks (middle), Gucci
+Why: the order came from the promotions, and the new LEGO promotion put its very bright picture in the middle of the opening screen. The developer chose the calm pictures. LEGO stays in the carousel, as the last card.
+Rejected: a new picture for LEGO (its page and promotion are fine with it); hiding LEGO (it has a promotion).
+Revisit when: the admin panel is built (Stage 4): the order could be a setting there.
+
 ## 2026-12-25 — Ten demo promotions, eight of them active, and two sizes of each promotion photo
 Why: the developer keeps two cards in a row and wants more promotions; four in each section fill the rows. The 640 px photos were soft at 680 px wide, so windows from 60rem get a copy of up to 1280 px; phones keep the small file, so the bot does not get slower. The new cards use pictures the project already had. The home carousel shows eight promotions instead of four.
 Rejected: three cards in a row (a gap on the right with two or four promotions); one large file for everybody (three to four times more data on a phone).

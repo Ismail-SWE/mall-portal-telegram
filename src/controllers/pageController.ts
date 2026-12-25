@@ -9,6 +9,8 @@ import { categoryIcon, mallView, promotionCard, storeCards } from "./present.js"
 
 const HOME_PROMOTIONS = 8;
 const HOME_STORES = 8;
+// What the store carousel shows first. The third card stands in the middle (data-start in home.hbs), so the calm pictures open the page.
+const OPENING_STORES = ["dior", "blackberry", "starbucks", "gucci"];
 const MALL_PICTURE = "/img/3d/mall.webp";
 // The same building from a moving camera, then shops inside a mall. The first frame is MALL_PICTURE, so the change is not visible.
 const MALL_VIDEO = "/video/mall.mp4";
@@ -23,8 +25,10 @@ export const showHome: RequestHandler = async (_req, res) => {
     findActivePromotions(),
     searchStores({ q: "", lang }),
   ]);
-  // Stores with a promotion come first; the sort keeps the alphabet inside both groups.
-  const cards = storeCards(stores, promotions, lang).sort((a, b) => Number(Boolean(b.promotion)) - Number(Boolean(a.promotion)));
+  const opening = OPENING_STORES.flatMap((slug) => stores.find((store) => store.slug === slug) ?? []);
+  const others = storeCards(stores.filter((store) => !opening.includes(store)), promotions, lang);
+  // Stores with a promotion get a place first, but the chosen ones stand in the order of the alphabet.
+  const chosen = new Set([...others].sort((a, b) => Number(Boolean(b.promotion)) - Number(Boolean(a.promotion))).slice(0, HOME_STORES - opening.length));
 
   const heroImageUrl = mall?.heroImageUrl ?? MALL_PICTURE;
 
@@ -37,7 +41,7 @@ export const showHome: RequestHandler = async (_req, res) => {
     heroVideoSmallUrl: fresh(MALL_VIDEO_SMALL),
     mall: mall && mallView(mall, lang),
     categories: categories.map((category) => ({ slug: category.slug, icon: categoryIcon(category.slug), name: category.name[lang] })),
-    stores: cards.slice(0, HOME_STORES),
+    stores: [...storeCards(opening, promotions, lang), ...others.filter((card) => chosen.has(card))],
     promotions: promotions.slice(0, HOME_PROMOTIONS).map((promotion) => promotionCard(promotion, lang)),
   });
 };
