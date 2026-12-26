@@ -210,6 +210,9 @@ chiqadigan sahifa yo'q. Avtomatik testlar `tests/` da. **Haqiqiy telefon** ustun
 | F13 | `pages`: "switches the language on the same page and keeps the filters"; `bot`: "remembers the chosen language" | `/uz/stores?q=nike&floor=2` → `/ru/...` filtrlari bilan | kutilmoqda |
 | F17 | `adminContent`: "is not saved when its record cannot be saved", "history" | jonli panelda telefon o'zgarishi tarixda ko'rindi | shart emas |
 | F24 | `shopper`: "explains the same things in both languages" | `/uz/help`, `/ru/help`, `docs/ADMIN_GUIDE.md` bor | boshqa odam sinashi kutilmoqda |
+| F25 | `journeyPlan`, `journey`, `journey.test.js`, `bot` | 0.6.0: Gucci, Prada, LEGO, Nike tanlandi, ikki qavat, "Bordim" bilan oxirigacha; uz va ru, 360 px, skriptsiz ham; noto'g'ri manzil xato bermaydi | dev botda yoqdi; jonli botda kutilmoqda |
+
+0.6.0 chiqqach (2026-12-26, 16:40) xarita 24/24, 18 ta sahifa va tezlik qayta tekshirildi: natija bir xil. Shopping Journey sahifasi: Performance 100, Accessibility 93 (1.0.0 da tuzatildi).
 
 **Tezlik** (mobil Lighthouse, jonli sayt, bittadan o'lchov, maqsad ≥ 80): bosh sahifa 100, katalog 99, xarita 100, do'kon 100, aksiyalar 100.
 Accessibility 97–100, Best Practices va SEO 100. Batafsil: `docs/design/README.md`.
