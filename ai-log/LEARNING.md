@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-26 — "Nol" va "noma'lum" bir narsa emas
+- **Faza / stage:** 4 (1.3.0)
+- **Qaror / vaziyat:** Soatlik grafikda hali kelmagan soatlar va hisoblash boshlanmagan kunlar bo'sh qoldiriladi, nol qilib chizilmaydi.
+- **Nega:** Nol "hech kim kirmadi" degani. Hisoblanmagan kunni nol deb ko'rsatsak, ertasi kuni saytga talab keskin oshgandek ko'rinadi va noto'g'ri qaror chiqadi.
+- **Muqobil:** Hamma bo'sh joyni nolga to'ldirish: kod soddaroq, lekin grafik yolg'on gapiradi.
+- **Tekshiruv savoli:** Statistika 26-dekabrda yoqildi. Oylik grafikda dekabr yanvardan ancha past chiqsa, bundan "yanvarda mijoz ko'paydi" deyish mumkinmi?
+- **Holat:** needs review
+
 ## 2026-12-26 — Shaxsiy bo'lim va hammaga bitta nusxa
 - **Faza / stage:** 4 (1.2.0)
 - **Qaror / vaziyat:** Bosh sahifa Vercel'da hamma uchun bitta tayyor nusxa bo'lib turadi. "Siz uchun" bo'limini esa brauzer alohida so'rab oladi.

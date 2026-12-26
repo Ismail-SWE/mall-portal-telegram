@@ -11,6 +11,16 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-26 — The chart of the page views has its own time: 24 hours, 30 days, 12 weeks or 12 months
+Why: the developer asked for the page views by the hour above the visits, with a switch to day, week and month. With "7 days" chosen above, a week or a month would be a single point, so each step shows its own length, up to the last chosen day. Hours that have not come and days nobody counted are gaps, not zeros.
+Rejected: steps inside the chosen period only; adding up the same hour of all chosen days (easily taken for one day).
+Revisit when: the admin wants to compare the hours of a whole week.
+
+## 2026-12-26 — Statistics of a journey: the choice at its beginning, and 50 different sets in a record
+Why: 24 stores give millions of possible sets, and a public address writes them, so the record needs an end. When it is full, a set that came only once makes room; otherwise the first 50 of the morning would keep a popular one out. The journey is counted once, when the way is first shown: stores added later are not in it, and the page says so.
+Rejected: all sets (grows without end); a number for each journey (could be followed).
+Revisit when: the list of popular sets matters for a decision of the mall.
+
 ## 2026-12-26 — The home page links to the admin panel
 Why: the developer asked for a way in from the main page. The address was never a protection: the login, the limit of wrong passwords and the "noindex" of the panel stay as they are. A small link in the footer of the home page only, so that shoppers do not take it for a part of the shop.
 Rejected: a button in the menu (shoppers would press it and meet a password form); a link on every page.

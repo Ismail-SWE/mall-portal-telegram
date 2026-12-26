@@ -193,10 +193,12 @@ JWT ichida `sv` bor; har himoyalangan so'rovda admin faol va `sv === sessionVers
 
 ### 3.11 `statDays` va `statReceipts` (1.1.0, faqat `STATS=on` bo'lsa yaratiladi)
 - `statDays`: `_id` = `kun|kanal|til|qurilma` (masalan `2026-12-28|site|uz|phone`), ichida faqat sonlar: `n` (umumiy), `h.0`–`h.23` (7 ta asosiy
-  son soatlar bo'yicha), `pages`, `bot`, `stores`, `categories`, `promotions`, `aims` (tashrif maqsadi), `pairs` (birga tanlangan do'konlar). TTL: 13 oy.
+  son soatlar bo'yicha), `pages`, `bot`, `stores`, `categories`, `promotions`, `aims` (tashrif maqsadi), `pairs` (birga tanlangan do'konlar), `sets` (butun to'plamlar, bitta yozuvda
+  ko'pi bilan 50 xil: joy tugasa, bir marta uchragani o'rnini bo'shatadi). TTL: 13 oy.
 - `statReceipts`: sanalgan to'plamning tasodifiy raqami va vaqti. TTL: 2 kun.
 - Kim ekanini bildiradigan hech narsa yo'q: IP, brauzer nomi, chat ID, qidiruv yoki xabar matni yozilmaydi.
-- Hajm: hamma maydon to'la bo'lgan eng yomon holatda 13 oyda 53 MB (2026-12-26 da mahalliy bazada o'lchandi).
+- Hajm: hamma maydon to'la bo'lgan eng yomon holatda 13 oyda 53 MB (2026-12-26 da mahalliy bazada `sets` siz o'lchandi).
+  `sets` eng yomon holatda yana taxminan 17 MB qo'shadi (o'lchanmagan, hisoblab chiqilgan).
 
 ---
 
@@ -251,7 +253,8 @@ do'kon tushirib qoldiriladi va bu aytiladi. `public/js/journey.js` keyingi qadam
 | `/admin/stores`, `/admin/categories`, `/admin/promotions` | Ro'yxat, `new`, `:id` (tahrir), `POST :id/show`, `POST :id/hide`, `POST :id/delete` | F11 |
 | `/admin/floors` | Qavat nomi va zona yorliqlari, zonalar bandligi | F11 (toraytirilgan, #18) |
 | `GET/POST /admin/settings` | Savdo markazi ma'lumotlari | F11 |
-| `GET /admin/analytics`, `POST /admin/analytics/browser` | Statistika; shu brauzerni hisobdan chiqarish yoki qaytarish | F14 |
+| `GET /admin/analytics`, `POST /admin/analytics/browser` | Statistika; shu brauzerni hisobdan chiqarish yoki qaytarish. `?by=hour\|day\|week\|month`: sahifa ko'rishlar grafigi | F14 |
+| `GET /admin/analytics/audience`, `/stores?q=&sort=`, `/stores/:slug`, `/journeys` | Auditoriya; do'konlar va qidiruv; bitta do'kon; Journey (1.3.0) | F14 |
 | `GET /admin/audit` | Audit log (sahifalangan, eng yangisi tepada) | F17 |
 
 ### 4.3 Telegram
