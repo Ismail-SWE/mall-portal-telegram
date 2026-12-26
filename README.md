@@ -7,7 +7,7 @@
   <sub>Version 1.3.0 · web + Telegram · Express 5, TypeScript, Handlebars, MongoDB, grammY</sub>
 </p>
 
-<p align="center"><b>Holat:</b> 1.3.0 jonli: do'konlar katalogi, qidiruv, aksiyalar, interaktiv qavat xaritasi, Shopping Journey, shaxsiy tavsiyalar va Telegram bot, o'zbek va rus tilida; admin panel · <a href="#part-2-for-engineers">For engineers</a></p>
+<p align="center"><b>Holat:</b> 1.3.0 jonli: do'konlar katalogi, qidiruv, aksiyalar, interaktiv qavat xaritasi, Shopping Journey, shaxsiy tavsiyalar va Telegram bot, o'zbek va rus tilida; admin panel · <a href="#2-qism-dasturchilar-uchun">Dasturchilar uchun</a></p>
 
 <p align="center">
   <a href="https://mall-portal-telegram.vercel.app/uz"><b>Jonli demo</b></a> · Telegram: <a href="https://t.me/MohirMall_bot">@MohirMall_bot</a> (<code>/start</code>)
@@ -17,7 +17,7 @@
 
 ---
 
-# Part 1: the product
+# 1-qism: mahsulot
 
 ## Kerakli do'konni topish qiyin
 
@@ -104,14 +104,14 @@ Hisoblash `STATS=on` sozlamasi bilan yoqiladi, usiz hech narsa yozilmaydi.
 
 ---
 
-# Part 2: for engineers
+# 2-qism: dasturchilar uchun
 
-## How it fits together
+## Tizim qanday tuzilgan
 
 Bitta Express ilovasi, bitta deploy (Vercel), bitta baza (MongoDB Atlas). Batafsil: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 - **Sahifalar** (`views/`, `src/controllers/`): Handlebars serverda render qiladi; sayt va Mini App uchun bir xil.
-- **Services** (`src/services/`): qidiruv, aksiyalar, audit log; sayt ham, bot ham shularni chaqiradi. Admin o'zgarishi va audit yozuvi bitta tranzaksiyada saqlanadi.
+- **Servislar** (`src/services/`): qidiruv, aksiyalar, audit log; sayt ham, bot ham shularni chaqiradi. Admin o'zgarishi va audit yozuvi bitta tranzaksiyada saqlanadi.
 - **Admin** (`/admin`): JWT `httpOnly` cookie, Argon2id, CSRF token, rate limit.
 - **Bot** (`src/bot/`, `POST /bot/webhook`): grammY, webhook `secret_token` bilan. Bitta chat daqiqasiga 40 ta so'rov yubora oladi.
 - **Mini App** (`public/js/telegram.js`): Telegram'ning skripti faqat Telegram ichida yuklanadi. Xaridor sahifalarida CSP: `src/middleware/shopperHeaders.ts`.
@@ -119,7 +119,7 @@ Bitta Express ilovasi, bitta deploy (Vercel), bitta baza (MongoDB Atlas). Batafs
 - **Statistika** (`src/services/statsService.ts`, `statsReport.ts`): kunlik yig'indilar, takroriy to'plam bitta tranzaksiyada ushlanadi. Grafiklar serverda chizilgan SVG.
 - **Xarita** (`src/lib/floorPlan.ts`, `views/map.hbs`, `public/js/map.js`): serverda chizilgan inline SVG + @panzoom/panzoom (telefonda pinch-zoom). JavaScript'siz ham do'kon tanlanadi.
 
-## Run it locally
+## Kompyuterda ishga tushirish
 
 Node.js 24 kerak (`nvm use`).
 
@@ -136,7 +136,7 @@ npm run bot:dev             # sinov bot (boshqa terminalda)
 
 Keyin <http://localhost:3000> ni oching. Baza uchun `.env.example` dan `.env` yarating va `MONGODB_URI` ni yozing; usiz sahifalar ochiladi, `/health` esa 503 qaytaradi.
 
-## Deploy
+## Saytga chiqarish (deploy)
 
 [docs/DEPLOY.md](docs/DEPLOY.md): noldan o'rnatish, rollback, zaxira va tiklash.
 
@@ -146,8 +146,8 @@ Keyin <http://localhost:3000> ni oching. Baza uchun `.env.example` dan `.env` ya
 
 TZ da bor, lekin bu versiyada yo'q: ijarachi kabineti va moderatsiya, 4 ta rol (bitta Admin roli bor), yangi qavat yaratish (2 ta tayyor qavat), 2FA va avtomatik zaxira. Mini App esa TZ dagi 2-bosqichdan oldinga olindi. Yana: admin rasm yuklamaydi, tayyor rasmlardan tanlaydi; bot faqat chat ID, til, oxirgi faollik vaqti va statistikada qatnashmaslik tanlovini saqlaydi (180 kunda o'chadi, `/delete` bilan darhol o'chiriladi). Sabablari va to'liq ro'yxat: [PRD 7.1](docs/PRD.md).
 
-## Docs
+## Hujjatlar
 
-[PRD](docs/PRD.md) · [Research](docs/RESEARCH.md) · [Architecture](docs/ARCHITECTURE.md) · [Stages](docs/STAGES.md) · [Decisions](docs/decisions.md) · [Open questions](docs/OPEN_QUESTIONS.md) · [Changelog](CHANGELOG.md) · [What I learned](PORTFOLIO.md)
+[PRD](docs/PRD.md) · [Tadqiqot](docs/RESEARCH.md) · [Arxitektura](docs/ARCHITECTURE.md) · [Bosqichlar](docs/STAGES.md) · [Qarorlar](docs/decisions.md) · [Ochiq savollar](docs/OPEN_QUESTIONS.md) · [O'zgarishlar tarixi](CHANGELOG.md) · [Portfolio: nimani o'rgandim](PORTFOLIO.md)
 
-<sub>Built with the Mohirdev end-to-end template, see guide/README.md.</sub>
+<sub>Mohirdev shabloni asosida qurilgan: guide/README.md.</sub>
