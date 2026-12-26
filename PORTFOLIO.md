@@ -25,9 +25,9 @@ Batafsil: [PRD](docs/PRD.md), [tadqiqot](docs/RESEARCH.md), [bosqichlar](docs/ST
 ## 4. Texnik qarorlar
 | Qaror | Nima tanladim | Nega | Muqobil |
 |---|---|---|---|
-| Stack | | | |
-| Ma'lumotlar bazasi | | | |
-| Hosting | | | |
+| Stack | Express 5, TypeScript, Handlebars | Bu texnologiyalarni avval o'rganganman. Vaqt kam edi, React yoki Next.js'ni o'rganishga qo'shimcha vaqt sarflashni xohlamadim | Next.js + PostgreSQL; Express API + React |
+| Ma'lumotlar bazasi | MongoDB Atlas (Mongoose) | MongoDB bilan oldin ham ishlaganman, PostgreSQL bo'yicha tajribam kam. Loyihamiz uchun MongoDB bemalol yetardi | PostgreSQL (Neon) |
+| Hosting | Vercel (Hobby) | Bepul va GitHub bilan ishlash menga ancha qulay edi | Render: bepul bazasi 30 kunda o'chadi, server 15 daqiqada uxlaydi |
 
 Batafsil: `docs/decisions.md`
 
