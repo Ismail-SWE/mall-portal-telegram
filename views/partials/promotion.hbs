@@ -1,4 +1,4 @@
-<article class="promotion">
+<article class="promotion"{{#if @root.stats}} data-promotion="{{id}}"{{/if}}>
   <div class="picture">
     {{#if imageUrl}}<picture>{{#if largeImageUrl}}<source media="(min-width: 60rem)" srcset="{{largeImageUrl}}">{{/if}}<img src="{{imageUrl}}" alt="" width="640" height="480" loading="lazy"></picture>{{/if}}
     {{#if discount}}<p class="badge">{{discount}}</p>{{/if}}

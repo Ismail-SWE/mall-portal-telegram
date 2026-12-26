@@ -69,6 +69,7 @@ const OWN_PHOTO = /^\/img\/photos\/promo-[a-z]+\.webp$/;
 export function promotionCard(promotion: PromotionRecord, lang: Lang, now = new Date()) {
   const store = promotion.storeId;
   return {
+    id: promotion._id.toString(),
     title: promotion.title[lang],
     terms: promotion.terms[lang],
     imageUrl: promotion.imageUrl && fresh(promotion.imageUrl),

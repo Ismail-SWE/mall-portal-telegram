@@ -46,6 +46,8 @@ export const errorHandler: ErrorRequestHandler = (error, req, res, next) => {
     text: page.text,
     // An error page has no address worth showing in search results.
     links: null,
+    // Not a page that somebody wanted to open.
+    stats: false,
   });
 };
 

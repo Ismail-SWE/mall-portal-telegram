@@ -53,6 +53,8 @@ export function setUpMap(root) {
 
     chosen = go;
     drawWay();
+    // For stats.js.
+    document.dispatchEvent(new CustomEvent("map:chosen", { detail: go }));
 
     if (root !== document) return true;
     // The message about a wrong link is no longer true.

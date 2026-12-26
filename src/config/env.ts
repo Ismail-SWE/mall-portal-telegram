@@ -24,6 +24,10 @@ export function publicBaseUrl(): string | null {
   return baseUrlSchema.safeParse(process.env.PUBLIC_BASE_URL).data ?? null;
 }
 
+// Counting of visits. Off unless STATS is "on", so a release never starts to count by itself, and it can be stopped
+// without changing the code.
+export const statsOn = () => process.env.STATS === "on";
+
 const botSchema = z.object({
   // Given by @BotFather.
   BOT_TOKEN: z.string().regex(/^\d+:[\w-]{30,}$/),

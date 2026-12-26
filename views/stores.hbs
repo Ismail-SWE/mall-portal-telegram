@@ -19,7 +19,7 @@
   </form>
 </section>
 
-<section class="section" id="results" data-failed="{{t.catalog.failed}}">
+<section class="section" id="results" data-failed="{{t.catalog.failed}}"{{#if meaning}} data-meaning="{{meaning}}"{{/if}}>
   <div class="section-head">
     <p class="muted" role="status">{{t.catalog.found}} <span data-count>{{stores.length}}</span></p>
     <a href="/{{lang}}/stores" data-clear{{#unless filtered}} hidden{{/unless}}>{{t.catalog.clear}}</a>

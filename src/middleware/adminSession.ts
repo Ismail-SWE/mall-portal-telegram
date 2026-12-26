@@ -3,6 +3,7 @@ import type { CookieOptions, Request, RequestHandler, Response } from "express";
 import helmet from "helmet";
 import { adminSecrets, publicBaseUrl } from "../config/env.js";
 import { HttpError } from "../lib/httpError.js";
+import { readCookie } from "../lib/readCookie.js";
 import { sameText } from "../lib/sameText.js";
 import type { Actor } from "../services/auditService.js";
 import { findSession, SESSION_HOURS } from "../services/adminService.js";
@@ -21,11 +22,6 @@ export function setSessionCookie(req: Request, res: Response, token: string): vo
 
 export function clearSessionCookie(req: Request, res: Response): void {
   res.clearCookie(COOKIE, cookieOptions(req));
-}
-
-function readCookie(req: Request): string | undefined {
-  const pair = req.get("Cookie")?.split(";").find((part) => part.trim().startsWith(`${COOKIE}=`));
-  return pair?.slice(pair.indexOf("=") + 1).trim();
 }
 
 const securityHeaders = helmet({
@@ -71,7 +67,7 @@ export const checkOrigin: RequestHandler = (req, _res, next) => {
 
 // Puts the admin into res.locals, if the cookie is good.
 export const readSession: RequestHandler = async (req, res, next) => {
-  const token = readCookie(req);
+  const token = readCookie(req, COOKIE);
   const secrets = adminSecrets()!;
   const session = token ? await findSession(token, secrets.jwt) : null;
   if (session) {

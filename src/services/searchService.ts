@@ -25,6 +25,23 @@ function tier(names: string[], indexed: string, categories: string[], query: str
   return inside(categories) ? 5 : null;
 }
 
+// What a search was about, for the statistics: the text itself is never passed on. The store or the category is named only when the
+// text is its name or, from 3 letters, the beginning of it, and only one fits. "found" are the stores that this search showed.
+export type Meaning = { found: boolean; store?: string; category?: string };
+
+export function meaningOf(q: string, found: Awaited<ReturnType<typeof searchStores>>): Meaning {
+  const key = normalize(q.trim().replace(/\s+/g, " "));
+  if (!key || found.length === 0) return { found: found.length > 0 };
+  const only = (fits: (name: string) => boolean): Omit<Meaning, "found"> | null => {
+    const named = (name: Text) => fits(normalize(name.uz)) || fits(normalize(name.ru));
+    const stores = found.filter((store) => named(store.name));
+    if (stores.length === 1) return { store: stores[0]!.slug };
+    const categories = new Set(found.filter((store) => named(store.categoryId.name)).map((store) => store.categoryId.slug));
+    return stores.length === 0 && categories.size === 1 ? { category: [...categories][0]! } : null;
+  };
+  return { found: true, ...(only((name) => name === key) ?? (key.length >= 3 ? only((name) => name.startsWith(key)) : null)) };
+}
+
 // The word "store" itself, as normalize() writes it: do'kon, do'konlar, магазин, магазины.
 const ANY_STORE = new Set(["dokon", "dokonlar", "magazin", "magaziny", "magazini"]);
 

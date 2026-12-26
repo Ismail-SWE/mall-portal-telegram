@@ -1,9 +1,10 @@
 import type { RequestHandler } from "express";
 import type { Lang, messages } from "../i18n/index.js";
+import { statsOn } from "../config/env.js";
 import { HttpError } from "../lib/httpError.js";
 import { findMall, listCategories, listFloors } from "../services/mallService.js";
 import { findActivePromotions } from "../services/promotionService.js";
-import { searchStores } from "../services/searchService.js";
+import { meaningOf, searchStores } from "../services/searchService.js";
 import { findActiveStore } from "../services/storeService.js";
 import { MAX_QUERY, searchQuery } from "../validators/searchQuery.js";
 import { categoryIcon, phoneText, promotionCard, storeCard, storeCards } from "./present.js";
@@ -31,6 +32,7 @@ export const showStores: RequestHandler = async (req, res) => {
     categories: categories.map((item) => ({ value: item.slug, icon: categoryIcon(item.slug), name: item.name[lang], selected: item.slug === category })),
     floors: floors.map((item) => ({ value: item.number, name: item.name[lang], selected: item.number === floor })),
     stores: storeCards(stores, promotions, lang),
+    meaning: q && statsOn() && JSON.stringify(meaningOf(q, stores)),
     // An empty card that search.js copies and fills in, so the card markup exists only once.
     blankCard: { url: "/", mapUrl: "/", imageUrl: "/", name: " ", category: " ", floor: " ", promotion: "", discount: "" },
   });
@@ -40,7 +42,7 @@ export const showStores: RequestHandler = async (req, res) => {
 export const searchApi: RequestHandler = async (req, res) => {
   const { q, category, floor, lang } = searchQuery.parse(req.query);
   const [stores, promotions] = await Promise.all([searchStores({ q, category, floor, lang }), findActivePromotions()]);
-  res.set("Cache-Control", "no-store").json({ stores: storeCards(stores, promotions, lang) });
+  res.set("Cache-Control", "no-store").json({ stores: storeCards(stores, promotions, lang), ...(q && statsOn() && { meaning: meaningOf(q, stores) }) });
 };
 
 export const showStore: RequestHandler<{ slug: string }> = async (req, res) => {

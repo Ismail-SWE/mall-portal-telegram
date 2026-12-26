@@ -61,6 +61,8 @@ async function open(url) {
     if (!root.hasAttribute("data-walking")) save(null);
     setUpForm();
     remember(true);
+    // For stats.js.
+    document.dispatchEvent(new Event("journey:shown"));
   } catch {
     location.assign(url);
   } finally {

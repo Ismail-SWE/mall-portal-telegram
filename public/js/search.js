@@ -34,9 +34,11 @@ async function search() {
   try {
     const response = await fetch(`/api/search?${new URLSearchParams([...filters, ["lang", lang]])}`, { signal });
     if (!response.ok) throw new Error(`Search failed: ${response.status}`);
-    const { stores } = await response.json();
+    const { stores, meaning } = await response.json();
     if (signal.aborted) return;
     show(stores, filters);
+    // For stats.js.
+    document.dispatchEvent(new CustomEvent("search:shown", { detail: { q: filters.get("q"), category: filters.get("category"), meaning } }));
   } catch {
     // The old results stay, and the button still sends the plain form.
     if (!signal.aborted) errorText.textContent = results.dataset.failed;

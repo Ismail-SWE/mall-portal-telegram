@@ -67,6 +67,17 @@ export const limitVisits: RequestHandler = async (req, res, next) => {
   next();
 };
 
+// Parcels of events have their own counters. The visitors of the mall may share one Wi-Fi address: their statistics must not use up
+// the pages of the limit above. The second counter is for all addresses together, so that a flood cannot keep the database busy.
+const parcels = new RateLimiterMemory({ points: 240, duration: 60, keyPrefix: "parcel" });
+const allParcels = new RateLimiterMemory({ points: 1200, duration: 60, keyPrefix: "parcels" });
+
+export const limitParcels: RequestHandler = async (req, res, next) => {
+  await parcels.consume(addressKey(req.ip ?? "unknown")).catch((error: unknown) => refuse(res, error));
+  await allParcels.consume("all").catch((error: unknown) => refuse(res, error));
+  next();
+};
+
 // Guessing the password: 20 tries in 15 minutes from one address, 5 for one email. Always counted in the database:
 // a refusal kept in memory would not know that the right password on another copy of the server cleared the counter.
 const LOGIN_ADDRESS = { points: 20, duration: 15 * 60, keyPrefix: "login-ip" };

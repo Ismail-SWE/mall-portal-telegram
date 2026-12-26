@@ -7,11 +7,13 @@ import { botRouter } from "./routes/bot.js";
 import { errorHandler, notFound } from "./middleware/errors.js";
 import { setLanguage } from "./middleware/language.js";
 import { limitVisits } from "./middleware/rateLimit.js";
+import { statsOn } from "./config/env.js";
 import { JOURNEY } from "./lib/features.js";
 import { inlineScripts } from "./lib/inlineScripts.js";
 import { styles } from "./lib/styles.js";
 import { assets } from "./lib/version.js";
 import { shopperHeaders } from "./middleware/shopperHeaders.js";
+import { statsRouter } from "./routes/stats.js";
 import { healthRouter } from "./routes/health.js";
 import { publicRouter } from "./routes/public.js";
 import { seoRouter } from "./routes/seo.js";
@@ -35,6 +37,7 @@ export function createApp(extraRoutes?: Router) {
   app.set("views", path.join(process.cwd(), "views"));
   app.locals.snow = SNOW;
   app.locals.journey = JOURNEY;
+  app.locals.stats = statsOn();
   // Part of the address of the style file.
   app.locals.assets = assets;
   app.locals.styles = styles;
@@ -47,6 +50,8 @@ export function createApp(extraRoutes?: Router) {
   // Order matters (docs/ARCHITECTURE.md, section 4): special routes, languages, then errors.
   // The bot comes before the visitor limit: all Telegram messages arrive from a few shared addresses.
   app.use(botRouter());
+  // Before the visitor limit too: it has its own (src/middleware/rateLimit.ts).
+  if (statsOn()) app.use("/api/stats", statsRouter);
   app.use(limitVisits);
   app.use(healthRouter);
   app.use("/api", apiRouter);
