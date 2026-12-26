@@ -17,6 +17,14 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-26 — First full release (1.0.0)
+Source: docs/STAGES.md, Stage 6
+
+Everything planned for the first version is done and checked on the live site; the proof for each requirement is in docs/PRD.md 9.2.
+
+### Fixed
+- Shopping Journey: screen readers no longer stop at nameless links inside the drawing. The list beside it does the same.
+
 ## 2026-12-26 — Shopping Journey from the home page (0.6.1)
 Source: Khusniddin, 2026-12-26 ("asosiy ekranda ... bir necha do'konga yo'l yozuvi yo'q")
 

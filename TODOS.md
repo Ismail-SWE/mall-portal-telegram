@@ -1,5 +1,5 @@
 ## Now
-Phase 4 (Build), Stage 6: the final check of the live site is done, its results are in docs/PRD.md 9.2; one bug was fixed (0.5.1). Shopping Journey is released as 0.6.0 and 0.6.1 (the developer moved it before 1.0.0 on 2026-12-26). 1.0.0 comes next.
+Phase 4 (Build), Stage 6: 1.0.0 is the first full release; results of the final check are in docs/PRD.md 9.2. Left: PORTFOLIO.md, the demo video, the last checks on a real phone, the submission form.
 Before 2026-12-29: renew the temporary Atlas network access. Deadline: 2026-12-27 23:59 Tashkent.
 A 3D model of the building for Three.js is ready outside the repo (~/Desktop/mohir-mall-3d), not on the site.
 
@@ -23,6 +23,7 @@ A 3D model of the building for Three.js is ready outside the repo (~/Desktop/moh
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 6: final check of 0.6.0 with Shopping Journey, first full release (1.0.0)
 - [x] The home page links to Shopping Journey beside its map (0.6.1)
 - [x] Shopping Journey: one way through several stores, on the site and in the bot (0.6.0)
 - [x] Stage 6: the word "do'kon" finds the stores on the site and in the bot (0.5.1)

@@ -201,8 +201,8 @@ PRD F11 qabul mezoni ochiq o'zgartiriladi. Login, audit va CSRF qisqartirilmaydi
 
 **Tayyor:**
 - [ ] PRD 2-bo'limdagi barcha muvaffaqiyat mezonlari tekshirilgan
-- [ ] `docs_check.py` OK, repoda sir yo'q
-- [ ] VERSION = 1.0.0, CHANGELOG, `git tag -a v1.0.0`, push (23:59 Toshkent vaqtidan oldin)
+- [x] `docs_check.py` OK, repoda sir yo'q
+- [x] VERSION = 1.0.0, CHANGELOG, `git tag -a v1.0.0`, push (23:59 Toshkent vaqtidan oldin)
 
 ---
 
