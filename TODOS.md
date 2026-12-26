@@ -1,5 +1,5 @@
 ## Now
-Phase 4 (Build), Stage 6: the final check of the live site is done, its results are in docs/PRD.md 9.2; one bug was fixed (0.5.1). 1.0.0 waits for the developer: before or after Shopping Journey (a separate branch).
+Phase 4 (Build), Stage 6: the final check of the live site is done, its results are in docs/PRD.md 9.2; one bug was fixed (0.5.1). 1.0.0 comes next; Shopping Journey follows it as 1.1.0 (a separate branch, the developer decided on 2026-12-26).
 Before 2026-12-29: renew the temporary Atlas network access. Deadline: 2026-12-27 23:59 Tashkent.
 A 3D model of the building for Three.js is ready outside the repo (~/Desktop/mohir-mall-3d), not on the site.
 
