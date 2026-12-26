@@ -213,10 +213,13 @@ export function screens(lang: Lang, baseUrl: string) {
       keyboard: withMenu(new InlineKeyboard().text("🇺🇿 O'zbekcha", "language:uz").text("🇷🇺 Русский", "language:ru")),
     }),
 
-    help: (): Screen => ({
-      text: escapeHtml(t.bot.helpText),
-      keyboard: withMenu(new InlineKeyboard().webApp(`📖 ${t.bot.help}`, page("/help"))),
-    }),
+    // counted: whether the answers to this chat are counted; undefined while the statistics are off.
+    help: (counted?: boolean): Screen => {
+      const keyboard = new InlineKeyboard().webApp(`📖 ${t.bot.help}`, page("/help"));
+      if (counted === undefined) return { text: escapeHtml(t.bot.helpText), keyboard: withMenu(keyboard) };
+      keyboard.row().text(counted ? t.bot.stats.refuse : t.bot.stats.join, counted ? "stats:off" : "stats:on");
+      return { text: escapeHtml(`${t.bot.helpText}\n\n${counted ? t.bot.stats.on : t.bot.stats.off}`), keyboard: withMenu(keyboard) };
+    },
 
     // A short answer with the way back to the menu.
     note: (text: string): Screen => ({ text: escapeHtml(text), keyboard: withMenu() }),

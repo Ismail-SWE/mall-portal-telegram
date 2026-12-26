@@ -10,6 +10,20 @@
   </ol>
 </section>
 {{/each}}
+{{#if stats}}
+<section class="section" id="statistics">
+  <h2>{{t.help.stats.title}}</h2>
+  <div class="panel">
+    {{#each t.help.stats.text}}<p>{{this}}</p>{{/each}}
+    {{!-- stats.js shows it: without scripts nothing is counted, so there is nothing to refuse. --}}
+    <p class="count-me" id="count-me" hidden>
+      <button type="button" role="switch" aria-checked="true" aria-labelledby="count-me-name"></button>
+      <span id="count-me-name">{{t.help.stats.switch}}</span>
+      <span class="count-me-failed" role="alert" data-text="{{t.help.stats.failed}}"></span>
+    </p>
+  </div>
+</section>
+{{/if}}
 <ul class="chips">
   {{#if mallTelegram}}<li><a class="chip" href="{{mallTelegram}}" rel="noopener">{{> icon id="telegram"}}{{t.helper.telegram}}</a></li>{{/if}}
   <li><a class="chip" href="/{{lang}}/stores">{{> icon id="stores"}}{{t.helper.store}}</a></li>

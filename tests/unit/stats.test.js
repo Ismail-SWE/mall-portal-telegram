@@ -153,3 +153,31 @@ it("the page works when the storage is closed and the browser knows no beacon", 
 it("an odd address does not spoil the parcel", async () => {
   expect((await (await open("/uz/Stores?category=X!", '<section id="results"></section>'))()).slice(1)).toEqual([{ type: "view", page: "stores" }]);
 });
+
+const SWITCH = '<p id="count-me" hidden><button role="switch" aria-checked="true"></button><span data-text="not kept"></span></p>';
+const press = async (answer) => {
+  const asked = (globalThis.fetch = vi.fn(async (_address, { body }) => answer(JSON.parse(body))));
+  document.querySelector("#count-me button").click();
+  await vi.waitFor(() => expect(document.querySelector("#count-me button").disabled).toBe(false));
+  return asked;
+};
+
+it("the switch refuses and forgets what this file kept, then joins again", async () => {
+  const collect = await open("/uz/help", SWITCH);
+  expect(document.querySelector("#count-me").hidden).toBe(false);
+  const asked = await press(() => void (document.cookie = "mm_nostats=1; path=/"));
+  expect(asked.mock.calls[0][0]).toBe("/api/stats/choice");
+  expect(JSON.parse(asked.mock.calls[0][1].body)).toEqual({ count: false });
+  expect(document.querySelector("#count-me button").getAttribute("aria-checked")).toBe("false");
+  expect(localStorage.length).toBe(0);
+  expect(await collect()).toEqual([]);
+  await press(({ count }) => void (count && (document.cookie = "mm_nostats=; Max-Age=0; path=/")));
+  expect(document.querySelector("#count-me button").getAttribute("aria-checked")).toBe("true");
+});
+
+it("the switch does not pretend: without the cookie it stays as it was and says why", async () => {
+  await open("/uz/help", SWITCH);
+  await press(() => Promise.reject(new Error("offline")));
+  expect(document.querySelector("#count-me button").getAttribute("aria-checked")).toBe("true");
+  expect(document.querySelector("[data-text]").textContent).toBe("not kept");
+});

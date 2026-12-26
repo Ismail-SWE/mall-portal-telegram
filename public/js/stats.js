@@ -255,6 +255,33 @@ addEventListener("pageshow", (event) => {
   if (event.persisted) opened();
 });
 
+// The switch on the help page. The server sets the cookie (Safari soon deletes what a script writes), and the switch shows what the
+// browser really kept.
+const choice = document.getElementById("count-me");
+if (choice) {
+  const button = choice.querySelector("button");
+  const failed = choice.querySelector("[data-text]");
+  const refused = () => /(?:^|; )mm_nostats=1/.test(document.cookie);
+  const show = () => button.setAttribute("aria-checked", String(!refused()));
+  show();
+  choice.hidden = false;
+  button.addEventListener("click", async () => {
+    const count = refused();
+    failed.textContent = "";
+    button.disabled = true;
+    await fetch(`${ADDRESS}/choice`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ count }) }).catch(() => {});
+    button.disabled = false;
+    if (refused() === count) failed.textContent = failed.dataset.text;
+    else if (!count) {
+      // Nothing about earlier visits stays on the device either.
+      events = [];
+      keep("localStorage", "stats:last", null);
+      keep("sessionStorage", JOURNEY, null);
+    }
+    show();
+  });
+}
+
 opened();
 catalogue();
 journey();

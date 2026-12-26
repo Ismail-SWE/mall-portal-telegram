@@ -2338,6 +2338,58 @@ a.option {
   padding: 1rem 1rem 1rem 2.25rem;
 }
 
+.count-me {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  font-weight: 600;
+}
+
+/* The switch is small, but the place that a finger can press is 44 px high. */
+.count-me button {
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.count-me button::before,
+.count-me button::after {
+  content: "";
+  position: absolute;
+  border-radius: 1rem;
+  transition: translate 0.15s;
+}
+
+.count-me button::before {
+  inset: 0.625rem 0;
+  background: var(--accent);
+}
+
+.count-me button::after {
+  top: 0.8125rem;
+  right: 0.1875rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  background: #ffffff;
+}
+
+.count-me button[aria-checked="false"]::before {
+  background: #7d8a86;
+}
+
+.count-me button[aria-checked="false"]::after {
+  translate: -1.25rem;
+}
+
+.count-me-failed {
+  flex-basis: 100%;
+}
+
 .site-footer a {
   display: inline-flex;
   align-items: center;

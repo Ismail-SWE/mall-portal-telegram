@@ -227,6 +227,13 @@
     "languageSaved": "Tayyor, endi o'zbekcha yozaman.",
     "deleted": "Ma'lumotingiz o'chirildi. Bot siz tanlagan tilni endi eslamaydi.",
     "helpText": "Do'kon nomini yozsangiz, bot uni topadi. Menyu: /menu, til: /language.\n\nBot faqat chat raqami, tanlagan tilingiz va oxirgi faollik vaqtini saqlaydi. /delete ularni o'chiradi.",
+    "stats": {
+      "on": "Bot javoblari ism va raqamsiz, umumiy son bo'lib statistikaga qo'shiladi. Istasangiz, bu chatni hisobdan chiqaring: shunda chat yozuvida shu tanlov ham turadi.",
+      "off": "Bu chat statistikaga qo'shilmaydi. Tanlovingiz chat yozuvida turadi.",
+      "refuse": "Statistikada qatnashmaslik",
+      "join": "Statistikada qatnashish",
+      "deleted": "Statistika bo'yicha tanlovingiz ham o'chdi: botga yana yozsangiz, javoblar umumiy songa qo'shiladi. Buni /help orqali rad etish mumkin."
+    },
     "onlyText": "Men faqat matnni tushunaman. Do'kon nomini yozing yoki menyudan tanlang.",
     "tooMany": "So'rovlar juda ko'p. Bir daqiqadan keyin yozing.",
     "journey": {
@@ -292,6 +299,15 @@
     "title": "Qo'llanma",
     "description": "Mohir Mall saytidan, xaritadan va Telegram botdan qanday foydalaniladi.",
     "lead": "Do'konni topishdan unga yetib borishgacha, qisqa qadamlar bilan.",
+    "stats": {
+      "title": "Statistika va maxfiylik",
+      "text": [
+        "Saytni yaxshilash uchun nechta sahifa va qaysi do'konlar ochilganini umumiy son qilib sanaymiz. Ism, telefon raqami, IP manzil va qidiruv matni statistikaga yozilmaydi.",
+        "Statistikada qatnashmasangiz ham sayt to'liq ishlaydi. Tanlov faqat shu brauzerga tegishli. Botdagi tanlov alohida: botga /help deb yozing."
+      ],
+      "switch": "Statistikada qatnashish",
+      "failed": "Tanlov saqlanmadi. Brauzerda cookie yoqilganini tekshirib, qayta urinib ko'ring."
+    },
     "parts": [
       {
         "title": "Do'konni topish",
@@ -332,7 +348,7 @@
           "Botni oching va «Boshlash» (Start) tugmasini bosing.",
           "Do'kon nomini xabar qilib yozing yoki menyudan kategoriyani tanlang.",
           "«Xaritada ko'rish» tugmasi saytni Telegram ichida, kerakli qavatda ochadi.",
-          "Bot faqat siz tanlagan tilni eslab qoladi. /delete buyrug'i bu yozuvni darhol o'chiradi."
+          "Bot faqat chat raqami, tanlagan tilingiz va oxirgi faollik vaqtini saqlaydi. /delete buyrug'i bu yozuvni darhol o'chiradi."
         ]
       },
       {

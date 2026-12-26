@@ -475,6 +475,30 @@ describe("counting the answers", () => {
     expect(Object.keys((await BotChat.collection.findOne({ chatId: CHAT }))!).sort()).toEqual(["_id", "chatId", "lang", "lastActiveAt"]);
   });
 
+  it("the visitor refuses and joins again with a button under /help", async () => {
+    const help = await write("/help");
+    expect(help.data).toContain("stats:off");
+    await settled({ help: 1 });
+    const refused = await tap("stats:off");
+    expect(refused.data).toContain("stats:on");
+    expect(refused.text).toContain("qo'shilmaydi");
+    expect(await BotChat.findOne({ chatId: CHAT }).lean()).toMatchObject({ lang: "uz", noStats: true });
+    await write("/map");
+    expect((await write("/help")).data).toContain("stats:on");
+    expect((await tap("stats:on")).data).toContain("stats:off");
+    await write("/map");
+    await settled({ help: 1, map: 1 });
+    // Who is forgotten hears that the refusal is forgotten too.
+    expect((await write("/delete")).text).toContain("/help orqali rad etish");
+  });
+
+  it("while the statistics are off, nothing about them is said", async () => {
+    process.env.STATS = "";
+    expect((await write("/help")).data).not.toContain("stats:off");
+    expect((await write("/delete")).text).not.toContain("tatistika");
+    process.env.STATS = "on";
+  });
+
   it("the visitor gets the answer although the counting fails", async () => {
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
     const broken = vi.spyOn(StatReceipt.collection, "insertOne").mockRejectedValue(new Error("mongodb://name:password@host"));

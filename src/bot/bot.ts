@@ -10,7 +10,7 @@ import { HttpError } from "../lib/httpError.js";
 import { MAX_STOPS } from "../lib/journeyPlan.js";
 import { type BotAction, type BotEvent } from "../lib/statTally.js";
 import { fresh } from "../lib/version.js";
-import { findChat, forgetChat, saveChatLanguage } from "../services/botChatService.js";
+import { findChat, forgetChat, saveChatLanguage, saveChatStats } from "../services/botChatService.js";
 import { findMall, listCategories, listFloors } from "../services/mallService.js";
 import { findActivePromotions } from "../services/promotionService.js";
 import { meaningOf, searchStores } from "../services/searchService.js";
@@ -20,8 +20,9 @@ import { journeyQuery, MAX_QUERY } from "../validators/searchQuery.js";
 import { type Screen, screens } from "./screens.js";
 
 // lang: chosen in this chat, or guessed from the visitor's Telegram until then.
+// noStats: this chat is not to be counted.
 // did: what this message or tap was, for the statistics. Never the text of a message.
-export type BotContext = Context & { lang: Lang; did?: Omit<BotEvent, "type"> };
+export type BotContext = Context & { lang: Lang; did?: Omit<BotEvent, "type">; noStats?: boolean };
 
 // Everything the bot must be sent by Telegram (scripts/set-webhook.ts).
 export const UPDATES = ["message", "callback_query", "my_chat_member"] as const;
@@ -83,11 +84,12 @@ export function createBot(token: string, baseUrl: string, config?: BotConfig<Bot
     }
     const known = await findChat(ctx.chat.id);
     ctx.lang = known?.lang ?? ctx.lang;
+    ctx.noStats = known?.noStats ?? false;
     // The answer may change the language; the visitor asked in this one.
     const { lang } = ctx;
     await Promise.all([next(), answered]);
     // After the answer, and nobody waits for it. Telegram gives each update its own number, so one sent twice is counted once.
-    if (ctx.did && !known?.noStats && statsOn()) {
+    if (ctx.did && !ctx.noStats && statsOn()) {
       inBackground("Counting a bot answer", countEvents(`bot:${ctx.update.update_id}`, { channel: "bot", lang, device: "none" }, [{ type: "bot", ...ctx.did }]));
     }
   });
@@ -99,6 +101,8 @@ export function createBot(token: string, baseUrl: string, config?: BotConfig<Bot
     ctx.did = { action };
     return next();
   };
+
+  const counted = (ctx: BotContext) => (statsOn() ? !ctx.noStats : undefined);
 
   // Each screen can be opened with a command and with a button.
   const open = {
@@ -113,7 +117,8 @@ export function createBot(token: string, baseUrl: string, config?: BotConfig<Bot
     delete: async (ctx: BotContext) => {
       await forgetChat(ctx.chat!.id);
       ctx.lang = guess(ctx);
-      await show(ctx, say(ctx).note(messages[ctx.lang].bot.deleted));
+      const { deleted, stats } = messages[ctx.lang].bot;
+      await show(ctx, say(ctx).note(statsOn() ? `${deleted}\n\n${stats.deleted}` : deleted));
     },
   };
 
@@ -125,12 +130,19 @@ export function createBot(token: string, baseUrl: string, config?: BotConfig<Bot
   chat.command("visit", did("visit"), open.visit);
   chat.command("language", did("language"), open.language);
   chat.command("delete", open.delete);
-  chat.command("help", did("help"), (ctx) => show(ctx, say(ctx).help()));
+  chat.command("help", did("help"), (ctx) => show(ctx, say(ctx).help(counted(ctx))));
 
   for (const [name, handler] of Object.entries(open)) {
     if (name === "delete") chat.callbackQuery(name, handler);
     else chat.callbackQuery(name, did(name as BotAction), handler);
   }
+
+  // The tap itself is not counted. The screen that comes back shows the new choice.
+  chat.callbackQuery(/^stats:(on|off)$/, async (ctx) => {
+    ctx.noStats = ctx.match[1] === "off";
+    await saveChatStats(ctx.chat.id, !ctx.noStats, ctx.lang);
+    await show(ctx, say(ctx).help(counted(ctx)));
+  });
 
   chat.callbackQuery(/^language:(uz|ru)$/, async (ctx) => {
     ctx.lang = ctx.match[1] as Lang;
