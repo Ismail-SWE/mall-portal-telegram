@@ -34,9 +34,9 @@ Batafsil: `docs/decisions.md`
 ## 5. Nimani o'rgandim (eng muhim bo'lim)
 > `ai-log/LEARNING.md` dan eng muhim 3–5 tasini tanlang va o'z so'zlaringiz bilan yozing.
 
-1. **<Mavzu>** — oldin bilmasdim ... endi tushunaman ... loyihada bu yerda ishlatdim: <fayl/havola>
-2.
-3.
+1. **Caching.** Bu loyihada kesh orqali sayt tezligini qanday oshirish mumkinligini o'rgandim. Bosh sahifadagi ma'lumotlar deyarli hamma uchun bir xil bo'lgani sababli ularni har safar bazadan olish shart emas ekan. Buni sayt va Telegram Mini App tezligini yaxshilashda qo'lladik: [`pageCache.ts`](src/middleware/pageCache.ts).
+2. **Qidiruv xavfsizligi.** Qidiruvga kiritilgan maxsus belgilar qanday muammo keltirib chiqarishi mumkinligini o'rgandim. Masalan, `.*` yozilganda Regex uni istalgan matnga mos keladigan ifoda deb tushunadi va barcha do'konlar chiqib ketishi mumkin. Shuning uchun foydalanuvchi yozgan narsani oddiy matn sifatida qabul qilish kerak ekan: [`searchService.ts`](src/services/searchService.ts), [test](tests/integration/search.test.ts).
+3. **Git branch va relizlar.** Oldin branch haqida eshitganman, nima uchun kerakligini ham bilardim, lekin amalda ishlatib ko'rmagandim. Bu loyihada alohida branch'larda bir nechta vazifani parallel bajarish, asosiy kodni buzmasdan yangi funksiyalarni sinash va kerak bo'lsa oldingi versiyaga qaytishni o'rgandim. Buni admin panel, Telegram bot, Shopping Journey va analitika qismlarini ishlab chiqishda qo'lladik: [relizlar](CHANGELOG.md).
 
 ## 6. AI bilan qanday ishladim
 - Loyiha qanchaga tushdi: <soat>, <token>, <$> (`ai-log/COSTS.md`)
