@@ -23,3 +23,8 @@ export function daysBetween(from: Date, to: Date): number {
 export function addDays(day: string, days: number): string {
   return tashkentDay(new Date(startOfDay(day).getTime() + days * DAY_MS));
 }
+
+// The Tashkent hour at the given moment, 0 to 23.
+export function tashkentHour(moment: Date): number {
+  return new Date(moment.getTime() + OFFSET_MS).getUTCHours();
+}

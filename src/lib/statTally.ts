@@ -1,0 +1,99 @@
+import type { StatEvent } from "../validators/statBatch.js";
+
+// Turns events into sums. Nothing here reads the database.
+
+// The numbers that are kept for every hour too.
+export const HOURLY = ["visits", "views", "searches", "storeOpens", "contacts", "routes", "botAnswers"] as const;
+
+export const BOT_ACTIONS = ["start", "menu", "find", "promotions", "map", "about", "visit", "contact", "language", "help", "category", "store", "search", "journey"] as const;
+export type BotAction = (typeof BOT_ACTIONS)[number];
+// What the bot has just answered.
+export type BotEvent = { type: "bot"; action: BotAction; found?: boolean; store?: string; category?: string };
+
+// Names that exist in the database. An invented one is left out: otherwise anybody could fill the records with rubbish.
+export type Known = { stores: Set<string>; categories: Set<string>; promotions: Set<string> };
+
+// "stores.gucci.opens" → 2
+export type Sums = Map<string, number>;
+
+// One parcel cannot raise a number by more than this, whatever it says.
+const MOST = 20;
+
+export function tally(events: (StatEvent | BotEvent)[], known: Known): Sums {
+  const sums: Sums = new Map();
+  const add = (name: string, most = MOST) => sums.set(name, Math.min(most, (sums.get(name) ?? 0) + 1));
+  const store = (slug: string | undefined, what: string) => slug && known.stores.has(slug) && add(`stores.${slug}.${what}`);
+  const category = (slug: string | undefined, what: string) => slug && known.categories.has(slug) && add(`categories.${slug}.${what}`);
+
+  const search = ({ found, ...event }: { found: boolean; store?: string; category?: string }) => {
+    add("n.searches");
+    if (!found) return add("n.searchesEmpty");
+    store(event.store, "searches");
+    category(event.category, "searches");
+  };
+  const openStore = (slug: string | undefined) => store(slug, "opens") && add("n.storeOpens");
+
+  for (const event of events) {
+    switch (event.type) {
+      case "visit":
+        // A page can begin only one visit.
+        add("n.visits", 1);
+        if (event.again) add("n.visitsAgain", 1);
+        break;
+      case "view":
+        add("n.views");
+        add(`pages.${event.page}`);
+        if (event.page === "store") openStore(event.store);
+        break;
+      case "category":
+        category(event.category, "opens");
+        break;
+      case "search":
+        search(event);
+        break;
+      case "contact":
+        add("n.contacts");
+        add(event.by === "phone" ? "n.phones" : "n.telegrams");
+        store(event.store, "contacts");
+        break;
+      case "map":
+        add("n.maps");
+        break;
+      case "route":
+        if (store(event.store, "routes")) add("n.routes");
+        break;
+      case "journeyStart": {
+        const stores = [...new Set(event.stores)].filter((slug) => known.stores.has(slug)).sort();
+        if (stores.length === 0) break;
+        add("n.journeys");
+        for (const slug of stores) store(slug, "journeys");
+        stores.forEach((one, index) => stores.slice(index + 1).forEach((two) => add(`pairs.${one}+${two}`)));
+        break;
+      }
+      case "journeyEnd":
+        add(event.all ? "n.journeysDone" : "n.journeysStopped");
+        break;
+      case "promotion":
+        if (known.promotions.has(event.id)) add(`promotions.${event.id}.${event.act}`);
+        break;
+      case "bot":
+        add("n.botAnswers");
+        add(`bot.${event.action}`);
+        if (event.action === "search") search({ found: event.found ?? false, store: event.store, category: event.category });
+        else if (event.action === "store") openStore(event.store);
+        else if (event.action === "category") category(event.category, "opens");
+        break;
+    }
+  }
+  return sums;
+}
+
+// The same sums with the main numbers repeated for this hour (0 to 23).
+export function withHour(sums: Sums, hour: number): Record<string, number> {
+  const all = Object.fromEntries(sums);
+  for (const name of HOURLY) {
+    const sum = sums.get(`n.${name}`);
+    if (sum) all[`h.${hour}.${name}`] = sum;
+  }
+  return all;
+}
