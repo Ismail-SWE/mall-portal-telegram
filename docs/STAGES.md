@@ -175,8 +175,8 @@ PRD F11 qabul mezoni ochiq o'zgartiriladi. Login, audit va CSRF qisqartirilmaydi
 - [ ] Haqiqiy telefonda, shaxsiy chatda: til, kategoriya, qidiruv ("şarf", "дўкон"), aksiyalar, aloqa, manzil, ish vaqti, xarita
 - [ ] Mini App menyudan va aniq do'kondan ochiladi; yorug' va qorong'i Telegram'da ham saytning o'z ranglari turadi; to'g'ridan-to'g'ri xaritadan "Orqaga" Telegram'da to'g'ri ishlaydi
 - [ ] `/delete` yozuvni o'chiradi va bot standart tilga qaytadi; `botChats` da faqat `chatId`, `lang`, `lastActiveAt` bor
-- [ ] F12 (5-stage): bitta do'kon bilan bot javobi, sayt va Mini App bir xil raqamni ko'rsatadi (real telefonda birga); chat ID lar skrinshot va logda ko'rinmaydi
-- [ ] VERSION = 0.5.0, CHANGELOG, README (bot havolasi, skrinshotlar), `git tag -a v0.5.0`
+- [x] F12 (5-stage): bitta do'kon bilan bot javobi, sayt va Mini App bir xil raqamni ko'rsatadi (real telefonda birga); chat ID lar skrinshot va logda ko'rinmaydi
+- [x] VERSION = 0.5.0, CHANGELOG, README (bot havolasi, skrinshotlar), `git tag -a v0.5.0`
 
 **Kechikish belgisi:** vaqt bezak va jonli qidiruvdan tejaladi. Kategoriyalar, panel ranglari va "Orqaga" tugmasi **qisqartirilmaydi** (F9, F10 qabul mezoni).
 

@@ -8,6 +8,7 @@ that prevents it next time. Newest first.
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
 
+- 2026-12-26 — Relizdan keyin botdagi tugmalar javob bermadi: Telegram'dagi webhook sozlamasi hali yangilanmagan edi, skriptning `Last error: none` yozuvi esa buni ko'rsatmaydi → Rule: webhook skriptidan keyin `getWebhookInfo` dagi `allowed_updates` da `callback_query` borligi tekshiriladi va jonli botda bitta tugma bosib ko'riladi.
 - 2026-12-26 — Ikkinchi review topdi: baza "osilib" qolsa, kech kelgan xatoni hech kim ushlamas, Node uni bot tokeni bilan jurnalga yozib, serverni to'xtatardi. Birinchi yozgan testim eski kodda ham o'tib ketdi, ya'ni hech narsani isbotlamagan → Rule: xato uchun yozilgan test avval eski kodda yiqilishi kerak; baza uchun "o'chiq" va "osilib qolgan" holatlari alohida sinaladi.
 - 2026-12-25 — Mustaqil review topdi: Mini App'dagi "Orqaga" tugmasi do'kon va katalog orasida cheksiz aylanardi; test buni ko'rmadi, chunki ikkinchi bosishda ham birinchi sahifaning manbasini (referrer) berib turgan → Rule: "Orqaga" har doim ketma-ket kamida ikki marta va haqiqiy brauzerda bosib sinaladi.
 - 2026-12-25 — Mustaqil review topdi: Telegram sekin javob bersa webhook 503 berar, Telegram esa o'sha xabarni qayta yuborib, bir xil javob takrorlanardi → Rule: webhook uchun uch holat sinaladi: javob keldi, rad etildi va umuman kelmadi.
