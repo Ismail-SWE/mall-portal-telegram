@@ -193,7 +193,7 @@ JWT ichida `sv` bor; har himoyalangan so'rovda admin faol va `sv === sessionVers
 
 ### 3.11 `statDays` va `statReceipts` (1.1.0, faqat `STATS=on` bo'lsa yaratiladi)
 - `statDays`: `_id` = `kun|kanal|til|qurilma` (masalan `2026-12-28|site|uz|phone`), ichida faqat sonlar: `n` (umumiy), `h.0`–`h.23` (7 ta asosiy
-  son soatlar bo'yicha), `pages`, `bot`, `stores`, `categories`, `promotions`, `pairs` (birga tanlangan do'konlar). TTL: 13 oy.
+  son soatlar bo'yicha), `pages`, `bot`, `stores`, `categories`, `promotions`, `aims` (tashrif maqsadi), `pairs` (birga tanlangan do'konlar). TTL: 13 oy.
 - `statReceipts`: sanalgan to'plamning tasodifiy raqami va vaqti. TTL: 2 kun.
 - Kim ekanini bildiradigan hech narsa yo'q: IP, brauzer nomi, chat ID, qidiruv yoki xabar matni yozilmaydi.
 - Hajm: hamma maydon to'la bo'lgan eng yomon holatda 13 oyda 53 MB (2026-12-26 da mahalliy bazada o'lchandi).
@@ -218,6 +218,7 @@ Express 5 da `/:lang(uz|ru)` kabi regex yozuv ham yo'q. Shuning uchun:
 | `GET /{uz,ru}/stores/:slug` | Do'kon kartochkasi | F6 |
 | `GET /{uz,ru}/map?floor=&store=&room=&from=` | Xarita | F4, F5 |
 | `GET /{uz,ru}/journey?stores=&done=&from=&floor=` | Shopping Journey: tanlash, yo'l, yakun | F25 |
+| `GET /{uz,ru}/for-you?aim=&categories=` | "Siz uchun" bo'limining ichi, sahifasiz (bosh sahifa uni o'zi oladi) | F26 |
 | `GET /{uz,ru}/promotions` | Faol aksiyalar | F7, F8 |
 | `GET /{uz,ru}/about`, `/{uz,ru}/help` | Biz haqimizda; qisqa yo'riqnoma | F1, F24 |
 | `GET /api/search?q=&category=&floor=&lang=` | Jonli qidiruv JSON; **katalog bilan bir xil parametrlar** | F3 |
@@ -358,6 +359,16 @@ ishonchli manba emas ([Telegram](https://core.telegram.org/bots/webapps#validati
 
 Yoqish: `STATS=on`, o'chirish: qiymatni olib tashlab qayta deploy qilish. O'chiq holatda manzil 404, skript sahifada yo'q, kolleksiyalar yaratilmaydi.
 Kun o'rtasida o'chirib-yoqilsa, o'sha kunning sonlari chala bo'ladi va foiz buni bilmaydi.
+
+### 5.8 "Siz uchun" (F26, 1.2.0)
+1. `public/js/for-you.js` bosh sahifa to'liq ochilgach ikki savolli oynani ko'rsatadi. Matn yozayotgan odamga xalaqit bermaydi, brauzer xotirasi yopiq bo'lsa so'ramaydi.
+2. Javob `localStorage` dagi `interests` da turadi: `{aim, categories}` yoki `{skipped: true}`. Bazada va cookie'da yo'q.
+3. Bo'lim `/for-you` dan olinadi, javob manzilda ketadi. Bosh sahifa hammaga bitta nusxa bo'lib qoladi, bir xil javob berganlar ham bitta nusxani oladi (1 daqiqa).
+   Manzil hosting jurnalida ko'rinishi mumkin, shuning uchun oynada "serverga ismsiz yuboriladi" deb yozilgan.
+4. `src/lib/forYou.ts`: 4 ta do'kon, kategoriyalar navbat bilan. "Sovg'a" 2 ta joyni kosmetika va shirinliklarga, "O'rganish" tanlanmagan kategoriyalarga beradi,
+   "Chegirmalar" aksiyasi borlarni oldinga qo'yadi. Navbat har kuni suriladi, shunda hamma do'kon ko'rinadi. Yo'lni `planJourney` tuzadi.
+5. Javob kelmasa bo'lim chiqmaydi, bosh sahifa avvalgidek ishlaydi. O'chirish: `src/lib/features.ts` dagi `FOR_YOU = false`.
+6. Statistikaga faqat birinchi javob tushadi: `n.questions`, `n.questionsSkipped`, `n.questionsAnswered`, `aims.*`, `categories.*.wishes`. O'zgartirish sanalmaydi.
 
 ---
 

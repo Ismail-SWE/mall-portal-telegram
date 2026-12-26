@@ -18,6 +18,8 @@ A 3D model of the building for Three.js is ready outside the repo (~/Desktop/moh
 - [ ] Decide with the developer whether and where the 3D building model goes on the site
 - [ ] 1.1.0: the developer looks at the Analytics page on localhost, then VERSION, CHANGELOG and README for the release (after the grading)
 - [ ] 1.1.0: on a Vercel preview with a test database and the test bot, send 20 messages and compare with the count
+- [ ] 1.2.0: the developer looks at the two questions, "For you" and "My interests" on localhost; then a look on a real phone and in Telegram
+- [ ] 1.3.0: show the answers to the two questions on the Analytics page
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage

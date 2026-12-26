@@ -89,6 +89,7 @@ Buyurtmachi tasdiqlamagan, o'zimiz taxmin qilgan joylar **ASSUMPTION** deb belgi
 | F19 | CSV/Excel import | Could |
 | F20 | QR kod orqali "Siz shu yerdasiz" navigatsiyasi | Could |
 | F25 | Shopping Journey: 8 tagacha do'konga bitta eng qisqa yo'l, raqamlar, "Bordim", qayta hisoblash; botda tanlash (dasturchi g'oyasi, buyurtmachi talabi emas; 0.6.0) | Could |
+| F26 | Smart Onboarding va "Siz uchun": ikki savol, shularga mos 4 ta do'kon, aksiya va tayyor yo'l; javob brauzerda turadi, registratsiya yo'q (dasturchi g'oyasi, buyurtmachi talabi emas; 1.2.0) | Could |
 | F21 | Mahsulotlar katalogi, narxlar | Could |
 | F22 | Marketplace, onlayn buyurtma, to'lov (Click/Payme), yetkazib berish | Could |
 | F23 | Loyalty dasturi, CRM/POS integratsiyalari, murakkab analitika | Could |

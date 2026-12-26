@@ -11,6 +11,12 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-26 — "For you" is a rule by category; the answers stay in the browser and travel in the address
+Why: there are 24 stores, four in each category, so a plain rule finds everything an AI could, and the mall can explain why a store is shown. The answers are kept in localStorage: no registration and no profile in the database. The home page stays one kept copy for everybody; the section is fetched by address, so equal answers share one copy. That address can appear in the logs of the hosting, therefore the window says that the answer is sent without a name. Four stores and one promotion (three for "discounts"), as in the design the developer approved; the plan had said up to six.
+ASSUMPTION: the order inside a category moves on every day, so that each store gets its turn.
+Rejected: AI recommendations (nothing to learn from 24 stores); a cookie with the answers (the home page could not be kept for all); choosing in the browser (every visitor would download all stores).
+Revisit when: the mall has many more stores, or wants paid places.
+
 ## 2026-12-26 — Fewer than 20 events before: the number is shown instead of a percentage
 Why: from 1 visit to 2 is "100% more", which says nothing about the mall. The plan named misleading percentages on little data as the main risk of this page. A day when nobody was counting is a gap in the chart, not a zero, and then no comparison is shown.
 Rejected: always a percentage; hiding the comparison without a word.

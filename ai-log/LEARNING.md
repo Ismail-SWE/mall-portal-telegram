@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-26 — Shaxsiy bo'lim va hammaga bitta nusxa
+- **Faza / stage:** 4 (1.2.0)
+- **Qaror / vaziyat:** Bosh sahifa Vercel'da hamma uchun bitta tayyor nusxa bo'lib turadi. "Siz uchun" bo'limini esa brauzer alohida so'rab oladi.
+- **Nega:** Bo'lim sahifaning ichida yasalsa, birinchi mehmonning tanlovi hammaga ko'rinib qolardi yoki tayyor nusxadan voz kechib, sahifani sekinlashtirish kerak bo'lardi.
+- **Muqobil:** Har mehmonga sahifani alohida yasash: login bor saytlarda shunday qilinadi, lekin sekinroq.
+- **Tekshiruv savoli:** Bosh sahifaga cookie'dagi ismni server yozib qo'ysa va sahifa keshda tursa, keyingi mehmon nimani ko'radi?
+- **Holat:** needs review
+
 ## 2026-12-26 — Tranzaksiya: ikki yozuv yoki birga, yoki umuman
 - **Faza / stage:** 4 (1.1.0)
 - **Qaror / vaziyat:** Hodisalar to'plamining raqami va kunlik sonlar bitta tranzaksiyada yoziladi.
