@@ -25,6 +25,9 @@ function tier(names: string[], indexed: string, categories: string[], query: str
   return inside(categories) ? 5 : null;
 }
 
+// The word "store" itself, as normalize() writes it: do'kon, do'konlar, магазин, магазины.
+const ANY_STORE = new Set(["dokon", "dokonlar", "magazin", "magaziny", "magazini"]);
+
 // Active stores, best match first. An empty query lists all stores that pass the filters.
 export async function searchStores({ q, category, floor, lang }: Search) {
   await requireDb();
@@ -63,7 +66,7 @@ export async function searchStores({ q, category, floor, lang }: Search) {
   // Only apostrophes: nothing to search for.
   if (!key) return [];
 
-  return stores
+  const found = stores
     .flatMap((store) => {
       const names = [store.name.uz, store.name.ru];
       // Read from the category itself, not from a copy in the store, so a renamed category is never outdated.
@@ -77,4 +80,6 @@ export async function searchStores({ q, category, floor, lang }: Search) {
     })
     .sort((a, b) => a.rank - b.rank || byName.compare(a.store.name[lang], b.store.name[lang]))
     .map(({ store }) => store);
+  // Nobody is called "store": the shopper wants to see the stores, not an empty page.
+  return found.length === 0 && ANY_STORE.has(key) ? stores.sort((a, b) => byName.compare(a.name[lang], b.name[lang])) : found;
 }
