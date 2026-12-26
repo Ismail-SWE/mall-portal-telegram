@@ -7,6 +7,7 @@ export const PHONE = { width: 1000, height: 1500 };
 // Two passages go up from the two entrances, one crosses the building at the top and one at the bottom.
 const along = [270, 730] as const;
 const across = { top: 218, bottom: 1160 };
+export const phonePassages = { along, across: Object.values(across) };
 const street = 1392;
 
 const top = (column: number): Place => ({ x: 15 + 245 * column, y: 15, width: 235, height: 105, side: "top" });

@@ -1,0 +1,170 @@
+import { type FloorKey, floorPlan, passages, type Point, type Shape, starts } from "./floorPlan.js";
+
+// Shopping Journey: the shortest way through several stores. floorPlan.ts knows the way to one place; here the same passages
+// become a net of points, so that a way can also begin at a store and go on to another floor.
+
+// Every order of the stores is tried; with more of them that would take too long, and nobody visits so many in one go.
+export const MAX_STOPS = 8;
+
+export type Stop = { slug: string; floor: FloorKey; zoneId: string };
+// A piece of the way on one floor. "to" is the store that it leads to, also when it ends at the escalators before that store.
+export type Leg = { to: string; floor: FloorKey; points: Point[] };
+export type Journey = {
+  // The stores still to visit, in the best order.
+  order: Stop[];
+  // Where the visitor changes the floor: the left (0) or the right (1) escalators and lift. null = they stay on one floor.
+  hall: 0 | 1 | null;
+  legs: Record<Shape, Leg[]>;
+  length: number;
+};
+
+const shapes: Shape[] = ["wide", "phone"];
+const GROUND: FloorKey = "floor-1";
+const entrance = (side: 0 | 1) => `entrance-${side}`;
+const hall = (side: 0 | 1) => `hall-${side}`;
+const key = ({ x, y }: Point) => `${x} ${y}`;
+const nearestTo = (lines: readonly number[], value: number) =>
+  lines.reduce((best, line) => (Math.abs(line - value) < Math.abs(best - value) ? line : best));
+
+// The net of one floor: the named places (zones, entrances, escalators) and which points are joined by a straight walk.
+function buildNet(floor: FloorKey, shape: Shape) {
+  const { along, across } = passages[shape];
+  const joined = new Map<string, { to: Point; length: number }[]>();
+  const join = (a: Point, b: Point) => {
+    const length = Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
+    if (length === 0) return;
+    for (const [from, to] of [[a, b], [b, a]] as const) joined.set(key(from), [...(joined.get(key(from)) ?? []), { to, length }]);
+  };
+
+  // On each passage: its crossings, and the points where a place stands beside it.
+  const down = new Map(along.map((x) => [x, across.map((y) => ({ x, y }))]));
+  const over = new Map(across.map((y) => [y, along.map((x) => ({ x, y }))]));
+  const places = new Map<string, Point>();
+  // From the place straight to its passage.
+  const addTo = (passage: "down" | "over", name: string, place: Point) => {
+    places.set(name, place);
+    const line = passage === "down" ? nearestTo(along, place.x) : nearestTo(across, place.y);
+    const door = passage === "down" ? { x: line, y: place.y } : { x: place.x, y: line };
+    (passage === "down" ? down : over).get(line)!.push(door);
+    join(place, door);
+  };
+
+  for (const { zoneId, side, pin } of floorPlan(floor, shape)) {
+    addTo(side === "left" || side === "right" || side === "middle" ? "down" : "over", zoneId, pin);
+  }
+  for (const side of [0, 1] as const) {
+    // On a phone the escalators and the entrances stand on the two passages that go up; on the wide drawing under the lowest one across.
+    const passage = shape === "phone" ? "down" : "over";
+    addTo(passage, hall(side), starts[shape]["floor-2"][side]);
+    if (floor === GROUND) addTo(passage, entrance(side), starts[shape][GROUND][side]);
+  }
+
+  for (const [lines, axis] of [[down, "y"], [over, "x"]] as const) {
+    for (const points of lines.values()) {
+      points.sort((a, b) => a[axis] - b[axis]);
+      points.slice(1).forEach((point, index) => join(points[index]!, point));
+    }
+  }
+  return { places, joined };
+}
+
+type Way = { length: number; points: Point[] };
+
+// Dijkstra's algorithm: always go on from the nearest point that is not finished yet.
+function shortestWay({ places, joined }: ReturnType<typeof buildNet>, from: string, to: string): Way {
+  const start = places.get(from)!;
+  const end = places.get(to)!;
+  const reached = new Map([[key(start), { point: start, length: 0, before: "" }]]);
+  const open = new Set([key(start)]);
+  while (open.size > 0) {
+    const now = [...open].reduce((best, next) => (reached.get(next)!.length < reached.get(best)!.length ? next : best));
+    if (now === key(end)) break;
+    open.delete(now);
+    const { length } = reached.get(now)!;
+    for (const next of joined.get(now) ?? []) {
+      const known = reached.get(key(next.to));
+      if (known && known.length <= length + next.length) continue;
+      reached.set(key(next.to), { point: next.to, length: length + next.length, before: now });
+      open.add(key(next.to));
+    }
+  }
+
+  const points: Point[] = [];
+  for (let at = key(end); at; at = reached.get(at)!.before) points.unshift(reached.get(at)!.point);
+  // Only the corners: a point in the middle of a straight line says nothing.
+  const corners = points.filter((point, index) => {
+    const [before, after] = [points[index - 1], points[index + 1]];
+    return !before || !after || !((before.x === point.x && point.x === after.x) || (before.y === point.y && point.y === after.y));
+  });
+  return { length: reached.get(key(end))!.length, points: corners };
+}
+
+// The drawing never changes while the server runs, so each net and each way is worked out once.
+const nets = new Map<string, ReturnType<typeof buildNet>>();
+const ways = new Map<string, Way>();
+function net(floor: FloorKey, shape: Shape) {
+  const name = `${floor} ${shape}`;
+  if (!nets.has(name)) nets.set(name, buildNet(floor, shape));
+  return nets.get(name)!;
+}
+export function wayBetween(floor: FloorKey, from: string, to: string, shape: Shape): Way {
+  const name = `${floor} ${shape} ${from} ${to}`;
+  if (!ways.has(name)) ways.set(name, shortestWay(net(floor, shape), from, to));
+  return ways.get(name)!;
+}
+
+// Is there such a place in the drawing? The database could name one that is not.
+export const isOnPlan = ({ floor, zoneId }: Pick<Stop, "floor" | "zoneId">) => net(floor, "wide").places.has(zoneId);
+
+// The two drawings have different shapes, so the best order in one is not always the best in the other. The length is the sum of
+// both: every screen then shows the same numbers, and turning the phone changes nothing.
+const lengthBetween = (floor: FloorKey, from: string, to: string) =>
+  shapes.reduce((sum, shape) => sum + wayBetween(floor, from, to, shape).length, 0);
+
+// All orders of the stores of one floor. "end" is where the visitor has to be afterwards, if that matters.
+function bestOrder(floor: FloorKey, from: string, stops: Stop[], end?: string): { order: Stop[]; length: number } {
+  if (stops.length === 0) return { order: [], length: end ? lengthBetween(floor, from, end) : 0 };
+  let best = { order: [] as Stop[], length: Infinity };
+  for (const stop of stops) {
+    const rest = bestOrder(floor, stop.zoneId, stops.filter((other) => other !== stop), end);
+    const length = lengthBetween(floor, from, stop.zoneId) + rest.length;
+    if (length < best.length) best = { order: [stop, ...rest.order], length };
+  }
+  return best;
+}
+
+// "at" is where the visitor stands: one of the two entrances, or the store they visited last. The stores of that floor come first,
+// then the others: nobody wants to ride the escalators twice.
+export function planJourney(stops: Stop[], at: 0 | 1 | Stop): Journey {
+  const floor = typeof at === "number" ? GROUND : at.floor;
+  const place = typeof at === "number" ? entrance(at) : at.zoneId;
+  const here = stops.filter((stop) => stop.floor === floor);
+  const there = stops.filter((stop) => stop.floor !== floor);
+
+  let best: Omit<Journey, "legs">;
+  if (there.length === 0) best = { ...bestOrder(floor, place, here), hall: null };
+  else {
+    const plans = ([0, 1] as const).map((side) => {
+      const first = bestOrder(floor, place, here, hall(side));
+      const second = bestOrder(there[0]!.floor, hall(side), there);
+      return { order: [...first.order, ...second.order], length: first.length + second.length, hall: side };
+    });
+    best = plans[1]!.length < plans[0]!.length ? plans[1]! : plans[0]!;
+  }
+
+  const legs = (shape: Shape) => {
+    let [nowOn, now] = [floor, place];
+    return best.order.flatMap((stop) => {
+      const pieces: Leg[] = [];
+      const go = (on: FloorKey, to: string) => pieces.push({ to: stop.slug, floor: on, points: wayBetween(on, now, to, shape).points });
+      if (stop.floor !== nowOn) {
+        go(nowOn, hall(best.hall!));
+        [nowOn, now] = [stop.floor, hall(best.hall!)];
+      }
+      go(nowOn, stop.zoneId);
+      now = stop.zoneId;
+      return pieces;
+    });
+  };
+  return { ...best, legs: { wide: legs("wide"), phone: legs("phone") } };
+}

@@ -1,5 +1,5 @@
 import type { messages } from "../i18n/index.js";
-import { PHONE, phonePin, phonePlaces, phoneRooms, phoneRoute, phoneStarts } from "./phonePlan.js";
+import { PHONE, phonePassages, phonePin, phonePlaces, phoneRooms, phoneRoute, phoneStarts } from "./phonePlan.js";
 
 // The drawing of a floor, in its own units: the template puts these numbers into an SVG that fits any screen.
 // It is wide, like a real building. A phone gets the same floor drawn high (phonePlan.ts): shape "phone" in the functions below.
@@ -43,6 +43,11 @@ const places = [
 // The passages, where a visitor walks: three across the building and three along it.
 const across = { top: 285, island: 520, bottom: 905 };
 const along = { left: 320, middle: 1000, right: 1680 };
+// The same passages for the journey through several stores (journeyPlan.ts).
+export const passages: Record<Shape, { along: readonly number[]; across: readonly number[] }> = {
+  wide: { along: Object.values(along), across: Object.values(across) },
+  phone: phonePassages,
+};
 // Between the wall and what is outside.
 const street = 1130;
 
