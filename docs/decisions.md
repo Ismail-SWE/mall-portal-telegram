@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-26 — Shopping Journey goes out as 0.6.0, before 1.0.0
+Why: the developer tried it on localhost and in the dev bot, liked it and asked for it on main ("mainga push qil"). It changes no data, needs no new webhook settings, and one line (`JOURNEY` in `src/lib/features.ts`) takes it away. This supersedes "comes after 1.0.0" in the entry about the separate page below.
+Rejected: waiting for 1.0.0 (the finished feature would miss the submission if time runs out); putting it on main switched off.
+Revisit when: it causes a problem on the live site: switch it off first, then look for the cause.
+
 ## 2026-12-26 — Shopping Journey on a phone: the whole floor and the next store on one screen, only the names of the journey
 Why: the developer tried it on a phone: the map filled the screen and still did not fit, the cards were too big, "too much detail". Now the drawing is 17 to 25rem high, other stores and room names are left out there, and the number in the list marks a visit. On a wide screen a click on a store in the drawing adds or removes it, an entrance starts the way there, an escalator opens the other floor (ASSUMPTION: this is what the asked-for hand cursor should mean; a hand over something that does nothing would mislead).
 Rejected: the hand cursor alone; clickable stores in the small phone drawing (narrower than a finger); a zoomable map (one more thing to learn).

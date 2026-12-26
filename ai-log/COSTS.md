@@ -14,5 +14,6 @@
 | 2026-12-26 | Claude Code (Claude ilovasi loyiha thread'i, bulut) | 4 (Stage 5) | unknown (00:04 dan) | unknown | unknown | 0.5.0 relizga tayyorlandi. Token va narx noma'lum, taxmin qilinmadi |
 | 2026-12-26 | Claude Code (Claude ilovasi loyiha thread'i, bulut) | 4 (Stage 4) | unknown (00:07 dan) | unknown | unknown | 0.4.0 chiqarildi, jonli admin yaratildi va tekshirildi. Token va narx noma'lum, taxmin qilinmadi |
 | 2026-12-26 | Claude Code (Claude ilovasi loyiha thread'i, bulut) | 4 (Stage 6) | unknown (14:59 dan) | unknown | unknown | Yakuniy tekshiruv, bitta tuzatish (0.5.1). Token va narx noma'lum, taxmin qilinmadi |
+| 2026-12-26 | Claude Code (Claude ilovasi loyiha thread'i, bulut) | 4 (Shopping Journey) | unknown (15:05 dan) | unknown | unknown | Shopping Journey yozildi, telefonda ixchamlashtirildi, 0.6.0 tayyorlandi. Token va narx noma'lum, taxmin qilinmadi |
 
 **Jami:** unknown soat · unknown token · unknown narx (2026-12-26 holatida; Claude Pro obunasi ishlatilgan)

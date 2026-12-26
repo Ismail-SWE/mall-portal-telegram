@@ -312,6 +312,14 @@
         ]
       },
       {
+        "title": "Bir necha do'konga bitta yo'l (Shopping Journey)",
+        "steps": [
+          "«Xarita» bo'limida «Bir necha do'konga yo'l» havolasini bosing, botda esa menyudagi «Shopping Journey» tugmasini.",
+          "8 tagacha do'kon tanlab, «Marshrutni yaratish» tugmasini bosing: raqamlar qaysi do'konga qachon borishni ko'rsatadi.",
+          "Do'konga borgach, «Bordim» tugmasini bosing: xaritada keyingi do'konga yo'l ochiladi."
+        ]
+      },
+      {
         "title": "Aksiyalar",
         "steps": [
           "«Aksiyalar» bo'limida faqat hozir amal qilayotgan takliflar turadi.",

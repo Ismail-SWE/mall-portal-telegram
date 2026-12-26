@@ -2,10 +2,10 @@
 
 <p align="center">
   Savdo markazi uchun veb-portal, interaktiv qavat xaritasi, admin panel, Telegram bot va Mini App: xaridor kerakli do'konni 2–3 bosishda topadi.<br>
-  <sub>Version 0.5.1 · web + Telegram · Express 5, TypeScript, Handlebars, MongoDB, grammY</sub>
+  <sub>Version 0.6.0 · web + Telegram · Express 5, TypeScript, Handlebars, MongoDB, grammY</sub>
 </p>
 
-<p align="center"><b>Holat:</b> 0.5.1 jonli: do'konlar katalogi, qidiruv, aksiyalar, interaktiv qavat xaritasi va Telegram bot, o'zbek va rus tilida; admin panel · <a href="#part-2-for-engineers">For engineers</a></p>
+<p align="center"><b>Holat:</b> 0.6.0 jonli: do'konlar katalogi, qidiruv, aksiyalar, interaktiv qavat xaritasi, Shopping Journey va Telegram bot, o'zbek va rus tilida; admin panel · <a href="#part-2-for-engineers">For engineers</a></p>
 
 <p align="center">
   <a href="https://mall-portal-telegram.vercel.app/uz"><b>Jonli demo</b></a> · Telegram: <a href="https://t.me/MohirMall_bot">@MohirMall_bot</a> (<code>/start</code>)<br><br>
@@ -45,6 +45,17 @@ Katalogda do'kon tanlanganda xaritada uning qavati ochiladi, joyi belgilanadi va
 kirishdan biridan boshlash, xaritani telefonda kattalashtirish va qavatlarni almashtirish mumkin. Bankomat, hojatxona va
 boshqa xonalarni ham bosib topsa bo'ladi. Reja demo uchun o'ylab topilgan.
 
+## Shopping Journey: bir necha do'konga bitta yo'l
+
+8 tagacha do'konni tanlang: sayt ularning eng qisqa tartibini topadi, xaritada raqamlar bilan ko'rsatadi va qavatdan qavatga
+qaysi eskalator orqali o'tishni aytadi. "Bordim" bosilganda keyingi do'konga yo'l ochiladi. Do'konlarni botda ham tanlasa bo'ladi.
+Tanlov faqat havolada turadi, bazaga yozilmaydi.
+
+<p align="center">
+  <img src="docs/screenshots/journey-0.6.0.webp" alt="Shopping Journey: xaritada raqamlangan do'konlar va yonida sayohat tartibi" width="720"><br>
+  <img src="docs/screenshots/journey-phone-0.6.0.webp" alt="Telefonda Shopping Journey: butun qavat, yo'l va keyingi do'kon bitta ekranda" width="240">
+</p>
+
 ## Telegram'dan chiqmasdan
 
 Botga "sharf" deb yozsangiz, mos do'konlarni topib beradi: rasmi, qavati va telefoni bilan. Menyuda kategoriyalar, aksiyalar,
@@ -72,6 +83,7 @@ Bitta Express ilovasi, bitta deploy (Vercel), bitta baza (MongoDB Atlas). Batafs
 - **Admin** (`/admin`): JWT `httpOnly` cookie, Argon2id, CSRF token, rate limit.
 - **Bot** (`src/bot/`, `POST /bot/webhook`): grammY, webhook `secret_token` bilan. Bitta chat daqiqasiga 40 ta so'rov yubora oladi.
 - **Mini App** (`public/js/telegram.js`): Telegram'ning skripti faqat Telegram ichida yuklanadi. Xaridor sahifalarida CSP: `src/middleware/shopperHeaders.ts`.
+- **Shopping Journey** (`src/lib/journeyPlan.ts`, `views/journey.hbs`, `public/js/journey.js`): Dijkstra va barcha tartiblarni solishtirish. `src/lib/features.ts` dagi `JOURNEY = false` uni sayt va botdan o'chiradi.
 - **Xarita** (`src/lib/floorPlan.ts`, `views/map.hbs`, `public/js/map.js`): serverda chizilgan inline SVG + @panzoom/panzoom (telefonda pinch-zoom). JavaScript'siz ham do'kon tanlanadi.
 
 ## Run it locally

@@ -17,6 +17,18 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-26 — Shopping Journey: one way through several stores (0.6.0)
+Source: Khusniddin, 2026-12-26 ("yangi Shopping Journey funksiyasini qo'shmoqchiman"; "o'zgarishlarimiz menga yoqdi mainga push qil")
+
+### Added
+- Shopping Journey: choose up to 8 stores and get the shortest way through all of them, with numbered stops, across both floors.
+- "Bordim" marks a store as visited and opens the way to the next one; adding or removing a store plans the way again.
+- The bot has a "Shopping Journey" button: choose the stores by category or name, then open the way in the Mini App.
+- The help page explains it in both languages.
+### Changed
+- The hint beside the title of the floor map is gone, on the home page too; a short link to Shopping Journey stands beside the map title.
+- In the admin panel the mouse becomes a hand over every choice.
+
 ## 2026-12-26 — The word "do'kon" finds the stores (0.5.1)
 Source: the final check of the live site against docs/PRD.md 9.1 (Stage 6)
 
