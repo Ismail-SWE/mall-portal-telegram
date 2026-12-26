@@ -2,10 +2,10 @@
 
 <p align="center">
   Savdo markazi uchun veb-portal, interaktiv qavat xaritasi, admin panel, Telegram bot va Mini App: xaridor kerakli do'konni 2–3 bosishda topadi.<br>
-  <sub>Version 0.5.0 · web + Telegram · Express 5, TypeScript, Handlebars, MongoDB, grammY</sub>
+  <sub>Version 0.5.1 · web + Telegram · Express 5, TypeScript, Handlebars, MongoDB, grammY</sub>
 </p>
 
-<p align="center"><b>Holat:</b> 0.5.0 (Stage 5) jonli: do'konlar katalogi, qidiruv, aksiyalar, interaktiv qavat xaritasi va Telegram bot, o'zbek va rus tilida; admin panel · <a href="#part-2-for-engineers">For engineers</a></p>
+<p align="center"><b>Holat:</b> 0.5.1 jonli: do'konlar katalogi, qidiruv, aksiyalar, interaktiv qavat xaritasi va Telegram bot, o'zbek va rus tilida; admin panel · <a href="#part-2-for-engineers">For engineers</a></p>
 
 <p align="center">
   <a href="https://mall-portal-telegram.vercel.app/uz"><b>Jonli demo</b></a> · Telegram: <a href="https://t.me/MohirMall_bot">@MohirMall_bot</a> (<code>/start</code>)<br><br>
@@ -17,7 +17,7 @@
   <img src="docs/screenshots/admin-home-0.4.0.webp" alt="Admin panel: do'konlar, aksiyalar va bo'sh joylar soni, ikki qavatdagi joylar" width="720">
 </p>
 
-> Bu README loyihaning **hozirgi** holatini aytadi; "(reja)" belgili bo'limlar hali qilinmagan.
+> Bu README loyihaning **hozirgi** holatini aytadi. Yakuniy sinov natijalari va dalillari: [PRD 9.2](docs/PRD.md).
 
 ---
 
@@ -95,11 +95,11 @@ Keyin <http://localhost:3000> ni oching. Baza uchun `.env.example` dan `.env` ya
 
 [docs/DEPLOY.md](docs/DEPLOY.md): noldan o'rnatish, rollback, zaxira va tiklash.
 
-## Reja va cheklovlar
+## TZ dan farqlar va cheklovlar
 
 6 bosqich, 0.1.0 dan 1.0.0 gacha, muddat 2026-12-27: [docs/STAGES.md](docs/STAGES.md).
 
-MVP cheklovlari: bitta Admin roli; hozircha 2 ta tayyor qavat (yangi qavat yaratish keyingi versiyada); admin rasm yuklamaydi, tayyor rasmlardan tanlaydi; bot faqat chat ID, til va oxirgi faollik vaqtini saqlaydi (180 kunda o'chadi, `/delete` bilan darhol o'chiriladi). To'liq ro'yxat: [PRD 7.1](docs/PRD.md).
+TZ da bor, lekin bu versiyada yo'q: ijarachi kabineti va moderatsiya, analitika, 4 ta rol (bitta Admin roli bor), yangi qavat yaratish (2 ta tayyor qavat), 2FA va avtomatik zaxira. Mini App esa TZ dagi 2-bosqichdan oldinga olindi. Yana: admin rasm yuklamaydi, tayyor rasmlardan tanlaydi; bot faqat chat ID, til va oxirgi faollik vaqtini saqlaydi (180 kunda o'chadi, `/delete` bilan darhol o'chiriladi). Sabablari va to'liq ro'yxat: [PRD 7.1](docs/PRD.md).
 
 ## Docs
 

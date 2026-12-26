@@ -1,9 +1,12 @@
 ## Now
-Phase 4 (Build): 0.4.0 (admin panel) and 0.5.0 (bot and Mini App) are live; a phone changed in the live panel showed on the site, in the bot and in the Mini App. Next: Stage 6, the final check.
+Phase 4 (Build), Stage 6: the final check of the live site is done, its results are in docs/PRD.md 9.2; one bug was fixed (0.5.1). 1.0.0 waits for the developer: before or after Shopping Journey (a separate branch).
 Before 2026-12-29: renew the temporary Atlas network access. Deadline: 2026-12-27 23:59 Tashkent.
 A 3D model of the building for Three.js is ready outside the repo (~/Desktop/mohir-mall-3d), not on the site.
 
 ## Open
+- [ ] Stage 6: PORTFOLIO.md in the developer's own words
+- [ ] Stage 6: demo video, 1-2 minutes
+- [ ] Stage 6: try the rollback on Vercel after the next release and write the result into docs/DEPLOY.md
 - [ ] Delete public/img/photos/promo-lego*.webp (the LEGO promotion is hidden since 0.3.0)
 - [ ] Stage 6: in the live bot try the language button, /delete and a dark Telegram on a real phone
 - [ ] Later: picture upload for the admin (Vercel Blob)
@@ -11,7 +14,6 @@ A 3D model of the building for Three.js is ready outside the repo (~/Desktop/moh
 - [ ] After the winter: set SNOW to false in src/app.ts
 - [ ] 0.2.2: check in Telegram on a real phone that the banner moves by itself, with Low Power Mode on and off
 - [ ] After the live pictures are updated: delete public/img/demo/ and the old storefronts in public/img/3d/ (keep mall.webp)
-- [ ] Stage 2: on the live link and a real phone: 360 px pages, store page within 3 taps from home
 - [ ] Decide with the developer whether and where the 3D building model goes on the site
 
 ## Phases
@@ -20,6 +22,8 @@ A 3D model of the building for Three.js is ready outside the repo (~/Desktop/moh
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 6: the word "do'kon" finds the stores on the site and in the bot (0.5.1)
+- [x] Stage 6: 15 acceptance rows, 24 of 24 stores on the map, speed and rate limits checked on the live site (0.5.1)
 - [x] Stage 3 and 5: the Mini App, the find button, the map with pinch and the Back button work on a real phone (0.5.0)
 - [x] Stage 5: the Main Mini App address is set in @BotFather (0.5.0)
 - [x] Stage 5: 0.5.0 released and tagged, webhook updated with scripts/set-webhook.ts, buttons tried on the live bot (0.5.0)

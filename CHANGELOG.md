@@ -17,6 +17,12 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-26 — The word "do'kon" finds the stores (0.5.1)
+Source: the final check of the live site against docs/PRD.md 9.1 (Stage 6)
+
+### Fixed
+- A search for "do'kon", "dokon", "дўкон", "магазин" and the like lists the stores, on the site and in the bot. Since the demo stores got brand names it found nothing.
+
 ## 2026-12-26 — The bot finds stores, and the site feels at home in Telegram (0.5.0)
 Source: Khusniddin, 2026-12-25 (Stage 5; "qora dizayn ma'qul kelmadi, o'z dizaynimizda qolsin"; the robot after a little scrolling)
 
