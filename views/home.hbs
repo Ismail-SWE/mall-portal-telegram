@@ -58,6 +58,7 @@
 <section class="section" data-map="/{{lang}}/map">
   <div class="map-head">
     <h2>{{t.home.map}}</h2>
+    {{#if journey}}<p><a href="/{{lang}}/journey">{{t.journey.invite}}</a></p>{{/if}}
   </div>
   {{!-- home-map.js puts the map here when the visitor comes near. --}}
   <div class="map-box map-wait"><a class="button" href="/{{lang}}/map">{{> icon id="map"}}{{t.home.openMap}}</a></div>

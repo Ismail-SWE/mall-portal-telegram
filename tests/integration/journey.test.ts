@@ -145,6 +145,15 @@ describe("the way", () => {
   });
 });
 
+describe("the way to this page", () => {
+  it("the home page and the map page link to it, in both languages", async () => {
+    for (const path of ["/uz", "/ru", "/uz/map", "/ru/map"]) {
+      const { text } = await request(app).get(path);
+      expect(text, path).toMatch(new RegExp(`<a href="/${path.slice(1, 3)}/journey">`));
+    }
+  });
+});
+
 describe("wrong choices", () => {
   it("unknown and impossible names are left out, with a word about it", async () => {
     const html = await page("?stores=gucci,yoq-bunday&from=1");
