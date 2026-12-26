@@ -71,11 +71,16 @@ function device() {
   return matchMedia("(pointer: coarse)").matches ? "tablet" : "desktop";
 }
 
+const PAGES = ["home", "stores", "map", "journey", "promotions", "about", "help"];
+const isSlug = (text) => /^[a-z0-9-]{1,50}$/.test(text ?? "");
+
 // "/uz/stores/gucci" → { page: "store", store: "gucci" }
 function pageOf(path) {
   const [, , page = "", slug] = path.split("/");
-  if (page === "stores" && slug) return { page: "store", store: slug };
-  return { page: page || "home" };
+  // The server opens /uz/Stores too.
+  const name = page.toLowerCase() || "home";
+  if (name === "stores" && slug) return { page: "store", store: slug };
+  return { page: name };
 }
 
 function opened() {
@@ -87,7 +92,8 @@ function opened() {
   const inside = known ? Date.now() - last < PAUSE : document.referrer.startsWith(`${location.origin}/`);
   if (!inside) add({ type: "visit", again: known });
   if (!silent()) keep("localStorage", "stats:last", String(Date.now()));
-  add({ type: "view", ...here });
+  // One wrong word would make the server refuse the whole parcel.
+  if (PAGES.includes(here.page) || isSlug(here.store)) add({ type: "view", ...here });
   if (here.page === "map") add({ type: "map" });
 }
 
@@ -126,13 +132,13 @@ function searched({ q, meaning }) {
 
 let lastCategory = null;
 function category(slug) {
-  if (slug && slug !== lastCategory) add({ type: "category", category: slug });
+  if (isSlug(slug) && slug !== lastCategory) add({ type: "category", category: slug });
   lastCategory = slug;
 }
 
 function route(go) {
   const store = new URLSearchParams(go).get("store");
-  if (store && !routes.has(store)) add({ type: "route", store });
+  if (isSlug(store) && !routes.has(store)) add({ type: "route", store });
   routes.add(store);
 }
 // Each store once on a page: tapping two stores in turn is one interest in each.
@@ -153,24 +159,33 @@ function catalogue() {
   if (results.dataset.meaning && first() && !hadBefore("q", q)) add({ type: "search", ...JSON.parse(results.dataset.meaning) });
 }
 
-// Shopping Journey: begun when the way is shown for the first time, ended on its last page. The mark lives until the tab is closed.
+// Shopping Journey: begun when the way is shown for the first time, ended on its last page. What was counted already is kept until the
+// tab is closed: "gucci,lego" is on its way, "gucci,lego|stopped|done" has ended. Going back from the last page is the same journey.
 const JOURNEY = "stats:journey";
 function journey() {
   const root = document.getElementById("journey");
   if (!root) return;
   const query = new URLSearchParams(location.search);
   // The form without our script writes "stores" many times.
-  const list = (name) => [...new Set(query.getAll(name).join(",").split(","))].filter((slug) => /^[a-z0-9-]{1,50}$/.test(slug));
-  const walking = kept("sessionStorage", JOURNEY);
+  const list = (name) => [...new Set(query.getAll(name).join(",").split(","))].filter(isSlug);
+  const stores = list("stores").slice(0, 8);
+  const done = list("done");
+  const key = [...stores].sort().join();
+  const mark = kept("sessionStorage", JOURNEY);
   if (root.hasAttribute("data-ended")) {
-    if (walking) add({ type: "journeyEnd", all: list("stores").every((slug) => list("done").includes(slug)) });
-    keep("sessionStorage", JOURNEY, null);
+    if (!mark) return;
+    const [, ...ends] = mark.split("|");
+    const all = stores.every((slug) => done.includes(slug));
+    const end = all ? "done" : "stopped";
+    if (ends.includes(end)) return;
+    add({ type: "journeyEnd", all });
+    keep("sessionStorage", JOURNEY, [key, ...ends, end].join("|"));
   } else if (!root.hasAttribute("data-walking")) {
     // Choosing from the beginning.
-    if (list("stores").length === 0) keep("sessionStorage", JOURNEY, null);
-  } else if (!walking && list("done").length === 0) {
-    add({ type: "journeyStart", stores: list("stores").slice(0, 8) });
-    keep("sessionStorage", JOURNEY, "1");
+    if (stores.length === 0) keep("sessionStorage", JOURNEY, null);
+  } else if (stores.length > 0 && done.length === 0 && (!mark || (mark.includes("|") && mark.split("|")[0] !== key))) {
+    add({ type: "journeyStart", stores });
+    keep("sessionStorage", JOURNEY, key);
   }
 }
 
@@ -215,7 +230,7 @@ document.addEventListener(
     if (by && !link.closest(".helper")) {
       const shown = link.closest("#map-store") && document.querySelector(".map a[data-go^='store='][aria-current]");
       const store = shown ? new URLSearchParams(shown.dataset.go).get("store") : pageOf(location.pathname).store;
-      add({ type: "contact", by, ...(store && { store }) });
+      add({ type: "contact", by, ...(isSlug(store) && { store }) });
     }
   },
   // Before telegram.js and map.js, which may stop the click.

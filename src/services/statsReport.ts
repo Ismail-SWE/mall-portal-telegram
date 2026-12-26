@@ -53,11 +53,12 @@ export async function readStats({ from, to, channel, now = new Date() }: { from:
   const open = to === today;
   const hour = tashkentHour(now);
 
-  const [records, earlier, oldest] = await Promise.all([
+  const [records, earlier, oldest, counted] = await Promise.all([
     StatDay.find({ day: { $gte: from, $lte: to }, ...only }).select(open ? "-pairs" : "-pairs -h").lean<Record_[]>(),
     StatDay.find({ day: { $gte: beforeFrom, $lte: beforeTo }, ...only }).select(open ? "day n h" : "day n").lean<Record_[]>(),
     // Of all channels: a quiet channel does not mean that nothing was counted.
     StatDay.findOne().sort({ day: 1 }).select("day").lean(),
+    StatDay.distinct("day", { day: { $gte: beforeFrom, $lte: to } }),
   ]);
 
   const total: Numbers = {};
@@ -65,7 +66,9 @@ export async function readStats({ from, to, channel, now = new Date() }: { from:
 
   // The first day of counting itself is not whole, so the time before has to begin after it.
   const since = oldest?.day ?? null;
-  const comparable = since !== null && since < beforeFrom && to <= today;
+  // A day without a single record in any channel means that nobody was counting; a comparison with it would be invented.
+  const whole = days * 2 - (open ? 1 : 0);
+  const comparable = since !== null && since < beforeFrom && to <= today && counted.filter((day) => !open || day !== today).length === whole;
 
   // The part of the last day that can be compared: "until 17:00".
   const upTo = (list: Record_[], lastDay: string, name: Main) =>

@@ -23,7 +23,8 @@ const statDaySchema = new Schema(
     promotions: sums,
     pairs: sums,
   },
-  { versionKey: false },
+  // Not made at every start of the server but before the first event (statsService.ts): while counting is off, the database stays as it is.
+  { versionKey: false, autoCreate: false, autoIndex: false },
 );
 
 export const StatDay = model("StatDay", statDaySchema, "statDays");

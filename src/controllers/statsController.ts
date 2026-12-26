@@ -27,7 +27,9 @@ const LONGEST_MS = 400 * 24 * 60 * 60 * 1000;
 export const chooseStats: RequestHandler = (req, res) => {
   const chosen = choice.safeParse(req.body);
   if (!chosen.success) throw new HttpError(400, "Not a choice");
-  const options = { path: "/", sameSite: "lax", secure: Boolean(process.env.VERCEL) } as const;
+  // Telegram in a browser shows the Mini App in a frame, where browsers drop an ordinary cookie: it has to be "none" and "partitioned".
+  // Those need https, which localhost does not have.
+  const options = process.env.VERCEL ? ({ path: "/", sameSite: "none", secure: true, partitioned: true } as const) : ({ path: "/", sameSite: "lax" } as const);
   if (chosen.data.count) res.clearCookie(NO_STATS, options);
   else res.cookie(NO_STATS, "1", { ...options, maxAge: LONGEST_MS });
   res.sendStatus(204);

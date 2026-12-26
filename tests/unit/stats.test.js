@@ -127,9 +127,15 @@ it("Shopping Journey: one beginning, one end", async () => {
   expect(await journeys("/uz/journey?stores=gucci,lego&done=lego&from=1", "data-walking")).toEqual([]);
   expect(await journeys("/uz/journey?stores=gucci,lego&done=lego,gucci", "data-ended")).toEqual([{ type: "journeyEnd", all: true }]);
   expect(await journeys("/uz/journey?stores=gucci,lego&done=lego,gucci", "data-ended")).toEqual([]);
-  // Stopped before the last store.
+  // Back from the last page and forward again.
+  expect(await journeys("/uz/journey?stores=gucci,lego", "data-walking")).toEqual([]);
+  expect(await journeys("/uz/journey?stores=gucci,lego&done=gucci,lego", "data-ended")).toEqual([]);
+  // A new choice from the beginning; stopped before the last store, then finished after all.
+  await journeys("/uz/journey", "");
   await journeys("/uz/journey?stores=gucci,lego", "data-walking");
   expect(await journeys("/uz/journey?stores=gucci,lego&done=lego&end=1", "data-ended")).toEqual([{ type: "journeyEnd", all: false }]);
+  expect(await journeys("/uz/journey?stores=gucci,lego&done=lego", "data-walking")).toEqual([]);
+  expect(await journeys("/uz/journey?stores=gucci,lego&done=lego,gucci", "data-ended")).toEqual([{ type: "journeyEnd", all: true }]);
 });
 
 it("the page works when the storage is closed and the browser knows no beacon", async () => {
@@ -142,4 +148,8 @@ it("the page works when the storage is closed and the browser knows no beacon", 
   navigator.sendBeacon = undefined;
   const send = await open("/uz");
   await expect(send()).resolves.toEqual([]);
+});
+
+it("an odd address does not spoil the parcel", async () => {
+  expect((await (await open("/uz/Stores?category=X!", '<section id="results"></section>'))()).slice(1)).toEqual([{ type: "view", page: "stores" }]);
 });

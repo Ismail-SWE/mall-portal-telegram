@@ -53,7 +53,7 @@ function isRepeated(error: unknown): boolean {
 // The indexes that delete old records have to exist before the first record.
 let ready: Promise<unknown> | null = null;
 function prepare(): Promise<unknown> {
-  ready ??= Promise.all([StatDay.init(), StatReceipt.init()]).catch((error: unknown) => {
+  ready ??= Promise.all([StatDay.createIndexes(), StatReceipt.createIndexes()]).catch((error: unknown) => {
     ready = null;
     throw error;
   });

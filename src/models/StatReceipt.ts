@@ -7,7 +7,8 @@ const statReceiptSchema = new Schema(
     // Nobody sends a parcel again after two days.
     at: { type: Date, required: true, expires: 2 * 24 * 60 * 60 },
   },
-  { versionKey: false },
+  // Not made at every start of the server but before the first event (statsService.ts): while counting is off, the database stays as it is.
+  { versionKey: false, autoCreate: false, autoIndex: false },
 );
 
 export const StatReceipt = model("StatReceipt", statReceiptSchema, "statReceipts");

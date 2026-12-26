@@ -78,6 +78,14 @@ export const limitParcels: RequestHandler = async (req, res, next) => {
   next();
 };
 
+// "Do not count me" must work also while the counters above are used up. It does not touch the database.
+const choices = new RateLimiterMemory({ points: 60, duration: 60, keyPrefix: "choice" });
+
+export const limitChoices: RequestHandler = async (req, res, next) => {
+  await choices.consume(addressKey(req.ip ?? "unknown")).catch((error: unknown) => refuse(res, error));
+  next();
+};
+
 // Guessing the password: 20 tries in 15 minutes from one address, 5 for one email. Always counted in the database:
 // a refusal kept in memory would not know that the right password on another copy of the server cleared the counter.
 const LOGIN_ADDRESS = { points: 20, duration: 15 * 60, keyPrefix: "login-ip" };

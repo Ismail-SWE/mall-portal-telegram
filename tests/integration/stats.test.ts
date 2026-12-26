@@ -6,11 +6,12 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vites
 import { seedDemo } from "../../scripts/seed-lib.js";
 import { createApp } from "../../src/app.js";
 import { connectDb } from "../../src/db.js";
-import { StatDay, StatReceipt, Store } from "../../src/models/index.js";
+import * as models from "../../src/models/index.js";
 import { readStats } from "../../src/services/statsReport.js";
 import { countEvents, type Source } from "../../src/services/statsService.js";
 import { startTestDb } from "../helpers/db.js";
 
+const { StatDay, StatReceipt, Store } = models;
 const phone: Source = { channel: "site", lang: "uz", device: "phone" };
 let stop: () => Promise<void>;
 let app: Express;
@@ -20,6 +21,8 @@ beforeAll(async () => {
   stop = await startTestDb();
   await connectDb();
   await seedDemo();
+  // Counting is still off: nothing new in the database.
+  expect((await mongoose.connection.db!.listCollections().toArray()).filter(({ name }) => name.startsWith("stat"))).toEqual([]);
   slug = (await Store.findOne({ isActive: true }).lean())!.slug;
   process.env.STATS = "on";
   app = createApp();
@@ -32,6 +35,18 @@ beforeEach(async () => {
   await StatDay.deleteMany();
   await StatReceipt.deleteMany();
 });
+
+// The service as a server that has just started, on the same models and connection.
+async function freshService() {
+  vi.doMock("../../src/models/index.js", () => models);
+  vi.doMock("../../src/db.js", () => ({ requireDb: async () => {} }));
+  try {
+    return await import("../../src/services/statsService.js");
+  } finally {
+    vi.doUnmock("../../src/models/index.js");
+    vi.doUnmock("../../src/db.js");
+  }
+}
 
 const parcel = (events: object[] = [{ type: "view", page: "home" }], more: object = {}) => ({ id: randomUUID(), channel: "site", lang: "uz", device: "phone", events, ...more });
 const post = (body: object | string, headers: Record<string, string> = {}, path = "/api/stats") =>
@@ -46,6 +61,15 @@ describe("counting", () => {
     expect(answers.filter(Boolean)).toHaveLength(30);
     expect(await total()).toBe(30);
     expect(await StatDay.countDocuments()).toBe(1);
+  });
+
+  it("goes on after the indexes could not be made once", async () => {
+    vi.resetModules();
+    const { countEvents: fresh } = await freshService();
+    const spy = vi.spyOn(StatDay, "createIndexes").mockRejectedValueOnce(new Error("no answer"));
+    await expect(fresh("first", phone, [{ type: "view", page: "home" }])).rejects.toThrow("no answer");
+    expect(await fresh("first", phone, [{ type: "view", page: "home" }])).toBe(true);
+    spy.mockRestore();
   });
 
   it("a parcel that failed halfway can be sent again", async () => {
@@ -101,6 +125,12 @@ describe("POST /api/stats", () => {
     expect((await post(parcel(), { "User-Agent": "Mozilla/5.0 (compatible; Googlebot/2.1)" })).status).toBe(204);
     expect(await total()).toBe(0);
     expect(String((await post({ count: true }, {}, "/api/stats/choice")).headers["set-cookie"])).toMatch(/^mm_nostats=; .*1970/);
+    process.env.VERCEL = "1";
+    try {
+      expect(String((await post({ count: false }, {}, "/api/stats/choice")).headers["set-cookie"])).toMatch(/Secure; Partitioned; SameSite=None/);
+    } finally {
+      delete process.env.VERCEL;
+    }
     expect((await post({ count: "no" }, {}, "/api/stats/choice")).status).toBe(400);
     expect((await post({ count: false }, { Origin: "https://other.example" }, "/api/stats/choice")).status).toBe(403);
     // A telephone, not a robot.
@@ -127,6 +157,8 @@ describe("POST /api/stats", () => {
       last = answers.at(-1)!.status;
     }
     expect(last).toBe(429);
+    // Refusing still works.
+    expect((await request(own).post("/api/stats/choice").set({ Host: "mall.example", Origin: "https://mall.example" }).send({ count: false })).status).toBe(204);
     expect((await request(own).get("/uz")).status).toBe(200);
   });
 });
@@ -193,6 +225,13 @@ describe("readStats", () => {
     expect(cards.routes).toEqual({ now: 0, before: 0, change: null });
     const midnight = new Date("2027-01-05T00:20:00+05:00");
     expect((await readStats({ from: "2027-01-05", to: "2027-01-05", now: midnight })).cards.visits.change).toBeNull();
+  });
+
+  it("gives no percentage when nobody was counting on one of the days", async () => {
+    for (const day of ["01", "02", "04"]) await views(`2027-01-${day}T10:00:00+05:00`, 2);
+    expect((await readStats({ from: "2027-01-04", to: "2027-01-04", now })).cards.visits.change).toBeNull();
+    await views("2027-01-03T10:00:00+05:00", 1);
+    expect((await readStats({ from: "2027-01-04", to: "2027-01-04", now })).cards.visits.change).toBe(100);
   });
 
   it("lists every day of the period, and can show one channel", async () => {
