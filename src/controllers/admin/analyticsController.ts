@@ -12,6 +12,7 @@ import { rememberChoice } from "../statsController.js";
 import { address } from "./lists.js";
 
 const MONTHS = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
+const SHORT = ["yan", "fev", "mar", "apr", "may", "iyn", "iyl", "avg", "sen", "okt", "noy", "dek"];
 const PERIODS = [["today", "Bugun"], ["7", "7 kun"], ["30", "30 kun"], ["dates", "Sana"]] as const;
 const CHANNELS = { "": "Hammasi", site: "Sayt", miniapp: "Mini App", bot: "Bot" };
 const CARDS: Record<Main, string> = {
@@ -37,7 +38,7 @@ const clock = new Intl.DateTimeFormat("ru", { timeStyle: "short", timeZone: "Asi
 // "2027-01-04" → "4-yanvar"
 const split = (day: string) => day.split("-").map(Number) as [number, number, number];
 const dayText = (day: string) => `${split(day)[2]}-${MONTHS[split(day)[1] - 1]}`;
-const shortText = (day: string) => `${split(day)[2]}-${MONTHS[split(day)[1] - 1]!.slice(0, 3)}`;
+const shortText = (day: string) => `${split(day)[2]}-${SHORT[split(day)[1] - 1]}`;
 function rangeText(from: string, to: string): string {
   const [[year, month, first], [lastYear, lastMonth]] = [split(from), split(to)];
   if (from === to) return `${dayText(from)}, ${year}`;
@@ -122,8 +123,7 @@ export const showAnalytics: RequestHandler = async (req, res) => {
     never: stats.since === null,
     any: stats.any,
     cards,
-    comparedUntil: stats.comparedUntil ? `${String(stats.comparedUntil).padStart(2, "0")}:00` : undefined,
-    incomparable: stats.any && Object.values(stats.cards).every((card) => card.before === null),
+    comparison: comparison(stats),
     chart,
     stores: { top: rows.slice(0, TOP_STORES), rest: rows.slice(TOP_STORES), total: rows.length },
     share: channel || share === undefined ? undefined : { site: share, miniapp: 100 - share, start: share + 0.5 },
@@ -133,6 +133,13 @@ export const showAnalytics: RequestHandler = async (req, res) => {
     counted: readCookie(req, NO_STATS) !== "1",
   });
 };
+
+// What the figures are compared with, or why they are not.
+function comparison({ comparedUntil: hour, days, cards }: Awaited<ReturnType<typeof readStats>>): string | undefined {
+  if (hour === 0) return days.length === 1 ? "Kecha bilan solishtirish soat 01:00 dan keyin chiqadi." : "Bugun endi boshlandi: solishtirishga bugungi kun va oldingi davrning oxirgi kuni qo'shilmagan.";
+  if (hour !== null) return `Bugun hali tugamagan: solishtirishda bugungi va oldingi davrning oxirgi kuni 00:00 dan ${String(hour).padStart(2, "0")}:00 gacha olingan.`;
+  if (Object.values(cards).every((card) => card.before === null)) return "Tanlangan yoki oldingi davr to'liq hisoblanmagan, shuning uchun solishtirish ko'rsatilmaydi.";
+}
 
 function dayTitle({ days, daysBefore }: Awaited<ReturnType<typeof readStats>>, at: number): string {
   const [day, earlier] = [days[at]!, daysBefore?.[at]];

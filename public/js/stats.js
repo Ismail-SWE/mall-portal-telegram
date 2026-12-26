@@ -8,7 +8,9 @@ const SEND_AFTER = 15_000;
 const MOST = 50;
 
 // The visitor does not want to be counted, or a program is opening the pages.
-const silent = () => navigator.webdriver || /(?:^|; )mm_nostats=1/.test(document.cookie);
+const hasCookie = () => /(?:^|; )mm_nostats=1/.test(document.cookie);
+const refused = () => hasCookie() || kept("localStorage", "stats:off") === "1";
+const silent = () => navigator.webdriver || refused();
 
 // The storage can be closed (private windows). Then the page still works, and only this knowledge is missing.
 const keep = (storage, key, value) => {
@@ -255,30 +257,36 @@ addEventListener("pageshow", (event) => {
   if (event.persisted) opened();
 });
 
-// The switch on the help page. The server sets the cookie (Safari soon deletes what a script writes), and the switch shows what the
-// browser really kept.
+// The switch on the help page. The server sets the cookie, because Safari soon deletes what a script writes. Until the cookie is there,
+// and in a browser that refuses it, a mark in the storage says the same, so the refusal is true from the first moment.
 const choice = document.getElementById("count-me");
 if (choice) {
   const button = choice.querySelector("button");
   const failed = choice.querySelector("[data-text]");
-  const refused = () => /(?:^|; )mm_nostats=1/.test(document.cookie);
   const show = () => button.setAttribute("aria-checked", String(!refused()));
+  let busy = false;
   show();
   choice.hidden = false;
+  addEventListener("pageshow", show);
   button.addEventListener("click", async () => {
-    const count = refused();
+    if (busy) return;
+    busy = true;
     failed.textContent = "";
-    button.disabled = true;
-    await fetch(`${ADDRESS}/choice`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ count }) }).catch(() => {});
-    button.disabled = false;
-    if (refused() === count) failed.textContent = failed.dataset.text;
-    else if (!count) {
+    const count = refused();
+    keep("localStorage", "stats:off", count ? null : "1");
+    if (!count) {
       // Nothing about earlier visits stays on the device either.
       events = [];
       keep("localStorage", "stats:last", null);
       keep("sessionStorage", JOURNEY, null);
     }
     show();
+    const options = { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ count }), keepalive: true };
+    await fetch(`${ADDRESS}/choice`, options).catch(() => {});
+    if (hasCookie()) keep("localStorage", "stats:off", null);
+    if (refused() === count) failed.textContent = failed.dataset.text;
+    show();
+    busy = false;
   });
 }
 

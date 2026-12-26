@@ -28,8 +28,7 @@
   </li>
   {{/each}}
 </ul>
-{{#if comparedUntil}}<p class="note">Bugun hali tugamagan: solishtirishda bugungi va oldingi davrning oxirgi kuni 00:00 dan {{comparedUntil}} gacha olingan.</p>{{/if}}
-{{#if incomparable}}<p class="note">Oldingi davr to'liq hisoblanmagan, shuning uchun solishtirish ko'rsatilmaydi.</p>{{/if}}
+{{#if comparison}}<p class="note">{{comparison}}</p>{{/if}}
 <div class="boxes">
   {{#if chart}}
   <section class="box whole">

@@ -229,7 +229,7 @@
     "helpText": "Do'kon nomini yozsangiz, bot uni topadi. Menyu: /menu, til: /language.\n\nBot faqat chat raqami, tanlagan tilingiz va oxirgi faollik vaqtini saqlaydi. /delete ularni o'chiradi.",
     "stats": {
       "on": "Bot javoblari ism va raqamsiz, umumiy son bo'lib statistikaga qo'shiladi. Istasangiz, bu chatni hisobdan chiqaring: shunda chat yozuvida shu tanlov ham turadi.",
-      "off": "Bu chat statistikaga qo'shilmaydi. Tanlovingiz chat yozuvida turadi.",
+      "off": "Bu chat statistikaga qo'shilmaydi. Tanlovingiz chat yozuvida turadi. Botga 180 kun yozmasangiz yoki uni bloklasangiz, yozuv tanlov bilan birga o'chadi.",
       "refuse": "Statistikada qatnashmaslik",
       "join": "Statistikada qatnashish",
       "deleted": "Statistika bo'yicha tanlovingiz ham o'chdi: botga yana yozsangiz, javoblar umumiy songa qo'shiladi. Buni /help orqali rad etish mumkin."
@@ -302,8 +302,8 @@
     "stats": {
       "title": "Statistika va maxfiylik",
       "text": [
-        "Saytni yaxshilash uchun nechta sahifa va qaysi do'konlar ochilganini umumiy son qilib sanaymiz. Ism, telefon raqami, IP manzil va qidiruv matni statistikaga yozilmaydi.",
-        "Statistikada qatnashmasangiz ham sayt to'liq ishlaydi. Tanlov faqat shu brauzerga tegishli. Botdagi tanlov alohida: botga /help deb yozing."
+        "Saytni yaxshilash uchun tashriflar, ochilgan sahifa va do'konlar, qidiruvlar, marshrutlar, aksiyalar va aloqa tugmalari necha marta ishlatilganini umumiy son qilib sanaymiz, til va qurilma turi bo'yicha. Ism, telefon raqami, IP manzil va qidiruv matni statistikaga yozilmaydi.",
+        "Yangi tashrifni ajratish uchun oxirgi kirish vaqti faqat shu brauzerda turadi. Statistikada qatnashmasangiz ham sayt to'liq ishlaydi. Tanlov faqat shu brauzerga tegishli. Botdagi tanlov alohida: botga /help deb yozing."
       ],
       "switch": "Statistikada qatnashish",
       "failed": "Tanlov saqlanmadi. Brauzerda cookie yoqilganini tekshirib, qayta urinib ko'ring."

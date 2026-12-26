@@ -1,6 +1,6 @@
 import type { Express } from "express";
 import request from "supertest";
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { seedDemo } from "../../scripts/seed-lib.js";
 import { createApp } from "../../src/app.js";
 import { connectDb } from "../../src/db.js";
@@ -80,8 +80,29 @@ describe("the statistics page", () => {
     expect(html).toContain("oldingi kun: 3 ta");
     expect(html).not.toMatch(/\d%<\/b> oldingi/);
     const week = await open();
-    expect(week).toContain("solishtirish ko'rsatilmaydi");
-    expect(week).toContain("kunidan yig'ilmoqda");
+    expect(week).toContain("shuning uchun solishtirish");
+    expect(week).toContain("kunidan yig");
+  });
+
+  it("a day when nobody was counting is not a zero", async () => {
+    for (const ago of [1, 2, 4, 5]) await save(ago, { visits: 30 });
+    const html = await open(`?period=dates&from=${addDays(today, -4)}&to=${addDays(today, -1)}`);
+    expect(html).toContain("<td>–</td>");
+    expect(html).not.toContain("<td>0</td></tr>");
+  });
+
+  it("just after midnight it does not say that yesterday was not counted", async () => {
+    for (let ago = 0; ago < 20; ago++) await save(ago, { visits: 30 }, { h: { 0: { visits: 2 } } });
+    // Only the clock of the page: the login of the test stays good.
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date(`${today}T00:20:00+05:00`) });
+    try {
+      const day = await open("?period=today");
+      expect(day).toContain("01:00 dan keyin");
+      expect(day).not.toContain("hisoblanmagan");
+      expect(await open()).toContain("Bugun endi boshlandi");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("the bot has its own figures", async () => {

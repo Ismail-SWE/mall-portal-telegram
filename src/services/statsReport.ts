@@ -91,11 +91,12 @@ export async function readStats({ from, to, channel, now = new Date() }: { from:
 
   // A chat with the bot has no visits.
   const measure: Main = channel === "bot" ? "botAnswers" : "visits";
-  // null: that day nobody was counting yet, which is not the same as a day without visitors.
+  // null: that day nobody was counting, which is not the same as a day without visitors. Today may still be waiting for its first one.
+  const countedDays = new Set([...counted, today]);
   const perDay = (list: Record_[], first: string) =>
     Array.from({ length: days }, (_, index) => {
       const day = addDays(first, index);
-      const count = since === null || day < since ? null : list.filter((record) => record.day === day).reduce((sum, { n }) => sum + (n?.[measure] ?? 0), 0);
+      const count = since === null || day < since || !countedDays.has(day) ? null : list.filter((record) => record.day === day).reduce((sum, { n }) => sum + (n?.[measure] ?? 0), 0);
       return { day, count };
     });
 

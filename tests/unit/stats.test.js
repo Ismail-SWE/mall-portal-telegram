@@ -155,29 +155,43 @@ it("an odd address does not spoil the parcel", async () => {
 });
 
 const SWITCH = '<p id="count-me" hidden><button role="switch" aria-checked="true"></button><span data-text="not kept"></span></p>';
+const button = () => document.querySelector("#count-me button");
 const press = async (answer) => {
   const asked = (globalThis.fetch = vi.fn(async (_address, { body }) => answer(JSON.parse(body))));
-  document.querySelector("#count-me button").click();
-  await vi.waitFor(() => expect(document.querySelector("#count-me button").disabled).toBe(false));
-  return asked;
+  button().click();
+  const atOnce = button().getAttribute("aria-checked");
+  await new Promise((done) => setTimeout(done));
+  return { asked, atOnce };
 };
 
-it("the switch refuses and forgets what this file kept, then joins again", async () => {
+it("the switch refuses at once and forgets what this file kept, then joins again", async () => {
   const collect = await open("/uz/help", SWITCH);
   expect(document.querySelector("#count-me").hidden).toBe(false);
-  const asked = await press(() => void (document.cookie = "mm_nostats=1; path=/"));
+  // The visitor leaves before the server has answered.
+  const { asked, atOnce } = await press(() => {
+    dispatchEvent(new Event("pagehide"));
+    document.cookie = "mm_nostats=1; path=/";
+  });
   expect(asked.mock.calls[0][0]).toBe("/api/stats/choice");
-  expect(JSON.parse(asked.mock.calls[0][1].body)).toEqual({ count: false });
-  expect(document.querySelector("#count-me button").getAttribute("aria-checked")).toBe("false");
+  expect(asked.mock.calls[0][1]).toMatchObject({ body: '{"count":false}', keepalive: true });
+  expect([atOnce, button().getAttribute("aria-checked")]).toEqual(["false", "false"]);
   expect(localStorage.length).toBe(0);
   expect(await collect()).toEqual([]);
   await press(({ count }) => void (count && (document.cookie = "mm_nostats=; Max-Age=0; path=/")));
-  expect(document.querySelector("#count-me button").getAttribute("aria-checked")).toBe("true");
+  expect(button().getAttribute("aria-checked")).toBe("true");
 });
 
-it("the switch does not pretend: without the cookie it stays as it was and says why", async () => {
+it("a refusal holds also when the cookie could not be set", async () => {
   await open("/uz/help", SWITCH);
   await press(() => Promise.reject(new Error("offline")));
-  expect(document.querySelector("#count-me button").getAttribute("aria-checked")).toBe("true");
+  expect(button().getAttribute("aria-checked")).toBe("false");
+  expect(await (await open("/uz"))()).toEqual([]);
+});
+
+it("the switch does not pretend: a refusal that cannot be taken back stays and says why", async () => {
+  document.cookie = "mm_nostats=1; path=/";
+  await open("/uz/help", SWITCH);
+  await press(() => Promise.reject(new Error("offline")));
+  expect(button().getAttribute("aria-checked")).toBe("false");
   expect(document.querySelector("[data-text]").textContent).toBe("not kept");
 });

@@ -2386,6 +2386,18 @@ a.option {
   translate: -1.25rem;
 }
 
+/* The system paints over backgrounds there. */
+@media (forced-colors: active) {
+  .count-me button::before {
+    border: 1px solid ButtonText;
+  }
+
+  .count-me button::after {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
+}
+
 .count-me-failed {
   flex-basis: 100%;
 }
