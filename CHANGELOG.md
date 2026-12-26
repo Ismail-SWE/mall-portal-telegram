@@ -17,6 +17,12 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-26 — Shopping Journey from the home page (0.6.1)
+Source: Khusniddin, 2026-12-26 ("asosiy ekranda ... bir necha do'konga yo'l yozuvi yo'q")
+
+### Added
+- The home page has the link to Shopping Journey beside the title of its map, as the map page does.
+
 ## 2026-12-26 — Shopping Journey: one way through several stores (0.6.0)
 Source: Khusniddin, 2026-12-26 ("yangi Shopping Journey funksiyasini qo'shmoqchiman"; "o'zgarishlarimiz menga yoqdi mainga push qil")
 
