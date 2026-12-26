@@ -1,0 +1,95 @@
+<div class="head">
+  <h1>{{title}}</h1>
+  <p class="muted">{{when}}</p>
+</div>
+{{#if off}}<p class="tell">{{> admin/icon id="alert"}} <span>Hisoblash o'chirilgan: yangi raqamlar qo'shilmaydi. Uni yoqish yoki o'chirish <code>STATS</code> sozlamasi bilan qilinadi.</span></p>{{/if}}
+<div class="choices">
+  <nav class="choice" aria-label="Davr">{{#each periods}}<a href="{{url}}"{{#if selected}} aria-current="true"{{/if}}>{{name}}</a>{{/each}}</nav>
+  <nav class="choice" aria-label="Qayerdan">{{#each channels}}<a href="{{url}}"{{#if selected}} aria-current="true"{{/if}}>{{name}}</a>{{/each}}</nav>
+</div>
+{{#if dates}}
+<form class="dates" method="get" action="/admin/analytics">
+  <input type="hidden" name="period" value="dates">
+  {{#if dates.channel}}<input type="hidden" name="channel" value="{{dates.channel}}">{{/if}}
+  <label><span>Boshlanishi</span> <input type="date" name="from" value="{{dates.from}}" max="{{dates.today}}" required></label>
+  <label><span>Tugashi</span> <input type="date" name="to" value="{{dates.to}}" max="{{dates.today}}" required></label>
+  <button class="button quiet">Ko'rsatish</button>
+  {{#if dates.problem}}<p class="dates-problem" role="alert">{{dates.problem}} Hozir oxirgi 7 kun ko'rsatilyapti.</p>{{/if}}
+</form>
+{{/if}}
+{{#if any}}
+{{#if since}}<p class="note">Ma'lumot {{since}} kunidan yig'ilmoqda. Undan oldingi kunlar hisoblanmagan.</p>{{/if}}
+<ul class="figures stats">
+  {{#each cards}}
+  <li>
+    <span class="figure-name">{{name}}</span>
+    <strong>{{number}}</strong>
+    {{#if change}}<p><b{{#unless change.up}} class="less"{{/unless}}>{{#if change.up}}{{> admin/icon id="more"}}{{else}}{{> admin/icon id="less"}}{{/if}}{{change.percent}}</b> {{change.text}}</p>{{else if plain}}<p>{{plain}}</p>{{/if}}
+  </li>
+  {{/each}}
+</ul>
+{{#if comparedUntil}}<p class="note">Bugun hali tugamagan: solishtirishda bugungi va oldingi davrning oxirgi kuni 00:00 dan {{comparedUntil}} gacha olingan.</p>{{/if}}
+{{#if incomparable}}<p class="note">Oldingi davr to'liq hisoblanmagan, shuning uchun solishtirish ko'rsatilmaydi.</p>{{/if}}
+<div class="boxes">
+  {{#if chart}}
+  <section class="box whole">
+    <div class="head">
+      <h2>{{chart.title}}</h2>
+      {{#if chart.before}}<p class="key"><span><i class="now"></i>Tanlangan davr</span> <span><i class="before"></i>{{chart.before}}</span></p>{{/if}}
+    </div>
+    {{#each chart.shapes}}{{> admin/line-chart title=../chart.title}}{{/each}}
+    {{#if chart.unfinished}}<p class="note">Bugungi kun hali tugamagan, u uzuq chiziq bilan ko'rsatilgan.</p>{{/if}}
+    <details>
+      <summary>Jadval ko'rinishida</summary>
+      <table class="numbers">
+        <thead><tr><th scope="col">Kun</th><th scope="col">Soni</th>{{#if chart.before}}<th scope="col">{{chart.before}}</th>{{/if}}</tr></thead>
+        <tbody>{{#each chart.rows}}<tr><th scope="row">{{day}}</th><td>{{count}}</td>{{#if ../chart.before}}<td>{{before}}</td>{{/if}}</tr>{{/each}}</tbody>
+      </table>
+    </details>
+  </section>
+  {{/if}}
+  <section class="box">
+    <h2>Eng ko'p ochilgan do'konlar</h2>
+    {{#if stores.top}}
+    {{> admin/stat-stores rows=stores.top onlyOpens=bot}}
+    {{#if stores.rest}}<details><summary>Qolgan do'konlar</summary>{{> admin/stat-stores rows=stores.rest onlyOpens=bot}}</details>{{/if}}
+    {{else}}<p class="muted">Bu davrda do'kon ochilmagan.</p>{{/if}}
+  </section>
+  <section class="box">
+    {{#if share}}
+    <h2>Qayerdan kirishgan</h2>
+    <svg class="share" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="site" width="{{share.site}}" height="10"/><rect class="miniapp" x="{{share.start}}" width="{{share.miniapp}}" height="10"/></svg>
+    <p class="key"><span><i class="site"></i>Sayt <b>{{share.site}}%</b></span> <span><i class="miniapp"></i>Mini App <b>{{share.miniapp}}%</b></span></p>
+    {{/if}}
+    {{#if bot}}
+    <h2>Botda nima so'ralgan</h2>
+    <table class="numbers"><tbody>{{#each bot}}<tr><th scope="row">{{name}}</th><td>{{count}}</td></tr>{{/each}}</tbody></table>
+    {{/if}}
+    <h2>Natijasiz qidiruvlar</h2>
+    {{#if empty}}<p class="big">{{empty.percent}}</p><p class="muted">{{empty.text}}</p>{{else}}<p class="muted">Bu davrda qidiruv bo'lmagan.</p>{{/if}}
+    {{#if botAnswers}}<h2>Bot javoblari</h2><p class="big">{{botAnswers}}</p>{{/if}}
+  </section>
+</div>
+<p class="note">Bu saytdagi faollik, savdo markaziga kelgan odamlar soni emas. Bitta odam bir necha marta kirsa, har biri alohida tashrif.</p>
+{{else}}
+<section class="box nothing">
+  <svg viewBox="0 0 84 56" aria-hidden="true"><path d="M6 54V27a18 18 0 0 1 36 0v27M42 27a18 18 0 0 1 36 0v27"/></svg>
+  {{#if never}}
+  <h2>Hali ma'lumot yo'q</h2>
+  <p class="muted">{{#if off}}Hisoblash yoqilgandan keyin raqamlar shu yerda chiqadi.{{else}}Birinchi tashrifdan keyin raqamlar shu yerda chiqadi.{{/if}}</p>
+  {{else}}
+  <h2>Bu davrda ma'lumot yo'q</h2>
+  <p class="muted">{{#if since}}Ma'lumot {{since}} kunidan yig'ilmoqda.{{else}}Boshqa davrni yoki boshqa kanalni tanlab ko'ring.{{/if}}</p>
+  {{/if}}
+</section>
+{{/if}}
+<form class="own" method="post" action="/admin/analytics/browser">
+  <input type="hidden" name="csrf" value="{{csrf}}">
+  {{#if counted}}
+  <p><b>Bu brauzer statistikaga qo'shiladi.</b> O'zingiz saytni tekshirsangiz, uni hisobdan chiqarib qo'ying.</p>
+  <button class="button quiet" name="count" value="no">Bu brauzerni hisoblama</button>
+  {{else}}
+  <p><b>Bu brauzer hisoblanmaydi.</b> Saytga shu brauzerdan kirsangiz, raqamlar o'zgarmaydi.</p>
+  <button class="button quiet" name="count" value="yes">Yana hisoblash</button>
+  {{/if}}
+</form>

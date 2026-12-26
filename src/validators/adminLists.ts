@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { startOfDay } from "../lib/tashkentTime.js";
 
 // The search, filters and order of the lists, from the address. As on the site, anything invalid counts as "not given".
 const words = z.string().transform((text) => text.trim().slice(0, 100)).catch("");
@@ -24,4 +25,20 @@ export const auditList = z.object({
   page: z.string().regex(/^[1-9]\d{0,4}$/).transform(Number).catch(1),
   entity: oneOf(["store", "category", "promotion", "floor", "settings", "admin"]),
   action: oneOf(["create", "update", "activate", "deactivate", "delete", "login", "logout"]),
+});
+
+const isDay = (text: string) => {
+  try {
+    return /^\d{4}-\d{2}-\d{2}$/.test(text) && Boolean(startOfDay(text));
+  } catch {
+    return false;
+  }
+};
+const day = z.string().refine(isDay).optional().catch(undefined);
+
+export const statsView = z.object({
+  period: z.enum(["today", "7", "30", "dates"]).catch("7"),
+  channel: oneOf(["site", "miniapp", "bot"]),
+  from: day,
+  to: day,
 });

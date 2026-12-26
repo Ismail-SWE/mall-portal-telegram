@@ -239,7 +239,7 @@ describe("readStats", () => {
     await views("2027-01-03T10:00:00+05:00", 2);
     await views("2027-01-04T10:00:00+05:00", 3, { ...phone, channel: "miniapp" });
     const all = await readStats({ from: "2027-01-03", to: "2027-01-04", now });
-    expect(all.days).toEqual([{ day: "2027-01-03", visits: 2 }, { day: "2027-01-04", visits: 3 }]);
+    expect(all.days).toEqual([{ day: "2027-01-03", count: 2 }, { day: "2027-01-04", count: 3 }]);
     expect(all.channels).toEqual({ site: 2, miniapp: 3 });
     expect((await readStats({ from: "2027-01-03", to: "2027-01-04", channel: "miniapp", now })).cards.visits.now).toBe(3);
     await expect(readStats({ from: "2027-01-04", to: "2027-01-03", now })).rejects.toThrow(RangeError);

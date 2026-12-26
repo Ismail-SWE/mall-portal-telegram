@@ -1358,3 +1358,395 @@ select:enabled,
 label:has(> :is(input[type="radio"], input[type="checkbox"]):enabled) {
   cursor: pointer;
 }
+
+/* The statistics. Widths of bars are written in SVG: styles inside the page are not allowed (adminSession.ts). */
+.tell {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  padding: 0.625rem 0.875rem;
+  background: var(--sand);
+  border-radius: var(--radius);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.choice {
+  display: flex;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius);
+}
+
+.choice a {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.choice a:hover {
+  background: var(--tint);
+}
+
+.choice a[aria-current] {
+  color: #ffffff;
+  background: var(--accent);
+}
+
+.choice a:focus-visible {
+  outline-offset: -4px;
+}
+
+.choice a[aria-current]:focus-visible {
+  outline-color: #ffffff;
+}
+
+.dates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.dates label span {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.dates-problem {
+  flex-basis: 100%;
+  font-weight: 600;
+  color: var(--danger);
+}
+
+main > .note {
+  max-width: 44rem;
+  margin: 0.75rem 0;
+}
+
+.stats li {
+  padding: 1rem;
+  background: var(--surface);
+}
+
+.stats strong {
+  display: block;
+  margin-top: 0.25rem;
+  font-variant-numeric: normal;
+}
+
+.stats li p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.375rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.stats b {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  color: var(--ink);
+}
+
+.stats .icon {
+  width: 0.75rem;
+  height: 0.75rem;
+  color: #1d7f5f;
+}
+
+.stats .less .icon {
+  color: #b3541e;
+}
+
+.boxes {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.box {
+  min-width: 0;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+
+.box .head {
+  margin-bottom: 0.5rem;
+}
+
+.box > * + h2 {
+  margin-top: 1.5rem;
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.key b {
+  color: var(--ink);
+}
+
+.key i {
+  width: 1rem;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.key .before {
+  background: #a9b0ac;
+}
+
+.key :is(.site, .miniapp) {
+  height: 0.75rem;
+}
+
+.key .miniapp {
+  background: var(--gold);
+}
+
+.share {
+  display: block;
+  width: 100%;
+  height: 1.75rem;
+  margin: 0.75rem 0 0.5rem;
+  border-radius: 4px;
+  fill: var(--accent);
+}
+
+.share .miniapp {
+  fill: var(--gold);
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chart.wide {
+  display: none;
+}
+
+.chart text {
+  font-size: 12px;
+  font-weight: 500;
+  fill: var(--muted);
+}
+
+.chart .last {
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.chart .grid {
+  stroke: var(--line);
+}
+
+.chart .line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chart .line.before {
+  stroke: #a9b0ac;
+  stroke-width: 2;
+}
+
+.chart .dotted {
+  stroke-dasharray: 2 6;
+}
+
+.chart .area {
+  fill: var(--accent);
+  opacity: 0.08;
+}
+
+.chart circle {
+  fill: var(--accent);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.strip rect {
+  fill: transparent;
+}
+
+.strip path {
+  stroke: var(--field-line);
+  opacity: 0;
+}
+
+.strip:hover path {
+  opacity: 1;
+}
+
+.box summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.numbers {
+  width: 100%;
+  margin-top: 0.5rem;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.numbers :is(th, td) {
+  padding: 0.625rem 0.5rem;
+  text-align: right;
+}
+
+.numbers tbody :is(th, td) {
+  border-top: 1px solid var(--line);
+}
+
+.numbers thead th {
+  padding-block: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.numbers :is(th, td):first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+.stores.numbers :is(th, td):nth-child(2) {
+  width: 40%;
+  text-align: left;
+}
+
+.stores.numbers svg {
+  display: inline-block;
+  width: 65%;
+  height: 0.75rem;
+  margin-right: 0.25rem;
+  vertical-align: middle;
+  fill: var(--accent);
+}
+
+.wide-only {
+  display: none;
+}
+
+.big {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.nothing {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 3.5rem 1rem;
+  text-align: center;
+}
+
+.nothing svg {
+  width: 7rem;
+  height: auto;
+  fill: none;
+  stroke: #b98a3e;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.own {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.own p {
+  max-width: 40rem;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 30rem) {
+  .choice {
+    width: 100%;
+  }
+
+  .choice a {
+    padding: 0 0.25rem;
+  }
+}
+
+@media (min-width: 40rem) {
+  .chart.wide {
+    display: block;
+  }
+
+  .chart.narrow {
+    display: none;
+  }
+
+  .wide-only {
+    display: table-cell;
+  }
+}
+
+@media (min-width: 48rem) {
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .boxes {
+    grid-template-columns: 3fr 2fr;
+  }
+
+  .boxes .whole {
+    grid-column: 1 / -1;
+  }
+}

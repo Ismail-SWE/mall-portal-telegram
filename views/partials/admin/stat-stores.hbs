@@ -1,0 +1,6 @@
+<table class="numbers stores">
+  <thead><tr><th scope="col">Do'kon</th><th scope="col">Ochilgan</th>{{#unless onlyOpens}}<th scope="col">Marshrut</th><th scope="col" class="wide-only">Aloqa</th>{{/unless}}</tr></thead>
+  <tbody>
+    {{#each rows}}<tr><th scope="row">{{name}}</th><td><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="{{bar}}" height="10"/></svg> {{opens}}</td>{{#unless ../onlyOpens}}<td>{{routes}}</td><td class="wide-only">{{contacts}}</td>{{/unless}}</tr>{{/each}}
+  </tbody>
+</table>

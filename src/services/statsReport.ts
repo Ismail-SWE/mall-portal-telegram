@@ -89,10 +89,14 @@ export async function readStats({ from, to, channel, now = new Date() }: { from:
     }),
   ) as Record<Main, Card>;
 
+  // A chat with the bot has no visits.
+  const measure: Main = channel === "bot" ? "botAnswers" : "visits";
+  // null: that day nobody was counting yet, which is not the same as a day without visitors.
   const perDay = (list: Record_[], first: string) =>
     Array.from({ length: days }, (_, index) => {
       const day = addDays(first, index);
-      return { day, visits: list.filter((record) => record.day === day).reduce((sum, { n }) => sum + (n?.visits ?? 0), 0) };
+      const count = since === null || day < since ? null : list.filter((record) => record.day === day).reduce((sum, { n }) => sum + (n?.[measure] ?? 0), 0);
+      return { day, count };
     });
 
   const bot: Numbers = {};
@@ -105,6 +109,8 @@ export async function readStats({ from, to, channel, now = new Date() }: { from:
   return {
     // null: nothing was ever counted. The panel says so instead of showing zeros as if they were results.
     since,
+    // Something was counted in these days.
+    any: records.length > 0,
     // 17 = today was compared until 17:00.
     comparedUntil: open && comparable ? hour : null,
     cards,

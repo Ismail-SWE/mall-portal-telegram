@@ -1,0 +1,10 @@
+<svg class="chart {{size}}" viewBox="0 0 {{width}} {{height}}" role="img" aria-label="{{title}}">
+  {{#each grid}}<path class="grid" d="M{{../left}} {{y}}H{{../right}}"/><text x="{{textX}}" y="{{textY}}" text-anchor="end">{{text}}</text>{{/each}}
+  {{#each names}}<text x="{{x}}" y="{{y}}" text-anchor="middle">{{text}}</text>{{/each}}
+  {{#if before}}<path class="line before" d="{{before}}"/>{{/if}}
+  {{#if area}}<path class="area" d="{{area}}"/>{{/if}}
+  {{#if line}}<path class="line" d="{{line}}"/>{{/if}}
+  {{#if dotted}}<path class="line dotted" d="{{dotted}}"/>{{/if}}
+  {{#if end}}<circle cx="{{end.x}}" cy="{{end.y}}" r="5"/><text class="last" x="{{end.textX}}" y="{{end.textY}}">{{end.count}}</text>{{/if}}
+  {{#each strips}}<g class="strip"><title>{{title}}</title><rect x="{{x}}" y="{{top}}" width="{{width}}" height="{{height}}"/><path d="M{{middle}} {{top}}V{{bottom}}"/></g>{{/each}}
+</svg>
