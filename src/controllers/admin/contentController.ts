@@ -55,7 +55,7 @@ export const storesAdmin = crud<Store>({
       }))
       .filter(
         ({ store, category }) =>
-          matches(store.name.uz, store.name.ru, category, ...store.keywords) &&
+          (!matches || matches(store.name.uz, store.name.ru, category, ...store.keywords)) &&
           (!params.category || String(store.categoryId) === params.category) &&
           (!params.floor || String(store.floorId) === params.floor) &&
           (!params.status || store.isActive === (params.status === "shown")),
@@ -63,7 +63,7 @@ export const storesAdmin = crud<Store>({
     return {
       params,
       back: address({ ...params, sort: params.sort === "place" ? "" : params.sort }),
-      filtered: Boolean(params.q || params.category || params.floor || params.status),
+      filtered: Boolean(matches || params.category || params.floor || params.status),
       total: stores.length,
       rows: sorted(rows, params.sort, {
         place: ({ store }) => store.zoneId,
@@ -175,8 +175,8 @@ export const promotionsAdmin = crud<Promotion>({
       .map((promotion) => {
         const store = stores.find((item) => promotion.storeId?.equals(item._id));
         const state = promotionState(promotion);
-        // Its store is hidden, so shoppers do not see the promotion either.
-        const storeHidden = state === "now" && store?.isActive === false;
+        // Its store is hidden, so shoppers do not see the promotion either, now or when it begins.
+        const storeHidden = (state === "now" || state === "soon") && store?.isActive === false;
         return {
           promotion,
           state: storeHidden ? "hidden" : state,
@@ -192,12 +192,12 @@ export const promotionsAdmin = crud<Promotion>({
       })
       .filter(
         ({ promotion, owner, state }) =>
-          matches(promotion.title.uz, promotion.title.ru, owner) && (!params.owner || promotion.type === params.owner) && (!params.status || state === params.status),
+          (!matches || matches(promotion.title.uz, promotion.title.ru, owner)) && (!params.owner || promotion.type === params.owner) && (!params.status || state === params.status),
       );
     return {
       params,
       back: address({ ...params, sort: params.sort === "-end" ? "" : params.sort }),
-      filtered: Boolean(params.q || params.owner || params.status),
+      filtered: Boolean(matches || params.owner || params.status),
       total: promotions.length,
       rows: sorted(rows, params.sort, { end: ({ promotion }) => promotion.endsAt.getTime(), name: ({ name }) => name }).map(({ promotion: _promotion, ...row }) => ({ ...row, live: row.state === "now" })),
       columns: { name: column(params, "name", "Aksiya"), end: column(params, "end", "Muddati") },

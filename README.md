@@ -13,7 +13,8 @@
   <img src="docs/screenshots/map-0.3.3.webp" alt="Qavat xaritasi: tanlangan do'kon, unga boradigan yo'l va do'kon ma'lumoti" width="720"><br>
   <img src="docs/screenshots/map-phone-0.3.2.webp" alt="Telefonda xarita va pastdan chiqqan do'kon kartochkasi" width="240">
   <img src="docs/screenshots/stores-0.2.5.webp" alt="Telefonda do'konlar katalogi va filtrlar" width="240">
-  <img src="docs/screenshots/carousel-0.2.5.webp" alt="Telefonda do'konlar karuseli" width="240">
+  <img src="docs/screenshots/carousel-0.2.5.webp" alt="Telefonda do'konlar karuseli" width="240"><br>
+  <img src="docs/screenshots/admin-home-0.4.0.webp" alt="Admin panel: do'konlar, aksiyalar va bo'sh joylar soni, ikki qavatdagi joylar" width="720">
 </p>
 
 > Bu README loyihaning **hozirgi** holatini aytadi; "(reja)" belgili bo'limlar hali qilinmagan.
@@ -52,8 +53,11 @@ tanlagan tilni eslab qoladi, `/delete` uni o'chiradi. Qisqa yo'riqnoma: [Qo'llan
 
 ## Admin paneli va audit log
 
-Admin do'konlar, kategoriyalar, qavat zonalari va aksiyalarni boshqaradi. Muddati o'tgan aksiya o'zi yopiladi; har bir
-o'zgarish kim, nima, qachon deb audit log'ga yoziladi.
+Admin do'konlar, kategoriyalar, aksiyalar, joylar va savdo markazi ma'lumotini bitta joydan boshqaradi; o'zgarish saytda keyingi
+so'rovda ko'rinadi. Muddati o'tgan aksiya o'zi yopiladi. Har bir o'zgarish kim, nima, qachon deb tarixga yoziladi: yozuv saqlanmasa,
+o'zgarish ham saqlanmaydi. Rasmlar hozircha tayyor ro'yxatdan tanlanadi. Yo'riqnoma: [docs/ADMIN_GUIDE.md](docs/ADMIN_GUIDE.md).
+
+<p align="center"><img src="docs/screenshots/admin-stores-0.4.0.webp" alt="Admin panelda do'konlar ro'yxati: qidiruv, filtrlar va holat" width="720"></p>
 
 ---
 
@@ -77,6 +81,7 @@ Node.js 24 kerak (`nvm use`).
 ```bash
 npm install
 npm run seed
+npm run seed:admin          # birinchi admin, .env dagi ADMIN_SEED_* dan
 npm run search:reindex      # qidiruv qoidalari o'zgarganda
 npm run check:transaction   # ixtiyoriy: Atlas tranzaksiyasini tekshiradi
 npm test                    # avtomatik testlar (Atlas'ga tegmaydi)

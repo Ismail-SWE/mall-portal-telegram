@@ -34,6 +34,8 @@ const filters = document.querySelector(".filters");
 if (filters) {
   let timer;
   let last;
+  // The list follows by itself, so the button is not needed (admin.css).
+  filters.classList.add("live");
   const show = async () => {
     clearTimeout(timer);
     last?.abort();
@@ -81,6 +83,8 @@ document.addEventListener("submit", (event) => {
   if (event.defaultPrevented) return;
   if (event.target.dataset.sent) return event.preventDefault();
   event.target.dataset.sent = "true";
+  // When the admin stops a slow save, the page stays and must work again.
+  setTimeout(() => delete event.target.dataset.sent, 10_000);
 });
 // The page can come back from the memory of the browser, with the form as it was left.
 window.addEventListener("pageshow", () => {

@@ -562,11 +562,9 @@ main > section > h3 {
   color: var(--muted);
 }
 
-/* With JavaScript the list follows every change by itself. */
-@media (scripting: enabled) {
-  .filters .button {
-    display: none;
-  }
+/* The list follows every change by itself (public/js/admin.js). */
+.filters.live .button {
+  display: none;
 }
 
 @media (min-width: 48rem) {
@@ -670,9 +668,9 @@ main > section > h3 {
 
 /* A table needs room beside the menu; below that its rows become cards. */
 @media (max-width: 71.99rem) {
+  /* The "Saralash" list does the same as the titles of the columns. */
   .table thead {
-    position: absolute;
-    clip-path: inset(50%);
+    display: none;
   }
 
   .table,
