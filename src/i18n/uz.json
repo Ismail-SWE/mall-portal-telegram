@@ -230,6 +230,20 @@
     "helpText": "Do'kon nomini yozsangiz, bot uni topadi. Menyu: /menu, til: /language.\n\nBot faqat chat raqami, tanlagan tilingiz va oxirgi faollik vaqtini saqlaydi. /delete ularni o'chiradi.",
     "onlyText": "Men faqat matnni tushunaman. Do'kon nomini yozing yoki menyudan tanlang.",
     "tooMany": "So'rovlar juda ko'p. Bir daqiqadan keyin yozing.",
+    "journey": {
+      "button": "Shopping Journey",
+      "empty": "Bir nechta do'konga bitta qulay yo'l. Kategoriyani oching yoki qidiring va boradigan do'konlaringizni belgilang.",
+      "chosen": "Tanlangan do'konlar ({n} / {max}):",
+      "removeHint": "Olib tashlash uchun do'konni bosing.",
+      "full": "Bir sayohatga {max} tadan ortiq do'kon sig'maydi. Avval bittasini olib tashlang.",
+      "pick": "Boradigan do'konlaringizni belgilang:",
+      "found": "«{q}» bo'yicha topildi. Do'konni bosing, u ro'yxatga qo'shiladi:",
+      "notFound": "«{q}» bo'yicha do'kon topilmadi. Boshqa so'z bilan qidiring yoki kategoriyani tanlang.",
+      "find": "Qidirish",
+      "ask": "Do'kon nomini yoki kerakli narsani shu xabarga javob qilib yozing.",
+      "placeholder": "Masalan: sharf",
+      "list": "Tanlanganlar"
+    },
     "commands": {
       "menu": "Menyu",
       "stores": "Do'kon topish",

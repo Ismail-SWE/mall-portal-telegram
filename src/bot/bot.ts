@@ -1,15 +1,18 @@
 import { Bot, type BotConfig, type Context, GrammyError, HttpError as NoAnswer } from "grammy";
+import type { MessageEntity } from "grammy/types";
 import { RateLimiterMemory, type RateLimiterRes } from "rate-limiter-flexible";
 import { isDbOutage } from "../db.js";
 import { type Lang, messages } from "../i18n/index.js";
+import { JOURNEY } from "../lib/features.js";
 import { HttpError } from "../lib/httpError.js";
+import { MAX_STOPS } from "../lib/journeyPlan.js";
 import { fresh } from "../lib/version.js";
 import { findChatLanguage, forgetChat, saveChatLanguage } from "../services/botChatService.js";
 import { findMall, listCategories, listFloors } from "../services/mallService.js";
 import { findActivePromotions } from "../services/promotionService.js";
 import { searchStores } from "../services/searchService.js";
 import { findActiveStore } from "../services/storeService.js";
-import { MAX_QUERY } from "../validators/searchQuery.js";
+import { journeyQuery, MAX_QUERY } from "../validators/searchQuery.js";
 import { type Screen, screens } from "./screens.js";
 
 // lang: chosen in this chat, or guessed from the visitor's Telegram until then.
@@ -129,6 +132,62 @@ export function createBot(token: string, baseUrl: string, config?: BotConfig<Bot
     await show(ctx, say(ctx).store({ ...store, imageUrl: store.imageUrl && fresh(store.imageUrl) }, mall, promotions));
   });
 
+  if (JOURNEY) {
+    // The stores of the journey that this message belongs to, only those that are still open, in the order of choosing.
+    const readChosen = async (ctx: BotContext, message: unknown) => {
+      const open = await searchStores({ q: "", lang: ctx.lang });
+      const chosen = (chosenIn(message, baseUrl) ?? []).flatMap((slug) => open.find((store) => store.slug === slug) ?? []);
+      return { open, chosen: chosen.slice(0, MAX_STOPS) };
+    };
+    const tapped = (ctx: BotContext) => readChosen(ctx, ctx.callbackQuery?.message);
+
+    chat.callbackQuery(["journey", "trip"], async (ctx) => {
+      const [{ chosen }, categories] = await Promise.all([tapped(ctx), listCategories()]);
+      await show(ctx, say(ctx).journey(chosen, categories));
+    });
+
+    type Stores = Awaited<ReturnType<typeof searchStores>>;
+    const slugs = (stores: Stores) => stores.map(({ slug }) => slug);
+    const showCategory = async (ctx: BotContext, slug: string, open: Stores, chosen: Stores, full = false) => {
+      const categories = await listCategories();
+      const category = categories.find((item) => item.slug === slug);
+      // Hidden by the admin after the button was sent.
+      if (!category) return show(ctx, say(ctx).journey(chosen, categories, full));
+      const inside = open.filter((store) => store.categoryId.slug === slug);
+      await show(ctx, say(ctx).journeyCategory(category.name[ctx.lang], inside, slugs(chosen), full));
+    };
+    chat.callbackQuery(/^trip-category:([a-z0-9-]{1,50})$/, async (ctx) => {
+      const { open, chosen } = await tapped(ctx);
+      await showCategory(ctx, ctx.match[1]!, open, chosen);
+    });
+
+    // Adds the store or takes it away. "here" stays in its category, "list" goes to the chosen stores.
+    chat.callbackQuery(/^trip-(here|list):([a-z0-9-]{1,50})$/, async (ctx) => {
+      const [, screen, slug] = ctx.match;
+      const { open, chosen } = await tapped(ctx);
+      const store = open.find((item) => item.slug === slug);
+      const has = store && chosen.includes(store);
+      const full = !has && chosen.length >= MAX_STOPS;
+      const after = has ? chosen.filter((item) => item !== store) : full || !store ? chosen : [...chosen, store];
+      if (screen === "here" && store) return showCategory(ctx, store.categoryId.slug, open, after, full);
+      await show(ctx, say(ctx).journey(after, await listCategories(), full));
+    });
+
+    chat.callbackQuery("trip-find", async (ctx) => {
+      const { text, placeholder } = say(ctx).journeyQuestion(slugs((await tapped(ctx)).chosen));
+      await ctx.reply(text, { parse_mode: "HTML", link_preview_options: { is_disabled: true }, reply_markup: { force_reply: true, input_field_placeholder: placeholder } });
+    });
+
+    // The answer to that question. Any other text goes on to the ordinary search below.
+    chat.on("message:text", async (ctx, next) => {
+      const question = ctx.message.reply_to_message;
+      const q = ctx.message.text.trim().slice(0, MAX_QUERY).toWellFormed();
+      if (!q || q.startsWith("/") || question?.from?.id !== ctx.me.id || !chosenIn(question, baseUrl)) return next();
+      const [{ chosen }, stores] = await Promise.all([readChosen(ctx, question), searchStores({ q, lang: ctx.lang })]);
+      await show(ctx, say(ctx).journeyResults(q, stores, slugs(chosen)));
+    });
+  }
+
   // Any other text is a search, with the same service as the catalogue page. A wrong command is not.
   // toWellFormed: Telegram refuses an emoji that was cut in the middle.
   chat.on("message:text", async (ctx) => {
@@ -142,6 +201,18 @@ export function createBot(token: string, baseUrl: string, config?: BotConfig<Bot
   chat.on("message", (ctx) => show(ctx, say(ctx).note(messages[ctx.lang].bot.onlyText)));
 
   return bot;
+}
+
+// The stores in the journey link of a message (screens.ts); null when there is no such link. It came back from outside, so it is
+// read as carefully as an address of the site.
+function chosenIn(message: unknown, baseUrl: string): string[] | null {
+  const { entities } = (message ?? {}) as { entities?: MessageEntity[] };
+  for (const entity of entities ?? []) {
+    if (entity.type !== "text_link" || !URL.canParse(entity.url)) continue;
+    const { origin, pathname, searchParams } = new URL(entity.url);
+    if (origin === new URL(baseUrl).origin && /\/(uz|ru)\/journey$/.test(pathname)) return journeyQuery.parse({ stores: searchParams.get("stores") ?? "" }).stores;
+  }
+  return null;
 }
 
 // A tapped button changes its own message, so the chat does not fill up. A store has a picture and is always a new message:

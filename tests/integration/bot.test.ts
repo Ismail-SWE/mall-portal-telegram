@@ -74,7 +74,7 @@ const storesIn = (answer: { data: string[] }) => answer.data.filter((item) => it
 describe("menu and language", () => {
   it("every button of the menu gets an answer", async () => {
     const { data } = await write("/start");
-    expect(data).toEqual(["find", "promotions", "map", "about", "visit", "contact", "language", "delete"]);
+    expect(data).toEqual(["journey", "find", "promotions", "map", "about", "visit", "contact", "language", "delete"]);
     for (const button of data) {
       const answer = await tap(button);
       expect(answer.text, button).not.toBe("");
@@ -307,5 +307,116 @@ describe("messages in the chat", () => {
       console.error = original;
     }
     expect(lines).toEqual([["Bot handler failed:", "GrammyError"]]);
+  });
+});
+
+describe("Shopping Journey", () => {
+  // Telegram gives the bot its own message back: the text without marks, and the links in it as "entities".
+  const back = (text: string) => ({
+    text: text.replace(/<[^>]+>/g, ""),
+    entities: [...text.matchAll(/<a href="([^"]+)">/g)].map(([, url]) => ({ type: "text_link", offset: 0, length: 1, url })),
+  });
+  let last: ReturnType<typeof said>;
+  const press = async (data: string) => (last = await tap(data, "uz", back(last.text)));
+  const start = async () => {
+    last = await write("/start");
+    return press("journey");
+  };
+  const route = () => last.buttons.find((button) => button.web_app)?.web_app.url;
+  // The visitor's reply to the question of the bot.
+  async function reply(text: string, question: string, author = botInfo) {
+    sent.length = 0;
+    await bot.handleUpdate({ update_id: ++updateId, message: { message_id: 5, date: 0, chat, from: from("uz"), text, reply_to_message: { message_id: 4, date: 0, chat, from: author, ...back(question) } } } as any);
+    return (last = said());
+  }
+
+  it("chooses stores by category, takes one away and opens the way in the Mini App", async () => {
+    await start();
+    expect(route()).toBeUndefined();
+    await press("trip-category:women");
+    await press("trip-here:gucci");
+    // It stays in the category, with a mark at the store.
+    expect(last.buttons.find((button) => button.callback_data === "trip-here:gucci").text).toBe("✓ Gucci");
+    await press("trip-here:prada");
+    await press("trip");
+    await press("trip-category:kids");
+    await press("trip-here:lego");
+    expect(route()).toBe(`${BASE}/uz/journey?stores=gucci,prada,lego`);
+
+    await press("trip");
+    expect(last.text).toContain("• Prada");
+    await press("trip-list:prada");
+    expect(last.text).not.toContain("Prada");
+    expect(route()).toBe(`${BASE}/uz/journey?stores=gucci,lego`);
+    expect((await request(createApp()).get(route().replace(BASE, ""))).text).toContain('class="journey-next"');
+  });
+
+  it("adds a store found by its name, and the choice is not lost on the way", async () => {
+    await start();
+    await press("trip-category:women");
+    await press("trip-here:gucci");
+    const question = await press("trip-find");
+    expect(sent.at(-1)!.payload.reply_markup).toMatchObject({ force_reply: true });
+    const found = await reply("найк", question.text);
+    expect(found.data).toContain("trip-list:nike");
+    await press("trip-list:nike");
+    expect(route()).toBe(`${BASE}/uz/journey?stores=gucci,nike`);
+
+    expect((await reply("<b>yoq", question.text)).text).toContain("«&lt;b&gt;yoq»");
+    expect(last.data).toContain("trip");
+  });
+
+  it("leaves the ordinary search as it was", async () => {
+    expect(storesIn(await write("nike"))).toContain("nike");
+    // A reply to another message, or to a message of somebody else, is an ordinary search too.
+    expect(storesIn(await reply("nike", "Menyu"))).toContain("nike");
+    expect(storesIn(await reply("nike", `<a href="${BASE}/uz/journey?stores=gucci">x</a>`, { ...botInfo, id: 99 }))).toContain("nike");
+  });
+
+  it("takes no more than eight stores and says so", async () => {
+    const all = (await Store.find({ isActive: true }).lean()).map(({ slug }) => slug);
+    await start();
+    for (const slug of all.slice(0, 9)) await press(`trip-list:${slug}`);
+    expect(route().split(",")).toHaveLength(8);
+    expect(last.text).toContain("8 tadan ortiq");
+    await press(`trip-list:${all[0]}`);
+    expect(route().split(",")).toHaveLength(7);
+  });
+
+  it("drops a store that the admin has hidden, and trusts no other link", async () => {
+    await start();
+    await press("trip-category:women");
+    await press("trip-here:gucci");
+    await press("trip-here:prada");
+    await Store.updateOne({ slug: "prada" }, { isActive: false });
+    await press("trip");
+    expect(route()).toBe(`${BASE}/uz/journey?stores=gucci`);
+    expect((await press("trip-category:women")).data).not.toContain("trip-here:prada");
+    await Store.updateOne({ slug: "prada" }, { isActive: true });
+
+    for (const url of ["https://evil.example/uz/journey?stores=gucci", "nonsense", `${BASE}/uz/journey?stores=$ne,../x`]) {
+      last = await tap("trip", "uz", { text: "x", entities: [{ type: "text_link", offset: 0, length: 1, url }] });
+      expect(route(), url).toBeUndefined();
+    }
+  });
+
+  it("keeps nothing about the visitor in the database", async () => {
+    await start();
+    await press("trip-category:women");
+    await press("trip-here:gucci");
+    expect(await BotChat.countDocuments()).toBe(0);
+  });
+
+  it("every button fits into what Telegram allows, in both languages", async () => {
+    const { screens } = await import("../../src/bot/screens.js");
+    const { listCategories } = await import("../../src/services/mallService.js");
+    const { searchStores } = await import("../../src/services/searchService.js");
+    for (const lang of ["uz", "ru"] as const) {
+      const stores = (await searchStores({ q: "", lang })).slice(0, 8);
+      const { text, keyboard } = screens(lang, BASE).journey(stores, await listCategories());
+      expect(text.length).toBeLessThan(4096);
+      expect(keyboard.inline_keyboard.every((row) => row.length > 0)).toBe(true);
+    }
+    expect(Buffer.byteLength(`trip-category:${"x".repeat(50)}`)).toBeLessThanOrEqual(64);
   });
 });

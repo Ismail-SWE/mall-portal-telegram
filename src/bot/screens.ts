@@ -1,6 +1,8 @@
 import { InlineKeyboard } from "grammy";
 import { phoneText, promotionDates, timeLeft } from "../controllers/present.js";
 import { type Lang, messages } from "../i18n/index.js";
+import { JOURNEY } from "../lib/features.js";
+import { MAX_STOPS } from "../lib/journeyPlan.js";
 import type { findMall, listCategories, listFloors } from "../services/mallService.js";
 import type { findActivePromotions } from "../services/promotionService.js";
 import type { searchStores } from "../services/searchService.js";
@@ -8,6 +10,8 @@ import type { findActiveStore } from "../services/storeService.js";
 
 // What the bot says: a text (Telegram HTML) and the buttons under it. Nothing here reads the database or calls Telegram.
 export type Screen = { text: string; keyboard: InlineKeyboard; photo?: string };
+// A question whose answer has to be a reply to it: Telegram opens the reply by itself.
+export type Question = { text: string; placeholder: string };
 
 type Mall = Awaited<ReturnType<typeof findMall>>;
 type Stores = Awaited<ReturnType<typeof searchStores>>;
@@ -46,6 +50,16 @@ export function screens(lang: Lang, baseUrl: string) {
   const categoryButtons = (categories: Awaited<ReturnType<typeof listCategories>>) =>
     pairs(categories.map((category) => ({ text: category.name[lang], data: `category:${category.slug}` })));
 
+  // Shopping Journey: the chosen stores travel in this link, in the text of each message of the journey. So the bot still keeps nothing
+  // about the visitor (PRD: only the chat number, the language and the time), and every message knows its own list.
+  const journeyTitle = (chosen: string[]) => `<a href="${escapeHtml(journeyPage(chosen))}">${bold(t.bot.journey.button)}</a>`;
+  const journeyPage = (chosen: string[]) => page(`/journey${chosen.length ? `?stores=${chosen.join(",")}` : ""}`);
+  const create = (keyboard: InlineKeyboard, chosen: string[]) => (chosen.length ? keyboard.row().webApp(t.journey.create, journeyPage(chosen)) : keyboard);
+  // "✓ Gucci": a tap takes it away or adds it. "action" says which screen comes next.
+  const tickButtons = (action: "here" | "list", stores: Stores, chosen: string[]) =>
+    stores.slice(0, MAX_STORES).map(({ slug, name }) => ({ text: `${chosen.includes(slug) ? "✓ " : ""}${name[lang]}`, data: `trip-${action}:${slug}` }));
+  const fill = (text: string, chosen: string[]) => escapeHtml(text.replace("{n}", String(chosen.length)).replace("{max}", String(MAX_STOPS)));
+
   const storeButtons = (stores: Stores) =>
     pairs(stores.slice(0, MAX_STORES).map((store) => ({ text: store.name[lang], data: `store:${store.slug}` })));
 
@@ -54,6 +68,8 @@ export function screens(lang: Lang, baseUrl: string) {
       text: escapeHtml(welcome ? t.bot.welcome : t.bot.menuTitle),
       keyboard: new InlineKeyboard()
         .webApp(t.bot.openSite, page(""))
+        .row()
+        .add(...(JOURNEY ? [InlineKeyboard.text(t.bot.journey.button, "journey")] : []))
         .row()
         .text(t.bot.find, "find")
         .text(t.bot.promotions, "promotions")
@@ -154,6 +170,36 @@ export function screens(lang: Lang, baseUrl: string) {
       const text = mall?.phone ? `${bold(t.about.phone)}\n${phoneLink(mall.phone)}` : telegram ? bold(t.bot.contact) : escapeHtml(t.about.empty);
       return { text, keyboard: withMenu(keyboard) };
     },
+
+    // The chosen stores (a tap removes one), and the two ways to add more.
+    journey: (stores: Stores, categories: Awaited<ReturnType<typeof listCategories>>, full = false): Screen => {
+      const chosen = stores.map(({ slug }) => slug);
+      const { empty, chosen: heading, removeHint, full: tooMany, find } = t.bot.journey;
+      const text = chosen.length
+        ? `${fill(heading, chosen)}\n${stores.map(({ name, floorId }) => `• ${escapeHtml(name[lang])}, ${escapeHtml(floorId.name[lang])}`).join("\n")}\n\n${fill(full ? tooMany : removeHint, chosen)}`
+        : escapeHtml(empty);
+      const keyboard = create(pairs(tickButtons("list", stores, chosen)), chosen).row();
+      categories.forEach((category, index) => {
+        if (index > 0 && index % 2 === 0) keyboard.row();
+        keyboard.text(category.name[lang], `trip-category:${category.slug}`);
+      });
+      return { text: `${journeyTitle(chosen)}\n\n${text}`, keyboard: withMenu(keyboard.row().text(find, "trip-find")) };
+    },
+
+    journeyCategory: (name: string, stores: Stores, chosen: string[], full = false): Screen => ({
+      text: `${journeyTitle(chosen)}\n${bold(name)}\n\n${stores.length ? fill(full ? t.bot.journey.full : t.bot.journey.pick, chosen) : escapeHtml(t.bot.emptyCategory)}`,
+      keyboard: create(pairs(tickButtons("here", stores, chosen)), chosen).row().text(`‹ ${t.bot.journey.list} (${chosen.length})`, "trip"),
+    }),
+
+    journeyQuestion: (chosen: string[]): Question => ({
+      text: `${journeyTitle(chosen)}\n\n${escapeHtml(t.bot.journey.ask)}`,
+      placeholder: t.bot.journey.placeholder,
+    }),
+
+    journeyResults: (q: string, stores: Stores, chosen: string[]): Screen => ({
+      text: `${journeyTitle(chosen)}\n\n${escapeHtml(stores.length ? t.bot.journey.found : t.bot.journey.notFound).replace("{q}", () => escapeHtml(q))}`,
+      keyboard: pairs(tickButtons("list", stores, chosen)).row().text(t.bot.journey.find, "trip-find").text(`‹ ${t.bot.journey.list} (${chosen.length})`, "trip"),
+    }),
 
     language: (): Screen => ({
       text: escapeHtml(t.bot.languageText),
