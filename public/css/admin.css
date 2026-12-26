@@ -1906,3 +1906,206 @@ main > .note {
     width: 34%;
   }
 }
+
+/* The heat map: the plan of a floor, its stores coloured by how often they were chosen. */
+.heat {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0.5rem 0 1rem;
+}
+
+.heat text {
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.heat-0 {
+  --heat: #ffffff;
+}
+
+.heat-1 {
+  --heat: #a5d1b4;
+}
+
+.heat-2 {
+  --heat: #f2da7e;
+}
+
+.heat-3 {
+  --heat: #f0a860;
+}
+
+.heat-4 {
+  --heat: #e27664;
+}
+
+.heat a {
+  outline: none;
+}
+
+.heat a rect {
+  fill: var(--heat);
+  stroke: transparent;
+  stroke-width: 7;
+}
+
+.heat a .heat-0 {
+  stroke: var(--line);
+  stroke-width: 4;
+}
+
+.heat a:hover rect {
+  stroke: var(--field-line);
+}
+
+.heat a:is([aria-current], :focus-visible) rect {
+  stroke: var(--ink);
+  stroke-width: 8;
+}
+
+.heat a:focus-visible rect {
+  stroke: var(--accent);
+  stroke-width: 14;
+}
+
+.heat a text {
+  fill: var(--ink);
+}
+
+.heat .heat-count {
+  font-size: 36px;
+  font-weight: 800;
+}
+
+.heat-rooms rect {
+  fill: var(--sand);
+  opacity: 0.55;
+}
+
+.heat-rooms text {
+  fill: #8a6a50;
+}
+
+/* The place of its words comes from the drawing: beside the icon or under it. */
+.heat .heat-rooms text[text-anchor="start"] {
+  text-anchor: start;
+}
+
+.heat-rooms use {
+  color: #a98f77;
+}
+
+.heat-free {
+  stroke: #c9b697;
+  stroke-width: 3;
+}
+
+.heat pattern path {
+  stroke: #c9b697;
+  stroke-width: 10;
+  opacity: 0.6;
+}
+
+.heat .plan-hall {
+  fill: var(--surface);
+}
+
+.heat .plan-escalator rect {
+  fill: var(--surface);
+  stroke: #b8904f;
+  stroke-width: 2;
+}
+
+.heat .plan-steps {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 3;
+}
+
+.heat .plan-arrow {
+  fill: none;
+  stroke: #7a4f2e;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.heat .plan-door {
+  stroke: #7a4f2e;
+  stroke-width: 14;
+}
+
+.heat .plan-text {
+  font-size: 26px;
+  fill: #7a4f2e;
+}
+
+.heat .plan-service rect {
+  fill: var(--accent-dark);
+}
+
+.heat .plan-service text {
+  font-size: 26px;
+  fill: #ffffff;
+}
+
+.heat.phone :is(.plan-text, .plan-service text) {
+  font-size: 32px;
+}
+
+.heat-key {
+  margin-bottom: 0.75rem;
+}
+
+.heat-key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.heat-key i {
+  width: 1rem;
+  height: 1rem;
+  background: var(--heat);
+  border-radius: 3px;
+}
+
+.heat-key .heat-0 {
+  border: 1px solid var(--field-line);
+}
+
+.heat-numbers {
+  margin: 0.75rem 0;
+}
+
+.heat-numbers td {
+  padding-right: 0;
+  font-weight: 700;
+}
+
+.heat-numbers th {
+  font-weight: 400;
+}
+
+@media (max-width: 47.99rem) {
+  .heat.wide {
+    display: none;
+  }
+
+  .heat-boxes .box {
+    padding: 1rem 0.75rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .heat.phone {
+    display: none;
+  }
+}
+
+@media (min-width: 72rem) {
+  .heat-boxes {
+    grid-template-columns: minmax(0, 1fr) 16rem;
+  }
+}

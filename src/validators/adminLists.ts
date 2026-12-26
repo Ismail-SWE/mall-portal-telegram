@@ -43,6 +43,9 @@ export const statsView = z.object({
   to: day,
 });
 
+// The heat map: which floor, and which store has its numbers beside the plan.
+export const statMap = z.object({ floor: z.string().regex(/^[1-9]$/).catch(""), store: z.string().regex(/^[a-z0-9-]{1,50}$/).catch("") });
+
 // The chart of the page views: by the hour, day, week or month.
 export const statStep = z.object({ by: z.enum(["hour", "day", "week", "month"]).catch("hour") });
 

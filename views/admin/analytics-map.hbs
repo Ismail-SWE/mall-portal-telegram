@@ -1,0 +1,31 @@
+{{> admin/analytics-top}}
+{{#if bot}}
+<section class="box nothing">
+  <h2>Botda xarita yo'q</h2>
+  <p class="muted">Botdagi xarita Mini App'da ochiladi. Uning sonlari uchun "Mini App"ni tanlang.</p>
+</section>
+{{else if any}}
+<div class="boxes heat-boxes" id="plan">
+  <section class="box">
+    <div class="head">
+      <h2>Qaysi do'konlar ko'proq tanlangan</h2>
+      <nav class="choice small" aria-label="Qavat">{{#each floors}}<a href="{{url}}"{{#if selected}} aria-current="true"{{/if}}>{{name}}</a>{{/each}}</nav>
+    </div>
+    {{#if none}}<p class="note">Bu davrda hech bir do'kon xaritada yoki Journey'da tanlanmagan.</p>{{/if}}
+    {{#if few}}<p class="note">Hozircha tanlovlar kam, shuning uchun ranglar tez o'zgarishi mumkin.</p>{{/if}}
+    {{#each drawings}}{{> admin/heat-plan}}{{/each}}
+    <ul class="key heat-key">{{#each levels}}<li><i class="heat-{{level}}"></i>{{name}}</li>{{/each}}</ul>
+    <p class="note">Rang butun savdo markazida eng ko'p tanlangan do'konga nisbatan. U saytdagi tanlovlarni ko'rsatadi, odamlarning savdo markazidagi harakatini emas.</p>
+  </section>
+  {{#with shown}}
+  {{!-- A press on a store leads here: on a phone the numbers stand under the plan. --}}
+  <section class="box" id="store">
+    <h2>{{name}}</h2>
+    <p class="muted">{{where}}</p>
+    <table class="numbers heat-numbers"><tbody>{{#each rows}}<tr><th scope="row">{{name}}</th><td>{{count}}</td></tr>{{/each}}</tbody></table>
+    <p><a class="back" href="{{url}}">Do'kon statistikasi</a></p>
+  </section>
+  {{/with}}
+</div>
+{{else}}{{> admin/analytics-nothing}}{{/if}}
+{{> admin/analytics-end}}

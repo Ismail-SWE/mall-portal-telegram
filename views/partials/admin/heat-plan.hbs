@@ -1,0 +1,40 @@
+{{!-- One floor with coloured stores (analyticsMap.ts): wide, or high for a phone. The rooms are only for finding one's way. --}}
+<svg class="heat {{shape}}" viewBox="0 0 {{width}} {{height}}" role="group" aria-label="{{@root.planName}}">
+  <defs>
+    <pattern id="free-{{shape}}" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V22"/></pattern>
+  </defs>
+  <g aria-hidden="true">
+    {{#each begin}}
+    <g transform="translate({{x}} 0)">
+      {{#if ../phone}}<g transform="translate({{hall}} 568) scale(0.77 0.8) translate(0 -550)">{{> map-hall}}</g>{{else}}{{> map-hall}}{{/if}}
+      {{#if @root.ground}}
+      {{#if ../phone}}<path class="plan-door" d="M-48 1335h96"/><text class="plan-text" y="1379">{{name}}</text>
+      {{else}}<path class="plan-door" d="M-60 1120h120"/><path class="plan-arrow" d="M0 1242v-52m-22 22 22-22 22 22"/><text class="plan-text" y="1170">{{name}}</text>{{/if}}
+      {{/if}}
+    </g>
+    {{/each}}
+    <g class="heat-rooms">
+      {{#each rooms}}
+      <rect x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}" rx="22"/>
+      <use href="/img/icons.svg?v={{@root.assets}}#{{room}}" x="{{icon.x}}" y="{{icon.y}}" width="{{icon.size}}" height="{{icon.size}}"/>
+      {{#if lines}}<text font-size="{{size}}" text-anchor="{{anchor}}">{{#each lines}}<tspan x="{{x}}" y="{{y}}">{{text}} </tspan>{{/each}}</text>{{/if}}
+      {{/each}}
+    </g>
+  </g>
+  {{#each places}}
+  {{#if store}}
+  <a href="{{url}}" aria-label="{{spoken}}"{{#if selected}} aria-current="true"{{/if}}>
+    <rect class="heat-{{level}}" x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}" rx="22"/>
+    <g transform="translate({{centre.x}} {{centre.y}})" aria-hidden="true">
+      <text class="heat-count" y="-8">{{count}}</text>
+      <text class="heat-name" y="32" font-size="{{name.size}}">{{name.text}}</text>
+    </g>
+  </a>
+  {{else}}
+  <g aria-hidden="true">
+    <rect class="heat-free" x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}" rx="22" fill="url(#free-{{../shape}})"/>
+    <text class="plan-text" x="{{centre.x}}" y="{{centre.y}}" dy="10">{{@root.t.map.empty}}</text>
+  </g>
+  {{/if}}
+  {{/each}}
+</svg>

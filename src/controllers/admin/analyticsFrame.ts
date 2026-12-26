@@ -13,7 +13,7 @@ import { address } from "./lists.js";
 export type Stats = Awaited<ReturnType<typeof readStats>>;
 
 const HOME = "/admin/analytics";
-const TABS = [[HOME, "Umumiy"], [`${HOME}/audience`, "Auditoriya"], [`${HOME}/stores`, "Do'konlar va qidiruv"], [`${HOME}/journeys`, "Journey"]] as const;
+const TABS = [[HOME, "Umumiy"], [`${HOME}/audience`, "Auditoriya"], [`${HOME}/stores`, "Do'konlar va qidiruv"], [`${HOME}/map`, "Xarita"], [`${HOME}/journeys`, "Journey"]] as const;
 const MONTHS = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
 const SHORT = ["yan", "fev", "mar", "apr", "may", "iyn", "iyl", "avg", "sen", "okt", "noy", "dek"];
 const PERIODS = [["today", "Bugun"], ["7", "7 kun"], ["30", "30 kun"], ["dates", "Sana"]] as const;

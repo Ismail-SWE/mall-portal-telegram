@@ -177,7 +177,7 @@ describe("the statistics page", () => {
 });
 
 describe("the other pages of the statistics", () => {
-  const pages = ["/audience", "/stores", "/stores/gucci", "/journeys"];
+  const pages = ["/audience", "/stores", "/stores/gucci", "/map", "/journeys"];
   // The rows of a list with bars: "Dior, Gucci 7"
   const words = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ");
 
@@ -257,6 +257,36 @@ describe("the other pages of the statistics", () => {
     expect(figures(await open("/stores/old-shop?period=today"))).toMatchObject({ Ochilgan: "0" });
     expect(words(await open(`/stores/lego?period=dates&from=${addDays(today, -3)}&to=${addDays(today, -3)}`))).toContain("orasida 1-o'rin");
     for (const slug of ["nobody", "constructor", "%24where", "a.b"]) expect((await admin.get(`/admin/analytics/stores/${slug}`)).status, slug).toBe(404);
+  });
+
+  it("the map: a colour for each store by its ways and journeys, on both floors by the same measure", async () => {
+    await save(0, { visits: 1 }, { stores: { dior: { opens: 118, routes: 41, journeys: 19, contacts: 12 }, gucci: { routes: 31 }, chicco: { routes: 8 }, nike: { routes: 20 }, "closed-shop": { routes: 900 } } });
+    const levels = (html: string) => Object.fromEntries([...html.split('class="heat phone"')[0]!.matchAll(/aria-label="([^":]+): ([^"]+) ta tanlov, [^"]+"[^>]*>\s*<rect class="heat-(\d)"/g)].map(([, name, count, level]) => [name!.replace("&#x27;", "'"), `${count} ${level}`]));
+    const first = await open("/map");
+    // The numbers of a deleted store do not change the colours of the others.
+    expect(levels(first)).toMatchObject({ Dior: "60 4", Gucci: "31 3", Chicco: "8 1", Prada: "0 0" });
+    expect(Object.keys(levels(first))).toHaveLength(12);
+    expect(words(first)).toContain("Jami tanlov 60 Marshrut 41 Journey'ga qo'shilgan 19 Kartochka ochilgan 118 Aloqa bosilgan 12");
+    expect(first).not.toContain("Hozircha tanlovlar kam");
+
+    const second = await open("/map?floor=2");
+    expect(levels(second)).toMatchObject({ Nike: "20 2" });
+    expect(levels(second)).not.toHaveProperty("Dior");
+
+    // A chosen store stays when other days are chosen. One of the other floor, or an invented one, gives the first of this floor.
+    const gucci = (await open("/map?floor=1&store=gucci")).replaceAll("&amp;", "&").replaceAll("&#x3D;", "=");
+    expect(gucci).toContain("<h2>Gucci</h2>");
+    expect(gucci).toContain('/map?period=30&floor=1&store=gucci"');
+    for (const query of ["floor=1&store=nike", "floor=9&store=%3Cb%3E", "floor[$gt]=1&store=constructor"]) expect(await open(`/map?${query}`), query).toContain("<h2>Dior</h2>");
+  });
+
+  it("the map says when the colours mean little or nothing", async () => {
+    await save(0, { visits: 1 });
+    expect(await open("/map")).toContain("hech bir do'kon xaritada");
+    await save(1, { visits: 1 }, { stores: { dior: { routes: 1 } } });
+    expect(await open("/map")).toContain("Hozircha tanlovlar kam");
+    await save(0, { botAnswers: 1 }, { channel: "bot" });
+    expect(await open("/map?channel=bot")).toContain("Botda xarita yo'q");
   });
 
   it("the journeys: how many, how long, which stores", async () => {
