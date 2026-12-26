@@ -8,7 +8,7 @@ import { errorHandler, notFound } from "./middleware/errors.js";
 import { setLanguage } from "./middleware/language.js";
 import { limitVisits } from "./middleware/rateLimit.js";
 import { statsOn } from "./config/env.js";
-import { JOURNEY } from "./lib/features.js";
+import { FOR_YOU, JOURNEY } from "./lib/features.js";
 import { inlineScripts } from "./lib/inlineScripts.js";
 import { styles } from "./lib/styles.js";
 import { assets } from "./lib/version.js";
@@ -37,6 +37,7 @@ export function createApp(extraRoutes?: Router) {
   app.set("views", path.join(process.cwd(), "views"));
   app.locals.snow = SNOW;
   app.locals.journey = JOURNEY;
+  app.locals.forYou = FOR_YOU;
   app.locals.stats = statsOn();
   // Part of the address of the style file.
   app.locals.assets = assets;

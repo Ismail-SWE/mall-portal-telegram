@@ -54,7 +54,7 @@
     </main>
     <script>{{{inlineScripts.ready}}}</script>
     {{> helper}}
-    <footer class="site-footer"><p class="wrap"><a href="/{{lang}}/help">{{t.help.title}}</a><br>{{t.site.footer}}</p></footer>
+    <footer class="site-footer"><p class="wrap"><span class="footer-links"><a href="/{{lang}}/help">{{t.help.title}}</a>{{#if forYou}}<a href="/{{lang}}#my-interests">{{t.forYou.interests}}</a>{{/if}}</span>{{t.site.footer}}</p></footer>
     {{!-- Phones only; wider screens show the menu in the header. --}}
     <nav class="tab-bar" aria-label="{{t.site.nav}}">
       <a href="/{{lang}}"{{#if section.home}} aria-current="page"{{/if}}>{{> icon id="home"}}{{t.nav.home}}</a>

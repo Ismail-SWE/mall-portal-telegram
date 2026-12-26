@@ -1,0 +1,64 @@
+{{!-- The two questions of the first visit and "My interests". Closed until for-you.js opens them; without it nothing is missing. --}}
+<dialog class="questions" id="questions" aria-labelledby="question-1">
+  <div data-step="1">
+    <div class="questions-top">
+      <p>{{> question-steps}}{{questions.first}}</p>
+      <button type="button" class="questions-skip" data-skip>{{t.forYou.skip}}</button>
+    </div>
+    <h2 id="question-1" tabindex="-1" autofocus>{{t.forYou.aim}}</h2>
+    <ul class="aims">
+      {{#each questions.aims}}<li><button type="button" data-aim="{{aim}}" aria-pressed="false">{{> icon id=icon}}{{name}}</button></li>{{/each}}
+    </ul>
+    <p class="questions-why">{{t.forYou.why}}{{#if stats}} {{t.forYou.whyStats}}{{/if}}</p>
+  </div>
+  <form data-step="2" hidden>
+    <div class="questions-top">
+      <p>{{> question-steps second=true}}{{questions.second}}</p>
+      <button type="button" class="questions-skip" data-skip>{{t.forYou.skip}}</button>
+    </div>
+    <h2 id="question-2" tabindex="-1">{{t.forYou.categories}}</h2>
+    <p class="muted" id="question-several">{{t.forYou.several}}</p>
+    <ul class="wishes" role="group" aria-labelledby="question-2" aria-describedby="question-several">
+      {{#each questions.categories}}
+      <li>
+        <label>
+          <input type="checkbox" name="category" value="{{slug}}">
+          <span class="wish">{{#if imageUrl}}<img src="{{imageUrl}}" alt="" width="800" height="600" loading="lazy">{{else}}{{> icon id=icon}}{{/if}}</span>
+          {{name}}
+          <span class="wish-tick">{{> icon id="check"}}</span>
+        </label>
+      </li>
+      {{/each}}
+    </ul>
+    <div class="questions-end">
+      <button type="button" class="questions-back" data-back>{{t.forYou.back}}</button>
+      <button>{{t.forYou.done}}</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="questions" id="interests" aria-labelledby="interests-title">
+  <form>
+    <div class="questions-top">
+      <h2 id="interests-title" tabindex="-1" autofocus>{{t.forYou.interests}}</h2>
+      <button type="button" class="questions-close" data-close aria-label="{{t.forYou.close}}">{{> icon id="close"}}</button>
+    </div>
+    <fieldset>
+      <legend>{{t.forYou.myAim}}</legend>
+      <div class="pills">{{#each questions.aims}}<label><input type="radio" name="aim" value="{{aim}}"><span>{{short}}</span></label>{{/each}}</div>
+    </fieldset>
+    <fieldset>
+      <legend>{{t.forYou.myCategories}}</legend>
+      <div class="pills">{{#each questions.categories}}<label><input type="checkbox" name="category" value="{{slug}}"><span>{{> icon id="check"}}{{name}}</span></label>{{/each}}</div>
+    </fieldset>
+    <button>{{t.forYou.save}}</button>
+  </form>
+  {{#if stats}}
+  <div class="questions-count">
+    {{> count-me}}
+    <p class="muted">{{t.forYou.stats}}</p>
+  </div>
+  {{/if}}
+  <button type="button" class="questions-delete" data-delete>{{t.forYou.delete}}</button>
+</dialog>
+<p class="visually-hidden" id="interests-said" role="status" data-deleted="{{t.forYou.deleted}}"></p>

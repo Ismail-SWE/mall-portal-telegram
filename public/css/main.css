@@ -2407,3 +2407,9 @@ a.option {
   align-items: center;
   min-height: 2.75rem;
 }
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}

@@ -1,4 +1,6 @@
 import type { RequestHandler } from "express";
+import { FOR_YOU } from "../lib/features.js";
+import { AIMS } from "../lib/forYou.js";
 import { fresh } from "../lib/version.js";
 import type { Lang, messages } from "../i18n/index.js";
 import { findMall, listCategories } from "../services/mallService.js";
@@ -11,14 +13,19 @@ const HOME_PROMOTIONS = 8;
 const HOME_STORES = 8;
 // What the store carousel shows first. The third card stands in the middle (data-start in home.hbs), so the calm pictures open the page.
 const OPENING_STORES = ["dior", "blackberry", "starbucks", "gucci"];
+// The picture of a category in the question about interests: the one of this store, or of any store of the category.
+const CATEGORY_STORES = ["tom-ford", "max-mara", "mothercare", "ecco", "dior", "godiva"];
 const MALL_PICTURE = "/img/3d/mall.webp";
 // The same building from a moving camera, then shops inside a mall. The first frame is MALL_PICTURE, so the change is not visible.
 const MALL_VIDEO = "/video/mall.mp4";
 // The same film for phones: half the size, 720 pixels wide.
 const MALL_VIDEO_SMALL = "/video/mall-small.mp4";
 
+const AIM_ICONS = { shopping: "stores", discounts: "promotions", gifts: "gifts", explore: "map" };
+
 export const showHome: RequestHandler = async (_req, res) => {
   const lang = res.locals.lang as Lang;
+  const t = res.locals.t as (typeof messages)["uz"];
   const [mall, categories, promotions, stores] = await Promise.all([
     findMall(),
     listCategories(),
@@ -36,8 +43,21 @@ export const showHome: RequestHandler = async (_req, res) => {
   const shown = promotions.slice(0, HOME_PROMOTIONS);
   const event = shown.findIndex((promotion) => promotion.type === "mall" && !promotion.discountPercent);
 
+  // A category without an open store is not asked about: nothing could be shown for it.
+  const asked = categories.flatMap(({ slug, name }) => {
+    const own = stores.filter((store) => store.categoryId.slug === slug);
+    const picture = (own.find((store) => store.imageUrl && CATEGORY_STORES.includes(store.slug)) ?? own.find((store) => store.imageUrl))?.imageUrl;
+    return own.length > 0 ? [{ slug, name: name[lang], icon: categoryIcon(slug), imageUrl: picture && fresh(picture) }] : [];
+  });
+
   res.render("home", {
-    title: res.locals.t.home.title,
+    title: t.home.title,
+    questions: FOR_YOU && asked.length > 0 && {
+      aims: AIMS.map((aim) => ({ aim, name: t.forYou.aims[aim], short: t.forYou.shortAims[aim], icon: AIM_ICONS[aim] })),
+      categories: asked,
+      first: t.forYou.question.replace("{n}", "1"),
+      second: t.forYou.question.replace("{n}", "2"),
+    },
     maxQuery: MAX_QUERY,
     heroImageUrl: fresh(heroImageUrl),
     // A mall with its own picture must not get the video of our building.
