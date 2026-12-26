@@ -36,8 +36,7 @@ aynan mos natijani birinchi qo'yadi. 2027-yil aprelidan eski lotin, yangi lotin 
 ishlatiladi, shuning uchun bu qulaylik emas, zarurat.
 
 <p align="center">
-  <img src="docs/screenshots/stores-0.2.5.webp" alt="Telefonda do'konlar katalogi va filtrlar" width="240">
-  <img src="docs/screenshots/carousel-0.2.5.webp" alt="Telefonda do'konlar karuseli" width="240">
+  <img src="docs/screenshots/stores-0.2.5.webp" alt="Telefonda do'konlar katalogi va filtrlar" width="240">&nbsp;&nbsp;&nbsp;&nbsp;<img src="docs/screenshots/carousel-0.2.5.webp" alt="Telefonda do'konlar karuseli" width="240">
 </p>
 
 ## Do'konni tanlang, xarita to'g'ri qavatni ochadi
@@ -47,8 +46,7 @@ kirishdan biridan boshlash, xaritani telefonda kattalashtirish va qavatlarni alm
 boshqa xonalarni ham bosib topsa bo'ladi. Reja demo uchun o'ylab topilgan.
 
 <p align="center">
-  <img src="docs/screenshots/map-1.3.0.webp" alt="Qavat xaritasi: tanlangan do'kon, unga boradigan yo'l va do'kon ma'lumoti" width="76%">
-  <img src="docs/screenshots/map-phone-0.3.2.webp" alt="Telefonda xarita va pastdan chiqqan do'kon kartochkasi" width="22%">
+  <img src="docs/screenshots/map-1.3.0.webp" alt="Qavat xaritasi: tanlangan do'kon, unga boradigan yo'l va do'kon ma'lumoti" width="73%">&nbsp;&nbsp;&nbsp;&nbsp;<img src="docs/screenshots/map-phone-0.3.2.webp" alt="Telefonda xarita va pastdan chiqqan do'kon kartochkasi" width="21%">
 </p>
 
 ## Shopping Journey: bir necha do'konga bitta yo'l
@@ -58,8 +56,7 @@ qaysi eskalator orqali o'tishni aytadi. "Bordim" bosilganda keyingi do'konga yo'
 Tanlov faqat havolada turadi, bazaga yozilmaydi.
 
 <p align="center">
-  <img src="docs/screenshots/journey-0.6.0.webp" alt="Shopping Journey: xaritada raqamlangan do'konlar va yonida sayohat tartibi" width="75%">
-  <img src="docs/screenshots/journey-phone-0.6.0.webp" alt="Telefonda Shopping Journey: butun qavat, yo'l va keyingi do'kon bitta ekranda" width="22%">
+  <img src="docs/screenshots/journey-0.6.0.webp" alt="Shopping Journey: xaritada raqamlangan do'konlar va yonida sayohat tartibi" width="73%">&nbsp;&nbsp;&nbsp;&nbsp;<img src="docs/screenshots/journey-phone-0.6.0.webp" alt="Telefonda Shopping Journey: butun qavat, yo'l va keyingi do'kon bitta ekranda" width="21%">
 </p>
 
 ## "Siz uchun": ikki savol, mos do'konlar
@@ -84,7 +81,7 @@ Admin do'konlar, kategoriyalar, aksiyalar, joylar va savdo markazi ma'lumotini b
 so'rovda ko'rinadi. Muddati o'tgan aksiya o'zi yopiladi. Har bir o'zgarish kim, nima, qachon deb tarixga yoziladi: yozuv saqlanmasa,
 o'zgarish ham saqlanmaydi. Rasmlar hozircha tayyor ro'yxatdan tanlanadi. Yo'riqnoma: [docs/ADMIN_GUIDE.md](docs/ADMIN_GUIDE.md).
 
-<p align="center"><img src="docs/screenshots/admin-home-0.4.0.webp" alt="Admin panel: do'konlar, aksiyalar va bo'sh joylar soni, ikki qavatdagi joylar" width="720"><br>
+<p align="center"><img src="docs/screenshots/admin-home-0.4.0.webp" alt="Admin panel: do'konlar, aksiyalar va bo'sh joylar soni, ikki qavatdagi joylar" width="720"><br><br>
 <img src="docs/screenshots/admin-stores-0.4.0.webp" alt="Admin panelda do'konlar ro'yxati: qidiruv, filtrlar va holat" width="720"></p>
 
 ## Analitika: faqat umumiy sonlar
