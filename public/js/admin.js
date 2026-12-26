@@ -103,3 +103,6 @@ if (password) {
   });
   password.after(eye);
 }
+
+/* On a narrow phone the open tab of the statistics may lie behind the edge. */
+document.querySelector(".tabs [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });

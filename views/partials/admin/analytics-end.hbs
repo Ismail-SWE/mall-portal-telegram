@@ -1,0 +1,10 @@
+<form class="own" method="post" action="/admin/analytics/browser">
+  <input type="hidden" name="csrf" value="{{csrf}}">
+  {{#if counted}}
+  <p><b>Bu brauzer statistikaga qo'shiladi.</b> O'zingiz saytni tekshirsangiz, uni hisobdan chiqarib qo'ying.</p>
+  <button class="button quiet" name="count" value="no">Bu brauzerni hisoblama</button>
+  {{else}}
+  <p><b>Bu brauzer hisoblanmaydi.</b> Saytga shu brauzerdan kirsangiz, raqamlar o'zgarmaydi.</p>
+  <button class="button quiet" name="count" value="yes">Yana hisoblash</button>
+  {{/if}}
+</form>

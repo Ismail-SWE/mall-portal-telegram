@@ -1,0 +1,52 @@
+{{> admin/analytics-top}}
+{{#if any}}
+<div class="boxes even">
+  <section class="box">
+    <h2>Qidiruvlar</h2>
+    {{#if searches}}
+    <p class="big">{{searches.total}}</p>
+    {{> admin/two-parts both=searches.parts}}
+    <p class="note">Qidirilgan matn saqlanmaydi, shuning uchun aynan nima topilmagani ko'rinmaydi.</p>
+    {{else}}<p class="muted">Bu davrda qidiruv bo'lmagan.</p>{{/if}}
+  </section>
+  <section class="box">
+    <h2>Qavatlarga qiziqish</h2>
+    {{#if floors}}{{> admin/bars rows=floors first="Qavat" second="Soni" share="Ulushi"}}
+    <p class="note">Shu qavatdagi do'konlar ochilishi va ularga chizilgan marshrutlar birga.</p>{{else}}<p class="muted">Bu davrda do'kon ochilmagan.</p>{{/if}}
+  </section>
+  <section class="box">
+    <h2>Ochilgan kategoriyalar</h2>
+    {{#if categoryOpens}}{{> admin/bars rows=categoryOpens first="Kategoriya" second="Ochilgan"}}{{else}}<p class="muted">Bu davrda kategoriya ochilmagan.</p>{{/if}}
+  </section>
+  <section class="box">
+    <h2>Qidirilgan kategoriyalar</h2>
+    {{#if categorySearches}}{{> admin/bars rows=categorySearches first="Kategoriya" second="Qidirilgan"}}{{else}}<p class="muted">Bu davrda kategoriya nomi qidirilmagan.</p>{{/if}}
+  </section>
+</div>
+<h2 class="apart">Do'konlar</h2>
+<form class="filters" method="get" action="{{path}}" role="search">
+  {{#each kept}}<input type="hidden" name="{{name}}" value="{{value}}">{{/each}}
+  <label class="search"><span class="hidden">Do'konni qidirish</span>{{> admin/icon id="search"}}<input name="q" type="search" value="{{q}}" maxlength="100" placeholder="Do'kon nomi" autocomplete="off"></label>
+  {{> admin/select name="sort" label="Saralash" list=sorts}}
+  <button class="button quiet">Ko'rsatish</button>
+</form>
+<div id="list" aria-live="polite">
+  <p class="count">{{#if filtered}}{{total}} tadan {{rows.length}} tasi topildi. <a href="{{clear}}">Qidiruvni tozalash</a>{{else}}Jami {{total}} ta. Do'konning o'z statistikasini ko'rish uchun nomini bosing.{{/if}}</p>
+  {{#if rows.length}}
+  <table class="table counts">
+    <thead><tr>{{> admin/column column=columns.name}}{{> admin/column column=columns.opens}}{{> admin/column column=columns.searches}}{{#unless bot}}{{> admin/column column=columns.routes}}{{> admin/column column=columns.contacts}}{{> admin/column column=columns.journeys}}{{/unless}}</tr></thead>
+    <tbody>
+      {{#each rows}}
+      <tr>
+        <td class="name"><a href="{{url}}">{{name}}</a></td>
+        <td class="opens"><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="{{bar}}" height="10"/></svg> {{opens}}</td>
+        <td data-name="Qidirilgan">{{searches}}</td>
+        {{#unless ../bot}}<td data-name="Marshrut">{{routes}}</td><td data-name="Aloqa">{{contacts}}</td><td data-name="Journey">{{journeys}}</td>{{/unless}}
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  {{else}}<div class="empty">{{> admin/icon id="search"}}<p>Bunday do'kon topilmadi.</p></div>{{/if}}
+</div>
+{{else}}{{> admin/analytics-nothing}}{{/if}}
+{{> admin/analytics-end}}

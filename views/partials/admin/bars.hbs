@@ -1,0 +1,4 @@
+<table class="numbers bars">
+  <thead><tr><th scope="col">{{first}}</th><th scope="col">{{second}}</th>{{#if share}}<th scope="col">{{share}}</th>{{/if}}</tr></thead>
+  <tbody>{{#each rows}}<tr><th scope="row">{{name}}</th><td><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="{{bar}}" height="10"/></svg> {{count}}</td>{{#if ../share}}<td>{{share}}</td>{{/if}}</tr>{{/each}}</tbody>
+</table>

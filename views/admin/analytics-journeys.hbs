@@ -1,0 +1,30 @@
+{{> admin/analytics-top}}
+{{#if bot}}
+<section class="box">
+  <h2>Botda Journey alohida sanalmaydi</h2>
+  <p class="muted">Botdagi tanlov saytda yoki Mini App'da ochiladi va o'sha yerda hisoblanadi. Yuqoridan "Hammasi", "Sayt" yoki "Mini App" ni tanlang.</p>
+</section>
+{{else if any}}
+{{#if started}}
+{{> admin/figures list=figures}}
+<p class="note">Xaridor hamma do'konni "Bordim" deb belgilasa, sayohat oxirigacha yurilgan hisoblanadi. Do'konga haqiqatan borgani tekshirilmaydi.</p>
+<div class="boxes even">
+  <section class="box whole">
+    <h2>Bir yoki ikki qavat</h2>
+    {{#if floors}}{{> admin/two-parts both=floors}}{{else}}<p class="muted">Bu davrda sayohat boshlanmagan.</p>{{/if}}
+  </section>
+  <section class="box">
+    <h2>Birga tanlangan do'konlar</h2>
+    {{#if pairs}}{{> admin/bars rows=pairs first="Juftlik" second="Soni"}}{{else}}<p class="muted">Bu davrda ikki do'kon birga tanlanmagan.</p>{{/if}}
+  </section>
+  <section class="box">
+    <h2>Mashhur to'plamlar</h2>
+    {{#if sets}}{{> admin/bars rows=sets first="Do'konlar" second="Soni"}}
+    <p class="note">Do'konlar alifbo tartibida, yurish tartibida emas. Kamdan-kam uchragan to'plamlar ro'yxatga kirmasligi mumkin.</p>{{else}}<p class="muted">Bu davrda to'plam tanlanmagan.</p>{{/if}}
+  </section>
+</div>
+{{else}}
+<section class="box"><h2>Bu davrda sayohat bo'lmagan</h2><p class="muted">Xaridor Shopping Journey'ni boshlasa, sonlar shu yerda chiqadi.</p></section>
+{{/if}}
+{{else}}{{> admin/analytics-nothing}}{{/if}}
+{{> admin/analytics-end}}

@@ -1,5 +1,6 @@
 import express, { Router } from "express";
 import { sendBrowser, showAnalytics } from "../controllers/admin/analyticsController.js";
+import { showAudience, showJourneyStats, showOneStore, showStoreStats } from "../controllers/admin/analyticsTabs.js";
 import { categoriesAdmin, promotionsAdmin, sendFloor, sendSettings, showFloors, showSettings, storesAdmin } from "../controllers/admin/contentController.js";
 import { showAudit, showDashboard } from "../controllers/admin/dashboardController.js";
 import { sendLogin, sendLogout, showLogin } from "../controllers/admin/sessionController.js";
@@ -21,6 +22,10 @@ adminRouter.use(requireAdmin, readForm, checkCsrf);
 adminRouter.post("/logout", sendLogout);
 adminRouter.get("/", showDashboard);
 adminRouter.get("/analytics", showAnalytics);
+adminRouter.get("/analytics/audience", showAudience);
+adminRouter.get("/analytics/stores", showStoreStats);
+adminRouter.get("/analytics/stores/:slug", showOneStore);
+adminRouter.get("/analytics/journeys", showJourneyStats);
 adminRouter.post("/analytics/browser", sendBrowser);
 adminRouter.use("/stores", storesAdmin);
 adminRouter.use("/categories", categoriesAdmin);

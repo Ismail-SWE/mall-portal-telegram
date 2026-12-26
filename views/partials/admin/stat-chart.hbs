@@ -1,0 +1,17 @@
+{{#if chart}}
+<section class="box whole">
+  <div class="head">
+    <h2>{{chart.title}}</h2>
+    {{#if chart.before}}<p class="key"><span><i class="now"></i>Tanlangan davr</span> <span><i class="before"></i>{{chart.before}}</span></p>{{/if}}
+  </div>
+  {{#each chart.shapes}}{{> admin/line-chart title=../chart.title}}{{/each}}
+  {{#if chart.unfinished}}<p class="note">Bugungi kun hali tugamagan, u uzuq chiziq bilan ko'rsatilgan.</p>{{/if}}
+  <details>
+    <summary>Jadval ko'rinishida</summary>
+    <table class="numbers">
+      <thead><tr><th scope="col">Kun</th><th scope="col">Soni</th>{{#if chart.before}}<th scope="col">{{chart.before}}</th>{{/if}}</tr></thead>
+      <tbody>{{#each chart.rows}}<tr><th scope="row">{{day}}</th><td>{{count}}</td>{{#if ../chart.before}}<td>{{before}}</td>{{/if}}</tr>{{/each}}</tbody>
+    </table>
+  </details>
+</section>
+{{/if}}

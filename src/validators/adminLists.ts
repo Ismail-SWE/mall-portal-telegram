@@ -42,3 +42,6 @@ export const statsView = z.object({
   from: day,
   to: day,
 });
+
+const COUNTED = ["name", "opens", "searches", "routes", "contacts", "journeys"] as const;
+export const statStores = z.object({ q: words, sort: z.enum([...COUNTED, ...COUNTED.map((name) => `-${name}` as const)]).catch("-opens") });

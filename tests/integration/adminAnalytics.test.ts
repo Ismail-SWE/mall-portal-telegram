@@ -147,3 +147,90 @@ describe("the statistics page", () => {
     expect((await request(app).get("/ru/help")).text).toContain('id="count-me" hidden');
   });
 });
+
+describe("the other pages of the statistics", () => {
+  const pages = ["/audience", "/stores", "/stores/gucci", "/journeys"];
+  // The rows of a list with bars: "Dior, Gucci 7"
+  const words = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ");
+
+  it("are closed without a login, and say when there is nothing", async () => {
+    for (const page of pages) {
+      expect((await request(app).get(`/admin/analytics${page}`)).status, page).toBe(302);
+      const html = await open(page);
+      expect(html, page).toContain("Hali ma'lumot yo'q");
+      expect(html, page).not.toContain("<strong>0");
+    }
+  });
+
+  it("keep the chosen days and channel from page to page", async () => {
+    await save(0, { visits: 1 });
+    const html = (await open("/audience?period=30&channel=site")).replaceAll("&amp;", "&").replaceAll("&#x3D;", "=");
+    expect(html).toContain('href="/admin/analytics/journeys?period=30&channel=site"');
+    expect(html).toContain('href="/admin/analytics/audience?period=7&channel=site"');
+    expect(html).toMatch(/audience\?period=30&channel=site" aria-current="page"/);
+  });
+
+  it("no page divides by nothing or breaks the rules for styles", async () => {
+    await save(0, { views: 1 });
+    await save(0, { botAnswers: 1 }, { channel: "bot" });
+    for (const page of pages) for (const channel of ["", "site", "miniapp", "bot"]) {
+      const html = await open(`${page}?channel=${channel}`);
+      expect(html, page + channel).not.toMatch(/NaN|Infinity|undefined|style=/);
+    }
+  });
+
+  it("the audience: visits, languages, devices, answers and wishes", async () => {
+    await save(0, { visits: 40, visitsAgain: 10, questions: 12, questionsAnswered: 6, questionsSkipped: 2 }, { aims: { gifts: 4, shopping: 2 }, categories: { cosmetics: { wishes: 3 } } });
+    const text = words(await open("/audience"));
+    expect(text).toContain("Birinchi 75% (30)");
+    expect(text).toContain("Takroriy 25% (10)");
+    expect(text).toContain("O'zbekcha 100% (40)");
+    expect(text).toContain("Telefon 40 100%");
+    expect(text).toMatch(/Sovg'a topish 4 67% .*Xarid qilish 2 33%/);
+    expect(text).toContain("Kosmetika 3 50%");
+    expect(text).toContain("12 marta ko'rsatildi Javob berdi 75% (6) O'tkazib yubordi 25% (2)");
+    await save(0, { botAnswers: 5 }, { channel: "bot" });
+    const bot = words(await open("/audience?channel=bot"));
+    expect(bot).toContain("O'zbekcha 100% (5)");
+    expect(bot).not.toContain("Birinchi va takroriy");
+  });
+
+  it("the stores: searched, sorted, with those that nobody opened", async () => {
+    await save(0, { searches: 10, searchesEmpty: 1 }, { stores: { gucci: { opens: 3, routes: 9 }, dior: { opens: 8, searches: 2 }, "closed-shop": { opens: 1 } }, categories: { cosmetics: { searches: 5 } } });
+    const list = (html: string) => [...html.matchAll(/class="name"><a[^>]*>([^<]+)/g)].map(([, name]) => name);
+    const html = await open("/stores");
+    expect(list(html).slice(0, 3)).toEqual(["Dior", "Gucci", "closed-shop"]);
+    expect(list(html)).toHaveLength(25);
+    expect(words(html)).toContain("Natija bor 90% (9) Natijasiz 10% (1)");
+    expect(words(html)).toContain("Kosmetika 5");
+    // The openings of a deleted store have no floor any more.
+    expect(words(html)).toContain("O'chirilgan do'konlar 1");
+    expect(list(await open("/stores?sort=-routes"))[0]).toBe("Gucci");
+    expect(list(await open("/stores?sort=name"))[0]).toBe("Adidas");
+    expect(list(await open("/stores?q=GUC"))).toEqual(["Gucci"]);
+    const wrong = await open("/stores?q=%3Cscript%3Ex&sort=constructor");
+    expect(wrong).toContain("Bunday do'kon topilmadi");
+    expect(wrong).not.toContain("<script>x");
+  });
+
+  it("one store: its numbers, its days and its companions", async () => {
+    await save(0, { visits: 1 }, { stores: { gucci: { opens: 3, searches: 1, routes: 2, contacts: 4, journeys: 5 }, dior: { opens: 9 }, "closed-shop": { opens: 1 } }, pairs: { "dior+gucci": 7, "dior+lego": 2 } });
+    const html = await open("/stores/gucci");
+    expect(figures(html)).toEqual({ Ochilgan: "3", Qidirilgan: "1", Marshrut: "2", "Aloqa bosishlar": "4", "Journey'ga qo'shilgan": "5" });
+    expect(words(html)).toContain("2-o'rin");
+    expect(words(html)).toContain("Dior 7");
+    expect(words(html)).not.toContain("LEGO");
+    expect(await open("/stores/closed-shop")).toContain("closed-shop");
+    for (const slug of ["nobody", "constructor", "%24where", "a.b"]) expect((await admin.get(`/admin/analytics/stores/${slug}`)).status, slug).toBe(404);
+  });
+
+  it("the journeys: how many, how long, which stores", async () => {
+    await save(0, { journeys: 4, journeysDone: 2, journeysStopped: 1, journeysTwoFloors: 1, journeysSuggested: 1 }, { stores: { gucci: { journeys: 4 }, dior: { journeys: 6 } }, pairs: { "dior+gucci": 3 }, sets: { "dior+gucci+lego": 2 } });
+    const html = await open("/journeys");
+    expect(figures(html)).toMatchObject({ Boshlangan: "4", "Oxirigacha yurilgan": "2", "Erta yakunlangan": "1", "O'rtacha do'konlar soni": "2,5" });
+    expect(words(html)).toContain("Bir qavatda 75% (3)");
+    expect(words(html)).toContain("Dior, Gucci 3");
+    expect(words(html)).toContain("Dior, Gucci, LEGO 2");
+    expect(await open("/journeys?channel=bot")).toContain("Botda Journey alohida sanalmaydi");
+  });
+});

@@ -1,0 +1,10 @@
+<section class="box nothing">
+  <svg viewBox="0 0 84 56" aria-hidden="true"><path d="M6 54V27a18 18 0 0 1 36 0v27M42 27a18 18 0 0 1 36 0v27"/></svg>
+  {{#if never}}
+  <h2>Hali ma'lumot yo'q</h2>
+  <p class="muted">{{#if off}}Hisoblash yoqilgandan keyin raqamlar shu yerda chiqadi.{{else}}Birinchi tashrifdan keyin raqamlar shu yerda chiqadi.{{/if}}</p>
+  {{else}}
+  <h2>Bu davrda ma'lumot yo'q</h2>
+  <p class="muted">{{#if since}}Ma'lumot {{since}} kunidan yig'ilmoqda.{{else}}Boshqa davrni yoki boshqa kanalni tanlab ko'ring.{{/if}}</p>
+  {{/if}}
+</section>

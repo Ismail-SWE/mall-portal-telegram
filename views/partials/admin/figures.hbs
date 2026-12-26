@@ -1,0 +1,9 @@
+<ul class="figures stats">
+  {{#each list}}
+  <li>
+    <span class="figure-name">{{name}}</span>
+    <strong>{{number}}</strong>
+    {{#if change}}<p><b{{#unless change.up}} class="less"{{/unless}}>{{#if change.up}}{{> admin/icon id="more"}}{{else}}{{> admin/icon id="less"}}{{/if}}{{change.percent}}</b> {{change.text}}</p>{{else if plain}}<p>{{plain}}</p>{{/if}}
+  </li>
+  {{/each}}
+</ul>

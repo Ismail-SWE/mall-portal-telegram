@@ -1,0 +1,22 @@
+{{#if back}}<a class="back" href="{{back}}">{{> admin/icon id="back"}} Do'konlar va qidiruv</a>{{/if}}
+<div class="head">
+  <h1>{{title}}</h1>
+  <p class="muted">{{when}}</p>
+</div>
+{{#if off}}<p class="tell">{{> admin/icon id="alert"}} <span>Hisoblash o'chirilgan: yangi raqamlar qo'shilmaydi. Uni yoqish yoki o'chirish <code>STATS</code> sozlamasi bilan qilinadi.</span></p>{{/if}}
+<nav class="tabs" aria-label="Analitika bo'limlari">{{#each tabs}}<a href="{{url}}"{{#if selected}} aria-current="page"{{/if}}>{{name}}</a>{{/each}}</nav>
+<div class="choices">
+  <nav class="choice" aria-label="Davr">{{#each periods}}<a href="{{url}}"{{#if selected}} aria-current="true"{{/if}}>{{name}}</a>{{/each}}</nav>
+  <nav class="choice" aria-label="Qayerdan">{{#each channels}}<a href="{{url}}"{{#if selected}} aria-current="true"{{/if}}>{{name}}</a>{{/each}}</nav>
+</div>
+{{#if dates}}
+<form class="dates" method="get" action="{{path}}">
+  <input type="hidden" name="period" value="dates">
+  {{#if dates.channel}}<input type="hidden" name="channel" value="{{dates.channel}}">{{/if}}
+  <label><span>Boshlanishi</span> <input type="date" name="from" value="{{dates.from}}" max="{{dates.today}}" required></label>
+  <label><span>Tugashi</span> <input type="date" name="to" value="{{dates.to}}" max="{{dates.today}}" required></label>
+  <button class="button quiet">Ko'rsatish</button>
+  {{#if dates.problem}}<p class="dates-problem" role="alert">{{dates.problem}} Hozir oxirgi 7 kun ko'rsatilyapti.</p>{{/if}}
+</form>
+{{/if}}
+{{#if any}}{{#if since}}<p class="note">Ma'lumot {{since}} kunidan yig'ilmoqda. Undan oldingi kunlar hisoblanmagan.</p>{{/if}}{{/if}}

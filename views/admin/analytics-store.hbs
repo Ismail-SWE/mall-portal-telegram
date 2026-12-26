@@ -1,0 +1,14 @@
+{{> admin/analytics-top}}
+{{#if any}}
+{{> admin/figures list=figures}}
+<div class="boxes">
+  {{> admin/stat-chart}}
+  {{#unless bot}}
+  <section class="box whole">
+    <h2>Journey'da birga tanlangan do'konlar</h2>
+    {{#if together}}{{> admin/bars rows=together first="Do'kon" second="Birga tanlangan"}}{{else}}<p class="muted">Bu davrda bu do'kon Journey'ga boshqa do'kon bilan qo'shilmagan.</p>{{/if}}
+  </section>
+  {{/unless}}
+</div>
+{{else}}{{> admin/analytics-nothing}}{{/if}}
+{{> admin/analytics-end}}

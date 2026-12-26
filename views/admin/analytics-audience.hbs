@@ -1,0 +1,44 @@
+{{> admin/analytics-top}}
+{{#if any}}
+{{#if bot}}
+<section class="box">
+  <h2>Qaysi tilda yozishgan</h2>
+  {{#if languages}}{{> admin/two-parts both=languages}}{{else}}<p class="muted">Bu davrda bot javob bermagan.</p>{{/if}}
+  <p class="note">Botda tashrif, qurilma va tanishuv savollari yo'q. Ularni ko'rish uchun "Sayt" yoki "Mini App" ni tanlang.</p>
+</section>
+{{else}}
+<div class="boxes even">
+  <section class="box">
+    <h2>Birinchi va takroriy tashriflar</h2>
+    {{#if visits}}{{> admin/two-parts both=visits}}{{else}}<p class="muted">Bu davrda tashrif bo'lmagan.</p>{{/if}}
+    <p class="note">Brauzer xotirasiga qarab aniqlanadi. Boshqa qurilmadan yoki xotirani tozalab kirgan odam "birinchi" bo'lib ko'rinadi.</p>
+  </section>
+  <section class="box">
+    <h2>Til</h2>
+    {{#if languages}}{{> admin/two-parts both=languages}}{{else}}<p class="muted">Bu davrda tashrif bo'lmagan.</p>{{/if}}
+  </section>
+  <section class="box">
+    <h2>Tashrif maqsadi</h2>
+    {{#if aims}}{{> admin/bars rows=aims first="Maqsad" second="Tanlagan" share="Ulushi"}}{{else}}<p class="muted">Bu davrda savollarga javob berilmagan.</p>{{/if}}
+  </section>
+  <section class="box">
+    <h2>Qiziqtirgan kategoriyalar</h2>
+    {{#if wishes}}{{> admin/bars rows=wishes first="Kategoriya" second="Tanlagan" share="Ulushi"}}
+    <p class="note">Bir kishi bir nechta kategoriyani tanlashi mumkin, shuning uchun ulushlar yig'indisi 100% dan oshadi.</p>{{else}}<p class="muted">Bu davrda kategoriya tanlanmagan.</p>{{/if}}
+  </section>
+  <section class="box">
+    <h2>Tanishuv savollari</h2>
+    {{#if questions}}
+    <p class="big">{{questions.shown}}</p><p class="muted">marta ko'rsatildi</p>
+    {{#if questions.parts}}{{> admin/two-parts both=questions.parts}}{{/if}}
+    <p class="note">Javob bermasdan sahifani yopganlar foizga kirmaydi. Qiziqishni keyin o'zgartirish alohida sanalmaydi.</p>
+    {{else}}<p class="muted">Bu davrda savollar ko'rsatilmagan.</p>{{/if}}
+  </section>
+  <section class="box">
+    <h2>Qurilma</h2>
+    {{> admin/bars rows=devices first="Qurilma" second="Tashriflar" share="Ulushi"}}
+  </section>
+</div>
+{{/if}}
+{{else}}{{> admin/analytics-nothing}}{{/if}}
+{{> admin/analytics-end}}
