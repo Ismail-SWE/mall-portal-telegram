@@ -1,0 +1,120 @@
+import { requireDb } from "../db.js";
+import { addDays, daysBetween, startOfDay, tashkentDay, tashkentHour } from "../lib/tashkentTime.js";
+import { HOURLY } from "../lib/statTally.js";
+import { StatDay } from "../models/index.js";
+
+// Reads the sums for the admin panel. The panel only draws what comes out of here.
+
+export type Channel = "site" | "miniapp" | "bot";
+type Numbers = Record<string, number>;
+type Named = Record<string, Numbers>;
+type Record_ = { day: string; channel: Channel; lang: string; device: string; n?: Numbers; h?: Named; pages?: Numbers; bot?: Numbers; stores?: Named; categories?: Named; promotions?: Named; pairs?: Numbers };
+
+export type Main = (typeof HOURLY)[number];
+// change: 13 = 13% more than before. null = nothing honest can be said: the time before was empty, or it was not counted completely.
+export type Card = { now: number; before: number | null; change: number | null };
+
+export const MAX_DAYS = 400;
+
+function add(into: Numbers, from: Numbers | undefined): void {
+  for (const [name, sum] of Object.entries(from ?? {})) into[name] = (into[name] ?? 0) + sum;
+}
+
+// { gucci: { opens: 3 } } → the biggest first, with its name.
+function ranked(records: Record_[], group: "stores" | "categories" | "promotions", by: string) {
+  const all = new Map<string, Numbers>();
+  for (const record of records) {
+    for (const [id, numbers] of Object.entries(record[group] ?? {})) {
+      if (!all.has(id)) all.set(id, {});
+      add(all.get(id)!, numbers);
+    }
+  }
+  return [...all].map(([id, numbers]) => ({ id, numbers })).sort((a, b) => (b.numbers[by] ?? 0) - (a.numbers[by] ?? 0) || a.id.localeCompare(b.id));
+}
+
+const split = (records: Record_[], by: "channel" | "lang" | "device", what: Main) => {
+  const parts: Numbers = {};
+  for (const record of records) parts[record[by]] = (parts[record[by]] ?? 0) + (record.n?.[what] ?? 0);
+  return parts;
+};
+
+// The days "from" to "to", both included, compared with the same number of days before them.
+// Today is not over yet: on that day only the hours that have ended are compared, with the same hours of the day before.
+export async function readStats({ from, to, channel, now = new Date() }: { from: string; to: string; channel?: Channel; now?: Date }) {
+  const days = daysBetween(startOfDay(from), startOfDay(to)) + 1;
+  if (days < 1 || days > MAX_DAYS) throw new RangeError("Wrong days");
+  await requireDb();
+
+  const today = tashkentDay(now);
+  const beforeFrom = addDays(from, -days);
+  const beforeTo = addDays(from, -1);
+  const only = channel ? { channel } : {};
+  // The last day of the period is still going on.
+  const open = to === today;
+  const hour = tashkentHour(now);
+
+  const [records, earlier, oldest] = await Promise.all([
+    StatDay.find({ day: { $gte: from, $lte: to }, ...only }).select(open ? "-pairs" : "-pairs -h").lean<Record_[]>(),
+    StatDay.find({ day: { $gte: beforeFrom, $lte: beforeTo }, ...only }).select(open ? "day n h" : "day n").lean<Record_[]>(),
+    // Of all channels: a quiet channel does not mean that nothing was counted.
+    StatDay.findOne().sort({ day: 1 }).select("day").lean(),
+  ]);
+
+  const total: Numbers = {};
+  for (const record of records) add(total, record.n);
+
+  // The first day of counting itself is not whole, so the time before has to begin after it.
+  const since = oldest?.day ?? null;
+  const comparable = since !== null && since < beforeFrom && to <= today;
+
+  // The part of the last day that can be compared: "until 17:00".
+  const upTo = (list: Record_[], lastDay: string, name: Main) =>
+    list.reduce((sum, { day, n, h }) => {
+      if (!open || day !== lastDay) return sum + (n?.[name] ?? 0);
+      for (let at = 0; at < hour; at++) sum += h?.[at]?.[name] ?? 0;
+      return sum;
+    }, 0);
+
+  const cards = Object.fromEntries(
+    HOURLY.map((name): [Main, Card] => {
+      const card = { now: total[name] ?? 0, before: null, change: null };
+      // One day, and its first hour is not over: there is nothing to compare yet.
+      if (!comparable || (open && days === 1 && hour === 0)) return [name, card];
+      const before = upTo(earlier, beforeTo, name);
+      const change = before === 0 ? null : Math.round(((upTo(records, to, name) - before) / before) * 100);
+      return [name, { ...card, before, change }];
+    }),
+  ) as Record<Main, Card>;
+
+  const perDay = (list: Record_[], first: string) =>
+    Array.from({ length: days }, (_, index) => {
+      const day = addDays(first, index);
+      return { day, visits: list.filter((record) => record.day === day).reduce((sum, { n }) => sum + (n?.visits ?? 0), 0) };
+    });
+
+  const bot: Numbers = {};
+  const pages: Numbers = {};
+  for (const record of records) {
+    add(bot, record.bot);
+    add(pages, record.pages);
+  }
+
+  return {
+    // null: nothing was ever counted. The panel says so instead of showing zeros as if they were results.
+    since,
+    // 17 = today was compared until 17:00.
+    comparedUntil: open && comparable ? hour : null,
+    cards,
+    total,
+    days: perDay(records, from),
+    daysBefore: comparable ? perDay(earlier, beforeFrom) : null,
+    stores: ranked(records, "stores", "opens"),
+    categories: ranked(records, "categories", "opens"),
+    promotions: ranked(records, "promotions", "seen"),
+    channels: split(records, "channel", "visits"),
+    devices: split(records.filter((record) => record.channel !== "bot"), "device", "visits"),
+    languages: split(records, "lang", "visits"),
+    pages,
+    bot,
+  };
+}
