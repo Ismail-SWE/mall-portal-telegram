@@ -17,4 +17,4 @@
 | 2026-12-26 | Claude Code (Claude ilovasi loyiha thread'i, bulut) | 4 (Shopping Journey) | unknown (15:05 dan) | unknown | unknown | Shopping Journey yozildi, telefonda ixchamlashtirildi, 0.6.0 tayyorlandi. Token va narx noma'lum, taxmin qilinmadi |
 | 2026-12-26 | Claude Code (Claude ilovasi loyiha thread'i, bulut) | 4 (1.1.0 analitika) | unknown (17:19 dan) | unknown | unknown | Reja, dizayn namunalari, 1.1.0, 1.2.0 va 1.3.0 ning kodi. Token va narx noma'lum, taxmin qilinmadi |
 
-**Jami:** unknown soat · unknown token · unknown narx (2026-12-26 holatida; Claude Pro obunasi ishlatilgan)
+**Jami:** unknown soat · unknown token · unknown narx (2026-12-26 holatida; Claude Pro obunasi ishlatilgan; `/usage` 22:41 da: haftalik limitning 59% i, 7-kun, hisobdagi hamma ish birga)
