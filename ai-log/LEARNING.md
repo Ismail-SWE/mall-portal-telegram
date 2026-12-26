@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-26 — Yashil test va haqiqiy ma'lumot
+- **Faza / stage:** 4 (Stage 6)
+- **Qaror / vaziyat:** 388 ta test o'tgan bo'lsa ham, jonli saytda "do'kon" deb qidirilganda natija bo'sh chiqdi. Yakuniy sinovda jonli saytning o'zi ham tekshirildi.
+- **Nega:** Test o'z namunaviy do'konlarini ishlatadi ("Do'kon Markazi"). Jonli bazadagi nomlar esa keyin o'zgargan. Kod to'g'ri edi, kutilgan natija esa yo'q.
+- **Muqobil:** Faqat avtomatik testlarga ishonish: tez, lekin ma'lumot o'zgarganini ko'rmaydi.
+- **Tekshiruv savoli:** Nega test "do'kon" ni topdi, jonli sayt esa topmadi?
+- **Holat:** needs review
+
 ## 2026-12-25 — Webhook: javob kodi "qabul qildim" degani
 - **Faza / stage:** 4 (Stage 5)
 - **Qaror / vaziyat:** Bot xabarni qayta ishlay boshlagan bo'lsa, Telegram sekin ishlasa ham 200 qaytaramiz. Faqat "foydalanuvchi botni blokladi" xabarini bazaga yozib bo'lmasa 503 beramiz.

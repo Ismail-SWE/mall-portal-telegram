@@ -115,6 +115,18 @@ describe("searchStores: category name", () => {
   });
 });
 
+describe("searchStores: the word \"store\" itself", () => {
+  it.each(["do'kon", "дўкон", "dökon", "do'konlar", "magazin", "магазин", "Магазины"])("%s lists all stores when none is called so", async (q) => {
+    const filters = { category: "women", floor: 2 };
+    expect(await slugs(q, filters)).toEqual(await slugs("", filters));
+    expect(await slugs(q, filters)).toHaveLength(3);
+  });
+
+  it("a store that has the word in its name still wins", async () => {
+    expect((await slugs("do'kon")).sort()).toEqual(["dokon-apostrophe", "dokon-plain"]);
+  });
+});
+
 describe("searchStores: filters", () => {
   it("combines the text with category and floor", async () => {
     expect(await slugs("sharf", { floor: 2 })).toEqual(["sharf-uyi"]);

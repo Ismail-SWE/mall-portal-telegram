@@ -2,6 +2,7 @@
 
 - `before/`: dizayndan oldingi ko'rinish (telefon, 360 px, 2026-12-23).
 - `2026-12-23/`: bosh sahifa va katalog, keyin do'kon, Aksiyalar va Biz haqimizda sahifalari (telefon 360 px va kompyuter, o'zbekcha va ruscha).
+- `2026-12-26/`: hozirgi ko'rinish, jonli saytdan (telefon 360 px va kompyuter, o'zbekcha va ruscha), xarita va qo'llanma bilan.
 - [CREDITS.md](CREDITS.md): rasmlar va shrift manbasi, litsenziyasi.
 
 ## Uslub
@@ -47,5 +48,17 @@ Lokal server, uchta o'lchovning o'rtasi. Jonli saytda natija boshqacha bo'ladi: 
 | Biz haqimizda, keyin | 100 | 100 | 100 | 100 | 1,6 s | 126 KiB |
 
 Bosh sahifaning uchta o'lchovi 84, 99 va 100 chiqdi (o'rtasi 99). Hajm rasmlar va shrift hisobiga oshdi. "Harakat bilan" qatorlarida lokal server fayllarni siqmaydi: GSAP 72 KB hisoblangan, siqilganda 28 KB. Bosh sahifadagi qolgan o'sish karuseldagi 8 ta vitrina rasmidan. Best Practices'dagi oldingi xato favicon yo'qligi edi.
+
+**Jonli sayt, 0.5.0 (2026-12-26, bittadan o'lchov):**
+
+| Sahifa | Performance | Accessibility | Best Practices | SEO | LCP | Hajm |
+|---|---|---|---|---|---|---|
+| Bosh sahifa | 100 | 97 | 100 | 100 | 1,3 s | 1847 KiB |
+| Katalog | 99 | 100 | 100 | 100 | 2,0 s | 1396 KiB |
+| Xarita | 100 | 100 | 100 | 100 | 1,0 s | 132 KiB |
+| Do'kon (Nike) | 100 | 100 | 100 | 100 | 1,4 s | 159 KiB |
+| Aksiyalar | 100 | 100 | 100 | 100 | 1,3 s | 289 KiB |
+
+Bosh sahifadagi 97: o'lchov ekranida ikkita kategoriya pastki menyu ortida qolgan, sahifa surilsa ochiladi.
 
 Oxirgi katalog o'lchovidagi Accessibility 96: o'lchov ekranida ikkinchi qatordagi do'kon nomlari pastki menyu ortida qolgan ("target-size"). Sahifa surilsa ular ochiladi, kartochkaning o'zi esa to'liq bosiladi.
