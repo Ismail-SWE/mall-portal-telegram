@@ -18,7 +18,7 @@
     </div>
     <h2 id="question-2" tabindex="-1">{{t.forYou.categories}}</h2>
     <p class="muted" id="question-several">{{t.forYou.several}}</p>
-    <ul class="wishes" role="group" aria-labelledby="question-2" aria-describedby="question-several">
+    <div role="group" aria-labelledby="question-2" aria-describedby="question-several"><ul class="wishes">
       {{#each questions.categories}}
       <li>
         <label>
@@ -29,7 +29,7 @@
         </label>
       </li>
       {{/each}}
-    </ul>
+    </ul></div>
     <div class="questions-end">
       <button type="button" class="questions-back" data-back>{{t.forYou.back}}</button>
       <button>{{t.forYou.done}}</button>
@@ -61,4 +61,4 @@
   {{/if}}
   <button type="button" class="questions-delete" data-delete>{{t.forYou.delete}}</button>
 </dialog>
-<p class="visually-hidden" id="interests-said" role="status" data-deleted="{{t.forYou.deleted}}"></p>
+<p class="visually-hidden" id="interests-said" role="status" tabindex="-1" data-deleted="{{t.forYou.deleted}}"></p>

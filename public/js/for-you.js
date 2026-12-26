@@ -75,6 +75,8 @@ async function show(answers) {
 async function showNow(answers) {
   await show(answers);
   if (section.hidden) return;
+  // Also for a screen reader: it reads the name of what has just appeared.
+  document.getElementById("for-you-title").focus({ preventScroll: true });
   section.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
 }
 
@@ -163,6 +165,8 @@ interests.addEventListener("click", (event) => {
   interests.close();
   forget();
   said.textContent = said.dataset.deleted;
+  // The link that opened the window may be gone together with the section.
+  if (!document.activeElement || document.activeElement === document.body || section.contains(document.activeElement)) said.focus();
 });
 document.addEventListener("click", (event) => {
   const link = event.target.closest?.(`a[href$="${HASH}"]`);
@@ -172,6 +176,13 @@ document.addEventListener("click", (event) => {
 });
 
 show(read());
+// The page comes back from the browser's memory, or another tab has changed the answers: a deleted interest must not stay on the screen.
+addEventListener("pageshow", (event) => {
+  if (event.persisted) show(read());
+});
+addEventListener("storage", (event) => {
+  if (event.key === KEY) show(read());
+});
 if (location.hash === HASH) {
   // Taken out of the address: loading the page again must not open the window again.
   history.replaceState(history.state, "", location.pathname + location.search);

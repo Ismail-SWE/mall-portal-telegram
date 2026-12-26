@@ -25,14 +25,10 @@ html:has(.questions[open]) {
 }
 
 .questions > [data-step],
-#interests,
+#interests[open],
 #interests form {
   display: grid;
   gap: 0.75rem;
-}
-
-#interests:not([open]) {
-  display: none;
 }
 
 .questions h2 {
@@ -397,6 +393,10 @@ html:has(.questions[open]) {
 
 .for-you .section-head h2 {
   font-size: 1.625rem;
+}
+
+.for-you h2 {
+  outline: none;
 }
 
 .for-you .section-head a {

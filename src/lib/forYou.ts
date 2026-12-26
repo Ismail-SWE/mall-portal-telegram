@@ -34,14 +34,17 @@ export function recommend<S extends Item>({ aim, chosen, categories, stores: all
   const extra = aim === "gifts" ? others.filter((category) => GIFTS.includes(category)) : aim === "explore" ? others : [];
 
   // One store of each category, then the second one of each, so that no category takes all places.
-  const inTurn = (from: string[], fits: (store: S) => boolean): S[] => {
-    const queues = turn(from, from.length > MOST_STORES ? day : 0).map((category) => turn(stores.filter((store) => store.categoryId.slug === category), day).filter(fits));
+  const inTurn = (from: string[], places: number, fits: (store: S) => boolean): S[] => {
+    // With more categories than places, every day begins with another category. The stores then change only after all categories had
+    // their turn: if both changed together, a category would always meet the same stores.
+    const crowded = from.length > places;
+    const queues = turn(from, crowded ? day : 0).map((category) => turn(stores.filter((store) => store.categoryId.slug === category), crowded ? Math.floor(day / from.length) : day).filter(fits));
     const longest = Math.max(0, ...queues.map((queue) => queue.length));
     return Array.from({ length: longest }, (_, round) => queues.flatMap((queue) => queue[round] ?? [])).flat();
   };
-  const best = (from: string[]) => (aim === "discounts" ? [...inTurn(from, ({ slug }) => onOffer.has(slug)), ...inTurn(from, ({ slug }) => !onOffer.has(slug))] : inTurn(from, () => true));
+  const best = (from: string[], places: number) =>
+    (aim === "discounts" ? [...inTurn(from, places, ({ slug }) => onOffer.has(slug)), ...inTurn(from, places, ({ slug }) => !onOffer.has(slug))] : inTurn(from, places, () => true)).slice(0, places);
 
-  // With more categories than places, "explore" begins with another one every day.
-  const added = best(aim === "explore" ? turn(extra, day) : extra).slice(0, EXTRA);
-  return { stores: [...best(main).slice(0, MOST_STORES - added.length), ...added], categories: [...main, ...extra] };
+  const added = best(extra, EXTRA);
+  return { stores: [...best(main, MOST_STORES - added.length), ...added], categories: [...main, ...extra] };
 }

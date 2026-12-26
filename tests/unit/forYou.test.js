@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 const HTML = `
-<section id="for-you" data-url="/uz/for-you" data-styles="/css/for-you.css" hidden><a id="edit" href="#my-interests"></a><div class="for-you-inside"></div></section>
+<section id="for-you" data-url="/uz/for-you" data-styles="/css/for-you.css" hidden><h2 id="for-you-title" tabindex="-1"></h2><a id="edit" href="#my-interests"></a><div class="for-you-inside"></div></section>
 <dialog id="questions">
   <div data-step="1"><button data-skip></button><h2 id="question-1" tabindex="-1"></h2><button data-aim="gifts" aria-pressed="false"></button><button data-aim="explore" aria-pressed="false"></button></div>
   <form data-step="2" hidden><h2 id="question-2" tabindex="-1"></h2><input type="checkbox" name="category" value="sweets"><input type="checkbox" name="category" value="kids"><button type="button" data-back></button></form>
@@ -123,6 +123,15 @@ it("my interests: change, choose nothing, delete", async () => {
   expect(document.querySelectorAll("#interests :checked")).toHaveLength(0);
   submit("#interests");
   expect(saved()).toEqual({ skipped: true });
+});
+
+it("coming back to a page from the browser's memory does not show what was deleted meanwhile", async () => {
+  localStorage.setItem("interests", JSON.stringify({ aim: "gifts", categories: ["kids"] }));
+  await open();
+  expect($("#for-you").hidden).toBe(false);
+  localStorage.setItem("interests", '{"skipped":true}');
+  dispatchEvent(Object.assign(new Event("pageshow"), { persisted: true }));
+  expect($("#for-you").hidden).toBe(true);
 });
 
 it("without an answer of the server the home page stays complete", async () => {

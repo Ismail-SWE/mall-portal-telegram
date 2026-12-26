@@ -2408,6 +2408,11 @@ a.option {
   min-height: 2.75rem;
 }
 
+/* Old browsers do not know this element and would show its inside on the page. */
+dialog:not([open]) {
+  display: none;
+}
+
 .footer-links {
   display: flex;
   flex-wrap: wrap;

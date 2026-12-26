@@ -59,7 +59,7 @@
     },
     "categories": "Qaysi kategoriyalarga qiziqasiz?",
     "several": "Bir nechtasini tanlashingiz mumkin.",
-    "why": "Javobingiz shu qurilmada saqlanadi va bosh sahifani sizga moslaydi.",
+    "why": "Javobingiz shu qurilmada saqlanadi, mos do'konlarni tanlash uchun serverga ismsiz yuboriladi.",
     "whyStats": "Statistikaga ism va raqamsiz, faqat umumiy son bo'lib qo'shiladi.",
     "myAim": "Tashrif maqsadi",
     "myCategories": "Kategoriyalar",
@@ -339,7 +339,7 @@
       "title": "Statistika va maxfiylik",
       "text": [
         "Saytni yaxshilash uchun tashriflar, ochilgan sahifa va do'konlar, qidiruvlar, marshrutlar, aksiyalar va aloqa tugmalari necha marta ishlatilganini umumiy son qilib sanaymiz, til va qurilma turi bo'yicha. Ism, telefon raqami, IP manzil va qidiruv matni statistikaga yozilmaydi.",
-        "Yangi tashrifni ajratish uchun oxirgi kirish vaqti faqat shu brauzerda turadi. Bosh sahifadagi ikki savolga javobingiz ham shu yerda saqlanadi, statistikaga esa faqat umumiy son bo'lib qo'shiladi. Statistikada qatnashmasangiz ham sayt to'liq ishlaydi. Tanlov faqat shu brauzerga tegishli. Botdagi tanlov alohida: botga /help deb yozing."
+        "Yangi tashrifni ajratish uchun oxirgi kirish vaqti faqat shu brauzerda turadi. Bosh sahifadagi ikki savolga javobingiz ham shu yerda saqlanadi: ular serverga faqat mos do'konlarni tanlash uchun ismsiz yuboriladi, statistikaga esa faqat umumiy son bo'lib qo'shiladi. Statistikada qatnashmasangiz ham sayt to'liq ishlaydi. Tanlov faqat shu brauzerga tegishli. Botdagi tanlov alohida: botga /help deb yozing."
       ],
       "switch": "Statistikada qatnashish",
       "failed": "Tanlov saqlanmadi. Brauzerda cookie yoqilganini tekshirib, qayta urinib ko'ring."

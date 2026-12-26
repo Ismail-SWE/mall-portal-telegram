@@ -21,6 +21,14 @@ it("shows every store of a category first on one of four days", () => {
   expect(new Set([0, 1, 2, 3, 4, 5].flatMap((day) => kinds(ask({ chosen: categories, day }))))).toEqual(new Set(categories));
 });
 
+it("in time shows every store of every category that belongs to the answers", () => {
+  const days = Array.from({ length: 60 }, (_, day) => day);
+  const seen = (wish: Parameters<typeof ask>[0]) => new Set(days.flatMap((day) => ask({ ...wish, day })));
+  const of = (...names: string[]) => names.flatMap((name) => [1, 2, 3, 4].map((n) => `${name}-${n}`)).sort();
+  expect([...seen({ aim: "gifts", chosen: ["men", "women", "kids"] })].sort()).toEqual(of("cosmetics", "kids", "men", "sweets", "women"));
+  for (const chosen of [["men"], ["men", "women"], ["men", "women", "kids", "shoes"], categories]) expect([...seen({ aim: "explore", chosen })].sort()).toEqual(of(...categories));
+});
+
 it("discounts: stores with a promotion come first, on any day", () => {
   for (const day of [0, 1, 2, 3]) expect(ask({ aim: "discounts", chosen: ["men", "kids"], onOffer: new Set(["kids-3", "shoes-1"]), day })[0]).toBe("kids-3");
 });

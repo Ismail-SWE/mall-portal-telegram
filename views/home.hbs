@@ -31,7 +31,7 @@
 {{!-- Empty and hidden until the visitor has answered: the home page is one kept copy for everybody, for-you.js fetches the inside. --}}
 <section class="section for-you" id="for-you" data-url="/{{lang}}/for-you" data-styles="/css/for-you.css?v={{assets}}" aria-labelledby="for-you-title" hidden>
   <div class="section-head">
-    <h2 id="for-you-title">{{t.forYou.title}}</h2>
+    <h2 id="for-you-title" tabindex="-1">{{t.forYou.title}}</h2>
     <a href="#my-interests" aria-haspopup="dialog">{{t.forYou.interests}}</a>
   </div>
   <div class="for-you-inside"></div>
