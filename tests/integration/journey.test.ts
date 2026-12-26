@@ -113,15 +113,16 @@ describe("the way", () => {
     expect(choices).toContain("gucci");
     expect(choices).not.toContain("lego");
     expect(order(await page(steps[choices.indexOf("gucci,lego,prada")]!)).sort()).toEqual(["gucci", "lego", "prada"]);
-    // On a phone the stores in the drawing are too small for a finger.
-    expect(drawn("phone")).not.toContain("<a ");
+    // The drawing for a phone has the same links for a mouse in a narrow window (Telegram on a computer); journey.css closes them for a finger.
+    expect(drawn("phone")).toContain("stores=gucci,lego,prada");
   });
 
   it("the drawing offers no ninth store", async () => {
     const full = "gucci,prada,lego,dior,chanel,adidas,chicco,ecco";
     const html = await page(`?stores=${full}&from=1`);
     const choices = [...html.matchAll(/<a href="\/uz\/journey([^"]+)" data-step tabindex="-1">\s*<g class="journey-place/g)].map((match) => new URLSearchParams(match[1]).get("stores")!.split(",").length);
-    expect(choices).toHaveLength(8);
+    // In both drawings.
+    expect(choices).toHaveLength(16);
     expect(new Set(choices)).toEqual(new Set([7]));
   });
 

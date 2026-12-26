@@ -135,6 +135,27 @@
   cursor: pointer;
 }
 
+/* A finger scrolls the page over the small drawing and would change the journey by accident. */
+@media not all and (hover: hover) and (pointer: fine) {
+  .journey .plan-phone a {
+    pointer-events: none;
+  }
+
+  .journey-place.quiet rect {
+    fill: var(--sand);
+    stroke: none;
+    opacity: 0.6;
+  }
+
+  .journey-place.quiet .place-name {
+    display: none;
+  }
+}
+
+.journey-arch {
+  pointer-events: none;
+}
+
 @media (hover: hover) {
   .journey .plan a:hover .journey-place:not(.stop) rect {
     fill: var(--tint);

@@ -111,7 +111,7 @@ export const showJourney: RequestHandler = async (req, res) => {
   const nextFloor = floorOf(next.floorId.number)!;
   const changes = nextFloor.svgKey !== standing;
 
-  // On the wide drawing a click on a store adds it to the journey or takes it out. On a phone the stores are too small for that.
+  // A click of the mouse on a store in the drawing adds it to the journey or takes it out. For a finger the stores are too small (journey.css).
   const toggle = (slug: string, floor: number) => {
     if (done.includes(slug)) return undefined;
     if (stores.includes(slug)) return step({ floor, stores: stores.filter((item) => item !== slug) });
@@ -132,8 +132,9 @@ export const showJourney: RequestHandler = async (req, res) => {
         visited: store && done.includes(store.slug),
         next: store === next,
         number: stop && numberOf(store.slug),
-        label: store && (stop || !phone),
-        url: store && !phone && toggle(store.slug, floor.number),
+        // On a phone only the stores of the journey have names; a mouse in a narrow window sees the others too.
+        quiet: phone && store && !stop,
+        url: store && toggle(store.slug, floor.number),
         name: store && placeName(store.name[lang], phone ? place.width + 10 : place.width, phone ? 0 : 12),
       };
     });
@@ -161,8 +162,8 @@ export const showJourney: RequestHandler = async (req, res) => {
         name: (ground ? t.map.entranceNumber : t.map.escalatorNumber).replace("{n}", String(index + 1)),
         hallName: t.map.escalatorNumber.replace("{n}", String(index + 1)),
         // For the mouse: an entrance is a beginning, an escalator leads to the other floor.
-        fromUrl: !phone && ground && !last && step({ from: index ? 2 : 1, floor: floor.number }),
-        hallUrl: !phone && other && step({ floor: other.number }),
+        fromUrl: ground && !last && step({ from: index ? 2 : 1, floor: floor.number }),
+        hallUrl: other && step({ floor: other.number }),
       })),
     };
   };
