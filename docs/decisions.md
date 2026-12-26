@@ -11,6 +11,16 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-26 — A search for the word "store" lists every store when no store is called so
+Why: the final check showed that "do'kon" on the live site finds nothing, although the README and PRD F3 use this very word as the example: the brand names of 0.2.4 removed the last store with it. A shopper who types it wants to see the stores. Only five normalised words, only when nothing else matches, filters still apply. ASSUMPTION: the developer has not been asked.
+Rejected: adding the word to the keywords of 24 stores (a change of live data, and the admin would have to repeat it for each new store); changing only the README (the empty page would stay).
+Revisit when: shoppers type other general words.
+
+## 2026-12-26 — Commits made in the cloud carry the developer as author and Claude as co-author
+Why: the developer asked for it ("ha mening nomimda"): GitHub counts contributions by author, and the commits of 26 December were written as "Claude". The co-author line still says who wrote the code. Old commits stay as they are.
+Rejected: rewriting the history (it would break main and the release tags).
+Revisit when: the developer wants it otherwise.
+
 ## 2026-12-26 — Forgetting a blocked chat gives up after 8 seconds and asks Telegram to repeat the message
 Why: grammY answers "received" after 10 s. A database that hangs longer lost the deletion, and its late error stopped the server and wrote the bot's token to the log (reproduced in a review with a paused MongoDB). Now the route answers 503 in time and Telegram sends the message again.
 Rejected: a time limit on the MongoDB query (`timeoutMS`): the reviewer tried it and the query still hung after 20 s.

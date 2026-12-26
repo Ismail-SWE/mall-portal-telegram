@@ -69,7 +69,7 @@ Buyurtmachi tasdiqlamagan, o'zimiz taxmin qilgan joylar **ASSUMPTION** deb belgi
 |---|---|---|
 | F1 | Bosh sahifa: banner/rasm, savdo markazi haqida qisqa ma'lumot, manzil, ish vaqti, aloqa, qidiruv, faol aksiyalar | Must |
 | F2 | Do'konlar katalogi: ro'yxat, nom / kategoriya / qavat / kalit so'z bo'yicha filtr va qidiruv. Kartada do'konning hozirgi aksiyasi ham ko'rinadi (dasturchi taklifi, 2026-12-23) | Must |
-| F3 | **Qidiruvni normallashtirish (search normalisation):** qidiruv matni va saqlangan nomlar yagona shaklga keltiriladi, shuning uchun o'zbek lotin (do'kon, dokon), kirill (дўкон) va turk-uslubidagi belgilar (ş, ç, ğ, ö, õ: şarf, sharf) bir xil natija beradi; harf registri, apostrof turlari (' ʻ ‘ ` ’) va diakritikalar hisobga olinmaydi. **Tartib:** aynan mos keladigan natijalar birinchi, normallashtirish orqali topilganlar keyin chiqadi (ortiqcha natijalar xalaqit bermasligi uchun). Rus tilidagi qidiruv ham ishlaydi. Kategoriya nomi ham topiladi ("kiyim", "обувь"), lekin do'kon nomi va kalit so'zdan keyin (dasturchi tasdiqladi, 2026-12-23). Qoidalar jadvali: `brainstorm/04` | Must |
+| F3 | **Qidiruvni normallashtirish (search normalisation):** qidiruv matni va saqlangan nomlar yagona shaklga keltiriladi, shuning uchun o'zbek lotin (do'kon, dokon), kirill (дўкон) va turk-uslubidagi belgilar (ş, ç, ğ, ö, õ: şarf, sharf) bir xil natija beradi; harf registri, apostrof turlari (' ʻ ‘ ` ’) va diakritikalar hisobga olinmaydi. **Tartib:** aynan mos keladigan natijalar birinchi, normallashtirish orqali topilganlar keyin chiqadi (ortiqcha natijalar xalaqit bermasligi uchun). Rus tilidagi qidiruv ham ishlaydi. Nomida bu so'z bor do'kon bo'lmasa, "do'kon" yoki "магазин" so'zi hamma do'konni ko'rsatadi (ASSUMPTION, 2026-12-26). Kategoriya nomi ham topiladi ("kiyim", "обувь"), lekin do'kon nomi va kalit so'zdan keyin (dasturchi tasdiqladi, 2026-12-23). Qoidalar jadvali: `brainstorm/04` | Must |
 | F4 | Interaktiv xarita: 2 qavat (**ASSUMPTION A1**), qavat tanlash, kattalashtirish, do'kon zonasini bosish, tanlangan do'konni rang/nuqta bilan belgilash | Must |
 | F5 | Katalog va qidiruvda do'kon nomi kartochkaga olib boradi; yonidagi "Xaritada" tugmasi (va kartochkadagi "Xaritada ko'rish") xaritani **bitta bosishda** ochadi: uning qavati avtomatik tanlanadi va zona belgilanadi. `store` va `floor` zid bo'lsa do'konning haqiqiy qavati ustun; noma'lum yoki faolsiz do'konda hech qaysi zona belgilanmaydi | Must |
 | F6 | Do'kon kartochkasi: nom, rasm, tavsif (nima sotadi), kategoriya, qavat, xaritadagi joyi, ish vaqti, telefon, Telegram havolasi | Must |
@@ -134,7 +134,7 @@ Bu versiyada (MVP, 0.x) **qilinmaydi**:
 | 2FA, avtomatik backup, monitoring, 99,5% uptime | Yo'q | Bepul rejalar | Pullik tarif va monitoring |
 | Shaxsiy ma'lumotlar siyosati | Minimal saqlash (A12) va qisqa matn `/help` da | Xaridor ro'yxatdan o'tmaydi | To'liq siyosat va huquqiy ko'rik |
 | Test va jonli muhitni ajratish | Alohida bazalar (test, lokal, jonli), alohida dev bot; preview muhit yo'q | Kichik loyiha | Staging muhit |
-| Sitemap va tuzilmali ma'lumot (SEO) | `sitemap.xml`, `robots.txt` Stage 6 da; tuzilmali ma'lumot yo'q | Vaqt | Do'kon sahifalariga schema.org |
+| Sitemap va tuzilmali ma'lumot (SEO) | `sitemap.xml`, `robots.txt` bor; tuzilmali ma'lumot yo'q | Vaqt | Do'kon sahifalariga schema.org |
 | Vercel Hobby | Faqat shaxsiy/notijorat foydalanish | Bepul demo | Pullik reja yoki boshqa hosting (OPEN_QUESTIONS #9) |
 
 ## 8. Ekranlar / sahifalar ro'yxati
@@ -167,7 +167,7 @@ Planning'da hal qilinganlar (batafsil `ARCHITECTURE.md`):
 ## 9.1 P0 talablarining qabul mezonlari va bosqichlari
 
 Har bir P0 talab qaysi stage'da qilinadi va qachon "tayyor" hisoblanadi (`STAGES.md`). Stage 6 da har qatorga dalil
-(test nomi, skrinshot yoki qisqa video) biriktiriladi. Bu jadval hali bajarilgan sinovlar ro'yxati emas.
+(test nomi, skrinshot yoki qisqa video) biriktiriladi. Bajarilgan sinovlar: 9.2.
 
 | ID | Qabul mezoni (qanday tekshiriladi) | Stage |
 |---|---|---|
@@ -186,6 +186,35 @@ Har bir P0 talab qaysi stage'da qilinadi va qachon "tayyor" hisoblanadi (`STAGES
 | F13 | Sayt va Mini App til almashtirganda sahifa, qavat va filtrni saqlaydi; bot tilni keyingi xabarda eslaydi; admin interfeysi o'zbekcha (A13) | 2, 5 |
 | F17 | Login va har muvaffaqiyatli o'zgarishga bitta yozuv (kim, nima, qaysi obyekt, qachon); audit yiqitilsa o'zgarish saqlanmaydi (test); ilova logni tahrirlamaydi va o'chirmaydi | 4 |
 | F24 | `/uz/help` va `/ru/help` xaridorga tushunarli (Stage 5 da tayyor); admin yo'riqnomasi Stage 4 davomida yoziladi: kirish, do'kon, aksiya va audit; boshqa odam ko'rsatma bilan vazifani bajara oladi (Stage 6 da tekshiriladi) | 4, 5, 6 |
+
+### 9.2 Yakuniy sinov dalillari (Stage 6, 2026-12-26)
+
+Jonli sayt (0.5.0) haqiqiy brauzerda (Chromium, 360 px telefon rejimi) ochib tekshirildi: 18 ta sahifa (ikki til), skript xatosi yo'q, yon tomonga
+chiqadigan sahifa yo'q. Avtomatik testlar `tests/` da. **Haqiqiy telefon** ustunidagi "kutilmoqda" yozuvi dasturchi hali aytib tasdiqlamagan joylar.
+
+| ID | Avtomatik test (fayl) | Jonli tekshiruv | Haqiqiy telefon |
+|---|---|---|---|
+| F1 | `pages`: "home has the search form, categories, promotions and contacts" | 360 px, uz va ru | ishladi |
+| F2 | `pages`: "combines text, category and floor", "empty state" | havoladagi filtr saqlanadi, bo'sh holat ochiladi | kutilmoqda |
+| F3 | `search`, `normalize` | sharf, şarf, шарф → Gucci; найк → Nike; "do'kon" jonli saytda **hech narsa topmadi**, 0.5.1 da tuzatildi | kutilmoqda |
+| F4 | `map`, `map.test.js`, `floorPlan` | zonani bosish, havola va fokus | xarita va ikki barmoq ishladi |
+| F5 | `map`: "its floor opens and only its place is highlighted" | **24/24**: har do'kon sahifasidan bitta bosish, qavat va zona to'g'ri | "Do'kon topish" ishladi |
+| F6 | `pages`: "shows its own hours, contacts and promotions" | 24/24 da rasm va telefon bor. Do'konlarda Telegram havolasi kiritilmagan (faqat telefon) | kutilmoqda |
+| F7 | `pages`: "shows active promotions of both types with the store name" | 4 ta umumiy, 3 ta do'kon aksiyasi; eng yaqin tugash sanasi 12-yanvar | kutilmoqda |
+| F8 | `promotions`: "visible until the last millisecond of the last Tashkent day"; `bot`: "only the promotions that are active now" | muddati o'tgan aksiya yo'q | shart emas |
+| F9 | `bot` (25 ta test), `botOutage`, `webhook` | webhook begona so'rovga 401 | menyu, qidiruv, kartochka ishladi; til tugmasi va `/delete` kutilmoqda |
+| F10 | `telegram.test.js` | Telegram o'rnini bosuvchi skript bilan, qorong'i rejimda: ranglar o'zimizniki, "Orqaga" xarita → katalog → bosh sahifa | ishladi; qorong'i Telegram kutilmoqda |
+| F11 | `adminContent`, `adminLogin` | loginsiz hamma bo'lim login sahifasiga yuboradi, o'zgartirish so'rovi 401; begona sayt 403; 6-urinish 429 | shart emas |
+| F12 | `adminEverywhere`; `bot`: "shows a changed phone at once" | Nike telefoni paneldan o'zgartirilib, sayt, xarita, bot va Mini App'da ko'rildi | ishladi |
+| F13 | `pages`: "switches the language on the same page and keeps the filters"; `bot`: "remembers the chosen language" | `/uz/stores?q=nike&floor=2` → `/ru/...` filtrlari bilan | kutilmoqda |
+| F17 | `adminContent`: "is not saved when its record cannot be saved", "history" | jonli panelda telefon o'zgarishi tarixda ko'rindi | shart emas |
+| F24 | `shopper`: "explains the same things in both languages" | `/uz/help`, `/ru/help`, `docs/ADMIN_GUIDE.md` bor | boshqa odam sinashi kutilmoqda |
+
+**Tezlik** (mobil Lighthouse, jonli sayt, bittadan o'lchov, maqsad ≥ 80): bosh sahifa 100, katalog 99, xarita 100, do'kon 100, aksiyalar 100.
+Accessibility 97–100, Best Practices va SEO 100. Batafsil: `docs/design/README.md`.
+
+**Himoya:** bitta manzildan 60 ta qidiruvdan keyin 429, soxta `X-Forwarded-For` bilan aylanib o'tib bo'lmaydi; bitta emailga 5 ta xato paroldan keyin 429;
+`.env`, `.git` va manba kodi saytdan ochilmaydi; `npm audit` 0 ta zaiflik; git tarixida parol yoki token yo'q.
 
 ## 10. Xavf va taxminlar
 

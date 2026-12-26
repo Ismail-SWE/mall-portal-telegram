@@ -93,7 +93,7 @@ tuzatiladi (ARCHITECTURE 9 dagi "qayerda uzildi" tartibi bilan).
 
 **Tayyor:**
 - [x] PRD 9.1 dagi F3 qidiruv misollari va "Nur"/"Nuron" tartibi testda o'tadi, aynan mos birinchi
-- [ ] Bosh sahifadan istalgan do'kon kartochkasiga ≤ 3 bosish (qo'lda)
+- [x] Bosh sahifadan istalgan do'kon kartochkasiga ≤ 3 bosish (qo'lda)
 - [x] Aksiya chegara testlari o'tadi
 - [ ] 360 px telefonda barcha sahifalar qulay, yon tomonga chiqmaydi (jonli havola, haqiqiy telefon)
 - [x] VERSION = 0.2.0, CHANGELOG, README skrinshotlari, `git tag -a v0.2.0`
@@ -187,15 +187,15 @@ PRD F11 qabul mezoni ochiq o'zgartiriladi. Login, audit va CSRF qisqartirilmaydi
 **Maqsad:** topshirishga tayyor: jonli havola ishlaydi, hujjatlar to'liq. **Yangi funksiya yo'q.** (Faza 5 Ship bilan birga.)
 
 **Vazifalar:**
-- [ ] PRD 9.1 dagi 15 ta P0 qabul jadvali bo'yicha yakuniy sinov; har qatorga dalil (test nomi, skrinshot yoki qisqa video)
+- [x] PRD 9.1 dagi 15 ta P0 qabul jadvali bo'yicha yakuniy sinov; dalillar PRD 9.2 da (telefonda kutilayotganlari o'sha yerda belgilangan)
 - [ ] Kirilmagan telefondan: ikki til, 360 px, xarita, telefon, Telegram, aksiyalar, Mini App
-- [ ] Demo kuni kamida bitta faol umumiy va bitta faol do'kon aksiyasi borligini tekshirish
-- [ ] Mobil Lighthouse o'lchovi (maqsad ≥ 80), natija halol yoziladi; rasmlar siqilgan, `loading="lazy"`
-- [ ] `sitemap.xml`, `robots.txt`, `/help` sahifalari va admin yo'riqnomasi: faqat tekshirish (Stage 4–5 da qilingan)
-- [ ] Jamoat endpoint'lari (`/api/search`, login, `/bot/webhook`) uchun rate limit tekshiruvi va reliz oldidan qisqa mustaqil review (AGENTS 7); topilganlar `docs/lessons.md` ga
+- [x] Demo kuni kamida bitta faol umumiy va bitta faol do'kon aksiyasi borligini tekshirish
+- [x] Mobil Lighthouse o'lchovi (maqsad ≥ 80): jonli saytda 99–100; rasmlar siqilgan, `loading="lazy"`
+- [x] `sitemap.xml`, `robots.txt`, `/help` sahifalari va admin yo'riqnomasi: faqat tekshirish (Stage 4–5 da qilingan)
+- [x] Jamoat endpoint'lari (`/api/search`, login, `/bot/webhook`) uchun rate limit tekshiruvi va reliz oldidan qisqa mustaqil review (AGENTS 7); topilganlar `docs/lessons.md` ga
 - [ ] Tag faqat aynan shu commit jonli havolada tekshirilgandan keyin qo'yiladi
 - [ ] `docs/DEPLOY.md`: rollback'ni amalda sinab ko'rish
-- [ ] README: jonli havola, bot, skrinshotlar, haqiqiy ishga tushirish buyruqlari; "TZ dan farqlar" bo'limi (PRD 7.1)
+- [x] README: jonli havola, bot, skrinshotlar, haqiqiy ishga tushirish buyruqlari; "TZ dan farqlar" bo'limi (PRD 7.1)
 - [ ] SUBMISSION.md ro'yxati; dizayn havolasi (`docs/design/` skrinshotlar); 1–2 daqiqalik demo video
 - [ ] Faza 6 uchun vaqt: `ai-log/PROGRESS.md`, `PORTFOLIO.md` (o'z so'zlaringiz bilan)
 
