@@ -201,8 +201,8 @@
     "back": "Sayohatga qaytish"
   },
   "bot": {
-    "welcome": "Assalomu alaykum! Mohir Mall botiga xush kelibsiz.\n\nDo'kon nomini yoki kerakli narsani yozing, masalan: sharf. Yoki quyidan tanlang.",
-    "menuTitle": "Nima kerak? Tanlang yoki do'kon nomini yozing.",
+    "welcome": "Assalomu alaykum, Mohir Mall'ga xush kelibsiz! 👋\n\nBugun nima qidiryapsiz? Do'kon nomini yoki kerakli narsani yozing, masalan: sharf. Yoki quyidan tanlang.",
+    "menuTitle": "Sizga qanday yordam beray? 😊 Tanlang yoki do'kon nomini yozing.",
     "openSite": "Mohir Mall'ni ochish",
     "menu": "Menyu",
     "find": "Do'kon topish",

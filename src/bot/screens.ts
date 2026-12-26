@@ -31,6 +31,12 @@ const bold = (text: string) => `<b>${escapeHtml(text)}</b>`;
 // Telegram counts as JavaScript does: an emoji is two. Half of one becomes a replacement sign.
 const cut = (text: string, max: number) => (text.length <= max ? text : `${text.slice(0, max - 1).toWellFormed()}…`);
 
+// One small picture before the words, the same in both languages, so that a button is found at a glance.
+// Pictures of our own would need Telegram Premium. Only the main step of a screen is green (style "success"); older apps show it plain.
+// U+FE0F after 🛍️ and 🗺️ asks for the coloured picture.
+const CATEGORY_EMOJI: Record<string, string> = { men: "👔", women: "👗", kids: "🧸", shoes: "👟", cosmetics: "💄", sweets: "☕" };
+const categoryText = (category: { slug: string }, name: string) => `${CATEGORY_EMOJI[category.slug] ?? "🛍️"} ${name}`;
+
 // The buttons and texts of one language. baseUrl is the public address: Telegram opens only whole https:// addresses.
 export function screens(lang: Lang, baseUrl: string) {
   const t = messages[lang];
@@ -48,13 +54,13 @@ export function screens(lang: Lang, baseUrl: string) {
   };
 
   const categoryButtons = (categories: Awaited<ReturnType<typeof listCategories>>) =>
-    pairs(categories.map((category) => ({ text: category.name[lang], data: `category:${category.slug}` })));
+    pairs(categories.map((category) => ({ text: categoryText(category, category.name[lang]), data: `category:${category.slug}` })));
 
   // Shopping Journey: the chosen stores travel in this link, in the text of each message of the journey. So the bot still keeps nothing
   // about the visitor (PRD: only the chat number, the language and the time), and every message knows its own list.
   const journeyTitle = (chosen: string[]) => `<a href="${escapeHtml(journeyPage(chosen))}">${bold(t.bot.journey.button)}</a>`;
   const journeyPage = (chosen: string[]) => page(`/journey${chosen.length ? `?stores=${chosen.join(",")}` : ""}`);
-  const create = (keyboard: InlineKeyboard, chosen: string[]) => (chosen.length ? keyboard.row().webApp(t.journey.create, journeyPage(chosen)) : keyboard);
+  const create = (keyboard: InlineKeyboard, chosen: string[]) => (chosen.length ? keyboard.row().webApp(`🗺️ ${t.journey.create}`, journeyPage(chosen)).success() : keyboard);
   // "✓ Gucci": a tap takes it away or adds it. "action" says which screen comes next.
   const tickButtons = (action: "here" | "list", stores: Stores, chosen: string[]) =>
     stores.slice(0, MAX_STORES).map(({ slug, name }) => ({ text: `${chosen.includes(slug) ? "✓ " : ""}${name[lang]}`, data: `trip-${action}:${slug}` }));
@@ -67,20 +73,21 @@ export function screens(lang: Lang, baseUrl: string) {
     menu: (welcome = false): Screen => ({
       text: escapeHtml(welcome ? t.bot.welcome : t.bot.menuTitle),
       keyboard: new InlineKeyboard()
-        .webApp(t.bot.openSite, page(""))
+        .webApp(`🏬 ${t.bot.openSite}`, page(""))
+        .success()
         .row()
-        .add(...(JOURNEY ? [InlineKeyboard.text(t.bot.journey.button, "journey")] : []))
+        .add(...(JOURNEY ? [InlineKeyboard.text(`🛍️ ${t.bot.journey.button}`, "journey")] : []))
         .row()
-        .text(t.bot.find, "find")
-        .text(t.bot.promotions, "promotions")
+        .text(`🔎 ${t.bot.find}`, "find")
+        .text(`🎁 ${t.bot.promotions}`, "promotions")
         .row()
-        .text(t.bot.map, "map")
-        .text(t.bot.about, "about")
+        .text(`🗺️ ${t.bot.map}`, "map")
+        .text(`💚 ${t.bot.about}`, "about")
         .row()
-        .text(t.bot.visit, "visit")
-        .text(t.bot.contact, "contact")
+        .text(`📍 ${t.bot.visit}`, "visit")
+        .text(`📞 ${t.bot.contact}`, "contact")
         .row()
-        .text(t.bot.language, "language")
+        .text(`🌐 ${t.bot.language}`, "language")
         .text(t.bot.delete, "delete"),
     }),
 
@@ -111,7 +118,7 @@ export function screens(lang: Lang, baseUrl: string) {
         store.phone && `${escapeHtml(t.store.phone)}: ${phoneLink(store.phone)}`,
         ...promotions.slice(0, 2).map((promotion) => `${escapeHtml(t.promotions.title)}: ${escapeHtml(cut(promotion.title[lang], 120))}`),
       ].filter(Boolean);
-      const keyboard = new InlineKeyboard().webApp(t.actions.showOnMap, page(`/map?store=${store.slug}`)).row().webApp(t.bot.details, page(`/stores/${store.slug}`));
+      const keyboard = new InlineKeyboard().webApp(`📍 ${t.actions.showOnMap}`, page(`/map?store=${store.slug}`)).success().row().webApp(t.bot.details, page(`/stores/${store.slug}`));
       if (store.telegramUrl) keyboard.url(t.actions.telegram, store.telegramUrl);
       const rest = `\n\n${facts.join("\n")}`;
       // The facts stay whole; only the description gives way. Counted with the marks, so the result is never too long.
@@ -139,12 +146,12 @@ export function screens(lang: Lang, baseUrl: string) {
         length += part.length + 2;
         parts.push(part);
       }
-      return { text: parts.join("\n\n"), keyboard: withMenu(keyboard.webApp(t.home.allPromotions, page("/promotions"))) };
+      return { text: parts.join("\n\n"), keyboard: withMenu(keyboard.webApp(`🎁 ${t.home.allPromotions}`, page("/promotions")).success()) };
     },
 
     map: (floors: Awaited<ReturnType<typeof listFloors>>): Screen => {
       const keyboard = new InlineKeyboard();
-      for (const floor of floors) keyboard.webApp(floor.name[lang], page(`/map?floor=${floor.number}`));
+      for (const floor of floors) keyboard.webApp(`🗺️ ${floor.name[lang]}`, page(`/map?floor=${floor.number}`));
       return { text: escapeHtml(t.bot.mapText), keyboard: withMenu(keyboard) };
     },
 
@@ -155,7 +162,7 @@ export function screens(lang: Lang, baseUrl: string) {
 
     visit: (mall: Mall): Screen => {
       const keyboard = new InlineKeyboard();
-      if (mall?.mapUrl) keyboard.url(t.bot.city, mall.mapUrl);
+      if (mall?.mapUrl) keyboard.url(`📍 ${t.bot.city}`, mall.mapUrl);
       const text = mall
         ? `${bold(t.about.address)}\n${escapeHtml(mall.address[lang])}\n\n${bold(t.about.hours)}\n${escapeHtml(mall.workingHours[lang])}`
         : escapeHtml(t.about.empty);
@@ -181,9 +188,9 @@ export function screens(lang: Lang, baseUrl: string) {
       const keyboard = create(pairs(tickButtons("list", stores, chosen)), chosen).row();
       categories.forEach((category, index) => {
         if (index > 0 && index % 2 === 0) keyboard.row();
-        keyboard.text(category.name[lang], `trip-category:${category.slug}`);
+        keyboard.text(categoryText(category, category.name[lang]), `trip-category:${category.slug}`);
       });
-      return { text: `${journeyTitle(chosen)}\n\n${text}`, keyboard: withMenu(keyboard.row().text(find, "trip-find")) };
+      return { text: `${journeyTitle(chosen)}\n\n${text}`, keyboard: withMenu(keyboard.row().text(`🔎 ${find}`, "trip-find")) };
     },
 
     journeyCategory: (name: string, stores: Stores, chosen: string[], full = false): Screen => ({
@@ -198,17 +205,17 @@ export function screens(lang: Lang, baseUrl: string) {
 
     journeyResults: (q: string, stores: Stores, chosen: string[]): Screen => ({
       text: `${journeyTitle(chosen)}\n\n${escapeHtml(stores.length ? t.bot.journey.found : t.bot.journey.notFound).replace("{q}", () => escapeHtml(q))}`,
-      keyboard: pairs(tickButtons("list", stores, chosen)).row().text(t.bot.journey.find, "trip-find").text(`‹ ${t.bot.journey.list} (${chosen.length})`, "trip"),
+      keyboard: pairs(tickButtons("list", stores, chosen)).row().text(`🔎 ${t.bot.journey.find}`, "trip-find").text(`‹ ${t.bot.journey.list} (${chosen.length})`, "trip"),
     }),
 
     language: (): Screen => ({
       text: escapeHtml(t.bot.languageText),
-      keyboard: withMenu(new InlineKeyboard().text("O'zbekcha", "language:uz").text("Русский", "language:ru")),
+      keyboard: withMenu(new InlineKeyboard().text("🇺🇿 O'zbekcha", "language:uz").text("🇷🇺 Русский", "language:ru")),
     }),
 
     help: (): Screen => ({
       text: escapeHtml(t.bot.helpText),
-      keyboard: withMenu(new InlineKeyboard().webApp(t.bot.help, page("/help"))),
+      keyboard: withMenu(new InlineKeyboard().webApp(`📖 ${t.bot.help}`, page("/help"))),
     }),
 
     // A short answer with the way back to the menu.

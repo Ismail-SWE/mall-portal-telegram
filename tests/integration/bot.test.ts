@@ -94,11 +94,11 @@ describe("menu and language", () => {
 
   it("remembers the chosen language, and stores nothing except the chat, the language and the time", async () => {
     // Until a language is chosen, nothing is stored.
-    expect((await write("/menu", "ru")).text).toContain("Что вам нужно");
+    expect((await write("/menu", "ru")).text).toContain("Чем вам помочь");
     expect(await BotChat.countDocuments()).toBe(0);
 
     await tap("language:ru");
-    expect((await write("/menu")).text).toContain("Что вам нужно");
+    expect((await write("/menu")).text).toContain("Чем вам помочь");
     const records = await BotChat.collection.find().toArray();
     expect(records).toHaveLength(1);
     expect(Object.keys(records[0]!).sort()).toEqual(["_id", "chatId", "lang", "lastActiveAt"]);
@@ -113,7 +113,7 @@ describe("menu and language", () => {
       await tap("language:ru");
       expect((await remove()).text).toContain("o'chirildi");
       expect(await BotChat.countDocuments()).toBe(0);
-      expect((await write("/menu")).text).toContain("Nima kerak");
+      expect((await write("/menu")).text).toContain("Sizga qanday yordam beray");
       expect(await BotChat.countDocuments()).toBe(0);
     }
   });
@@ -405,6 +405,12 @@ describe("Shopping Journey", () => {
     await press("trip-category:women");
     await press("trip-here:gucci");
     expect(await BotChat.countDocuments()).toBe(0);
+  });
+
+  it("the main step of a screen is green, and there is only one", async () => {
+    const green = async (data: string) => (await tap(data)).buttons.filter((button) => button.style === "success").map((button) => button.web_app.url);
+    expect(await green("menu")).toEqual([`${BASE}/uz`]);
+    expect(await green("store:gucci")).toEqual([`${BASE}/uz/map?store=gucci`]);
   });
 
   it("every button fits into what Telegram allows, in both languages", async () => {
