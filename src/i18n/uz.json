@@ -93,8 +93,15 @@
     "services": "Shu qavatdagi qulayliklar",
     "routeEntrance": "Kirishdan yo'l",
     "routeEscalator": "Eskalatordan yo'l",
-    "roomEntrance": "Uzuq chiziq kirishdan shu yergacha yo'lni ko'rsatadi.",
-    "roomEscalator": "Uzuq chiziq eskalatordan shu yergacha yo'lni ko'rsatadi.",
+    "roomWay": "Uzuq chiziq shu yergacha yo'lni ko'rsatadi.",
+    "here": "Men shu yerdaman",
+    "near": "{place} yonida",
+    "pick": "Yoningizda qaysi joy bor? Xaritada o'shani bosing.",
+    "cancel": "Bekor qilish",
+    "routeHere": "Sizdan yo'l",
+    "firstTo": "Siz hozir: {floor}. Avval {hall}gacha boring.",
+    "showFirst": "Yo'lni ko'rish",
+    "changeTo": "{hall} yoki lift orqali {floor}ga o'ting.",
     "rooms": {
       "pharmacy": "Dorixona",
       "bank": "Bank va bankomat",
@@ -308,6 +315,7 @@
           "Do'kon yonidagi «Xaritada» tugmasini bosing yoki «Xarita» bo'limini oching.",
           "Do'kon yoki xonani bosing: kirishdan unga boradigan yo'l chiziladi.",
           "Yuqorida qavatni va qaysi kirishda turganingizni almashtirish mumkin.",
+          "Savdo markazi ichidamisiz? «Men shu yerdaman» tugmasini, keyin yoningizdagi joyni bosing: yo'l o'sha yerdan boshlanadi.",
           "Xaritani ikki barmoq bilan yoki «+» va «−» tugmalari bilan kattalashtiring."
         ]
       },

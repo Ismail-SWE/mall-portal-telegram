@@ -18,6 +18,12 @@ export const mapQuery = z.object({
   store: z.string().regex(/^[a-z0-9-]{0,50}$/).nullable().default("").catch(null),
   // Which of the two entrances (upstairs: escalators) the way begins at. Not given = the nearer one.
   from: z.enum(["1", "2"]).optional().catch(undefined),
+  // The place beside which the visitor stands: a zone ("z-1-03") or a service room ("r-1-bank"). It wins over "from".
+  at: z.string().regex(/^[zr]-\d{1,2}-[a-z0-9-]{1,50}$/).optional().catch(undefined),
+  // The visitor is showing where they stand, on this floor. "store", or "floor" and "room", stay the place they want to go to.
+  pick: floor,
+  // They stand on another floor than that place: 1 = show the way to the escalators first.
+  first: z.literal("1").optional().catch(undefined),
   // A service room of that floor. Unknown or impossible ("") = none is chosen: rooms belong to the drawing, nobody has an old link to them.
   room: z.string().regex(/^[a-z0-9-]{1,50}$/).optional().catch(""),
 });

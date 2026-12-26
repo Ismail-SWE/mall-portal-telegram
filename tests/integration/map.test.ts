@@ -175,8 +175,8 @@ describe("the way to the store", () => {
     const first = await page("/uz/map?store=dior");
     const [, route] = drawing(first).match(/data-store="dior"[^>]* data-near="0" data-routes="([^"|]+)\|/)!;
     expect(first).toContain(`<polyline points="${route}"/>`);
-    expect(first).toMatch(/class="legend-route">Kirishdan/);
-    expect(await page("/uz/map?store=starbucks")).toMatch(/class="legend-route">Eskalatordan/);
+    expect(first).toMatch(/class="legend-route"[^>]*>Kirishdan/);
+    expect(await page("/uz/map?store=starbucks")).toMatch(/class="legend-route"[^>]*>Eskalatordan/);
   });
 
   it("begins at the entrance that the visitor chose, also without JavaScript", async () => {
@@ -206,7 +206,78 @@ describe("the way to the store", () => {
   it("is hidden until a store is chosen", async () => {
     const html = await page("/uz/map?floor=2");
     expect(html).toContain('<g class="route" aria-hidden="true" hidden>');
-    expect(html).toContain('class="legend-route" hidden');
+    expect(html).toMatch(/class="legend-route"[^>]* hidden/);
+  });
+});
+
+describe("the visitor shows where they stand", () => {
+  const plain = async (path: string, status = 200) => (await page(path, status)).replaceAll("&amp;", "&");
+  const way = (html: string, shape = "wide") => drawing(html, shape).match(/<g class="route"[^>]*>\s*<polyline points="([^"]*)"/)![1]!;
+  const dot = (html: string, shape = "wide") => drawing(html, shape).match(/<g class="here" transform="translate\(([^)]+)\)" aria-hidden="true">/)?.[1];
+  const pinOf = (html: string, at: string, shape = "wide") => attribute(drawing(html, shape).match(new RegExp(`<a [^>]*data-at="${at}"[^>]*>`))![0], "data-pin");
+  const ends = (points: string) => [points.split(" ")[0]!.replace(",", " "), points.split(" ").at(-1)!.replace(",", " ")];
+
+  it("the way begins beside that store or room, in both drawings", async () => {
+    for (const at of ["z-1-03", "r-1-toilet-2", "r-1-taxi"]) {
+      const html = await plain(`/uz/map?store=chicco&at=${at}`);
+      expect(chosen(html).map(([slug]) => slug)).toEqual(["chicco"]);
+      for (const shape of ["wide", "phone"]) {
+        expect(dot(html, shape), at).toBe(pinOf(html, at, shape));
+        expect(ends(way(html, shape)), at).toEqual([pinOf(html, at, shape), pinOf(html, mapZones.chicco![1], shape)]);
+      }
+      expect(html).toMatch(/legend-route"[^>]*>Sizdan yo&#x27;l</);
+    }
+    const html = await plain("/ru/map?store=chicco&at=z-1-03");
+    expect(html).toContain("<span>Рядом: Mothercare</span>");
+    expect(html).toContain('href="/ru/map?floor=2&at=z-1-03"');
+    expect(html).toContain('id="switch" href="/uz/map?store=chicco&at=z-1-03"');
+  });
+
+  it("works without JavaScript: button, place, goal", async () => {
+    const before = await plain("/uz/map?store=chicco");
+    const [, button] = before.match(/class="map-here" href="([^"]+)"/)!;
+    const picking = await plain(button!);
+    expect(picking).toContain("data-picking");
+    expect(picking).toMatch(/data-note="pick"><span>/);
+    const link = attribute(placesOf(picking).find((tag) => tag.includes('data-store="mothercare"'))!, "href")!;
+    expect(link).toBe("/uz/map?store=chicco&at=z-1-03");
+    expect(dot(await plain(link))).toBeDefined();
+  });
+
+  it("on another floor than the goal: first to the escalators, then on from the same ones", async () => {
+    // Nike is upstairs. The visitor looks for themselves on the ground floor, and the goal is not forgotten.
+    const picking = await plain("/uz/map?store=nike&pick=1");
+    expect(openFloor(picking) ?? "1").toBe("1");
+    const link = attribute(placesOf(picking).find((tag) => tag.includes('data-store="gucci"') || tag.includes('data-store="mothercare"'))!, "href")!;
+    expect(link).toMatch(/^\/uz\/map\?store=nike&at=z-1-\d\d&first=1$/);
+
+    const first = await plain(link);
+    expect(dot(first)).toBeDefined();
+    expect(first).toContain("<h2>Nike</h2>");
+    const [, hall] = first.match(/data-note="change"[^>]*><span>(\d)-eskalator yoki lift orqali 2-qavatga/)!;
+    const second = await plain(first.match(/data-note="change"[\s\S]*?<a href="([^"]+)"/)![1]!);
+    expect(chosen(second)).toEqual([["nike", "z-2-02"]]);
+    expect(dot(second)).toBeUndefined();
+    expect(second).toContain(`<span>Siz hozir: 1-qavat. Avval ${hall}-eskalatorgacha boring.</span>`);
+    for (const shape of ["wide", "phone"]) expect(ends(way(first, shape))[1]).toBe(ends(way(second, shape))[0]);
+  });
+
+  it("a link with only the visitor's place opens their floor and chooses no goal (a QR code could hold it)", async () => {
+    const html = await plain("/uz/map?at=z-2-02");
+    expect(html).toMatch(/map\?floor=2&at=z-2-02" aria-current="true"/);
+    expect(chosen(html)).toEqual([]);
+    expect(dot(html)).toBeDefined();
+    expect(html).toContain("<span>Nike yonida</span>");
+    // A place without a store has only its number.
+    expect(await plain("/uz/map?at=z-1-14")).toMatch(/<span>\d+-joy yonida<\/span>/);
+  });
+
+  it("an unknown or impossible place counts as not given", async () => {
+    for (const at of ["z-1-99", "z-9-01", "r-1-gym", "entrance-0", "%3Cscript%3E", "z-1-03&at=z-1-04"]) {
+      const html = await plain(`/uz/map?store=dior&at=${at}`);
+      expect(dot(html), at).toBeUndefined();
+      expect(html, at).toMatch(/data-from="1" aria-current="true"/);
+    }
   });
 });
 

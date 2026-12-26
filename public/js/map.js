@@ -17,7 +17,8 @@ function robotStepsAside(...parts) {
   for (const part of parts) watch.observe(part);
 }
 
-export function setUpMap(root) {
+// "load" opens another address of the map: a new page, or on the home page the same box again.
+export function setUpMap(root, load = (url) => location.assign(url)) {
   const view = root.querySelector(".map-view");
   // The floor is there twice, wide and high for a phone (floorPlan.ts); the screen shows one of them.
   const plans = [...view.querySelectorAll(".plan")];
@@ -38,7 +39,19 @@ export function setUpMap(root) {
   // Choosing a store or a room. "go" is the end of its address: "store=dior", "floor=1&room=bank".
   let chosen = root.querySelector("a[data-go][aria-current]")?.dataset.go;
   // "1" or "2" after the visitor has said where they are; until then every way begins at the nearer entrance or escalator.
-  let from = root.querySelector(".map").dataset.from;
+  const map = root.querySelector(".map");
+  let from = map.dataset.from;
+  // The place beside which the visitor stands ("z-1-03"), after they have shown it with the button "I am here". It wins over "from".
+  let here = map.dataset.at;
+  // The place to go to, while another floor is shown: the visitor looks for themselves there, or walks to the escalators.
+  let elsewhere = map.dataset.elsewhere;
+  let picking = map.hasAttribute("data-picking");
+  let latest = 0;
+  const hereButton = root.querySelector(".map-here");
+  const path = hereButton.getAttribute("href").split("?")[0];
+  const [pickNote, changeNote] = ["pick", "change"].map((name) => root.querySelector(`[data-note="${name}"]`));
+  const cancel = pickNote.querySelector("a");
+  const thisFloor = root.querySelector(".map-floors [aria-current]").dataset.floor;
   const inPlan = (go, drawing = plan) => [...drawing.querySelectorAll("a[data-go]")].find((link) => link.dataset.go === go);
 
   function choose(go) {
@@ -52,6 +65,7 @@ export function setUpMap(root) {
     details.replaceChildren(template.content.cloneNode(true));
 
     chosen = go;
+    elsewhere = undefined;
     drawWay();
 
     if (root !== document) return true;
@@ -63,16 +77,26 @@ export function setUpMap(root) {
 
   function drawWay() {
     const place = chosen && inPlan(chosen);
-    const start = from ?? (place && String(Number(place.dataset.near) + 1));
-    for (const link of root.querySelectorAll(".map-starts a")) {
+    // Which of the ways of the place: from the visitor, from the entrance they chose or from the nearer one.
+    const start = here ? "3" : (from ?? (place && String(Number(place.dataset.near) + 1)));
+    for (const link of root.querySelectorAll(".map-starts a[data-from]")) {
       if (link.dataset.from === start) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
     }
-    // For a new tab, where this file does not catch the click.
-    const now = chosen ?? new URL(root.querySelector(".map-floors [aria-current]").href).searchParams.toString();
-    for (const link of root.querySelectorAll("a[data-from]")) {
-      link.setAttribute("href", `${link.getAttribute("href").split("?")[0]}?${now.replace(/&from=\d/, "")}&from=${link.dataset.from}`);
-    }
+    if (here || picking) hereButton.setAttribute("aria-current", "true");
+    else hereButton.removeAttribute("aria-current");
+    if (!here) hereButton.querySelector("span").textContent = hereButton.dataset.label;
+    writeLinks();
+
+    // The place is on another floor than the visitor: first to the escalators.
+    const hall = here && place?.dataset.hall;
+    changeNote.hidden = picking || !hall;
+    if (hall) changeNote.querySelector("span").textContent = changeNote.dataset.text.replace("{hall}", changeNote.dataset.halls.split("|")[hall - 1]);
+
+    const spot = here && [...plan.querySelectorAll("a[data-at]")].find((link) => link.dataset.at === here);
+    wayLegend.textContent = spot ? wayLegend.dataset.here : wayLegend.dataset.start;
+    // Not among the places of this floor: the dot stays as the server drew it (a free place, or another floor).
+    if (spot || !here) showDot(spot);
 
     wayLegend.toggleAttribute("hidden", !place);
     // In both drawings, so that turning the phone keeps the way.
@@ -95,24 +119,95 @@ export function setUpMap(root) {
     }
   }
 
+  // The blue dot in front of the place where the visitor stands.
+  function showDot(spot) {
+    for (const drawing of plans) {
+      const dot = drawing.querySelector(".here");
+      dot.toggleAttribute("hidden", !spot);
+      if (spot) dot.setAttribute("transform", `translate(${inPlan(spot.dataset.go, drawing).dataset.pin})`);
+    }
+  }
+
+  // Links that this file does not catch: another floor, and everything in a new tab.
+  function writeLinks() {
+    const start = here ? `&at=${here}` : from ? `&from=${from}` : "";
+    const goal = elsewhere ?? chosen;
+    const now = goal ?? `floor=${thisFloor}`;
+    for (const link of root.querySelectorAll(".map-floors a")) {
+      const { floor } = link.dataset;
+      link.setAttribute("href", `${path}?${picking ? `${goal ? `${goal}&` : ""}pick=${floor}` : `floor=${floor}`}${start}`);
+    }
+    for (const link of root.querySelectorAll("a[data-from]")) link.setAttribute("href", `${path}?${now}&from=${link.dataset.from}`);
+    hereButton.setAttribute("href", `${path}?${now}&pick=${thisFloor}${start}`);
+    cancel.setAttribute("href", `${path}?${now}${start}`);
+    if (!elsewhere) changeNote.querySelector("a").setAttribute("href", `${path}?${now}${start}&first=1`);
+  }
+
+  // "I am here" was pressed: the next tap on a place says where the visitor stands, not where they want to go.
+  function pick(on) {
+    picking = on;
+    map.toggleAttribute("data-picking", on);
+    pickNote.hidden = !on;
+    if (on) showCard(false);
+    drawWay();
+  }
+
+  // The visitor stands beside this place. The server works out the ways from there; only they are taken from its page, so the
+  // zoom and the card stay as they are.
+  async function standAt(spot) {
+    const at = spot.dataset.at;
+    if (elsewhere) return load(`${path}?${elsewhere}&at=${at}&first=1`);
+    const url = `${path}?${chosen ?? `floor=${thisFloor}`}&at=${at}`;
+    const mine = ++latest;
+    pick(false);
+    // At once, while the ways are on their way.
+    showDot(spot);
+    map.setAttribute("aria-busy", "true");
+    try {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`Map: ${response.status}`);
+      const page = new DOMParser().parseFromString(await response.text(), "text/html");
+      // Meanwhile the visitor has shown another place or an entrance.
+      if (mine !== latest) return;
+      for (const [index, drawing] of [...page.querySelectorAll(".plan")].entries()) {
+        for (const place of drawing.querySelectorAll("a[data-go]")) {
+          const same = inPlan(place.dataset.go, plans[index]);
+          if (same) same.dataset.routes = place.dataset.routes;
+        }
+      }
+      here = at;
+      from = undefined;
+      hereButton.querySelector("span").textContent = page.querySelector(".map-here span").textContent;
+      for (const link of root.querySelectorAll("a[data-hall]")) delete link.dataset.hall;
+      drawWay();
+      keepAddress();
+      showAll();
+    } catch {
+      if (mine === latest) load(url);
+    } finally {
+      if (mine === latest) map.removeAttribute("aria-busy");
+    }
+  }
+
   // The address can be shared, and the other language opens the same store.
   function keepAddress() {
     if (root !== document) return;
     const query = new URLSearchParams(chosen ?? location.search);
-    if (from) query.set("from", from);
+    for (const name of ["from", "at", "pick", "first"]) query.delete(name);
+    if (here) query.set("at", here);
+    else if (from) query.set("from", from);
     history.replaceState(history.state, "", `${location.pathname}?${query}`);
     languageSwitch.href = `${languageSwitch.pathname}?${query}`;
   }
 
-  // The visitor says where they stand: the same place, another way.
+  // The visitor stands at an entrance (upstairs: at the escalators): the same place, another way.
   function startAt(number) {
+    if (elsewhere) return load(`${path}?${elsewhere}&from=${number}`);
+    latest++;
+    map.removeAttribute("aria-busy");
     from = number;
-    for (const link of root.querySelectorAll(".map-floors a")) {
-      const url = new URL(link.href);
-      url.searchParams.set("from", from);
-      link.href = url;
-    }
-    drawWay();
+    here = undefined;
+    pick(false);
     keepAddress();
     showAll();
   }
@@ -141,12 +236,26 @@ export function setUpMap(root) {
   close.addEventListener("click", () => showCard(false));
 
   root.addEventListener("click", (event) => {
-    const link = event.target.closest?.("a[data-go], a[data-from]");
+    const link = event.target.closest?.("a[data-go], a[data-from], .map-here, [data-note=pick] a");
     // With these keys the visitor wants a new tab.
     if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey) return;
     if (link.dataset.from) {
       event.preventDefault();
       startAt(link.dataset.from);
+      return;
+    }
+    if (link === hereButton || link === cancel) {
+      // Back to the floor of the place to go to: the link leads there.
+      event.preventDefault();
+      if (picking && elsewhere) load(cancel.getAttribute("href"));
+      else pick(link === hereButton && !picking);
+      return;
+    }
+    if (picking) {
+      const spot = inPlan(link.dataset.go);
+      if (!spot) return;
+      event.preventDefault();
+      standAt(spot);
       return;
     }
     if (!choose(link.dataset.go)) return;

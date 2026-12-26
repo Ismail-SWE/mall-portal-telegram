@@ -12,16 +12,21 @@
   </div>
   {{/if}}
 
-  <div class="map" id="map"{{#if from}} data-from="{{from}}"{{/if}}>
+  <div class="map" id="map"{{#if at}} data-at="{{at}}"{{else if from}} data-from="{{from}}"{{/if}}{{#if elsewhere}} data-elsewhere="{{elsewhere}}"{{/if}}{{#if picking}} data-picking{{/if}}>
     <div class="map-frame">
       <div class="map-bar">
         <nav class="map-switch map-floors" aria-label="{{t.map.floors}}">
-          {{#each floors}}<a href="{{url}}"{{#if selected}} aria-current="true"{{/if}}>{{name}}</a>{{/each}}
+          {{#each floors}}<a data-floor="{{number}}" href="{{url}}"{{#if selected}} aria-current="true"{{/if}}>{{name}}</a>{{/each}}
         </nav>
         <nav class="map-switch map-starts" aria-label="{{t.map.from}}">
           <span aria-hidden="true">{{t.map.from}}</span>
           {{#each begin}}<a href="{{url}}" data-from="{{number}}"{{#if selected}} aria-current="true"{{/if}}>{{name}}</a>{{/each}}
+          <a class="map-here" href="{{pickUrl}}" data-label="{{t.map.here}}"{{#if at}} aria-current="true"{{else if picking}} aria-current="true"{{/if}}>{{> icon id="here"}}<span>{{#if at}}{{atName}}{{else}}{{t.map.here}}{{/if}}</span></a>
         </nav>
+      </div>
+      <div role="status">
+        <p class="map-note" data-note="pick"{{#unless picking}} hidden{{/unless}}><span>{{t.map.pick}}</span> <a href="{{cancelUrl}}">{{t.map.cancel}}</a></p>
+        <p class="map-note" data-note="change" data-text="{{change.template}}" data-halls="{{change.halls}}"{{#if change.hidden}} hidden{{/if}}><span>{{change.text}}</span> <a href="{{change.url}}">{{change.link}}</a></p>
       </div>
       <div class="map-view">
         {{#each drawings}}{{> map-plan}}{{/each}}
@@ -31,14 +36,21 @@
         <button type="button" data-zoom="reset" aria-label="{{t.map.reset}}">{{> icon id="reset"}}</button>
         <button type="button" data-zoom="in" aria-label="{{t.map.zoomIn}}">{{> icon id="plus"}}</button>
       </div>
-      <p class="map-legend muted"><span class="legend-route"{{#unless target}} hidden{{/unless}}>{{#if ground}}{{t.map.routeEntrance}}{{else}}{{t.map.routeEscalator}}{{/if}}</span><span class="legend-sale">{{t.map.promotion}}</span><span class="legend-free">{{t.map.free}}</span></p>
+      <p class="map-legend muted"><span class="legend-route" data-start="{{#if ground}}{{t.map.routeEntrance}}{{else}}{{t.map.routeEscalator}}{{/if}}" data-here="{{t.map.routeHere}}"{{#unless way}} hidden{{/unless}}>{{#if onThisFloor}}{{t.map.routeHere}}{{else}}{{#if ground}}{{t.map.routeEntrance}}{{else}}{{t.map.routeEscalator}}{{/if}}{{/if}}</span><span class="legend-sale">{{t.map.promotion}}</span><span class="legend-free">{{t.map.free}}</span></p>
     </div>
 
     {{!-- map.js makes a card of it that slides up from the bottom of a phone. --}}
     <div class="map-card">
     <button class="map-close" type="button" aria-label="{{t.map.close}}" hidden>{{> icon id="close"}}</button>
     <div class="map-store" id="map-store" aria-live="polite">
-      {{#if chosen}}{{> map-store chosen}}{{else if chosenRoom}}{{> map-room chosenRoom}}{{else}}
+      {{#if chosen}}{{> map-store chosen}}{{else if chosenRoom}}{{> map-room chosenRoom}}{{else if goalName}}
+      <div class="map-store-text">
+        {{> icon id="pin"}}
+        <p class="map-place">{{goalFloor}}</p>
+        <h2>{{goalName}}</h2>
+        <p class="muted">{{change.text}}</p>
+      </div>
+      {{else}}
       <div class="map-store-text">
         {{> icon id="pin"}}
         <h2>{{t.map.choose}}</h2>
