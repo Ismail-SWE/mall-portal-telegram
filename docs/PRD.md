@@ -212,8 +212,11 @@ chiqadigan sahifa yo'q. Avtomatik testlar `tests/` da. **Haqiqiy telefon** ustun
 | F17 | `adminContent`: "is not saved when its record cannot be saved", "history" | jonli panelda telefon o'zgarishi tarixda ko'rindi | shart emas |
 | F24 | `shopper`: "explains the same things in both languages" | `/uz/help`, `/ru/help`, `docs/ADMIN_GUIDE.md` bor | boshqa odam sinashi kutilmoqda |
 | F25 | `journeyPlan`, `journey`, `journey.test.js`, `bot` | 0.6.0: Gucci, Prada, LEGO, Nike tanlandi, ikki qavat, "Bordim" bilan oxirigacha; uz va ru, 360 px, skriptsiz ham; noto'g'ri manzil xato bermaydi | jonli botda ishladi (2026-12-26) |
+| F26 | `forYou` (unit va integration) | 1.3.0: ikki savol 360 px da o'zi ochildi, javobdan keyin "Siz uchun" va tayyor yo'l chiqdi, qayta yuklaganda savol takrorlanmadi; uz va ru | kutilmoqda |
 
 0.6.0 chiqqach (2026-12-26, 16:40) xarita 24/24, 18 ta sahifa va tezlik qayta tekshirildi: natija bir xil. Shopping Journey sahifasi: Performance 100, Accessibility 93 (1.0.0 da tuzatildi).
+
+1.3.0 chiqqach (2026-12-26, 20:47) jonli saytda 18 ta sahifa, 24/24 do'kon, Shopping Journey (uz, ru) va Mini App qayta tekshirildi: xato yo'q. Bosh sahifa Lighthouse: 100/100/100/100.
 
 **Tezlik** (mobil Lighthouse, jonli sayt, bittadan o'lchov, maqsad ≥ 80): bosh sahifa 100, katalog 99, xarita 100, do'kon 100, aksiyalar 100.
 Accessibility 97–100, Best Practices va SEO 100. Batafsil: `docs/design/README.md`.
