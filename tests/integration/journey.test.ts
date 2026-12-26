@@ -107,7 +107,7 @@ describe("the way", () => {
   it("a click on the wide drawing adds a store or takes it out, but never touches a visited one", async () => {
     const html = await page("?stores=gucci,lego&done=gucci&from=1");
     const drawn = (shape: string) => html.slice(html.indexOf(`plan-${shape}"`)).split("</svg>")[0]!;
-    const steps = [...drawn("wide").matchAll(/<a href="\/uz\/journey([^"]+)" data-step tabindex="-1">\s*<g class="journey-place/g)].map((match) => match[1]!);
+    const steps = [...drawn("wide").matchAll(/<a href="\/uz\/journey([^"]+)" data-step tabindex="-1" aria-hidden="true">\s*<g class="journey-place/g)].map((match) => match[1]!);
     const choices = steps.map((step) => new URLSearchParams(step).get("stores"));
     expect(choices).toContain("gucci,lego,prada");
     expect(choices).toContain("gucci");
@@ -126,7 +126,7 @@ describe("the way", () => {
   it("the drawing offers no ninth store", async () => {
     const full = "gucci,prada,lego,dior,chanel,adidas,chicco,ecco";
     const html = await page(`?stores=${full}&from=1`);
-    const choices = [...html.matchAll(/<a href="\/uz\/journey([^"]+)" data-step tabindex="-1">\s*<g class="journey-place/g)].map((match) => new URLSearchParams(match[1]).get("stores")!.split(",").length);
+    const choices = [...html.matchAll(/<a href="\/uz\/journey([^"]+)" data-step tabindex="-1" aria-hidden="true">\s*<g class="journey-place/g)].map((match) => new URLSearchParams(match[1]).get("stores")!.split(",").length);
     // In both drawings.
     expect(choices).toHaveLength(16);
     expect(new Set(choices)).toEqual(new Set([7]));

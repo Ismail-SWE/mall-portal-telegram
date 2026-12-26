@@ -4,18 +4,18 @@
   {{#each begin}}
   <g transform="translate({{x}} 0)">
     {{#if ../phone}}
-    {{#if hallUrl}}<a href="{{hallUrl}}" data-step tabindex="-1">{{/if}}<g class="journey-hall{{#if used}} used{{/if}}" transform="translate({{hall}} 0)"><rect x="-85" y="568" width="170" height="204" rx="22"/><path d="M-28 720v-100m-24 24 24-24 24 24M28 620v100m-24-24 24 24 24-24"/></g>{{#if hallUrl}}</a>{{/if}}
-    {{#if ground}}{{#if fromUrl}}<a href="{{fromUrl}}" data-step tabindex="-1">{{/if}}<rect x="-90" y="1290" width="180" height="65" fill="none" pointer-events="all"/><path class="plan-door" d="M-48 1335h96"/>{{#if fromUrl}}</a>{{/if}}{{/if}}
+    {{#if hallUrl}}<a href="{{hallUrl}}" data-step tabindex="-1" aria-hidden="true">{{/if}}<g class="journey-hall{{#if used}} used{{/if}}" transform="translate({{hall}} 0)"><rect x="-85" y="568" width="170" height="204" rx="22"/><path d="M-28 720v-100m-24 24 24-24 24 24M28 620v100m-24-24 24 24 24-24"/></g>{{#if hallUrl}}</a>{{/if}}
+    {{#if ground}}{{#if fromUrl}}<a href="{{fromUrl}}" data-step tabindex="-1" aria-hidden="true">{{/if}}<rect x="-90" y="1290" width="180" height="65" fill="none" pointer-events="all"/><path class="plan-door" d="M-48 1335h96"/>{{#if fromUrl}}</a>{{/if}}{{/if}}
     {{else}}
-    {{#if hallUrl}}<a href="{{hallUrl}}" data-step tabindex="-1">{{> map-hall name=hallName}}</a>{{else}}{{> map-hall name=hallName}}{{/if}}
-    {{#if ground}}{{#if fromUrl}}<a href="{{fromUrl}}" data-step tabindex="-1">{{/if}}<g class="plan-entrance"><rect x="-75" y="1100" width="150" height="150" fill="none" pointer-events="all"/><path class="plan-door" d="M-60 1120h120"/><path class="plan-arrow" d="M0 1242v-52m-22 22 22-22 22 22"/><text y="1170">{{name}}</text></g>{{#if fromUrl}}</a>{{/if}}{{/if}}
+    {{#if hallUrl}}<a href="{{hallUrl}}" data-step tabindex="-1" aria-hidden="true">{{> map-hall name=hallName}}</a>{{else}}{{> map-hall name=hallName}}{{/if}}
+    {{#if ground}}{{#if fromUrl}}<a href="{{fromUrl}}" data-step tabindex="-1" aria-hidden="true">{{/if}}<g class="plan-entrance"><rect x="-75" y="1100" width="150" height="150" fill="none" pointer-events="all"/><path class="plan-door" d="M-60 1120h120"/><path class="plan-arrow" d="M0 1242v-52m-22 22 22-22 22 22"/><text y="1170">{{name}}</text></g>{{#if fromUrl}}</a>{{/if}}{{/if}}
     {{/if}}
   </g>
   {{/each}}
   {{#each rooms}}<rect class="journey-room" x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}" rx="22"/>{{/each}}
   {{#each places}}
   {{#if name}}
-  {{#if url}}<a href="{{url}}" data-step tabindex="-1">{{/if}}
+  {{#if url}}<a href="{{url}}" data-step tabindex="-1" aria-hidden="true">{{/if}}
   <g class="journey-place{{#if visited}} visited{{else if stop}} stop{{/if}}{{#if quiet}} quiet{{/if}}">
     <rect x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}" rx="22"/>
     <text class="place-name" transform="translate({{centre.x}} {{centre.y}})" font-size="{{name.size}}">{{#each name.lines}}<tspan x="0" y="{{y}}">{{text}}</tspan>{{/each}}</text>
