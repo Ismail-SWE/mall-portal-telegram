@@ -121,15 +121,21 @@ export const isOnPlan = ({ floor, zoneId }: Pick<Stop, "floor" | "zoneId">) => n
 const lengthBetween = (floor: FloorKey, from: string, to: string) =>
   shapes.reduce((sum, shape) => sum + wayBetween(floor, from, to, shape).length, 0);
 
+type Order = { order: Stop[]; length: number };
 // All orders of the stores of one floor. "end" is where the visitor has to be afterwards, if that matters.
-function bestOrder(floor: FloorKey, from: string, stops: Stop[], end?: string): { order: Stop[]; length: number } {
+// "known" keeps the answers of this one search: whoever stands at Prada with LEGO and Ecco left goes on in the same way, whatever came before.
+function bestOrder(floor: FloorKey, from: string, stops: Stop[], end?: string, known = new Map<string, Order>()): Order {
   if (stops.length === 0) return { order: [], length: end ? lengthBetween(floor, from, end) : 0 };
-  let best = { order: [] as Stop[], length: Infinity };
+  const question = `${from} ${stops.map(({ zoneId }) => zoneId).join()}`;
+  const answer = known.get(question);
+  if (answer) return answer;
+  let best: Order = { order: [], length: Infinity };
   for (const stop of stops) {
-    const rest = bestOrder(floor, stop.zoneId, stops.filter((other) => other !== stop), end);
+    const rest = bestOrder(floor, stop.zoneId, stops.filter((other) => other !== stop), end, known);
     const length = lengthBetween(floor, from, stop.zoneId) + rest.length;
     if (length < best.length) best = { order: [stop, ...rest.order], length };
   }
+  known.set(question, best);
   return best;
 }
 
