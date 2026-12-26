@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-26 — 1.3.0 goes live before the submission
+Why: the developer looked at it on localhost, approved it and asked for the release now, after hearing that the mentors will grade the live site and that a real phone and Telegram were not tried yet. No change of old data and no new webhook settings; counting starts only with `STATS=on`. This supersedes the earlier choice to keep 1.0.2 until the grading is over.
+Rejected: waiting for the end of the grading; releasing 1.1.0, 1.2.0 and 1.3.0 one by one (nobody would see the first two).
+Revisit when: something breaks on a phone: Instant Rollback to 1.0.2, or `FOR_YOU = false` in `src/lib/features.ts`.
+
 ## 2026-12-26 — The chart of the page views has its own time: 24 hours, 30 days, 12 weeks or 12 months
 Why: the developer asked for the page views by the hour above the visits, with a switch to day, week and month. With "7 days" chosen above, a week or a month would be a single point, so each step shows its own length, up to the last chosen day. Hours that have not come and days nobody counted are gaps, not zeros.
 Rejected: steps inside the chosen period only; adding up the same hour of all chosen days (easily taken for one day).

@@ -130,7 +130,7 @@ Bu versiyada (MVP, 0.x) **qilinmaydi**:
 |---|---|---|---|
 | 4 ta rol (superadmin, kontent-menejer, ijarachi, analitik) | Bitta Admin roli | 7 kun; qaror `decisions.md` | Rollar va huquqlar qo'shiladi |
 | Ijarachi kabineti va moderatsiya | Yo'q (P1) | Vaqt | Alohida bosqich |
-| Analitika (qidiruv, ko'rishlar, bosishlar) | Yo'q (P1) | Vaqt | KPI shu bilan o'lchanadi |
+| Analitika (qidiruv, ko'rishlar, bosishlar) | 1.3.0 dan bor (xarita issiqlik jadvali va aksiyalar hali yo'q) | Vaqt | KPI shu bilan o'lchanadi |
 | Mini App 2-bosqichda | MVP da, faqat ochiq ma'lumot | Telegram asosiy kanal (A7) | `initData` tekshiruvi shaxsiy amal bilan birga |
 | Qavatlarni admin to'liq boshqaradi | Nom va zona yorliqlari; hozircha 2 ta tayyor qavat, yangi qavat yaratish keyingi versiyada (dasturchi tasdiqladi, #18) | SVG chizma ishi | Admin'da chizma yuklash yoki zona muharriri |
 | 2FA, avtomatik backup, monitoring, 99,5% uptime | Yo'q | Bepul rejalar | Pullik tarif va monitoring |
@@ -246,5 +246,5 @@ Accessibility 97–100, Best Practices va SEO 100. Batafsil: `docs/design/README
 - **Qidiruv:** normallashtirish qoidalari noto'g'ri bo'lsa, xaridor do'konni topa olmaydi yoki ortiqcha natija chiqadi; 24 ta do'kon uchun test ro'yxati (do'kon, dokon, дўкон, şarf/sharf...) yoziladi.
 - **Xarita:** demo SVG rejani chizish va zonalarni do'konga bog'lash kutilganidan ko'p vaqt olishi mumkin.
 - **Telegram:** bot va Mini App HTTPS va haqiqiy telefonda sinovni talab qiladi; deploy erta bo'lishi kerak.
-- **TZ dan farq:** analitika, rollar, moderatsiya MVP da yo'q (audit log oddiy shaklda MVP da); buyurtmachi uchun sabablari `decisions.md` da.
+- **TZ dan farq:** rollar va moderatsiya yo'q, analitika 1.3.0 da qo'shildi (audit log oddiy shaklda MVP da); buyurtmachi uchun sabablari `decisions.md` da.
 - **Buyurtmachi javobsiz savollari:** `OPEN_QUESTIONS.md` #1–#10.

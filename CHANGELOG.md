@@ -17,6 +17,18 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-26 — "For you" and the statistics for the admin (1.3.0)
+Source: Khusniddin, 2026-12-26 ("Hozir chiqarish kerak"). 1.1.0 and 1.2.0 were steps on the branch and were not released on their own.
+
+### Added
+- Two short questions on the home page, and "For you": four stores, a promotion and a ready way that fit the answers. No registration; the answers stay in the browser.
+- "My interests": the answers can be changed or deleted at any time.
+- The admin panel has an Analytics page: visits, searches, the audience, every store and Shopping Journey, by channel and by days.
+- Page views by the hour, day, week and month.
+- Only sums are kept: no names, addresses, search texts or bot messages. Everybody can refuse, on the help page and under /help in the bot.
+- Counting is off until `STATS=on` is set on the server.
+- A small link to the admin panel in the footer of the home page.
+
 ## 2026-12-26 — Warmer buttons in the bot (1.0.2)
 Source: Khusniddin, 2026-12-26 ("telegram botdagi tugmalarni biroz iliqroq holatga keltirish iloji bormi shunchaki tugma emas")
 

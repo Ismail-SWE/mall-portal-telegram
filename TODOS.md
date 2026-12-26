@@ -1,5 +1,5 @@
 ## Now
-Phase 4 (Build), Stage 6: 1.0.0 is the first full release; results of the final check are in docs/PRD.md 9.2. Left: PORTFOLIO.md, the demo video, the last checks on a real phone, the submission form.
+Phase 4 (Build), Stage 6: 1.3.0 is the version for the submission; results of the final check are in docs/PRD.md 9.2. Left: PORTFOLIO.md, the demo video, the last checks on a real phone, the submission form.
 Before 2026-12-29: renew the temporary Atlas network access. Deadline: 2026-12-27 23:59 Tashkent.
 A 3D model of the building for Three.js is ready outside the repo (~/Desktop/mohir-mall-3d), not on the site.
 
@@ -16,10 +16,8 @@ A 3D model of the building for Three.js is ready outside the repo (~/Desktop/moh
 - [ ] After the live pictures are updated: delete public/img/demo/ and the old storefronts in public/img/3d/ (keep mall.webp)
 - [ ] Shopping Journey: try the bot search (reply) on a real phone
 - [ ] Decide with the developer whether and where the 3D building model goes on the site
-- [ ] 1.1.0: the developer looks at the Analytics page on localhost, then VERSION, CHANGELOG and README for the release (after the grading)
-- [ ] 1.1.0: on a Vercel preview with a test database and the test bot, send 20 messages and compare with the count
-- [ ] 1.2.0: the developer looks at the two questions, "For you" and "My interests" on localhost; then a look on a real phone and in Telegram
-- [ ] 1.3.0: the developer looks at the new Analytics pages (audience, stores, journeys, page views by the hour) on localhost
+- [ ] 1.3.0: set STATS=on in Vercel (Production) and redeploy, then compare 20 bot messages with the count
+- [ ] 1.3.0: a look at the two questions and "For you" on a real phone and in Telegram
 - [ ] 1.4.0: heatmap of the map, promotions and Telegram details on the Analytics page
 
 ## Phases
@@ -28,6 +26,7 @@ A 3D model of the building for Three.js is ready outside the repo (~/Desktop/moh
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Two questions, "For you" and the Analytics page of the admin (1.3.0)
 - [x] Warmer buttons in the bot (1.0.2)
 - [x] The whole promotion card can be pressed (1.0.1)
 - [x] Stage 6: final check of 0.6.0 with Shopping Journey, first full release (1.0.0)

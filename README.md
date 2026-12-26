@@ -2,10 +2,10 @@
 
 <p align="center">
   Savdo markazi uchun veb-portal, interaktiv qavat xaritasi, admin panel, Telegram bot va Mini App: xaridor kerakli do'konni 2–3 bosishda topadi.<br>
-  <sub>Version 1.0.2 · web + Telegram · Express 5, TypeScript, Handlebars, MongoDB, grammY</sub>
+  <sub>Version 1.3.0 · web + Telegram · Express 5, TypeScript, Handlebars, MongoDB, grammY</sub>
 </p>
 
-<p align="center"><b>Holat:</b> 1.0.2 jonli: do'konlar katalogi, qidiruv, aksiyalar, interaktiv qavat xaritasi, Shopping Journey va Telegram bot, o'zbek va rus tilida; admin panel · <a href="#part-2-for-engineers">For engineers</a></p>
+<p align="center"><b>Holat:</b> 1.3.0 jonli: do'konlar katalogi, qidiruv, aksiyalar, interaktiv qavat xaritasi, Shopping Journey, shaxsiy tavsiyalar va Telegram bot, o'zbek va rus tilida; admin panel · <a href="#part-2-for-engineers">For engineers</a></p>
 
 <p align="center">
   <a href="https://mall-portal-telegram.vercel.app/uz"><b>Jonli demo</b></a> · Telegram: <a href="https://t.me/MohirMall_bot">@MohirMall_bot</a> (<code>/start</code>)<br><br>
@@ -56,6 +56,13 @@ Tanlov faqat havolada turadi, bazaga yozilmaydi.
   <img src="docs/screenshots/journey-phone-0.6.0.webp" alt="Telefonda Shopping Journey: butun qavat, yo'l va keyingi do'kon bitta ekranda" width="240">
 </p>
 
+## "Siz uchun": ikki savol, mos do'konlar
+
+Bosh sahifa ikki narsani so'raydi: nima maqsadda keldingiz va qaysi kategoriyalar qiziq. Shunga qarab 4 ta do'kon, aksiya va
+tayyor yo'l taklif qiladi. Registratsiya yo'q, javob faqat brauzerda saqlanadi, uni istalgan payt o'zgartirish yoki o'chirish mumkin.
+
+<p align="center"><img src="docs/screenshots/for-you-1.3.0.webp" alt="Siz uchun bo'limi: mos do'konlar, aksiya va tayyor yo'l" width="720"></p>
+
 ## Telegram'dan chiqmasdan
 
 Botga "sharf" deb yozsangiz, mos do'konlarni topib beradi: rasmi, qavati va telefoni bilan. Menyuda kategoriyalar, aksiyalar,
@@ -69,6 +76,14 @@ so'rovda ko'rinadi. Muddati o'tgan aksiya o'zi yopiladi. Har bir o'zgarish kim, 
 o'zgarish ham saqlanmaydi. Rasmlar hozircha tayyor ro'yxatdan tanlanadi. Yo'riqnoma: [docs/ADMIN_GUIDE.md](docs/ADMIN_GUIDE.md).
 
 <p align="center"><img src="docs/screenshots/admin-stores-0.4.0.webp" alt="Admin panelda do'konlar ro'yxati: qidiruv, filtrlar va holat" width="720"></p>
+
+## Analitika: faqat umumiy sonlar
+
+Admin tashriflar, qidiruvlar, do'konlar, auditoriya va Shopping Journey sonlarini soat, kun, hafta va oy bo'yicha ko'radi. Ism, IP,
+qidiruv matni yoki bot xabari yozilmaydi, har kim statistikada qatnashmaslikni tanlashi mumkin. Ma'lumot bo'lmasa, sahifa shuni aytadi.
+Hisoblash `STATS=on` sozlamasi bilan yoqiladi, usiz hech narsa yozilmaydi.
+
+<p align="center"><img src="docs/screenshots/analytics-1.3.0.webp" alt="Analitika sahifasi, sinov raqamlari bilan" width="720"><br><sub>Rasmdagi raqamlar sinov uchun o'ylab topilgan.</sub></p>
 
 ---
 
@@ -84,6 +99,7 @@ Bitta Express ilovasi, bitta deploy (Vercel), bitta baza (MongoDB Atlas). Batafs
 - **Bot** (`src/bot/`, `POST /bot/webhook`): grammY, webhook `secret_token` bilan. Bitta chat daqiqasiga 40 ta so'rov yubora oladi.
 - **Mini App** (`public/js/telegram.js`): Telegram'ning skripti faqat Telegram ichida yuklanadi. Xaridor sahifalarida CSP: `src/middleware/shopperHeaders.ts`.
 - **Shopping Journey** (`src/lib/journeyPlan.ts`, `views/journey.hbs`, `public/js/journey.js`): Dijkstra va barcha tartiblarni solishtirish. `src/lib/features.ts` dagi `JOURNEY = false` uni sayt va botdan o'chiradi.
+- **Statistika** (`src/services/statsService.ts`, `statsReport.ts`): kunlik yig'indilar, takroriy to'plam bitta tranzaksiyada ushlanadi. Grafiklar serverda chizilgan SVG.
 - **Xarita** (`src/lib/floorPlan.ts`, `views/map.hbs`, `public/js/map.js`): serverda chizilgan inline SVG + @panzoom/panzoom (telefonda pinch-zoom). JavaScript'siz ham do'kon tanlanadi.
 
 ## Run it locally
@@ -111,7 +127,7 @@ Keyin <http://localhost:3000> ni oching. Baza uchun `.env.example` dan `.env` ya
 
 6 bosqich, 0.1.0 dan 1.0.0 gacha, muddat 2026-12-27: [docs/STAGES.md](docs/STAGES.md).
 
-TZ da bor, lekin bu versiyada yo'q: ijarachi kabineti va moderatsiya, analitika, 4 ta rol (bitta Admin roli bor), yangi qavat yaratish (2 ta tayyor qavat), 2FA va avtomatik zaxira. Mini App esa TZ dagi 2-bosqichdan oldinga olindi. Yana: admin rasm yuklamaydi, tayyor rasmlardan tanlaydi; bot faqat chat ID, til va oxirgi faollik vaqtini saqlaydi (180 kunda o'chadi, `/delete` bilan darhol o'chiriladi). Sabablari va to'liq ro'yxat: [PRD 7.1](docs/PRD.md).
+TZ da bor, lekin bu versiyada yo'q: ijarachi kabineti va moderatsiya, 4 ta rol (bitta Admin roli bor), yangi qavat yaratish (2 ta tayyor qavat), 2FA va avtomatik zaxira. Mini App esa TZ dagi 2-bosqichdan oldinga olindi. Yana: admin rasm yuklamaydi, tayyor rasmlardan tanlaydi; bot faqat chat ID, til, oxirgi faollik vaqti va statistikada qatnashmaslik tanlovini saqlaydi (180 kunda o'chadi, `/delete` bilan darhol o'chiriladi). Sabablari va to'liq ro'yxat: [PRD 7.1](docs/PRD.md).
 
 ## Docs
 

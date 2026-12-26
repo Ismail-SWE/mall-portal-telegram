@@ -13,6 +13,7 @@
 | `BOT_WEBHOOK_SECRET` | 32+ tasodifiy belgi (`openssl rand -hex 32`) | Vercel, `.env.live` |
 | `PUBLIC_BASE_URL` | Saytning `https://` manzili (admin formalari ham faqat shu manzildan qabul qilinadi) | Vercel, `.env.live`, `.env` |
 | `JWT_SECRET`, `CSRF_SECRET` | Ikki xil tasodifiy matn (`openssl rand -hex 32`). Bo'lmasa `/admin` 503 beradi, sayt ishlayveradi | Vercel (jonli), `.env` (lokal, boshqa qiymatlar) |
+| `STATS` | `on` bo'lsa tashriflar sanaladi (1.3.0 dan). Bo'sh yoki yo'q bo'lsa hech narsa yozilmaydi. O'zgartirgach Redeploy kerak | Vercel (Production), ixtiyoriy |
 | `ADMIN_SEED_EMAIL`, `ADMIN_SEED_PASSWORD` | Birinchi admin, parol 12+ belgi. Faqat `seed:admin` skripti o'qiydi | `.env`, `.env.live`; Vercel'ga **kiritilmaydi** |
 
 Haqiqiy qiymatlar faqat Vercel'da va Git'ga tushmaydigan `.env*` fayllarida. Namuna: `.env.example`.
@@ -78,6 +79,7 @@ Sinov botiga tegmaydi. Main Mini App manzilini @BotFather'da qo'lda kiriting: `/
 
 **Chegaralari** ([Vercel Instant Rollback](https://vercel.com/docs/instant-rollback)): Hobby rejada faqat bevosita oldingi deploy'ga qaytadi.
 Rollback baza ma'lumotini, environment o'zgaruvchilarini va webhook sozlamasini qaytarmaydi.
+1.3.0 dan 1.0.2 ga qaytilsa, `statDays` va `statReceipts` kolleksiyalari bazada qoladi va zarar qilmaydi (muddati tugab o'zi o'chadi).
 0.5.0 dan 0.4.0 ga qaytilsa, botda faqat `/start` va chatdagi menyu tugmasi ishlaydi, eski xabarlardagi tugmalar javob bermaydi.
 
 ## Zaxira va tiklash
