@@ -6,7 +6,7 @@ import { listStoreSlugs } from "../services/storeService.js";
 
 const PAGES = ["", "/stores", "/map", ...(JOURNEY ? ["/journey"] : []), "/promotions", "/about", "/help"];
 
-// The admin panel is not named here: this file is public and would only show the way to it. Its pages say "noindex" themselves.
+// The admin panel is not named here: a search engine that may not open its pages would not see that they say "noindex".
 export const showRobots: RequestHandler = (_req, res) => {
   const base = publicBaseUrl();
   // The page of Shopping Journey may be found, but every choice of stores has its own address: a search engine would never finish.

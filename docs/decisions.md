@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-26 — The home page links to the admin panel
+Why: the developer asked for a way in from the main page. The address was never a protection: the login, the limit of wrong passwords and the "noindex" of the panel stay as they are. A small link in the footer of the home page only, so that shoppers do not take it for a part of the shop.
+Rejected: a button in the menu (shoppers would press it and meet a password form); a link on every page.
+Revisit when: a real mall runs the site, or somebody locks the admin out on purpose (open question 24).
+
 ## 2026-12-26 — "For you" is a rule by category; the answers stay in the browser and travel in the address
 Why: there are 24 stores, four in each category, so a plain rule finds everything an AI could, and the mall can explain why a store is shown. The answers are kept in localStorage: no registration and no profile in the database. The home page stays one kept copy for everybody; the section is fetched by address, so equal answers share one copy. That address can appear in the logs of the hosting, therefore the window says that the answer is sent without a name. Four stores and one promotion (three for "discounts"), as in the design the developer approved; the plan had said up to six.
 ASSUMPTION: the order inside a category moves on every day, so that each store gets its turn.

@@ -436,3 +436,10 @@ describe("shared layout", () => {
     expect(await page("/uz")).toContain('href="/uz/map"');
   });
 });
+
+it("only the home page leads to the admin panel", async () => {
+  for (const [lang, name] of [["uz", "Admin panel"], ["ru", "Админ-панель"]]) {
+    expect((await request(app).get(`/${lang}`)).text).toContain(`<a href="/admin" rel="nofollow">${name}</a>`);
+    expect((await request(app).get(`/${lang}/stores`)).text).not.toContain('href="/admin"');
+  }
+});
