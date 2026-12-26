@@ -7,7 +7,6 @@ A 3D model of the building for Three.js is ready outside the repo (~/Desktop/moh
 - [ ] Delete public/img/photos/promo-lego*.webp (the LEGO promotion is hidden since 0.3.0)
 - [ ] Stage 3: try pinch, drag and tap on a real phone, also inside Telegram
 - [ ] Stage 5: try the Mini App on a real phone: our colours also in a dark Telegram, Back button, map from a store message
-- [ ] Stage 5: confirm that the Main Mini App address is set in @BotFather
 - [ ] Later: picture upload for the admin (Vercel Blob)
 - [ ] 0.2.6: open the bot on a real phone and check how fast it starts
 - [ ] After the winter: set SNOW to false in src/app.ts
@@ -22,6 +21,7 @@ A 3D model of the building for Three.js is ready outside the repo (~/Desktop/moh
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 5: the Main Mini App address is set in @BotFather (0.5.0)
 - [x] Stage 5: 0.5.0 released and tagged, webhook updated with scripts/set-webhook.ts, buttons tried on the live bot (0.5.0)
 - [x] Stage 5: a phone changed in the live panel shows on the site, in the bot and in the Mini App (0.5.0)
 - [x] Stage 4: live login works, a changed phone shows at once on the site and in the history (0.4.0)

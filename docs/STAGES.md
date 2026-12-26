@@ -163,7 +163,7 @@ PRD F11 qabul mezoni ochiq o'zgartiriladi. Login, audit va CSRF qisqartirilmaydi
 - [x] Bot menyusi: Do'kon topish (matn bilan qidirish **yoki kategoriya tanlash**), Aksiyalar, Qavatlar xaritasi, Biz haqimizda, Manzil va ish vaqti, Bog'lanish, Til
 - [x] Do'kon xabari: rasm, tavsif, qavat, telefon, Telegram + `web_app` tugmasi (to'liq HTTPS URL, tanlangan til bilan)
 - [x] `botChats` (faqat `chatId`, `lang`, `lastActiveAt`): TTL indeks 180 kun, `lastActiveAt` 24 soatda bir marta yangilanadi, "Ma'lumotimni o'chirish" tugmasi va `/delete`, bloklanganda o'chirish
-- [ ] BotFather: menyu tugmasi va Main Mini App = production URL
+- [x] BotFather: menyu tugmasi va Main Mini App = production URL
 - [x] `client/telegram.ts`: `ready()`, `expand()`, Telegram panellari sahifa rangida, safe-area, `BackButton` (ikki holat, ARCHITECTURE 5.5)
 - [x] `helmet` CSP: Telegram SDK va Blob domeni; oddiy brauzer va Telegram'da rasm va xarita ko'rinadi
 - [x] Bot matnlari uz/ru
