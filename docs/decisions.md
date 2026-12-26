@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-26 — The visitor shows on the map where they stand; the phone does not look for them
+Why: GPS is unreliable inside a building and cannot tell the floor. A tap on the nearest store or room is enough, works in every browser and in Telegram, and asks for no permission. The place is only in the address (`at=z-1-03`, `at=r-1-bank`): never saved, never counted. The ways come from the same net as Shopping Journey.
+Rejected: GPS (see above); Bluetooth beacons or Wi-Fi positioning (equipment in the building, and a browser cannot use them everywhere).
+Revisit when: the client wants printed QR codes (stage 2 of the TZ, PRD F20): such a code only has to hold an address with `at`.
+
 ## 2026-12-26 — The bot's buttons: one emoji each, green only for the main step
 Why: the developer wanted the buttons warmer. Telegram draws the buttons itself; a bot can choose the words, an emoji and since Bot API 9.4 one of three colours (blue, green, red). Green is the colour of the site, and one green button shows where to go. Older apps show it without the colour.
 Rejected: custom emoji icons in our own style (the owner of the bot needs Telegram Premium or a Fragment username); every button in a colour (then none stands out); red for deleting the data (it would be the loudest button of the menu).
