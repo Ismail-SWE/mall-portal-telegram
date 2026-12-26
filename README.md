@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://mall-portal-telegram.vercel.app/uz"><b>Jonli demo</b></a> · Telegram: <a href="https://t.me/MohirMall_bot">@MohirMall_bot</a> (<code>/start</code>)<br><br>
-  <img src="docs/screenshots/home-0.3.0.webp" alt="Bosh sahifa: Mohir Mall binosi, qidiruv, kategoriyalar" width="720"><br>
+  <img src="docs/screenshots/demo-1.3.0.webp" alt="Saytning harakatli ko'rinishi: bosh sahifa, Siz uchun, xarita, aksiyalar va do'konlar" width="720"><br>
   <img src="docs/screenshots/map-0.3.3.webp" alt="Qavat xaritasi: tanlangan do'kon, unga boradigan yo'l va do'kon ma'lumoti" width="720"><br>
   <img src="docs/screenshots/map-phone-0.3.2.webp" alt="Telefonda xarita va pastdan chiqqan do'kon kartochkasi" width="240">
   <img src="docs/screenshots/stores-0.2.5.webp" alt="Telefonda do'konlar katalogi va filtrlar" width="240">
