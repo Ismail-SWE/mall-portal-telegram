@@ -47,8 +47,8 @@ kirishdan biridan boshlash, xaritani telefonda kattalashtirish va qavatlarni alm
 boshqa xonalarni ham bosib topsa bo'ladi. Reja demo uchun o'ylab topilgan.
 
 <p align="center">
-  <img src="docs/screenshots/map-0.3.3.webp" alt="Qavat xaritasi: tanlangan do'kon, unga boradigan yo'l va do'kon ma'lumoti" width="720"><br>
-  <img src="docs/screenshots/map-phone-0.3.2.webp" alt="Telefonda xarita va pastdan chiqqan do'kon kartochkasi" width="240">
+  <img src="docs/screenshots/map-1.3.0.webp" alt="Qavat xaritasi: tanlangan do'kon, unga boradigan yo'l va do'kon ma'lumoti" width="76%">
+  <img src="docs/screenshots/map-phone-0.3.2.webp" alt="Telefonda xarita va pastdan chiqqan do'kon kartochkasi" width="22%">
 </p>
 
 ## Shopping Journey: bir necha do'konga bitta yo'l
@@ -58,8 +58,8 @@ qaysi eskalator orqali o'tishni aytadi. "Bordim" bosilganda keyingi do'konga yo'
 Tanlov faqat havolada turadi, bazaga yozilmaydi.
 
 <p align="center">
-  <img src="docs/screenshots/journey-0.6.0.webp" alt="Shopping Journey: xaritada raqamlangan do'konlar va yonida sayohat tartibi" width="720"><br>
-  <img src="docs/screenshots/journey-phone-0.6.0.webp" alt="Telefonda Shopping Journey: butun qavat, yo'l va keyingi do'kon bitta ekranda" width="240">
+  <img src="docs/screenshots/journey-0.6.0.webp" alt="Shopping Journey: xaritada raqamlangan do'konlar va yonida sayohat tartibi" width="75%">
+  <img src="docs/screenshots/journey-phone-0.6.0.webp" alt="Telefonda Shopping Journey: butun qavat, yo'l va keyingi do'kon bitta ekranda" width="22%">
 </p>
 
 ## "Siz uchun": ikki savol, mos do'konlar
