@@ -1,4 +1,4 @@
-import { type FloorKey, floorPlan, passages, type Point, type Shape, starts } from "./floorPlan.js";
+import { type FloorKey, floorPlan, passages, type Point, roomSpots, type Shape, starts, streets } from "./floorPlan.js";
 
 // Shopping Journey: the shortest way through several stores. floorPlan.ts knows the way to one place; here the same passages
 // become a net of points, so that a way can also begin at a store and go on to another floor.
@@ -26,7 +26,10 @@ const key = ({ x, y }: Point) => `${x} ${y}`;
 const nearestTo = (lines: readonly number[], value: number) =>
   lines.reduce((best, line) => (Math.abs(line - value) < Math.abs(best - value) ? line : best));
 
-// The net of one floor: the named places (zones, entrances, escalators) and which points are joined by a straight walk.
+// The name of a service room in the net and in the address of the map: "r-1-bank". Zones have such names already: "z-1-03".
+export const roomPlace = (floor: FloorKey, id: string) => `r-${floor.slice("floor-".length)}-${id}`;
+
+// The net of one floor: the named places (zones, rooms, entrances, escalators) and which points are joined by a straight walk.
 function buildNet(floor: FloorKey, shape: Shape) {
   const { along, across } = passages[shape];
   const joined = new Map<string, { to: Point; length: number }[]>();
@@ -49,7 +52,9 @@ function buildNet(floor: FloorKey, shape: Shape) {
     join(place, door);
   };
 
-  for (const { zoneId, side, pin } of floorPlan(floor, shape)) {
+  const rooms = roomSpots(floor, shape);
+  const inside = [...floorPlan(floor, shape), ...rooms.filter(({ side }) => side !== "outside").map(({ id, ...room }) => ({ ...room, zoneId: roomPlace(floor, id) }))];
+  for (const { zoneId, side, pin } of inside) {
     addTo(side === "left" || side === "right" || side === "middle" ? "down" : "over", zoneId, pin);
   }
   for (const side of [0, 1] as const) {
@@ -58,6 +63,18 @@ function buildNet(floor: FloorKey, shape: Shape) {
     addTo(passage, hall(side), starts[shape]["floor-2"][side]);
     if (floor === GROUND) addTo(passage, entrance(side), starts[shape][GROUND][side]);
   }
+
+  // What is outside stands along the street, and only the two doors lead there.
+  const street = streets[shape];
+  const outside = rooms.filter(({ side }) => side === "outside");
+  for (const { id, pin } of outside) {
+    places.set(roomPlace(floor, id), pin);
+    join(pin, { x: pin.x, y: street });
+  }
+  const doors = starts[shape][floor].map(({ x, y }) => ({ x, y: floor === GROUND ? y : Math.max(...across) }));
+  for (const door of doors) join(door, { x: door.x, y: street });
+  const corners = [...doors, ...outside.map(({ pin }) => pin)].map(({ x }) => ({ x, y: street })).sort((a, b) => a.x - b.x);
+  corners.slice(1).forEach((point, index) => join(corners[index]!, point));
 
   for (const [lines, axis] of [[down, "y"], [over, "x"]] as const) {
     for (const points of lines.values()) {
