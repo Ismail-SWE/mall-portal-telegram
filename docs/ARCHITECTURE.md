@@ -250,6 +250,7 @@ do'kon tushirib qoldiriladi va bu aytiladi. `public/js/journey.js` keyingi qadam
 | `/admin/stores`, `/admin/categories`, `/admin/promotions` | Ro'yxat, `new`, `:id` (tahrir), `POST :id/show`, `POST :id/hide`, `POST :id/delete` | F11 |
 | `/admin/floors` | Qavat nomi va zona yorliqlari, zonalar bandligi | F11 (toraytirilgan, #18) |
 | `GET/POST /admin/settings` | Savdo markazi ma'lumotlari | F11 |
+| `GET /admin/analytics`, `POST /admin/analytics/browser` | Statistika; shu brauzerni hisobdan chiqarish yoki qaytarish | F14 |
 | `GET /admin/audit` | Audit log (sahifalangan, eng yangisi tepada) | F17 |
 
 ### 4.3 Telegram
@@ -349,7 +350,11 @@ ishonchli manba emas ([Telegram](https://core.telegram.org/bots/webapps#validati
 4. Bot: javobdan keyin, `waitUntil` ichida; raqam sifatida Telegram'ning `update_id` si.
 5. `statsReport.readStats`: admin sahifasi uchun sonlar va foizlar. Bugun faqat tugagan soatlar solishtiriladi. Oldingi davr bo'sh yoki to'liq
    sanalmagan bo'lsa, foiz `null`.
-6. Rad etish: `mm_nostats` cookie (serverdan) yoki `botChats.noStats`.
+6. Rad etish: `mm_nostats` cookie (serverdan) yoki `botChats.noStats`. Saytda kalit Qo'llanma sahifasida, botda `/help` ostida. Cookie
+   qo'yilguncha yoki brauzer uni rad etsa, `localStorage` dagi `stats:off` belgisi ishlaydi.
+7. `/admin/analytics`: davr (bugun, 7, 30 kun, sana oralig'i, 400 kungacha) va kanal. Grafik serverda SVG bo'lib chiziladi (`src/lib/lineChart.ts`),
+   chunki panelning CSP qoidasi sahifa ichidagi uslub va begona skriptni taqiqlaydi. Oldingi davrda 20 tadan kam bo'lsa, foiz o'rniga soni yoziladi.
+   "Bu brauzerni hisoblama" tugmasi xuddi shu cookie'ni qo'yadi.
 
 Yoqish: `STATS=on`, o'chirish: qiymatni olib tashlab qayta deploy qilish. O'chiq holatda manzil 404, skript sahifada yo'q, kolleksiyalar yaratilmaydi.
 Kun o'rtasida o'chirib-yoqilsa, o'sha kunning sonlari chala bo'ladi va foiz buni bilmaydi.

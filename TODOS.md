@@ -16,7 +16,7 @@ A 3D model of the building for Three.js is ready outside the repo (~/Desktop/moh
 - [ ] After the live pictures are updated: delete public/img/demo/ and the old storefronts in public/img/3d/ (keep mall.webp)
 - [ ] Shopping Journey: try the bot search (reply) on a real phone
 - [ ] Decide with the developer whether and where the 3D building model goes on the site
-- [ ] 1.1.0: interface (Analytics page, "do not count me" on the site and in the bot, help page text) after the developer approves the design
+- [ ] 1.1.0: the developer looks at the Analytics page on localhost, then VERSION, CHANGELOG and README for the release (after the grading)
 - [ ] 1.1.0: on a Vercel preview with a test database and the test bot, send 20 messages and compare with the count
 
 ## Phases

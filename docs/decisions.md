@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-26 — Fewer than 20 events before: the number is shown instead of a percentage
+Why: from 1 visit to 2 is "100% more", which says nothing about the mall. The plan named misleading percentages on little data as the main risk of this page. A day when nobody was counting is a gap in the chart, not a zero, and then no comparison is shown.
+Rejected: always a percentage; hiding the comparison without a word.
+Revisit when: the admin asks for percentages on small numbers.
+
 ## 2026-12-26 — Statistics are sums of the day, counted in one transaction, off until STATS=on
 Why: the developer wants numbers for the admin without following people ("Alohida odamlarni kuzatish shart emas"). The browser sends the events, because Vercel answers most page views without our server. MongoDB keeps only sums for each day, channel, language and kind of device, for 13 months. The random number of a parcel and the sums are saved in one transaction: in a test with a crash between the two writes the transaction counted the parcel once, without it the parcel was lost. `STATS` is a setting and not a line of code, so merging this cannot start the counting on the live site by itself.
 Rejected: one record for each event (fills the free 0.5 GB and could show the path of one person); counting on the server (kept pages are not seen); Vercel Web Analytics (one month of data on the free plan).
