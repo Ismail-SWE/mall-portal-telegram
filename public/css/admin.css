@@ -1351,3 +1351,10 @@ body:has(.save) .toast {
     align-self: center;
   }
 }
+
+/* The hand wherever a click chooses something. */
+select:enabled,
+:is(input[type="radio"], input[type="checkbox"]):enabled,
+label:has(> :is(input[type="radio"], input[type="checkbox"]):enabled) {
+  cursor: pointer;
+}
