@@ -28,11 +28,12 @@ let root = document.getElementById("journey");
 let busy = false;
 
 // What the page shows now has to be remembered, except when an older journey with visited stores would be lost: that one is offered.
-function remember() {
+// After a step it is the same journey, also when the only visit was taken back.
+function remember(stepped = false) {
   const old = saved();
   const begun = (query) => Boolean(query && new URLSearchParams(query).get("done"));
   if (root.hasAttribute("data-ended")) return save(null);
-  if (root.hasAttribute("data-walking") && (begun(location.search) || !begun(old))) return save(location.search);
+  if (root.hasAttribute("data-walking") && (stepped || begun(location.search) || !begun(old))) return save(location.search);
   const offer = root.querySelector("[data-resume]");
   // While the stores of the same journey are being changed there is nothing to go back to.
   if (!old || new URLSearchParams(location.search).has("edit") || !offer) return;
@@ -59,7 +60,7 @@ async function open(url) {
     // The last store was removed: nothing to continue.
     if (!root.hasAttribute("data-walking")) save(null);
     setUpForm();
-    remember();
+    remember(true);
   } catch {
     location.assign(url);
   } finally {

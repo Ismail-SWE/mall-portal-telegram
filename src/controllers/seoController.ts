@@ -9,7 +9,8 @@ const PAGES = ["", "/stores", "/map", ...(JOURNEY ? ["/journey"] : []), "/promot
 // The admin panel is not named here: this file is public and would only show the way to it. Its pages say "noindex" themselves.
 export const showRobots: RequestHandler = (_req, res) => {
   const base = publicBaseUrl();
-  const lines = ["User-agent: *", "Disallow: /api/", ...(base ? [`Sitemap: ${base}/sitemap.xml`] : [])];
+  // The page of Shopping Journey may be found, but every choice of stores has its own address: a search engine would never finish.
+  const lines = ["User-agent: *", "Disallow: /api/", ...(JOURNEY ? ["Disallow: /*/journey?"] : []), ...(base ? [`Sitemap: ${base}/sitemap.xml`] : [])];
   res.type("text/plain").send(`${lines.join("\n")}\n`);
 };
 

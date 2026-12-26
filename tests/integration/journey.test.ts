@@ -117,6 +117,12 @@ describe("the way", () => {
     expect(drawn("phone")).toContain("stores=gucci,lego,prada");
   });
 
+  it("a floor whose last store was taken out still leads back to the other one", async () => {
+    const html = await page("?stores=gucci,prada&done=gucci&from=1&floor=2");
+    expect(openFloor(html)).toBe("2-qavat");
+    expect(html).toContain('href="/uz/journey?stores=gucci,prada&done=gucci&from=1&floor=1"');
+  });
+
   it("the drawing offers no ninth store", async () => {
     const full = "gucci,prada,lego,dior,chanel,adidas,chicco,ecco";
     const html = await page(`?stores=${full}&from=1`);

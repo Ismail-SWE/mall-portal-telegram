@@ -33,6 +33,11 @@ it("puts the next step into the page, remembers it on this phone, and forgets it
   tap("store");
   await vi.waitFor(() => expect(location.search).toBe("?stores=gucci,lego,dior&done=gucci&from=1"));
 
+  // Taking back the only visit is a step of the same journey: the older state is not offered again.
+  document.getElementById("step").setAttribute("href", "/uz/journey?stores=gucci,lego&from=1");
+  await vi.waitFor(() => expect(tap("step") && location.search).toBe("?stores=gucci,lego&from=1"));
+  expect(saved()).toBe("?stores=gucci,lego&from=1");
+
   tap("cancel");
   expect(saved()).toBeNull();
 });

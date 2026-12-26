@@ -105,7 +105,8 @@ export const showJourney: RequestHandler = async (req, res) => {
   // Where the visitor stands now, and where the next store is.
   const standing = journey.legs.wide[0]!.floor;
   const shown = floors.find(({ number }) => number === query.floor) ?? floors.find(({ svgKey }) => svgKey === standing)!;
-  const used = floors.filter(({ svgKey, number }) => journey.legs.wide.some((leg) => leg.floor === svgKey) || stores.some((slug) => open.get(slug)!.floorId.number === number));
+  // The shown floor stays among them also when its last store was taken out: otherwise nothing would lead away from it.
+  const used = floors.filter(({ svgKey, number }) => number === shown.number || journey.legs.wide.some((leg) => leg.floor === svgKey) || stores.some((slug) => open.get(slug)!.floorId.number === number));
   const hallName = t.map.escalatorNumber.replace("{n}", String((journey.hall ?? 0) + 1));
   const changeTo = (text: string, floor: string) => text.replace("{hall}", hallName).replace("{floor}", floor);
   const nextFloor = floorOf(next.floorId.number)!;
@@ -206,9 +207,9 @@ export const showJourney: RequestHandler = async (req, res) => {
         place: label(store),
         url: `/${lang}/stores/${slug}`,
         markUrl: step({ done: visited ? done.filter((item) => item !== slug) : [...done, slug] }),
-        markText: (visited ? t.journey.markNotVisited : t.journey.markVisited).replace("{store}", store.name[lang]),
+        markText: (visited ? t.journey.markNotVisited : t.journey.markVisited).replace("{store}", () => store.name[lang]),
         removeUrl: !visited && step({ stores: stores.filter((item) => item !== slug) }),
-        removeText: t.journey.remove.replace("{store}", store.name[lang]),
+        removeText: t.journey.remove.replace("{store}", () => store.name[lang]),
       };
     }),
     editUrl: step({ edit: "1" }),
