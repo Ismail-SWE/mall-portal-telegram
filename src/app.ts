@@ -7,10 +7,13 @@ import { botRouter } from "./routes/bot.js";
 import { errorHandler, notFound } from "./middleware/errors.js";
 import { setLanguage } from "./middleware/language.js";
 import { limitVisits } from "./middleware/rateLimit.js";
+import { inlineScripts } from "./lib/inlineScripts.js";
 import { styles } from "./lib/styles.js";
 import { assets } from "./lib/version.js";
+import { shopperHeaders } from "./middleware/shopperHeaders.js";
 import { healthRouter } from "./routes/health.js";
 import { publicRouter } from "./routes/public.js";
+import { seoRouter } from "./routes/seo.js";
 
 // Falling snow on every page. After the winter: false.
 const SNOW = true;
@@ -33,6 +36,7 @@ export function createApp(extraRoutes?: Router) {
   // Part of the address of the style file.
   app.locals.assets = assets;
   app.locals.styles = styles;
+  app.locals.inlineScripts = inlineScripts;
 
   // Before the static files: their errors need a language for the error page too.
   app.use(setLanguage);
@@ -45,6 +49,9 @@ export function createApp(extraRoutes?: Router) {
   app.use(healthRouter);
   app.use("/api", apiRouter);
   app.use("/admin", adminRouter);
+  app.use(seoRouter);
+  // After the admin panel, which has its own headers.
+  app.use(shopperHeaders);
   if (extraRoutes) app.use(extraRoutes);
 
   app.get("/", (req, res) => {

@@ -1,6 +1,6 @@
 import express, { Router, type RequestHandler } from "express";
-import { type Bot, type BotConfig, type Context, webhookCallback } from "grammy";
-import { createBot } from "../bot/bot.js";
+import { type Bot, type BotConfig, webhookCallback } from "grammy";
+import { type BotContext, createBot } from "../bot/bot.js";
 import { botConfig, webhookSecret } from "../config/env.js";
 import { HttpError } from "../lib/httpError.js";
 import { sameText } from "../lib/sameText.js";
@@ -13,7 +13,7 @@ const onlyTelegram: RequestHandler = (req, res, next) => {
   next();
 };
 
-type MakeBot = (token: string, baseUrl: string, config?: BotConfig<Context>) => Bot;
+type MakeBot = (token: string, baseUrl: string, config?: BotConfig<BotContext>) => Bot<BotContext>;
 
 // Calls to Telegram must give up before grammY's own 10 second webhook limit.
 async function startWebhook(makeBot: MakeBot): Promise<RequestHandler> {
@@ -21,14 +21,16 @@ async function startWebhook(makeBot: MakeBot): Promise<RequestHandler> {
   const bot = makeBot(config.token, config.baseUrl, { client: { timeoutSeconds: 8 } });
   // Without a limit grammY would retry for as long as Telegram is unreachable.
   await bot.init(AbortSignal.timeout(5000) as Parameters<Bot["init"]>[0]);
-  return webhookCallback(bot, "express") as RequestHandler;
+  // An update that has begun counts as received, even when Telegram's own answers are slow: sent again,
+  // it would show the visitor the same store twice, or bring back a language that was deleted in between.
+  return webhookCallback(bot, "express", { onTimeout: "return" }) as RequestHandler;
 }
 
 export function botRouter(makeBot: MakeBot = createBot) {
   const router = Router();
   let handle: RequestHandler | null = null;
 
-  router.post("/bot/webhook", onlyTelegram, express.json({ limit: "100kb" }), async (req, res, next) => {
+  router.post("/bot/webhook", onlyTelegram, express.json({ limit: "1mb" }), async (req, res, next) => {
     if (typeof req.body?.update_id !== "number") throw new HttpError(400, "Not a Telegram update");
     try {
       handle ??= await startWebhook(makeBot);

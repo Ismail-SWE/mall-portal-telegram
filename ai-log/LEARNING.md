@@ -14,6 +14,22 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-25 — Webhook: javob kodi "qabul qildim" degani
+- **Faza / stage:** 4 (Stage 5)
+- **Qaror / vaziyat:** Bot xabarni qayta ishlay boshlagan bo'lsa, Telegram sekin ishlasa ham 200 qaytaramiz. Faqat "foydalanuvchi botni blokladi" xabarini bazaga yozib bo'lmasa 503 beramiz.
+- **Nega:** Telegram 200 dan boshqa javob olsa, o'sha xabarni qayta yuboradi. Bu do'kon rasmini ikki marta ko'rsatadi, lekin o'chirish so'rovi uchun aynan foydali: ikki marta o'chirish zarar qilmaydi (idempotent).
+- **Muqobil:** Har xabar raqamini bazaga yozib, takrorini tashlab yuborish. To'lov kabi ikki marta bajarilsa zarar qiladigan ishlarda shu usul kerak.
+- **Tekshiruv savoli:** Nega "blokladi" xabari uchun 503 yaxshi, do'kon qidirish uchun esa yomon?
+- **Holat:** needs review
+
+## 2026-12-25 — Content-Security-Policy va xesh
+- **Faza / stage:** 4 (Stage 5)
+- **Qaror / vaziyat:** Brauzerga qaysi skriptlar ishlashi mumkinligini sarlavhada aytamiz: o'z fayllarimiz, telegram.org va sahifa ichidagi ikkita skript (matnining xeshi bilan).
+- **Nega:** Kimdir sahifaga begona skript qo'sha olsa ham, uning xeshi ro'yxatda yo'q va brauzer uni ishga tushirmaydi. Bu ikkinchi himoya, birinchisi matnni escape qilish.
+- **Muqobil:** Har so'rovda yangi tasodifiy belgi (nonce). Bizda Vercel sahifani saqlab turadi, belgi hamma uchun bir xil bo'lib qolardi.
+- **Tekshiruv savoli:** `views/inline/` dagi skriptning bitta harfi o'zgarsa, xesh bilan nima bo'ladi va buni kim hisoblaydi?
+- **Holat:** needs review
+
 ## 2026-12-25 — Brauzerning o'zi ochadigan oyna: `popover`
 - **Faza / stage:** 4 (Stage 4)
 - **Qaror / vaziyat:** Telefondagi menyu va "O'chirilsinmi?" oynasi JavaScript'siz, HTML'dagi `popover` atributi bilan ochiladi.
@@ -561,4 +577,12 @@
 - **Nega:** Brauzer cookie'ni o'zi qo'shib yuboradi. Himoya bo'lmasa, siz kirib turganingizda begona sahifa yashirin forma bilan do'konni o'chirib yuborishi mumkin edi. U tokenni bilmaydi.
 - **Muqobil:** Faqat `SameSite` cookie: yaxshi, lekin bitta himoya qatlami.
 - **Tekshiruv savoli:** Begona sayt cookie'ni ishlata olsa ham, nega tokenni bila olmaydi?
+- **Holat:** needs review
+
+## 2026-12-26 — Osilib qolgan baza va kechikkan xato
+- **Faza / stage:** 4 (Stage 5)
+- **Qaror / vaziyat:** Botni bloklagan odamning yozuvini o'chirish 8 soniyadan oshsa, kutishni to'xtatamiz va Telegram'dan xabarni qayta yuborishni so'raymiz.
+- **Nega:** 10 soniyadan keyin javob allaqachon ketgan bo'ladi. Undan keyin chiqqan xatoni ushlaydigan kod qolmaydi, Node esa bunday xatoda serverni to'xtatadi.
+- **Muqobil:** Cheksiz kutish: o'chirish yo'qolib qolishi mumkin.
+- **Tekshiruv savoli:** Baza "o'chiq" bo'lishi bilan "osilib qolishi" orasida qanday farq bor?
 - **Holat:** needs review

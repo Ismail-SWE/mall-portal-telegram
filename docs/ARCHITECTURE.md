@@ -183,7 +183,7 @@ JWT ichida `sv` bor; har himoyalangan so'rovda admin faol va `sv === sessionVers
 `chatId` (unique), `lang`, `lastActiveAt`. Faqat bot tilni eslashi uchun (PRD A12). Boshqa hech narsa saqlanmaydi: ism, telefon va xabar matni yozilmaydi va logga ham tushmaydi. Haqiqiy chat ID lar demo do'kon ma'lumotidan (seed) ajratiladi va ochiq repoga, loglarga yoki skrinshotlarga tushmaydi.
 - **Avtomatik o'chirish:** `lastActiveAt` bo'yicha TTL indeks (`expireAfterSeconds` = 180 kun). MongoDB TTL jarayoni yozuvni 180 kundan keyin, odatda bir daqiqa ichida emas, bir oz kechikib o'chiradi; bu maqsad uchun yetarli.
 - **`lastActiveAt` yangilanishi:** foydalanuvchi har xabar yuborganda emas, oxirgi yangilanishdan 24 soatdan ko'p o'tgan bo'lsa (ortiqcha yozuvlar Atlas'ning 100 op/s limitini yemasligi uchun).
-- **Foydalanuvchi so'rasa o'chirish:** menyuda "Ma'lumotimni o'chirish" tugmasi va `/delete` buyrug'i yozuvni darhol o'chiradi va tasdiq xabarini yuboradi; shundan keyin bot standart til (uz) bilan ishlaydi va hech narsani eslamaydi.
+- **Foydalanuvchi so'rasa o'chirish:** menyuda "Ma'lumotimni o'chirish" tugmasi va `/delete` buyrug'i yozuvni darhol o'chiradi va tasdiq xabarini yuboradi. Til tanlanmagan yoki o'chirilgan bo'lsa, bot foydalanuvchining Telegram tili bo'yicha yozadi (ruscha bo'lsa rus, aks holda o'zbek) va buni saqlamaydi. Yozuv faqat til tanlanganda paydo bo'ladi.
 - Foydalanuvchi botni bloklasa (`my_chat_member` → `kicked`) yozuv ham o'chiriladi.
 
 ### 3.10 `rateLimits`
@@ -299,13 +299,18 @@ Login formasida CSRF token yo'q, faqat qat'iy `Origin` tekshiruvi: yo'q, `null` 
 - Handler'lar kontent kolleksiyalarini faqat o'qiydi. Ular yozadigan yagona kolleksiya `botChats`: til tanlash, `lastActiveAt` (24 soatda bir marta), `/delete` va bloklash. Bu amallarning hammasi takrorlansa zarar qilmaydi (bir xil qiymatni qayta yozish, bo'lmagan yozuvni o'chirish), shuning uchun Telegram bir update'ni qayta yuborsa ham tanlov buzilmaydi va `update_id` saqlanmaydi (6-bo'lim). Qolgan xavf: bir xil update ikki marta kelsa, foydalanuvchiga javob xabari ikki marta yuborilishi mumkin; webhook tez javob berishi (2xx) buni deyarli yo'q qiladi, qolgan kam hollar MVP uchun qabul qilinadi.
 - **Ikki bot:** `@MohirMallBot` (production, faqat webhook) va `@MohirMallDevBot` (lokal, long polling). Bitta bot bir vaqtda
   webhook va polling bilan ishlay olmaydi ([Bot API getUpdates](https://core.telegram.org/bots/api#getupdates)).
-- `scripts/set-webhook.ts` webhook'ni `secret_token` bilan o'rnatadi va `getWebhookInfo` natijasini (URL, navbat, oxirgi xato) chiqaradi.
+- **Fayllar:** `src/bot/bot.ts` (buyruq va tugmalar), `src/bot/screens.ts` (matn va tugmalar, bazaga murojaat qilmaydi), `src/services/botChatService.ts` (til).
+- **Cheklovlar:** bitta chat daqiqasiga 40 ta so'rov, xotirada; ortig'iga bir marta javob beriladi. Boshlangan update Telegram sekin bo'lsa ham 200 oladi, qayta yuborilmaydi. Faqat "bloklandi" xabari baza ishlamasa 503 oladi, shunda Telegram uni qayta yuboradi.
+- **Rasm:** `sendPhoto` rasm manzili bilan; Telegram rad etsa, faqat matn yuboriladi.
+- `scripts/set-webhook.ts` webhook'ni `secret_token` bilan o'rnatadi, buyruqlar ro'yxati va menyu tugmasini yozadi va `getWebhookInfo` natijasini (URL, navbat, oxirgi xato) chiqaradi.
 
 ### 5.5 Mini App (F10)
-Mini App = shu sayt. Layout `https://telegram.org/js/telegram-web-app.js` ni ulaydi; `client/telegram.ts` `Telegram.WebApp` bor bo'lsa:
-`ready()`, `expand()`, tema ranglari → CSS o'zgaruvchilar, safe-area, `BackButton`:
+Mini App = shu sayt. `public/js/telegram.js` faqat Telegram ichida `https://telegram.org/js/telegram-web-app.js` ni yuklaydi (oddiy brauzer undan hech narsa so'ramaydi), keyin:
+`ready()`, `expand()`, panel ranglari, safe-area, `BackButton`:
 sahifa tarixi bo'lsa `history.back()` (katalog filtrlari URL'da, shuning uchun saqlanadi), bo'lmasa (botdan to'g'ridan-to'g'ri
-xaritaga kirilgan) shu tildagi katalogga o'tadi.
+xaritaga kirilgan) shu tildagi katalogga, undan bosh sahifaga o'tadi. Bu o'tish tarixda joriy sahifa o'rnini egallaydi, aks holda "Orqaga" ikki sahifa orasida aylanib qolardi.
+
+**Ranglar.** Telegram temasi qanday bo'lsa ham saytning o'z ranglari qoladi (dasturchi qarori, 2026-12-25); Telegram'ning yuqori va pastki paneli sahifa rangiga bo'yaladi. `views/inline/telegram-start.js` Telegram ma'lumotini keyingi sahifalar uchun saqlab qo'yadi.
 
 **Foydalanuvchi kimligi ishlatilmaydi.** Mini App faqat ochiq ma'lumotni ko'rsatadi; Telegram bergan ism yoki ID ga qarab hech
 qanday huquq berilmaydi. Kelajakda shaxsiy amal qo'shilsa, avval serverda `initData` imzosi tekshiriladi, `initDataUnsafe`
@@ -353,7 +358,7 @@ Batafsil: `docs/decisions.md`. Bu yerda faqat qisqa sabab.
 | Parol o'g'irlanishi | Argon2id; parol hech qayerda logga yozilmaydi | `authService` |
 | Parolni tanlab topish | Email bo'yicha 5/15 daqiqa, IP bo'yicha 20/15 daqiqa, bir xil xato matni | `POST /admin/login` |
 | O'g'irlangan cookie | `httpOnly`, `Secure`, `SameSite=Strict`, `Path=/admin`, 8 soat, `sessionVersion` | `requireAdmin` |
-| XSS | Handlebars `{{ }}` escape; `{{{ }}}` faqat repodagi SVG partial uchun; `helmet` CSP: `script-src 'self' https://telegram.org`, `img-src 'self' data: <Blob domeni>` | layout, `app.ts` |
+| XSS | Handlebars `{{ }}` escape; `{{{ }}}` faqat repodagi SVG partial uchun; `helmet` CSP: `script-src 'self' https://telegram.org` va sahifadagi ikki skriptning xeshi, `img-src 'self' data:` (Blob ishlatilsa domeni qo'shiladi), `frame-ancestors` faqat o'zimiz va `web.telegram.org` | `middleware/shopperHeaders.ts` |
 | CSRF | Token `HMAC(CSRF_SECRET, jti)` har admin POST formasida (tahrir, o'chirish, logout, upload); boshqa sessiya tokeni 403 | `middleware/csrf.ts` |
 | NoSQL injection | `zod`: query qiymatlari faqat string; filtrlar server tomonda quriladi; `strictQuery` | `validators/` |
 | Soxta Telegram update | `secret_token` sarlavhasi | `/bot/webhook` |
@@ -395,9 +400,9 @@ mall-portal-telegram/
 │   ├── lib/tashkentTime.ts   # Toshkent kunlari ↔ UTC
 │   ├── bot/                  # grammY
 │   ├── i18n/                 # uz.json, ru.json
-│   └── client/               # telegram.ts (brauzer, Stage 5)
+│   └── lib/inlineScripts.ts  # views/inline/ dagi ikki skript va ularning CSP xeshlari
 ├── views/  layouts/  partials/floors/floor-1.hbs, floor-2.hbs  public/  admin/
-├── public/                   # css/, js/search.js, fonts/, img/photos/, img/icons.svg (img/demo/ eski, jonli baza yangilangach o'chiriladi)
+├── public/                   # css/, js/search.js, js/telegram.js (Mini App), fonts/, img/photos/, img/icons.svg (img/demo/ eski, jonli baza yangilangach o'chiriladi)
 ├── scripts/                  # seed.ts, seed-admin.ts, set-webhook.ts, search-reindex.ts, demo-pictures.ts (+ shablon skriptlari)
 ├── tests/                    # unit/, integration/, fixtures/map-zones.ts
 ├── .github/workflows/test.yml

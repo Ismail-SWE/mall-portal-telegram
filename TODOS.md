@@ -1,12 +1,14 @@
 ## Now
-Phase 4 (Build): 0.4.0, the admin panel, is being released; the full bot and Mini App (0.5.0) wait on their own branch. Next: the live check of 0.4.0, then 0.5.0.
+Phase 4 (Build): 0.4.0 (admin panel) and 0.5.0 (bot and Mini App) are live; a phone changed in the live panel showed on the site and in the Mini App. The bot buttons wait for scripts/set-webhook.ts on the developer's Mac. Next: Stage 6, the final check.
 Before 2026-12-29: renew the temporary Atlas network access. Deadline: 2026-12-27 23:59 Tashkent.
 A 3D model of the building for Three.js is ready outside the repo (~/Desktop/mohir-mall-3d), not on the site.
 
 ## Open
 - [ ] Delete public/img/photos/promo-lego*.webp (the LEGO promotion is hidden since 0.3.0)
 - [ ] Stage 3: try pinch, drag and tap on a real phone, also inside Telegram
-- [ ] Stage 4: after the release, log in on the live site and check that a changed phone shows at once
+- [ ] Stage 5: try the Mini App on a real phone: our colours also in a dark Telegram, Back button, map from a store message
+- [ ] Stage 5: release 0.5.0, run scripts/set-webhook.ts, set the Main Mini App in @BotFather
+- [ ] Stage 5: change a phone in the admin panel and check that the site, the bot and the Mini App show it (F12)
 - [ ] Later: picture upload for the admin (Vercel Blob)
 - [ ] 0.2.6: open the bot on a real phone and check how fast it starts
 - [ ] After the winter: set SNOW to false in src/app.ts
@@ -21,6 +23,10 @@ A 3D model of the building for Three.js is ready outside the repo (~/Desktop/moh
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 4: live login works, a changed phone shows at once on the site and in the history (0.4.0)
+- [x] Stage 5: bot with menu, search, categories, store message, language and /delete, tried by the developer with the development bot (0.5.0)
+- [x] Stage 5: Mini App bars, Back button, help pages, sitemap, security headers of the shopper pages (0.5.0)
+- [x] The robot appears on the home page after a little scrolling (0.5.0)
 - [x] Stage 4: admin panel with login, content, history and its own design (0.4.0)
 - [x] The first screen of the home page ends after the categories (0.3.4)
 - [x] The map frame ends above the bottom of the screen (0.3.3)

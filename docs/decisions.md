@@ -11,6 +11,41 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-26 — Forgetting a blocked chat gives up after 8 seconds and asks Telegram to repeat the message
+Why: grammY answers "received" after 10 s. A database that hangs longer lost the deletion, and its late error stopped the server and wrote the bot's token to the log (reproduced in a review with a paused MongoDB). Now the route answers 503 in time and Telegram sends the message again.
+Rejected: a time limit on the MongoDB query (`timeoutMS`): the reviewer tried it and the query still hung after 20 s.
+Revisit when: grammY catches late errors itself.
+
+## 2026-12-25 — The site keeps its own colours in every Telegram theme; supersedes "in a dark one it takes Telegram's background and text"
+Why: the developer looked at the dark version and does not like it ("o'z dizaynimizda qolsin"). Only Telegram's bars above and below the page change: they take the colours of the page. This changes the "theme colour" part of F10 in the PRD. The dark version can be found in the history (commit 183f301).
+Rejected: a switch between light and dark (nobody asked for it).
+Revisit when: visitors ask for a dark look.
+
+## 2026-12-25 — On the home page the robot appears only after a little scrolling
+Why: the developer asked for it: at the opening it covered the categories. It comes after 120 px and is away again at the top. The other pages keep it from the start. Without JavaScript it is always there, so nobody loses it.
+Rejected: hiding it at the opening of every page (the request names the home page only).
+Revisit when: the developer wants the same on other pages.
+
+## 2026-12-25 — Until a language is chosen, the bot follows the visitor's Telegram, also after /delete
+Why: the plan said "Uzbek after /delete". A visitor with a Russian Telegram would then get Uzbek answers right after asking to be forgotten. The language of Telegram comes with each message, so nothing has to be stored. A record appears only when a language is chosen. The time stamps of Mongoose are off, because the PRD allows only the chat, the language and the last activity.
+Rejected: always Uzbek (simpler, worse for Russian speakers); a record for each visitor.
+Revisit when: a third language is added.
+
+## 2026-12-25 — In a light Telegram the site keeps its own colours; in a dark one it takes Telegram's background and text
+Why: the developer chose the cream and emerald look, and Telegram's light theme would replace it with white and blue. In a dark theme a light page is unpleasant, so the page, the panels and the text take the theme's colours, if the contrast is at least 4.5; the green and the gold stay as lighter shades. ASSUMPTION: the developer has not seen it on a phone yet.
+Rejected: all Telegram colours (the look of the mall would be lost); no dark look (PRD F10 asks for the theme).
+Revisit when: the developer has looked at it in Telegram.
+
+## 2026-12-25 — Telegram's script is loaded only inside Telegram, after the page is drawn
+Why: the bot opened the site slowly before 0.2.6. Ordinary visitors do not need this script, and in Telegram the text must not wait for it. Two short scripts stand inside the page; the security policy names them by their hashes, because pages are kept by Vercel and cannot have a new random mark each time.
+Rejected: the script in <head> of every page, as Telegram's guide shows; a nonce in the policy.
+Revisit when: a feature needs Telegram's script before the first drawing.
+
+## 2026-12-25 — The bot works with buttons under its messages, and any text is a search
+Why: a button changes its own message, so the chat stays short, and a visitor can write "sharf" at any moment. Up to 20 stores are shown as buttons, the rest opens in the catalogue. The search is the one of the site, so the results are the same (F9, F12).
+Rejected: a keyboard in place of the letters (its labels would arrive as texts and mix with the search); asking "write the name now" and remembering the question (one more thing to store).
+Revisit when: visitors do not notice that they can simply write.
+
 ## 2026-12-25 — The admin panel gets one small script; every action still works without it (changes "The admin panel works without JavaScript")
 Why: the developer asked for a modern panel with convenient search, a visual picture chooser and messages. The browser itself opens the menu and the question before deleting (the popover attribute), so public/js/admin.js only filters the list without a reload, previews the picture, closes messages and shows the password. For that the panel may now fetch from its own address (connect-src 'self'); everything else in its CSP stays forbidden. Search, filters and order are done on the server in memory (24 stores), so no typed text reaches a database query.
 Rejected: an admin template or a table library (weight, and styles that the strict CSP blocks); filtering in the browser (the rules would be written twice).

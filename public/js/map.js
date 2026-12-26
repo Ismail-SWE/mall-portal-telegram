@@ -100,7 +100,7 @@ export function setUpMap(root) {
     if (root !== document) return;
     const query = new URLSearchParams(chosen ?? location.search);
     if (from) query.set("from", from);
-    history.replaceState(null, "", `${location.pathname}?${query}`);
+    history.replaceState(history.state, "", `${location.pathname}?${query}`);
     languageSwitch.href = `${languageSwitch.pathname}?${query}`;
   }
 

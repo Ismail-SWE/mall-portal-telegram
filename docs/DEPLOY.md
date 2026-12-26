@@ -66,7 +66,10 @@ Reliz tartibi: VERSION va CHANGELOG → testlar → push → jonli `/health` yan
 npx tsx --env-file=.env.live scripts/set-webhook.ts
 ```
 
-`Last error: none` bo'lishi kerak. Manzil yoki sir o'zgarsa qayta ishga tushiring. Sinov bot (`npm run bot:dev`) faqat `.env` tokeni bilan ishlaydi.
+`Last error: none` bo'lishi kerak. Manzil, sir, buyruqlar yoki bot qabul qiladigan xabar turlari o'zgarsa qayta ishga tushiring.
+**0.5.0 deploy'idan keyin shart:** eski sozlamada Telegram tugma bosilganini botga yubormaydi va menyu ishlamaydi. Skript buyruqlar ro'yxatini va chatdagi menyu tugmasini ham yozadi.
+Sinov botiga tegmaydi. Main Mini App manzilini @BotFather'da qo'lda kiriting: `/mybots` → bot → Bot Settings → Configure Mini App → `https://mall-portal-telegram.vercel.app/`.
+ Sinov bot (`npm run bot:dev`) faqat `.env` tokeni bilan ishlaydi.
 
 ## Rollback
 
@@ -75,6 +78,7 @@ npx tsx --env-file=.env.live scripts/set-webhook.ts
 
 **Chegaralari** ([Vercel Instant Rollback](https://vercel.com/docs/instant-rollback)): Hobby rejada faqat bevosita oldingi deploy'ga qaytadi.
 Rollback baza ma'lumotini, environment o'zgaruvchilarini va webhook sozlamasini qaytarmaydi.
+0.5.0 dan 0.4.0 ga qaytilsa, botda faqat `/start` va chatdagi menyu tugmasi ishlaydi, eski xabarlardagi tugmalar javob bermaydi.
 
 ## Zaxira va tiklash
 
