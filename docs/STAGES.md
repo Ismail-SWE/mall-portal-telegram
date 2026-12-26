@@ -197,7 +197,7 @@ PRD F11 qabul mezoni ochiq o'zgartiriladi. Login, audit va CSRF qisqartirilmaydi
 - [ ] `docs/DEPLOY.md`: rollback'ni amalda sinab ko'rish
 - [x] README: jonli havola, bot, skrinshotlar, haqiqiy ishga tushirish buyruqlari; "TZ dan farqlar" bo'limi (PRD 7.1)
 - [ ] SUBMISSION.md ro'yxati; dizayn havolasi (`docs/design/` skrinshotlar); 1–2 daqiqalik demo video
-- [ ] Faza 6 uchun vaqt: `ai-log/PROGRESS.md`, `PORTFOLIO.md` (o'z so'zlaringiz bilan)
+- [x] Faza 6 uchun vaqt: `ai-log/PROGRESS.md`, `PORTFOLIO.md` (o'z so'zlaringiz bilan)
 
 **Tayyor:**
 - [ ] PRD 2-bo'limdagi barcha muvaffaqiyat mezonlari tekshirilgan

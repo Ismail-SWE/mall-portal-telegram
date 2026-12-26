@@ -12,9 +12,9 @@
 | 2026-12-23 | 29 | 3.8 | 3.9 | 3.7 | 3.7 | 3.1 |
 | 2026-12-24 | 45 | 4.0 | 4.3 | 4.0 | 4.0 | 3.1 |
 | 2026-12-25 | 58 | 4.3 | 4.5 | 4.2 | 4.3 | 3.5 |
-| 2026-12-26 | 23 | 4.2 | 4.5 | 4.1 | 3.9 | 3.3 |
+| 2026-12-26 | 73 | 4.2 | 4.4 | 4.2 | 4.1 | 3.4 |
 
-Total prompts: 198 · overall average: 4.2/5
+Total prompts: 248 · overall average: 4.2/5
 First day: 4.6 → last day: 4.2
 
 Izoh:
@@ -23,9 +23,9 @@ Izoh:
 - Keyingi maqsad: har bir so'rovga bitta cheklov qo'shish. Masalan: "faqat telefonda, kompyuter ko'rinishiga tegmang".
 
 ## O'rganilgan mavzular
-- Jami: 72 · understood: 6 · needs review: 66
+- Jami: 78 · understood: 6 · needs review: 72
 - `needs review` mavzulari hali savol bilan tekshirilmagan (`savol` buyrug'i).
 
 ## Bosqichlar
-- Bajarilgan stage'lar: 5 (Stage 1–5, 0.1.0 dan 0.5.0 gacha). Stage 6 (yakuniy sinov) davom etmoqda.
-- Relizlar: 19 ta (`CHANGELOG.md`)
+- Bajarilgan stage'lar: 5 (Stage 1–5, 0.1.0 dan 0.5.0 gacha). 1.0.0 va undan keyin 1.3.0 chiqdi; Stage 6 dan demo video va telefondagi oxirgi tekshiruv qoldi.
+- Relizlar: 25 ta (`CHANGELOG.md`)

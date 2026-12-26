@@ -13,7 +13,7 @@ taqdim etadi, rahbariyatga esa mijozlar ehtiyojlarini tahlil qilish va savdo mar
 - Telegram bot: https://t.me/MohirMall_bot
 - Repo: https://github.com/Ismail-SWE/mall-portal-telegram
 - Dizayn: [docs/design/README.md](docs/design/README.md)
-- Demo video (1–2 daqiqa): <URL>
+- Demo video (1–2 daqiqa): tayyorlanmoqda
 
 ## 3. Mening rolim va jarayon
 Loyihada mening rolim g'oyalarni shakllantirish, texnik va dizayn bo'yicha qarorlar qabul qilish, ishlab chiqish jarayonini boshqarish hamda natijalarni tekshirishdan iborat bo'ldi.
@@ -40,7 +40,7 @@ Batafsil: `docs/decisions.md`
 
 ## 6. AI bilan qanday ishladim
 - Loyiha qanchaga tushdi: 7 kun (20–26-dekabr), Claude Pro obunasi; loyiha haftasida Claude Code haftalik limitning 57% ini ishlatgan (Settings > Usage, 2026-12-26 22:44). Aniq soat va token noma'lum (`ai-log/COSTS.md`)
-- Promptlar soni: <N>, o'rtacha baho: <birinchi hafta> → <oxirgi hafta> (`ai-log/PROGRESS.md`)
+- Promptlar soni: 248, o'rtacha baho: 4.2/5 (birinchi kun 4.6 → 26-dekabr 4.2) (`ai-log/PROGRESS.md`)
 - Eng yaxshi promptlarim va nega: Menimcha, Shopping Journey va analitika bo'limini yaratish uchun bergan promptlarim eng yaxshi natija berdi. Shopping Journey uchun bir nechta do'kon orasida qulay marshrut tuzish, turli qavatlarni hisobga olish va mavjud xarita bilan bog'lashni batafsil tushuntirdim. Analitika uchun esa qanday ma'lumotlar yig'ilishi, admin panelda qanday ko'rsatilishi, foydalanuvchilarning qiziqishlariga mos tavsiyalar va maxfiylik masalalarini aniq belgiladim. Bu promptlar yaxshi natija berdi, chunki AI'ga faqat nima qilish kerakligini emas, qanday natija kutayotganimni va qaysi cheklovlarga amal qilish kerakligini ham tushuntirdim.
 - AI xato qilgan joy va men uni qanday topdim: Bir holatda xarita barcha testlardan o'tgan edi, lekin uni telefonda ochib, o'zim foydalanib ko'rganimda ayrim joylari noqulay ekanini payqadim. Claude'ga muammolarni tushuntirib, telefon uchun qulayroq qilishni so'radim. Shundan keyin testlarning muvaffaqiyatli o'tishi foydalanuvchi uchun hamma narsa qulay ishlayapti degani emasligini va AI bajargan ishni o'zim ham tekshirishim kerakligini tushundim.
 
@@ -48,4 +48,4 @@ Batafsil: `docs/decisions.md`
 Menga eng qiyin bo'lgan paytlardan biri admin panel localhost'da ishlagan bo'lsa ham, jonli saytda 503 xatosini bergani bo'ldi. Xatoni tekshirganimizda Vercel'dagi Production muhitiga `JWT_SECRET` va `CSRF_SECRET` kalitlari qo'shilmagan ekan. Kerakli maxfiy kalitlarni yaratib, Vercel sozlamalariga qo'shdim va qayta deploy qilganimdan keyin admin panelning kirish sahifasi ochildi.
 
 ## 8. Keyingi qadam
-<Qaysi bilim bo'shlig'ini keyingi loyihada to'ldirmoqchisiz.>
+Keyingi loyihamda PostgreSQL bilan ishlashni va SQL bo'yicha bilimlarimni oshirishni xohlayman. Sababi, murakkabroq loyihalarda ma'lumotlar orasidagi bog'lanishlarni qanday tashkil qilishni amalda o'rganmoqchiman.
