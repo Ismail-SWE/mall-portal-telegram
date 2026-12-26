@@ -1,15 +1,18 @@
-# Portfolio: <loyiha nomi>
+# Portfolio: Mohir Mall
 
 > Bu faylni **o'zingiz** yozasiz. AI faqat savol beradi va matnni silliqlashga yordam beradi.
 > Ish beruvchi "nima qurdingiz?" emas, "**nimani o'rgandingiz va qanday fikrlaysiz?**" deb qiziqadi.
 
 ## 1. Bir jumlada
-<Kim uchun, qanday muammoni hal qiladi.>
+Mohir Mall savdo markazi mijozlari va rahbariyati uchun yaratilgan raqamli platforma. U xaridorlarning kerakli do'konni
+izlashga sarflaydigan vaqtini qisqartiradi, qiziqishlariga mos tavsiyalar, aksiyalar va qulay harakatlanish marshrutlarini
+taqdim etadi, rahbariyatga esa mijozlar ehtiyojlarini tahlil qilish va savdo markazini samarali boshqarish imkonini beradi.
 
 ## 2. Havolalar
-- Jonli sayt: <URL>
-- Repo: <URL>
-- Dizayn (Figma va h.k.): <URL>
+- Jonli sayt: https://mall-portal-telegram.vercel.app/uz
+- Telegram bot: https://t.me/MohirMall_bot
+- Repo: https://github.com/Ismail-SWE/mall-portal-telegram
+- Dizayn: [docs/design/README.md](docs/design/README.md)
 - Demo video (1–2 daqiqa): <URL>
 
 ## 3. Mening rolim va jarayon
