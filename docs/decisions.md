@@ -11,6 +11,16 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-26 — Statistics are sums of the day, counted in one transaction, off until STATS=on
+Why: the developer wants numbers for the admin without following people ("Alohida odamlarni kuzatish shart emas"). The browser sends the events, because Vercel answers most page views without our server. MongoDB keeps only sums for each day, channel, language and kind of device, for 13 months. The random number of a parcel and the sums are saved in one transaction: in a test with a crash between the two writes the transaction counted the parcel once, without it the parcel was lost. `STATS` is a setting and not a line of code, so merging this cannot start the counting on the live site by itself.
+Rejected: one record for each event (fills the free 0.5 GB and could show the path of one person); counting on the server (kept pages are not seen); Vercel Web Analytics (one month of data on the free plan).
+Revisit when: the numbers are needed for one more question that sums cannot answer.
+
+## 2026-12-26 — Refusing the statistics: a cookie of the server on the site, a mark in the bot's record; /delete removes the mark too
+Why: Safari deletes after 7 days what a script has stored, not a cookie of the server. The cookie is the same "1" for everybody. In the bot the refusal needs the chat number, and /delete promises to keep nothing, so after it the chat is unknown again and is counted; the bot has to say so in its answer (interface part of 1.1.0). This adds one yes/no field to the promise "only the chat number, the language and the time"; the help page has to name it before the release.
+Rejected: remembering the refusal after /delete (would break the promise of /delete); a list of hashed chat numbers (still personal data).
+Revisit when: visitors ask why they are counted again.
+
 ## 2026-12-26 — The bot's buttons: one emoji each, green only for the main step
 Why: the developer wanted the buttons warmer. Telegram draws the buttons itself; a bot can choose the words, an emoji and since Bot API 9.4 one of three colours (blue, green, red). Green is the colour of the site, and one green button shows where to go. Older apps show it without the colour.
 Rejected: custom emoji icons in our own style (the owner of the bot needs Telegram Premium or a Fragment username); every button in a colour (then none stands out); red for deleting the data (it would be the loudest button of the menu).

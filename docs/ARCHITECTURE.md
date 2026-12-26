@@ -185,10 +185,18 @@ JWT ichida `sv` bor; har himoyalangan so'rovda admin faol va `sv === sessionVers
 - **`lastActiveAt` yangilanishi:** foydalanuvchi har xabar yuborganda emas, oxirgi yangilanishdan 24 soatdan ko'p o'tgan bo'lsa (ortiqcha yozuvlar Atlas'ning 100 op/s limitini yemasligi uchun).
 - **Foydalanuvchi so'rasa o'chirish:** menyuda "Ma'lumotimni o'chirish" tugmasi va `/delete` buyrug'i yozuvni darhol o'chiradi va tasdiq xabarini yuboradi. Til tanlanmagan yoki o'chirilgan bo'lsa, bot foydalanuvchining Telegram tili bo'yicha yozadi (ruscha bo'lsa rus, aks holda o'zbek) va buni saqlamaydi. Yozuv faqat til tanlanganda paydo bo'ladi.
 - Foydalanuvchi botni bloklasa (`my_chat_member` → `kicked`) yozuv ham o'chiriladi.
+- `noStats: true`: foydalanuvchi statistikada qatnashmaslikni so'ragan (faqat so'raganda yoziladi). `/delete` uni ham o'chiradi.
 
 ### 3.10 `rateLimits`
 `rate-limiter-flexible` boshqaradi: `key` (unique), `points`, `expire` (TTL indeks). `key` da IP manzilning o'zi emas, SHA-256 izi turadi
 (IPv6 da /64 tarmoq bitta tashrifchi). Yozuv oynasi tugagach MongoDB uni o'zi o'chiradi (TTL ishi odatda daqiqada bir marta ishlaydi).
+
+### 3.11 `statDays` va `statReceipts` (1.1.0, faqat `STATS=on` bo'lsa yaratiladi)
+- `statDays`: `_id` = `kun|kanal|til|qurilma` (masalan `2026-12-28|site|uz|phone`), ichida faqat sonlar: `n` (umumiy), `h.0`–`h.23` (7 ta asosiy
+  son soatlar bo'yicha), `pages`, `bot`, `stores`, `categories`, `promotions`, `pairs` (birga tanlangan do'konlar). TTL: 13 oy.
+- `statReceipts`: sanalgan to'plamning tasodifiy raqami va vaqti. TTL: 2 kun.
+- Kim ekanini bildiradigan hech narsa yo'q: IP, brauzer nomi, chat ID, qidiruv yoki xabar matni yozilmaydi.
+- Hajm: hamma maydon to'la bo'lgan eng yomon holatda 13 oyda 53 MB (2026-12-26 da mahalliy bazada o'lchandi).
 
 ---
 
@@ -213,6 +221,7 @@ Express 5 da `/:lang(uz|ru)` kabi regex yozuv ham yo'q. Shuning uchun:
 | `GET /{uz,ru}/promotions` | Faol aksiyalar | F7, F8 |
 | `GET /{uz,ru}/about`, `/{uz,ru}/help` | Biz haqimizda; qisqa yo'riqnoma | F1, F24 |
 | `GET /api/search?q=&category=&floor=&lang=` | Jonli qidiruv JSON; **katalog bilan bir xil parametrlar** | F3 |
+| `POST /api/stats`, `POST /api/stats/choice` | Hodisalar to'plami; statistikada qatnashish tanlovi. Javobda ma'lumot yo'q (204) | F14 |
 | `GET /health` | Baza ishlasa 200 `{ status: "ok", version, commit, db: "ok" }`; baza sozlanmagan yoki uzilgan bo'lsa 503 `{ status: "degraded", version, commit, db: "down" }`; baza tiklanganda o'zi 200 ga qaytadi | AGENTS 5 |
 
 **Katalog parametrlari** (`validators/searchQuery.ts`): noto'g'ri yoki takrorlangan parametr e'tiborga olinmaydi (400 emas), `q` 100 belgigacha
@@ -332,6 +341,19 @@ ishonchli manba emas ([Telegram](https://core.telegram.org/bots/webapps#validati
 - Zonalar `<a>` elementlari: klaviatura bilan tanlanadi, ko'rinadigan fokus, `aria-label` = do'kon nomi. Xarita ostida qavatdagi do'konlar ro'yxati.
 - Bo'sh zona kulrang, bosilmaydi.
 
+### 5.7 Statistika (F14, 1.1.0)
+1. `public/js/stats.js` hodisalarni yig'adi va 15 soniyada yoki sahifa yopilganda `sendBeacon` bilan yuboradi. Sahifa javobni kutmaydi.
+2. `/api/stats`: faqat o'z sahifamizdan (`Origin`), bir manzildan daqiqada 240, jami 1200 ta to'plam (har server nusxasida), 16 KB gacha, faqat ro'yxatdagi hodisalar.
+   Bazada yo'q do'kon, kategoriya va aksiya tashlab yuboriladi. Bitta to'plam bitta sonni 20 tadan ko'p oshira olmaydi.
+3. `statsService.countEvents`: to'plam raqami va `$inc` bitta tranzaksiyada.
+4. Bot: javobdan keyin, `waitUntil` ichida; raqam sifatida Telegram'ning `update_id` si.
+5. `statsReport.readStats`: admin sahifasi uchun sonlar va foizlar. Bugun faqat tugagan soatlar solishtiriladi. Oldingi davr bo'sh yoki to'liq
+   sanalmagan bo'lsa, foiz `null`.
+6. Rad etish: `mm_nostats` cookie (serverdan) yoki `botChats.noStats`.
+
+Yoqish: `STATS=on`, o'chirish: qiymatni olib tashlab qayta deploy qilish. O'chiq holatda manzil 404, skript sahifada yo'q, kolleksiyalar yaratilmaydi.
+Kun o'rtasida o'chirib-yoqilsa, o'sha kunning sonlari chala bo'ladi va foiz buni bilmaydi.
+
 ---
 
 ## 6. Texnik tanlovlar va audit natijalari
@@ -384,6 +406,7 @@ CSRF va upload, Stage 5 da bot handler'lari. Topilganlar `docs/lessons.md` ga.
 | `JWT_SECRET`, `CSRF_SECRET` | Admin | Admin yopiq qoladi, xaridor sahifalari ishlaydi |
 | `PUBLIC_BASE_URL` | Bot, Mini App, sitemap | Bot tugmalari yaratilmaydi |
 | `BOT_TOKEN`, `BOT_WEBHOOK_SECRET` | Bot | `/bot/webhook` 503 |
+| `STATS` | Statistika (`on`) | Hech narsa sanalmaydi |
 | `BLOB_READ_WRITE_TOKEN` | Rasm yuklash | Yuklash o'chiq, qolgan admin ishlaydi |
 | `ADMIN_SEED_EMAIL`, `ADMIN_SEED_PASSWORD` | Faqat `seed:admin` skripti | Faqat shu skript to'xtaydi |
 

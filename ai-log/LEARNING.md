@@ -14,6 +14,22 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-26 — Tranzaksiya: ikki yozuv yoki birga, yoki umuman
+- **Faza / stage:** 4 (1.1.0)
+- **Qaror / vaziyat:** Hodisalar to'plamining raqami va kunlik sonlar bitta tranzaksiyada yoziladi.
+- **Nega:** Avval raqam yozilib, keyin server to'xtab qolsa, qayta kelgan to'plam "sanalgan" deb tashlanadi va hodisa yo'qoladi. Tranzaksiyada chala yozuv qolmaydi.
+- **Muqobil:** Ikki alohida yozuv: tezroq, lekin o'rtada uzilsa noto'g'ri. Bitta hujjatga yozish yetsa, tranzaksiya kerak emas.
+- **Tekshiruv savoli:** Raqam yozildi-yu, sonlar oshmasdan server o'chdi. Tranzaksiya bo'lsa va bo'lmasa, to'plam qayta kelganda nima bo'ladi?
+- **Holat:** needs review
+
+## 2026-12-26 — Javobdan keyingi ish: `waitUntil`
+- **Faza / stage:** 4 (1.1.0)
+- **Qaror / vaziyat:** Bot avval javob beradi, statistikani keyin yozadi va bu ishni Vercel'ning `waitUntil` funksiyasiga topshiradi.
+- **Nega:** Vercel javob ketishi bilan serverni to'xtatib qo'yishi mumkin. `waitUntil` "shu ish tugaguncha kut" deydi, foydalanuvchi esa kutmaydi.
+- **Muqobil:** Javobdan oldin yozish: ishonchli, lekin bot sekinlashadi.
+- **Tekshiruv savoli:** Nega oddiy `await`siz chaqiruv kompyuteringizda ishlaydi, Vercel'da esa yo'qolishi mumkin?
+- **Holat:** needs review
+
 ## 2026-12-26 — Yashil test va haqiqiy ma'lumot
 - **Faza / stage:** 4 (Stage 6)
 - **Qaror / vaziyat:** 388 ta test o'tgan bo'lsa ham, jonli saytda "do'kon" deb qidirilganda natija bo'sh chiqdi. Yakuniy sinovda jonli saytning o'zi ham tekshirildi.
