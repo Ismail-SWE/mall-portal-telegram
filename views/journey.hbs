@@ -1,0 +1,21 @@
+<link rel="stylesheet" href="/css/journey.css?v={{assets}}">
+{{!-- One of three: choosing the stores, walking, the end. journey.js puts the next step into this place without loading the page. --}}
+<div class="journey" id="journey"{{#if walking}} data-walking{{/if}}{{#if ended}} data-ended{{/if}}>
+  <div class="journey-head">
+    <h1>{{#if ended}}{{t.journey.ended}}{{else}}{{t.journey.title}}{{/if}}</h1>
+    {{#if choosing}}<p class="muted">{{t.journey.lead}}</p>{{/if}}
+  </div>
+  {{#each notices}}<p class="journey-notice" role="status">{{this}}</p>{{/each}}
+  {{#if walking}}{{> journey-walk}}{{else if ended}}
+  <div class="panel journey-end">
+    <p>{{summary}}</p>
+    {{#if visited}}<ul>{{#each visited}}<li>{{> icon id="check"}}{{this}}</li>{{/each}}</ul>{{/if}}
+    <div class="actions">
+      <a class="button button-main" href="{{start}}">{{t.journey.again}}</a>
+      <a class="button" href="{{map}}">{{t.journey.map}}</a>
+    </div>
+    <p><a class="back" href="{{back}}">{{t.journey.back}}</a></p>
+  </div>
+  {{else}}{{> journey-choose}}{{/if}}
+</div>
+<script src="/js/journey.js" type="module"></script>

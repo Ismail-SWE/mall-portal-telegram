@@ -60,7 +60,7 @@ describe("search engines", () => {
     expect(status).toBe(200);
     expect(type).toBe("application/xml");
     const urls = [...text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]!);
-    expect(urls).toHaveLength(2 * (6 + (await Store.countDocuments({ isActive: true }))));
+    expect(urls).toHaveLength(2 * (7 + (await Store.countDocuments({ isActive: true }))));
     expect(text).not.toContain("chanel");
     expect(text).not.toContain("admin");
     for (const url of urls) expect((await get(url.replace("https://mall.example", ""))).status, url).toBe(200);

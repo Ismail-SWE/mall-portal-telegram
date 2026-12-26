@@ -1,0 +1,18 @@
+{{!-- The stores as tick boxes in an ordinary form: it opens the same page with the chosen ones in the address. --}}
+<p data-resume hidden><a class="button" href="{{start}}">{{t.journey.resume}}</a></p>
+<form class="journey-choose" action="{{start}}" data-max="{{max}}" data-chosen="{{t.journey.chosen}}" data-nothing="{{t.journey.nothing}}">
+  {{#if done}}<input type="hidden" name="done" value="{{done}}">{{/if}}
+  {{#if from}}<input type="hidden" name="from" value="{{from}}">{{/if}}
+  {{#each groups}}
+  <fieldset>
+    <legend>{{> icon id=icon}}{{name}}</legend>
+    <div class="journey-options">
+      {{#each stores}}<label class="option"><input type="checkbox" name="stores" value="{{slug}}"{{#if chosen}} checked{{/if}}>{{name}}<small>{{#if visited}}{{@root.t.journey.visitedAlready}}{{else}}{{floor}}{{/if}}</small></label>{{/each}}
+    </div>
+  </fieldset>
+  {{/each}}
+  <div class="journey-bar">
+    <p><strong aria-live="polite" data-count>{{chosenText}}</strong><small>{{limit}}</small></p>
+    <button class="button button-main" type="submit">{{#if editing}}{{t.journey.update}}{{else}}{{t.journey.create}}{{/if}}</button>
+  </div>
+</form>

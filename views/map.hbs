@@ -1,7 +1,7 @@
 <section class="section">
   <div class="map-head">
     <h1>{{t.map.title}}</h1>
-    <p class="muted">{{t.map.lead}}</p>
+    <p class="muted">{{t.map.lead}}{{#if journey}} <a href="/{{lang}}/journey">{{t.journey.invite}}</a>{{/if}}</p>
   </div>
 
   {{#if missing}}

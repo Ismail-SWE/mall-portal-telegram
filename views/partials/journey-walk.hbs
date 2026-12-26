@@ -1,0 +1,37 @@
+{{!-- The map with the numbered stores, the card of the next one and the whole order. Links with data-step lead to the next state of the journey. --}}
+<p data-resume hidden><a class="button" href="{{start}}">{{t.journey.resume}}</a></p>
+<div class="map journey-map" id="map">
+  <div class="map-frame">
+    {{#if floors}}{{> journey-bar}}{{else if entrances}}{{> journey-bar}}{{/if}}
+    <div class="map-view">{{#each drawings}}{{> journey-plan}}{{/each}}</div>
+    <p class="map-legend muted"><span class="legend-route">{{t.journey.legendNext}}</span><span class="legend-rest">{{t.journey.legendRest}}</span></p>
+  </div>
+
+  <section class="journey-next" aria-live="polite">
+    <span class="journey-number" aria-hidden="true">{{next.number}}</span>
+    <div>
+      <p class="muted">{{t.journey.next}}</p>
+      <h2 tabindex="-1"><a href="{{next.url}}">{{next.name}}</a></h2>
+      <p>{{#if next.change}}{{next.change}}{{else}}{{next.place}}{{/if}}</p>
+    </div>
+    {{#if next.floorUrl}}<a class="button button-main" href="{{next.floorUrl}}" data-step>{{next.floorText}}</a>
+    {{else}}<a class="button button-main" href="{{next.doneUrl}}" data-step>{{t.journey.visited}}</a>{{/if}}
+  </section>
+
+  <section class="journey-order">
+    <h2>{{t.journey.route}}</h2>
+    <ol>
+      {{#each stops}}
+      <li class="{{#if visited}}visited{{else if next}}next{{/if}}">
+        {{#if change}}<p class="journey-change">{{change}}</p>{{/if}}
+        <span class="journey-number" aria-hidden="true">{{#if visited}}{{> icon id="check"}}{{else}}{{number}}{{/if}}</span>
+        <p><a href="{{url}}">{{name}}</a><small>{{place}}</small></p>
+        <a class="journey-mark" href="{{markUrl}}" data-step aria-label="{{markText}}">{{#if visited}}{{@root.t.journey.undo}}{{else}}{{@root.t.journey.visited}}{{/if}}</a>
+        {{#if removeUrl}}<a class="journey-remove" href="{{removeUrl}}" data-step aria-label="{{removeText}}">{{> icon id="close"}}</a>{{/if}}
+      </li>
+      {{/each}}
+    </ol>
+    <a class="button" href="{{editUrl}}">{{t.journey.add}}</a>
+    <p class="journey-ways"><a class="back" href="{{endUrl}}" data-end>{{t.journey.finish}}</a><a class="back" href="{{start}}" data-end>{{t.journey.cancel}}</a></p>
+  </section>
+</div>

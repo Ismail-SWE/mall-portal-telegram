@@ -7,4 +7,4 @@
   <path class="plan-steps" d="M-60 646h48M-60 669h48M-60 692h48M-60 715h48M-60 738h48M12 646h48M12 669h48M12 692h48M12 715h48M12 738h48"/>
   <path class="plan-arrow" d="M-36 750V634m-13 14 13-14 13 14M36 634v116m-13-14 13 14 13-14"/>
 </g>
-{{#if @root.ground}}<text class="plan-text" y="793">{{@root.t.map.escalator}}</text>{{else}}<a class="plan-start" href="{{url}}" data-from="{{number}}" tabindex="-1"><rect x="-110" y="550" width="220" height="255"/><text class="plan-text" y="793">{{name}}</text></a>{{/if}}
+{{#if @root.ground}}<text class="plan-text" y="793">{{@root.t.map.escalator}}</text>{{else if url}}<a class="plan-start" href="{{url}}" data-from="{{number}}" tabindex="-1"><rect x="-110" y="550" width="220" height="255"/><text class="plan-text" y="793">{{name}}</text></a>{{else}}<text class="plan-text" y="793">{{name}}</text>{{/if}}

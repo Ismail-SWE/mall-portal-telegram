@@ -21,3 +21,20 @@ export const mapQuery = z.object({
   // A service room of that floor. Unknown or impossible ("") = none is chosen: rooms belong to the drawing, nobody has an old link to them.
   room: z.string().regex(/^[a-z0-9-]{1,50}$/).optional().catch(""),
 });
+
+// Stores of a journey: "gucci,prada", or the ticked boxes of the form, which arrive as a list. Impossible names are left out.
+const slugs = z
+  .union([z.string(), z.array(z.string())])
+  .transform((value) => [...new Set([value].flat().join(",").split(",").filter((slug) => /^[a-z0-9-]{1,50}$/.test(slug)))])
+  .catch([]);
+
+export const journeyQuery = z.object({
+  stores: slugs,
+  // The visited ones, in the order of the visits.
+  done: slugs,
+  from: z.enum(["1", "2"]).optional().catch(undefined),
+  floor,
+  // edit: choose the stores again; end: the visitor finished the journey.
+  edit: z.literal("1").optional().catch(undefined),
+  end: z.literal("1").optional().catch(undefined),
+});

@@ -1,7 +1,9 @@
 import { Router } from "express";
+import { showJourney } from "../controllers/journeyController.js";
 import { showMap } from "../controllers/mapController.js";
 import { showAbout, showHelp, showHome, showPromotions } from "../controllers/pageController.js";
 import { showStore, showStores } from "../controllers/storeController.js";
+import { JOURNEY } from "../lib/features.js";
 import { mallTelegram } from "../middleware/mallTelegram.js";
 import { keepMinute, keepPage } from "../middleware/pageCache.js";
 import { limitCatalogSearch } from "../middleware/rateLimit.js";
@@ -17,6 +19,7 @@ publicRouter.get("/", showHome);
 publicRouter.get("/stores", limitCatalogSearch, mallTelegram, showStores);
 publicRouter.get("/stores/:slug", showStore);
 publicRouter.get("/map", keepMinute, showMap);
+if (JOURNEY) publicRouter.get("/journey", mallTelegram, keepMinute, showJourney);
 publicRouter.get("/promotions", showPromotions);
 publicRouter.get("/about", showAbout);
 publicRouter.get("/help", showHelp);

@@ -1,9 +1,10 @@
 import type { RequestHandler } from "express";
 import { publicBaseUrl } from "../config/env.js";
+import { JOURNEY } from "../lib/features.js";
 import { HttpError } from "../lib/httpError.js";
 import { listStoreSlugs } from "../services/storeService.js";
 
-const PAGES = ["", "/stores", "/map", "/promotions", "/about", "/help"];
+const PAGES = ["", "/stores", "/map", ...(JOURNEY ? ["/journey"] : []), "/promotions", "/about", "/help"];
 
 // The admin panel is not named here: this file is public and would only show the way to it. Its pages say "noindex" themselves.
 export const showRobots: RequestHandler = (_req, res) => {

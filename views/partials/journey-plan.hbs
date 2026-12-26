@@ -1,0 +1,34 @@
+{{!-- The floor of map-plan.hbs, quieter: nothing in it can be chosen, only the stores of the journey stand out. The list beside it says the same in words. --}}
+<svg class="plan plan-{{shape}}" viewBox="0 0 {{width}} {{height}}" role="img" aria-label="{{@root.planName}}">
+  {{#each begin}}
+  <g transform="translate({{x}} 0)">
+    {{#if ../phone}}
+    <g transform="translate({{hall}} 568) scale(0.77 0.8) translate(0 -550)">{{> map-hall name=hallName}}</g>
+    {{#if ground}}<g class="plan-entrance"><path class="plan-door" d="M-48 1335h96"/><text y="1379">{{name}}</text></g>{{/if}}
+    {{else}}
+    {{> map-hall name=hallName}}
+    {{#if ground}}<g class="plan-entrance"><path class="plan-door" d="M-60 1120h120"/><path class="plan-arrow" d="M0 1242v-52m-22 22 22-22 22 22"/><text y="1170">{{name}}</text></g>{{/if}}
+    {{/if}}
+  </g>
+  {{/each}}
+  {{#each rooms}}<rect class="journey-room" x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}" rx="22"/>{{/each}}
+  {{#each places}}
+  {{#if name}}
+  <g class="journey-place{{#if visited}} visited{{else if stop}} stop{{/if}}">
+    <rect x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}" rx="22"/>
+    <text class="place-name" transform="translate({{centre.x}} {{centre.y}})" font-size="{{name.size}}">{{#each name.lines}}<tspan x="0" y="{{y}}">{{text}}</tspan>{{/each}}</text>
+  </g>
+  {{else}}<rect class="journey-room" x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}" rx="22"/>{{/if}}
+  {{/each}}
+  {{#each rest}}<polyline class="journey-rest" points="{{this}}"/>{{/each}}
+  {{#if position}}
+  <g class="route">{{#each now}}<polyline points="{{this}}"/>{{/each}}<circle cx="{{position.x}}" cy="{{position.y}}" r="13"/>{{#if change}}<circle cx="{{change.x}}" cy="{{change.y}}" r="13"/>{{/if}}</g>
+  {{/if}}
+  {{!-- The arch of the logo, with the number of the store, at its door. --}}
+  {{#each marks}}
+  <g class="journey-arch{{#if visited}} visited{{else if next}} next{{/if}}" transform="translate({{pin.x}} {{pin.y}})">
+    <path d="M-30 4V-38a30 30 0 0 1 60 0V4Z"/>
+    {{#if visited}}<path class="tick" d="M-13-28l9 10 17-20"/>{{else}}<text y="-16">{{number}}</text>{{/if}}
+  </g>
+  {{/each}}
+</svg>

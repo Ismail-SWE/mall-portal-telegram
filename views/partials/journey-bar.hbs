@@ -1,0 +1,4 @@
+<div class="map-bar">
+  {{#if floors}}<nav class="map-switch map-floors" aria-label="{{t.map.floors}}">{{#each floors}}<a href="{{url}}" data-step{{#if selected}} aria-current="true"{{/if}}>{{name}}</a>{{/each}}</nav>{{/if}}
+  {{#if entrances}}<nav class="map-switch map-starts" aria-label="{{t.map.from}}"><span aria-hidden="true">{{t.map.from}}</span>{{#each entrances}}<a href="{{url}}" data-step{{#if selected}} aria-current="true"{{/if}}>{{name}}</a>{{/each}}</nav>{{/if}}
+</div>
