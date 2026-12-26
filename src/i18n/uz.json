@@ -37,6 +37,42 @@
     "map": "Do'konni xaritadan toping",
     "openMap": "Xaritani ochish"
   },
+  "forYou": {
+    "title": "Siz uchun",
+    "interests": "Qiziqishlarim",
+    "question": "{n}-savol, jami 2 ta",
+    "skip": "O'tkazib yuborish",
+    "back": "Orqaga",
+    "done": "Tayyor",
+    "aim": "Bugun qanday maqsadda tashrif buyurdingiz?",
+    "aims": {
+      "shopping": "Xarid qilish",
+      "discounts": "Chegirmalarni ko'rish",
+      "gifts": "Sovg'a topish",
+      "explore": "Do'konlarni o'rganish"
+    },
+    "shortAims": {
+      "shopping": "Xarid",
+      "discounts": "Chegirmalar",
+      "gifts": "Sovg'a",
+      "explore": "O'rganish"
+    },
+    "categories": "Qaysi kategoriyalarga qiziqasiz?",
+    "several": "Bir nechtasini tanlashingiz mumkin.",
+    "why": "Javobingiz shu qurilmada saqlanadi va bosh sahifani sizga moslaydi.",
+    "whyStats": "Statistikaga ism va raqamsiz, faqat umumiy son bo'lib qo'shiladi.",
+    "myAim": "Tashrif maqsadi",
+    "myCategories": "Kategoriyalar",
+    "close": "Yopish",
+    "save": "Saqlash",
+    "delete": "Qiziqishlarimni o'chirish",
+    "deleted": "Qiziqishlaringiz o'chirildi.",
+    "stats": "O'chirsangiz, bu qurilmadan hech narsa sanalmaydi.",
+    "deal": "{store} aksiyasi",
+    "mallDeal": "Savdo markazi aksiyasi",
+    "way": "Tayyor yo'l, {n} ta do'kon",
+    "openWay": "Yo'lni ochish"
+  },
   "catalog": {
     "title": "Do'konlar",
     "description": "Mohir Mall do'konlari: nomi, kategoriyasi va qavati bo'yicha qidiring.",
@@ -303,7 +339,7 @@
       "title": "Statistika va maxfiylik",
       "text": [
         "Saytni yaxshilash uchun tashriflar, ochilgan sahifa va do'konlar, qidiruvlar, marshrutlar, aksiyalar va aloqa tugmalari necha marta ishlatilganini umumiy son qilib sanaymiz, til va qurilma turi bo'yicha. Ism, telefon raqami, IP manzil va qidiruv matni statistikaga yozilmaydi.",
-        "Yangi tashrifni ajratish uchun oxirgi kirish vaqti faqat shu brauzerda turadi. Statistikada qatnashmasangiz ham sayt to'liq ishlaydi. Tanlov faqat shu brauzerga tegishli. Botdagi tanlov alohida: botga /help deb yozing."
+        "Yangi tashrifni ajratish uchun oxirgi kirish vaqti faqat shu brauzerda turadi. Bosh sahifadagi ikki savolga javobingiz ham shu yerda saqlanadi, statistikaga esa faqat umumiy son bo'lib qo'shiladi. Statistikada qatnashmasangiz ham sayt to'liq ishlaydi. Tanlov faqat shu brauzerga tegishli. Botdagi tanlov alohida: botga /help deb yozing."
       ],
       "switch": "Statistikada qatnashish",
       "failed": "Tanlov saqlanmadi. Brauzerda cookie yoqilganini tekshirib, qayta urinib ko'ring."

@@ -1,0 +1,37 @@
+{{!-- Only the inside of the section; the heading stands in home.hbs. --}}
+<ul class="for-you-stores">
+  {{#each stores}}
+  <li class="card">
+    <div class="picture">
+      {{#if imageUrl}}<img src="{{imageUrl}}" alt="" width="800" height="600" loading="lazy">{{/if}}
+    </div>
+    <div class="card-text">
+      <h3><a class="card-link" href="{{url}}">{{name}}</a></h3>
+      <p class="muted">{{category}}, <span class="whole">{{floor}}</span></p>
+      {{#if discount}}<p class="for-you-discount">{{discount}}</p>{{/if}}
+    </div>
+  </li>
+  {{/each}}
+</ul>
+{{#if deals}}
+<ul class="for-you-deals"{{#if several}} data-several{{/if}}>
+  {{#each deals}}
+  <li class="card"{{#if @root.stats}} data-promotion="{{id}}"{{/if}}>
+    <div class="picture">{{#if imageUrl}}<img src="{{imageUrl}}" alt="" width="640" height="480" loading="lazy">{{/if}}</div>
+    <div class="card-text">
+      <h3><a class="card-link" href="{{url}}">{{title}}</a></h3>
+      <p class="muted">{{from}}</p>
+    </div>
+  </li>
+  {{/each}}
+</ul>
+{{/if}}
+{{#if way}}
+<div class="for-you-way">
+  <h3>{{way.title}}</h3>
+  <ol>
+    {{#each way.stops}}<li><b aria-hidden="true">{{number}}</b><span>{{name}}<small>{{floor}}</small></span></li>{{/each}}
+  </ol>
+  <a class="button" href="{{way.url}}">{{t.forYou.openWay}}</a>
+</div>
+{{/if}}

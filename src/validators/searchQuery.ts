@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { AIMS } from "../lib/forYou.js";
 
 export const MAX_QUERY = 100;
 
@@ -22,11 +23,14 @@ export const mapQuery = z.object({
   room: z.string().regex(/^[a-z0-9-]{1,50}$/).optional().catch(""),
 });
 
-// Stores of a journey: "gucci,prada", or the ticked boxes of the form, which arrive as a list. Impossible names are left out.
+// A list of names: "gucci,prada", or the ticked boxes of the form, which arrive as a list. Impossible names are left out.
 const slugs = z
   .union([z.string(), z.array(z.string())])
   .transform((value) => [...new Set([value].flat().join(",").split(",").filter((slug) => /^[a-z0-9-]{1,50}$/.test(slug)))])
   .catch([]);
+
+// The answers of the two questions on the home page.
+export const forYouQuery = z.object({ aim: z.enum(AIMS).catch("shopping"), categories: slugs });
 
 export const journeyQuery = z.object({
   stores: slugs,

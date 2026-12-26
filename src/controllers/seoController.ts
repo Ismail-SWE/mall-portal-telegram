@@ -1,6 +1,6 @@
 import type { RequestHandler } from "express";
 import { publicBaseUrl } from "../config/env.js";
-import { JOURNEY } from "../lib/features.js";
+import { FOR_YOU, JOURNEY } from "../lib/features.js";
 import { HttpError } from "../lib/httpError.js";
 import { listStoreSlugs } from "../services/storeService.js";
 
@@ -10,7 +10,7 @@ const PAGES = ["", "/stores", "/map", ...(JOURNEY ? ["/journey"] : []), "/promot
 export const showRobots: RequestHandler = (_req, res) => {
   const base = publicBaseUrl();
   // The page of Shopping Journey may be found, but every choice of stores has its own address: a search engine would never finish.
-  const lines = ["User-agent: *", "Disallow: /api/", ...(JOURNEY ? ["Disallow: /*/journey?"] : []), ...(base ? [`Sitemap: ${base}/sitemap.xml`] : [])];
+  const lines = ["User-agent: *", "Disallow: /api/", ...(JOURNEY ? ["Disallow: /*/journey?"] : []), ...(FOR_YOU ? ["Disallow: /*/for-you"] : []), ...(base ? [`Sitemap: ${base}/sitemap.xml`] : [])];
   res.type("text/plain").send(`${lines.join("\n")}\n`);
 };
 
