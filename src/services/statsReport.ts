@@ -8,7 +8,7 @@ import { StatDay } from "../models/index.js";
 export type Channel = "site" | "miniapp" | "bot";
 type Numbers = Record<string, number>;
 type Named = Record<string, Numbers>;
-type Record_ = { day: string; channel: Channel; lang: string; device: string; n?: Numbers; h?: Named; pages?: Numbers; bot?: Numbers; stores?: Named; categories?: Named; promotions?: Named; pairs?: Numbers };
+type Record_ = { day: string; channel: Channel; lang: string; device: string; n?: Numbers; h?: Named; pages?: Numbers; bot?: Numbers; stores?: Named; categories?: Named; promotions?: Named; aims?: Numbers; pairs?: Numbers; sets?: Numbers };
 
 export type Main = (typeof HOURLY)[number];
 // change: 13 = 13% more than before. null = nothing honest can be said: the time before was empty, or it was not counted completely.
@@ -40,7 +40,9 @@ const split = (records: Record_[], by: "channel" | "lang" | "device", what: Main
 
 // The days "from" to "to", both included, compared with the same number of days before them.
 // Today is not over yet: on that day only the hours that have ended are compared, with the same hours of the day before.
-export async function readStats({ from, to, channel, now = new Date() }: { from: string; to: string; channel?: Channel; now?: Date }) {
+// "store" makes the days about the openings of one store. "together" reads what was chosen together: it is large, so only on demand.
+type Question = { from: string; to: string; channel?: Channel; store?: string; together?: boolean; now?: Date };
+export async function readStats({ from, to, channel, store, together, now = new Date() }: Question) {
   const days = daysBetween(startOfDay(from), startOfDay(to)) + 1;
   if (days < 1 || days > MAX_DAYS) throw new RangeError("Wrong days");
   await requireDb();
@@ -54,8 +56,8 @@ export async function readStats({ from, to, channel, now = new Date() }: { from:
   const hour = tashkentHour(now);
 
   const [records, earlier, oldest, counted] = await Promise.all([
-    StatDay.find({ day: { $gte: from, $lte: to }, ...only }).select(open ? "-pairs" : "-pairs -h").lean<Record_[]>(),
-    StatDay.find({ day: { $gte: beforeFrom, $lte: beforeTo }, ...only }).select(open ? "day n h" : "day n").lean<Record_[]>(),
+    StatDay.find({ day: { $gte: from, $lte: to }, ...only }).select([...(together ? [] : ["-pairs", "-sets"]), ...(open ? [] : ["-h"])].join(" ")).lean<Record_[]>(),
+    StatDay.find({ day: { $gte: beforeFrom, $lte: beforeTo }, ...only }).select(`day n${open ? " h" : ""}${store ? " stores" : ""}`).lean<Record_[]>(),
     // Of all channels: a quiet channel does not mean that nothing was counted.
     StatDay.findOne().sort({ day: 1 }).select("day").lean(),
     StatDay.distinct("day", { day: { $gte: beforeFrom, $lte: to } }),
@@ -91,20 +93,23 @@ export async function readStats({ from, to, channel, now = new Date() }: { from:
 
   // A chat with the bot has no visits.
   const measure: Main = channel === "bot" ? "botAnswers" : "visits";
+  const countOf = ({ n, stores }: Record_) => (store ? stores?.[store]?.opens : n?.[measure]) ?? 0;
   // null: that day nobody was counting, which is not the same as a day without visitors. Today may still be waiting for its first one.
   const countedDays = new Set([...counted, today]);
   const perDay = (list: Record_[], first: string) =>
     Array.from({ length: days }, (_, index) => {
       const day = addDays(first, index);
-      const count = since === null || day < since || !countedDays.has(day) ? null : list.filter((record) => record.day === day).reduce((sum, { n }) => sum + (n?.[measure] ?? 0), 0);
+      const count = since === null || day < since || !countedDays.has(day) ? null : list.filter((record) => record.day === day).reduce((sum, record) => sum + countOf(record), 0);
       return { day, count };
     });
 
-  const bot: Numbers = {};
-  const pages: Numbers = {};
+  const [bot, pages, aims, pairs, sets]: Numbers[] = [{}, {}, {}, {}, {}];
   for (const record of records) {
-    add(bot, record.bot);
-    add(pages, record.pages);
+    add(bot!, record.bot);
+    add(pages!, record.pages);
+    add(aims!, record.aims);
+    add(pairs!, record.pairs);
+    add(sets!, record.sets);
   }
 
   return {
@@ -123,8 +128,12 @@ export async function readStats({ from, to, channel, now = new Date() }: { from:
     promotions: ranked(records, "promotions", "seen"),
     channels: split(records, "channel", "visits"),
     devices: split(records.filter((record) => record.channel !== "bot"), "device", "visits"),
-    languages: split(records, "lang", "visits"),
-    pages,
-    bot,
+    languages: split(records, "lang", measure),
+    pages: pages!,
+    bot: bot!,
+    aims: aims!,
+    // { "dior+gucci": 7 }
+    pairs: pairs!,
+    sets: sets!,
   };
 }

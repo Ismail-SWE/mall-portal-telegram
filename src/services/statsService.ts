@@ -9,6 +9,8 @@ import type { StatEvent } from "../validators/statBatch.js";
 export type Source = { channel: "site" | "miniapp" | "bot"; lang: Lang; device: "phone" | "tablet" | "desktop" | "none" };
 
 const KEEP_MONTHS = 13;
+// Different choices of stores in one record. There are millions of possible ones, and the record must not grow without end.
+export const MOST_SETS = 50;
 // Under many parcels at the same moment MongoDB makes some of them wait and try again. After this the parcel is given up.
 const TIME_MS = 8000;
 
@@ -29,9 +31,20 @@ export async function countEvents(id: string, source: Source, events: (StatEvent
   try {
     await session.withTransaction(async () => {
       await StatReceipt.collection.insertOne({ _id: id as never, at: now }, { session });
+      const record = { _id: `${day}|${channel}|${lang}|${device}` as never };
+      const counted = new Map(sums);
+      const sets = [...sums.keys()].filter((name) => name.startsWith("sets."));
+      if (sets.length > 0) {
+        const kept = new Set(Object.keys((await StatDay.collection.findOne(record, { projection: { sets: 1 }, session }))?.sets ?? {}));
+        for (const name of sets) {
+          const id = name.slice("sets.".length);
+          if (kept.size >= MOST_SETS && !kept.has(id)) counted.delete(name);
+          else kept.add(id);
+        }
+      }
       await StatDay.collection.updateOne(
-        { _id: `${day}|${channel}|${lang}|${device}` as never },
-        { $inc: withHour(sums, tashkentHour(now)), $setOnInsert: { day, channel, lang, device, expiresAt } },
+        record,
+        { $inc: withHour(counted, tashkentHour(now)), $setOnInsert: { day, channel, lang, device, expiresAt } },
         { upsert: true, session },
       );
     });
@@ -76,12 +89,13 @@ function knownNames(): Promise<Known> {
 // Hidden ones too: a page that was opened a minute ago may still show them.
 async function readNames(): Promise<Known> {
   const [stores, categories, promotions] = await Promise.all([
-    Store.find().select("slug").lean(),
+    Store.find().select("slug floorId").lean(),
     Category.find().select("slug").lean(),
     Promotion.find().select("_id").lean(),
   ]);
   return {
     stores: new Set(stores.map(({ slug }) => slug)),
+    floors: new Map(stores.map(({ slug, floorId }) => [slug, String(floorId)])),
     categories: new Set(categories.map(({ slug }) => slug)),
     promotions: new Set(promotions.map(({ _id }) => _id.toString())),
   };

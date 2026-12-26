@@ -186,7 +186,7 @@ function journey() {
     // Choosing from the beginning.
     if (stores.length === 0) keep("sessionStorage", JOURNEY, null);
   } else if (stores.length > 0 && done.length === 0 && (!mark || (mark.includes("|") && mark.split("|")[0] !== key))) {
-    add({ type: "journeyStart", stores });
+    add({ type: "journeyStart", stores, ...(query.has("suggested") && { suggested: true }) });
     keep("sessionStorage", JOURNEY, key);
   }
 }

@@ -23,7 +23,7 @@ async function section(query: string, lang = "uz") {
   return response.text.replaceAll("&#x3D;", "=").replaceAll("&amp;", "&").replaceAll("&#x27;", "'");
 }
 const cards = (html: string) => [...html.split("</ul>")[0]!.matchAll(/card-link" href="\/(?:uz|ru)\/stores\/([a-z0-9-]+)"/g)].map((match) => match[1]!);
-const way = (html: string) => html.match(/\/journey\?stores=([a-z0-9,-]+)&from=[12]"/)?.[1]?.split(",");
+const way = (html: string) => html.match(/\/journey\?stores=([a-z0-9,-]+)&from=[12]&suggested=1"/)?.[1]?.split(",");
 
 describe("the section", () => {
   it("shows four stores of the chosen categories and one way through the same four", async () => {

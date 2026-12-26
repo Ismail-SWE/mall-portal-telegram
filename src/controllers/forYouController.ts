@@ -57,7 +57,7 @@ export const showForYou: RequestHandler = async (req, res) => {
     const order = plans[from - 1]!.order.map(({ slug }) => chosenStores.find((store) => store.slug === slug)!);
     return {
       title: t.forYou.way.replace("{n}", String(order.length)),
-      url: `/${lang}/journey?stores=${order.map(({ slug }) => slug).join(",")}&from=${from}`,
+      url: `/${lang}/journey?stores=${order.map(({ slug }) => slug).join(",")}&from=${from}&suggested=1`,
       stops: order.map((store, index) => ({ number: index + 1, name: store.name[lang], floor: store.floorId.name[lang] })),
     };
   }

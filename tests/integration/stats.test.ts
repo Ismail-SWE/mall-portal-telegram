@@ -8,7 +8,7 @@ import { createApp } from "../../src/app.js";
 import { connectDb } from "../../src/db.js";
 import * as models from "../../src/models/index.js";
 import { readStats } from "../../src/services/statsReport.js";
-import { countEvents, type Source } from "../../src/services/statsService.js";
+import { countEvents, MOST_SETS, type Source } from "../../src/services/statsService.js";
 import { startTestDb } from "../helpers/db.js";
 
 const { StatDay, StatReceipt, Store } = models;
@@ -192,6 +192,20 @@ describe("pages", () => {
   });
 });
 
+describe("sets of stores", () => {
+  it("a record keeps no more than its first different ones, and goes on counting those", async () => {
+    const stores = (await Store.find().lean()).map((store) => store.slug).sort();
+    const pairs = stores.flatMap((a, at) => stores.slice(at + 1).map((b) => [a, b])).slice(0, MOST_SETS + 5);
+    for (const pair of pairs) await countEvents(randomUUID(), phone, [{ type: "journeyStart", stores: pair }]);
+    await countEvents(randomUUID(), phone, [{ type: "journeyStart", stores: pairs[0]!.toReversed(), suggested: true }]);
+    const day: any = await StatDay.findOne().lean();
+    expect(Object.keys(day.sets)).toHaveLength(MOST_SETS);
+    expect(day.sets[pairs[0]!.join("+")]).toBe(2);
+    // Only the list is limited: every journey is in the sums.
+    expect(day.n).toMatchObject({ journeys: pairs.length + 1, journeysSuggested: 1 });
+  });
+});
+
 describe("readStats", () => {
   // 5 January 2027, 17:38 in Tashkent.
   const now = new Date("2027-01-05T12:38:00Z");
@@ -243,5 +257,18 @@ describe("readStats", () => {
     expect(all.channels).toEqual({ site: 2, miniapp: 3 });
     expect((await readStats({ from: "2027-01-03", to: "2027-01-04", channel: "miniapp", now })).cards.visits.now).toBe(3);
     await expect(readStats({ from: "2027-01-04", to: "2027-01-03", now })).rejects.toThrow(RangeError);
+  });
+
+  it("the days of one store, and what was chosen together only on demand", async () => {
+    const at = (day: string) => new Date(`2027-01-${day}T10:00:00+05:00`);
+    const stores = (await Store.find({ isActive: true }).limit(2).lean()).map((store) => store.slug).sort();
+    await countEvents(randomUUID(), phone, [{ type: "journeyStart", stores }], at("03"));
+    await countEvents(randomUUID(), phone, [{ type: "view", page: "store", store: stores[0]! }], at("04"));
+    const days = { from: "2027-01-03", to: "2027-01-04", now };
+    const one = await readStats({ ...days, store: stores[0], together: true });
+    expect(one.days.map(({ count }) => count)).toEqual([0, 1]);
+    expect(one.pairs).toEqual({ [stores.join("+")]: 1 });
+    expect(one.sets).toEqual({ [stores.join("+")]: 1 });
+    expect((await readStats(days)).pairs).toEqual({});
   });
 });

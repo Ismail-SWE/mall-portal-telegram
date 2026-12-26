@@ -3,7 +3,7 @@ import { type Known, tally, withHour } from "../../src/lib/statTally.js";
 import { statBatch } from "../../src/validators/statBatch.js";
 
 const PROMOTION = "a".repeat(24);
-const known: Known = { stores: new Set(["gucci", "lego"]), categories: new Set(["kids"]), promotions: new Set([PROMOTION]) };
+const known: Known = { stores: new Set(["gucci", "lego"]), floors: new Map([["gucci", "1"], ["lego", "2"]]), categories: new Set(["kids"]), promotions: new Set([PROMOTION]) };
 const sums = (events: Parameters<typeof tally>[0]) => Object.fromEntries(tally(events, known));
 
 describe("tally", () => {
@@ -20,6 +20,11 @@ describe("tally", () => {
     const one = sums([{ type: "journeyStart", stores: ["lego", "gucci"] }]);
     expect(one).toEqual(sums([{ type: "journeyStart", stores: ["gucci", "lego", "gucci"] }]));
     expect(one["pairs.gucci+lego"]).toBe(1);
+  });
+
+  it("tells a journey on two floors, one from our proposal, and the whole choice of stores", () => {
+    expect(sums([{ type: "journeyStart", stores: ["lego", "gucci"], suggested: true }])).toMatchObject({ "n.journeys": 1, "n.journeysTwoFloors": 1, "n.journeysSuggested": 1, "sets.gucci+lego": 1 });
+    expect(sums([{ type: "journeyStart", stores: ["lego", "invented"] }])).toEqual({ "n.journeys": 1, "stores.lego.journeys": 1 });
   });
 
   it("leaves out names that are not in the database", () => {

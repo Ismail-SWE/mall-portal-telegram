@@ -11,7 +11,7 @@ export type BotAction = (typeof BOT_ACTIONS)[number];
 export type BotEvent = { type: "bot"; action: BotAction; found?: boolean; store?: string; category?: string };
 
 // Names that exist in the database. An invented one is left out: otherwise anybody could fill the records with rubbish.
-export type Known = { stores: Set<string>; categories: Set<string>; promotions: Set<string> };
+export type Known = { stores: Set<string>; floors: Map<string, string>; categories: Set<string>; promotions: Set<string> };
 
 // "stores.gucci.opens" → 2
 export type Sums = Map<string, number>;
@@ -67,6 +67,10 @@ export function tally(events: (StatEvent | BotEvent)[], known: Known): Sums {
         if (stores.length === 0) break;
         add("n.journeys");
         for (const slug of stores) store(slug, "journeys");
+        if (new Set(stores.map((slug) => known.floors.get(slug))).size > 1) add("n.journeysTwoFloors");
+        if (event.suggested) add("n.journeysSuggested");
+        // The whole choice, without the order of walking. statsService.ts keeps only so many different ones for a day.
+        if (stores.length > 1) add(`sets.${stores.join("+")}`);
         stores.forEach((one, index) => stores.slice(index + 1).forEach((two) => add(`pairs.${one}+${two}`)));
         break;
       }

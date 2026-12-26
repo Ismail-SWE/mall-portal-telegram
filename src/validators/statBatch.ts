@@ -18,7 +18,7 @@ const event = z.union([
   // The visitor used the map; the map page or the one on the home page.
   z.strictObject({ type: z.literal("map") }),
   z.strictObject({ type: z.literal("route"), store: slug }),
-  z.strictObject({ type: z.literal("journeyStart"), stores: z.array(slug).min(1).max(MAX_STOPS) }),
+  z.strictObject({ type: z.literal("journeyStart"), stores: z.array(slug).min(1).max(MAX_STOPS), suggested: z.literal(true).optional() }),
   z.strictObject({ type: z.literal("journeyEnd"), all: z.boolean() }),
   // The two questions on the home page: shown, passed over or answered. Only the first answer is sent, not each change of it.
   z.strictObject({ type: z.literal("questions"), act: z.enum(["shown", "skipped"]) }),

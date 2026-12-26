@@ -122,6 +122,8 @@ it("Shopping Journey: one beginning, one end", async () => {
     return (await (await open(address, `<div id="journey" ${attribute}></div>`))()).filter(({ type }) => type.startsWith("journey"));
   };
   expect(await journeys("/uz/journey?stores=gucci,lego&from=1", "data-walking")).toEqual([{ type: "journeyStart", stores: ["gucci", "lego"] }]);
+  sessionStorage.clear();
+  expect(await journeys("/uz/journey?stores=gucci,lego&from=1&suggested=1", "data-walking")).toEqual([{ type: "journeyStart", stores: ["gucci", "lego"], suggested: true }]);
   // Another store, the page again, a visited store: the same journey.
   expect(await journeys("/uz/journey?stores=gucci,lego,dior&from=1", "data-walking")).toEqual([]);
   expect(await journeys("/uz/journey?stores=gucci,lego&done=lego&from=1", "data-walking")).toEqual([]);
