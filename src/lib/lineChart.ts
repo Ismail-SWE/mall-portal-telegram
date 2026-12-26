@@ -4,7 +4,6 @@
 type Day = { count: number | null };
 
 const TOP = 16;
-const RIGHT = 44;
 const BELOW = 30;
 
 // The highest line of the grid and the way between two lines: 1, 2 or 5 with zeros, so that they can be read at a glance.
@@ -21,7 +20,8 @@ export function lineChart({ now, before, width, height, names, labels, unfinishe
   // Room for the longest number.
   const left = 14 + String(top).length * 8;
   const bottom = height - BELOW;
-  const right = width - RIGHT;
+  // ...and for the number at the end of the line.
+  const right = width - Math.max(44, 20 + String(top).length * 8);
   const wide = (right - left) / Math.max(1, now.length - 1);
   const x = (index: number) => Math.round((left + index * wide) * 10) / 10;
   const y = (count: number) => Math.round((bottom - (count / top) * (bottom - TOP)) * 10) / 10;

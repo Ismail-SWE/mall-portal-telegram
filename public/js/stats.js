@@ -172,6 +172,8 @@ function journey() {
   const list = (name) => [...new Set(query.getAll(name).join(",").split(","))].filter(isSlug);
   const stores = list("stores").slice(0, 8);
   const done = list("done");
+  // The way from "For you" is a new journey, also when another one was left in the middle.
+  const suggested = query.has("suggested");
   const key = [...stores].sort().join();
   const mark = kept("sessionStorage", JOURNEY);
   if (root.hasAttribute("data-ended")) {
@@ -185,8 +187,8 @@ function journey() {
   } else if (!root.hasAttribute("data-walking")) {
     // Choosing from the beginning.
     if (stores.length === 0) keep("sessionStorage", JOURNEY, null);
-  } else if (stores.length > 0 && done.length === 0 && (!mark || (mark.includes("|") && mark.split("|")[0] !== key))) {
-    add({ type: "journeyStart", stores, ...(query.has("suggested") && { suggested: true }) });
+  } else if (stores.length > 0 && done.length === 0 && (!mark || ((mark.includes("|") || suggested) && mark.split("|")[0] !== key))) {
+    add({ type: "journeyStart", stores, ...(suggested && { suggested }) });
     keep("sessionStorage", JOURNEY, key);
   }
 }

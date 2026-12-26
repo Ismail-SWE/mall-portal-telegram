@@ -1,9 +1,10 @@
 import type { RequestHandler } from "express";
 import type { BotAction } from "../../lib/statTally.js";
 import { readStores } from "../../services/contentService.js";
-import type { Main } from "../../services/statsReport.js";
+import { type Main, readSteps } from "../../services/statsReport.js";
+import { statStep } from "../../validators/adminLists.js";
 import { rememberChoice } from "../statsController.js";
-import { analyticsPage, chartOf, number, percent, type Stats, twoParts } from "./analyticsFrame.js";
+import { analyticsPage, chartOf, number, percent, type Stats, STEPS, stepsOf, twoParts } from "./analyticsFrame.js";
 
 const CARDS: Record<Main, string> = {
   visits: "Tashriflar",
@@ -23,7 +24,9 @@ const TOP_STORES = 5;
 const FEW = 20;
 
 export const showAnalytics: RequestHandler = async (req, res) => {
-  const [{ stats, channel, link, today, to, period, page }, stores] = await Promise.all([analyticsPage(req, "/admin/analytics"), readStores()]);
+  const { by } = statStep.parse(req.query);
+  const [{ stats, channel, link, today, to, period, page }, stores] = await Promise.all([analyticsPage(req, "/admin/analytics", { kept: { by } }), readStores()]);
+  const steps = await readSteps({ to, step: by, channel, what: channel === "bot" ? "botAnswers" : "views" });
   const days = stats.days.length;
   const before = period === "today" || (days === 1 && to === today) ? "kechagi" : days === 1 ? "oldingi kun" : `oldingi ${days} kun`;
 
@@ -51,6 +54,11 @@ export const showAnalytics: RequestHandler = async (req, res) => {
     ...page,
     cards,
     comparison: comparison(stats),
+    views: {
+      ...stepsOf(steps, by, channel === "bot" ? "Bot javoblari" : "Sahifa ko'rishlar"),
+      id: "views",
+      steps: Object.entries(STEPS).map(([step, { name }]) => ({ name, selected: step === by, url: `${link("/admin/analytics", { by: step })}#views` })),
+    },
     chart: chartOf(stats, channel === "bot" ? "Bot javoblari, kunma-kun" : "Tashriflar, kunma-kun", to === today),
     stores: rows.slice(0, TOP_STORES),
     allStores: link("/admin/analytics/stores"),

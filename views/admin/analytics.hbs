@@ -3,6 +3,7 @@
 {{> admin/figures list=cards}}
 {{#if comparison}}<p class="note">{{comparison}}</p>{{/if}}
 <div class="boxes">
+  {{> admin/stat-chart chart=views}}
   {{> admin/stat-chart}}
   <section class="box">
     <div class="head"><h2>Eng ko'p ochilgan do'konlar</h2><a href="{{allStores}}">Hammasi</a></div>

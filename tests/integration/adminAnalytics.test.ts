@@ -86,7 +86,7 @@ describe("the statistics page", () => {
 
   it("a day when nobody was counting is not a zero", async () => {
     for (const ago of [1, 2, 4, 5]) await save(ago, { visits: 30 });
-    const html = await open(`?period=dates&from=${addDays(today, -4)}&to=${addDays(today, -1)}`);
+    const html = (await open(`?period=dates&from=${addDays(today, -4)}&to=${addDays(today, -1)}`)).split("Tashriflar, kunma-kun").at(-1)!;
     expect(html).toContain("<td>–</td>");
     expect(html).not.toContain("<td>0</td></tr>");
   });
@@ -100,6 +100,34 @@ describe("the statistics page", () => {
       expect(day).toContain("01:00 dan keyin");
       expect(day).not.toContain("hisoblanmagan");
       expect(await open()).toContain("Bugun endi boshlandi");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("the page views by the hour, day, week and month", async () => {
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date(`${today}T14:20:00+05:00`) });
+    try {
+      await save(40, { views: 5 });
+      await save(0, { botAnswers: 3 }, { channel: "bot" });
+      await save(1, { views: 7 }, { h: { 9: { views: 7 } } });
+      await save(0, { views: 1234 }, { h: { 9: { views: 1200 }, 14: { views: 34 } } });
+      const chart = async (query = "") => (await open(query)).split('id="views"')[1]!.split("</section>")[0]!.replaceAll("&#x27;", "'");
+      const hours = await chart("?period=30&channel=site");
+      expect(hours).toContain("Sahifa ko'rishlar, soatma-soat");
+      expect(hours).toContain(`09:00–10:00: ${new Intl.NumberFormat("ru").format(1200)}\n`);
+      expect(hours).toContain("14:00–15:00: 34");
+      expect(hours).toContain("15:00–16:00: hali kelmagan");
+      expect(hours.replaceAll("&amp;", "&").replaceAll("&#x3D;", "=")).toContain('href="/admin/analytics?period=30&channel=site&by=week#views"');
+      const days = await chart("?by=day");
+      expect(days).toContain("kunma-kun");
+      expect(days).toContain("<td>7</td>");
+      // Nobody was counting two days ago.
+      expect(days).toContain("<td>–</td>");
+      expect(await chart("?by=week")).toContain("haftama-hafta");
+      expect(await chart("?by=month")).toContain("birinchi oy to'liq emas");
+      expect(await chart("?by=constructor")).toContain("soatma-soat");
+      expect(await chart("?channel=bot&by=day")).toContain("Bot javoblari, kunma-kun");
     } finally {
       vi.useRealTimers();
     }
@@ -208,6 +236,9 @@ describe("the other pages of the statistics", () => {
     expect(list(await open("/stores?sort=-routes"))[0]).toBe("Gucci");
     expect(list(await open("/stores?sort=name"))[0]).toBe("Adidas");
     expect(list(await open("/stores?q=GUC"))).toEqual(["Gucci"]);
+    // Another time keeps the search; a heading that was pressed twice stands in the list too.
+    expect((await open("/stores?q=guc&sort=-routes")).replaceAll("&amp;", "&").replaceAll("&#x3D;", "=")).toContain('/stores?period=30&q=guc&sort=-routes"');
+    expect(await open("/stores?sort=opens")).toMatch(/<option value="opens" selected>/);
     const wrong = await open("/stores?q=%3Cscript%3Ex&sort=constructor");
     expect(wrong).toContain("Bunday do'kon topilmadi");
     expect(wrong).not.toContain("<script>x");
@@ -221,6 +252,10 @@ describe("the other pages of the statistics", () => {
     expect(words(html)).toContain("Dior 7");
     expect(words(html)).not.toContain("LEGO");
     expect(await open("/stores/closed-shop")).toContain("closed-shop");
+    // Deleted, and not opened in just these days.
+    await save(3, { visits: 1 }, { stores: { "old-shop": { opens: 1 }, lego: { opens: 1 }, dior: { opens: 1 } } });
+    expect(figures(await open("/stores/old-shop?period=today"))).toMatchObject({ Ochilgan: "0" });
+    expect(words(await open(`/stores/lego?period=dates&from=${addDays(today, -3)}&to=${addDays(today, -3)}`))).toContain("orasida 1-o'rin");
     for (const slug of ["nobody", "constructor", "%24where", "a.b"]) expect((await admin.get(`/admin/analytics/stores/${slug}`)).status, slug).toBe(404);
   });
 
@@ -228,6 +263,7 @@ describe("the other pages of the statistics", () => {
     await save(0, { journeys: 4, journeysDone: 2, journeysStopped: 1, journeysTwoFloors: 1, journeysSuggested: 1 }, { stores: { gucci: { journeys: 4 }, dior: { journeys: 6 } }, pairs: { "dior+gucci": 3 }, sets: { "dior+gucci+lego": 2 } });
     const html = await open("/journeys");
     expect(figures(html)).toMatchObject({ Boshlangan: "4", "Oxirigacha yurilgan": "2", "Erta yakunlangan": "1", "O'rtacha do'konlar soni": "2,5" });
+    expect(words(html)).toContain("nisbatan 50%");
     expect(words(html)).toContain("Bir qavatda 75% (3)");
     expect(words(html)).toContain("Dior, Gucci 3");
     expect(words(html)).toContain("Dior, Gucci, LEGO 2");

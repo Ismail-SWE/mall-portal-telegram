@@ -2,6 +2,7 @@ import type { RequestHandler } from "express";
 import type { Aim } from "../../lib/forYou.js";
 import { HttpError } from "../../lib/httpError.js";
 import { readCategories, readFloors, readStores } from "../../services/contentService.js";
+import { wasCounted } from "../../services/statsReport.js";
 import { statStores } from "../../validators/adminLists.js";
 import { analyticsPage, bars, chartOf, number, percent, twoParts } from "./analyticsFrame.js";
 import { address, column, matcher, options, sorted } from "./lists.js";
@@ -43,7 +44,7 @@ type Column = keyof typeof COLUMNS;
 export const showStoreStats: RequestHandler = async (req, res) => {
   const path = `${HOME}/stores`;
   const { q, sort } = statStores.parse(req.query);
-  const [{ stats, channel, chosen, link, page }, stores, categories, floors] = await Promise.all([analyticsPage(req, path), readStores(), readCategories(), readFloors()]);
+  const [{ stats, channel, chosen, link, page }, stores, categories, floors] = await Promise.all([analyticsPage(req, path, { kept: { q, sort } }), readStores(), readCategories(), readFloors()]);
   const bot = channel === "bot";
 
   const counted = new Map(stats.stores.map(({ id, numbers }) => [id, numbers]));
@@ -58,6 +59,10 @@ export const showStoreStats: RequestHandler = async (req, res) => {
     // Deleted meanwhile: only its old address is left as a name.
     ...stats.stores.filter(({ id }) => !known.has(id)).map(({ id }) => row(id, id)),
   ];
+
+  const sorts = Object.fromEntries((Object.keys(COLUMNS) as Column[]).filter((key) => !bot || !["routes", "contacts", "journeys"].includes(key)).map((key) => [key === "name" ? key : `-${key}`, key === "name" ? "Nomi" : COLUMNS[key]]));
+  // A heading that was pressed twice: the choice has to stand in the list too, or the next search would sort by another one.
+  sorts[sort] ??= `${COLUMNS[sort.replace("-", "") as Column]} (${sort.startsWith("-") ? "teskari" : "kamidan"})`;
 
   const most = Math.max(1, ...all.map(({ opens }) => opens));
   const fits = matcher(q);
@@ -83,11 +88,11 @@ export const showStoreStats: RequestHandler = async (req, res) => {
     ...page,
     q,
     kept: Object.entries(chosen).flatMap(([name, value]) => (value ? [{ name, value }] : [])),
-    clear: link(path),
+    clear: link(path, { sort }),
     filtered: Boolean(fits),
     bot,
     // The list has no headings to press on a phone.
-    sorts: options(Object.fromEntries((Object.keys(COLUMNS) as Column[]).filter((key) => !bot || !["routes", "contacts", "journeys"].includes(key)).map((key) => [key === "name" ? key : `-${key}`, key === "name" ? "Nomi" : COLUMNS[key]])), sort),
+    sorts: options(sorts, sort),
     // The first press on a number shows the largest first.
     columns: Object.fromEntries((Object.keys(COLUMNS) as Column[]).map((key) => [key, key !== "name" && sort.replace("-", "") !== key ? { ...column(params, key, COLUMNS[key]), url: `?${address({ ...params, sort: `-${key}` })}` } : column(params, key, COLUMNS[key])])),
     total: all.length,
@@ -106,9 +111,10 @@ export const showOneStore: RequestHandler = async (req, res) => {
   const store = stores.find((one) => one.slug === slug);
   // Before the numbers are read: they are asked for by this name.
   if (!/^[a-z0-9-]{1,50}$/.test(slug)) throw new HttpError(404, "No such store");
-  const { stats, channel, link, page, today, to } = await analyticsPage(req, `${HOME}/stores/${slug}`, { tab: `${HOME}/stores`, store: slug, together: true });
+  const { stats, channel, link, page, today, to } = await analyticsPage(req, `${HOME}/stores/${slug}`, { tab: `${HOME}/stores`, store: slug, together: "pairs" });
   const numbers = stats.stores.find(({ id }) => id === slug)?.numbers;
-  if (!store && !numbers) throw new HttpError(404, "No such store");
+  // Deleted, and without numbers in just these days: the page says zero instead of breaking under the hand.
+  if (!store && !numbers && !(await wasCounted(slug))) throw new HttpError(404, "No such store");
 
   const names = new Map(stores.map((one) => [one.slug, one.name.uz]));
   const together = Object.entries(stats.pairs).flatMap(([pair, count]): [string, number][] => {
@@ -116,7 +122,8 @@ export const showOneStore: RequestHandler = async (req, res) => {
     const other = both.find((one) => one !== slug);
     return both.includes(slug) && other ? [[names.get(other) ?? other, count]] : [];
   });
-  const place = stats.stores.findIndex(({ id }) => id === slug) + 1;
+  // Equal numbers share a place.
+  const place = 1 + stats.stores.filter((one) => (one.numbers.opens ?? 0) > (numbers?.opens ?? 0)).length;
   res.render("admin/analytics-store", {
     ...page,
     title: store?.name.uz ?? slug,
@@ -133,12 +140,15 @@ export const showOneStore: RequestHandler = async (req, res) => {
 };
 
 export const showJourneyStats: RequestHandler = async (req, res) => {
-  const [{ stats, channel, page }, stores] = await Promise.all([analyticsPage(req, `${HOME}/journeys`, { together: true }), readStores()]);
+  const [{ stats, channel, page }, stores] = await Promise.all([analyticsPage(req, `${HOME}/journeys`, { together: "sets" }), readStores()]);
   const { journeys = 0, journeysDone = 0, journeysStopped = 0, journeysTwoFloors = 0, journeysSuggested = 0 } = stats.total;
   const names = new Map(stores.map(({ slug, name }) => [slug, name.uz]));
   const named = (sums: Record<string, number>) =>
     bars(Object.entries(sums).map(([ids, count]) => [ids.split("+").map((id) => names.get(id) ?? id).join(", "), count])).slice(0, TOP);
   const chosen = stats.stores.reduce((sum, { numbers }) => sum + (numbers.journeys ?? 0), 0);
+
+  // One that was stopped and then finished after all is in both, and one from yesterday may end today: then a share would only confuse.
+  const share = (count: number) => (journeys > 0 && journeysDone + journeysStopped <= journeys ? `Boshlanganlarga nisbatan ${percent(count, journeys)}` : undefined);
 
   res.render("admin/analytics-journeys", {
     ...page,
@@ -146,9 +156,9 @@ export const showJourneyStats: RequestHandler = async (req, res) => {
     started: journeys > 0 || journeysDone + journeysStopped > 0,
     figures: [
       figure("Boshlangan", journeys),
-      figure("Oxirigacha yurilgan", journeysDone, journeys ? `Boshlanganlarga nisbatan ${percent(journeysDone, journeys)}` : undefined),
-      figure("Erta yakunlangan", journeysStopped, journeys ? `Boshlanganlarga nisbatan ${percent(journeysStopped, journeys)}` : undefined),
-      { name: "O'rtacha do'konlar soni", number: journeys ? new Intl.NumberFormat("ru", { maximumFractionDigits: 1 }).format(chosen / journeys) : "–" },
+      figure("Oxirigacha yurilgan", journeysDone, share(journeysDone)),
+      figure("Erta yakunlangan", journeysStopped, share(journeysStopped)),
+      { name: "O'rtacha do'konlar soni", number: journeys ? new Intl.NumberFormat("ru", { maximumFractionDigits: 1 }).format(chosen / journeys) : "–", plain: "Yurish boshlangan paytda" },
       figure("\"Siz uchun\" orqali", journeysSuggested, journeys ? `Boshlanganlarga nisbatan ${percent(journeysSuggested, journeys)}` : undefined),
     ],
     floors: twoParts(["Bir qavatda", journeys - journeysTwoFloors], ["Ikki qavatda", journeysTwoFloors]),

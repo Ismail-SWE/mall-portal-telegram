@@ -40,8 +40,8 @@ const split = (records: Record_[], by: "channel" | "lang" | "device", what: Main
 
 // The days "from" to "to", both included, compared with the same number of days before them.
 // Today is not over yet: on that day only the hours that have ended are compared, with the same hours of the day before.
-// "store" makes the days about the openings of one store. "together" reads what was chosen together: it is large, so only on demand.
-type Question = { from: string; to: string; channel?: Channel; store?: string; together?: boolean; now?: Date };
+// "store" makes the days about the openings of one store. "together" reads what was chosen together: it is large, so only on demand, and the whole sets only for "sets".
+type Question = { from: string; to: string; channel?: Channel; store?: string; together?: "pairs" | "sets"; now?: Date };
 export async function readStats({ from, to, channel, store, together, now = new Date() }: Question) {
   const days = daysBetween(startOfDay(from), startOfDay(to)) + 1;
   if (days < 1 || days > MAX_DAYS) throw new RangeError("Wrong days");
@@ -56,7 +56,7 @@ export async function readStats({ from, to, channel, store, together, now = new 
   const hour = tashkentHour(now);
 
   const [records, earlier, oldest, counted] = await Promise.all([
-    StatDay.find({ day: { $gte: from, $lte: to }, ...only }).select([...(together ? [] : ["-pairs", "-sets"]), ...(open ? [] : ["-h"])].join(" ")).lean<Record_[]>(),
+    StatDay.find({ day: { $gte: from, $lte: to }, ...only }).select([...(together ? [] : ["-pairs"]), ...(together === "sets" ? [] : ["-sets"]), ...(open ? [] : ["-h"])].join(" ")).lean<Record_[]>(),
     StatDay.find({ day: { $gte: beforeFrom, $lte: beforeTo }, ...only }).select(`day n${open ? " h" : ""}${store ? " stores" : ""}`).lean<Record_[]>(),
     // Of all channels: a quiet channel does not mean that nothing was counted.
     StatDay.findOne().sort({ day: 1 }).select("day").lean(),
@@ -136,4 +136,67 @@ export async function readStats({ from, to, channel, store, together, now = new 
     pairs: pairs!,
     sets: sets!,
   };
+}
+
+// Was this store ever counted? The name comes from an address, so its form is checked before (analyticsTabs.ts).
+export const wasCounted = async (store: string) => Boolean(await StatDay.exists({ [`stores.${store}`]: { $exists: true } }));
+
+export type Step = "hour" | "day" | "week" | "month";
+// How many points a chart has, except for the 24 hours of a day.
+const POINTS = { day: 30, week: 12, month: 12 };
+
+const monday = (day: string) => addDays(day, -((new Date(`${day}T12:00:00Z`).getUTCDay() + 6) % 7));
+const monthStart = (day: string, back = 0) => {
+  const [year, month] = day.split("-").map(Number) as [number, number];
+  return new Date(Date.UTC(year, month - 1 - back, 1)).toISOString().slice(0, 10);
+};
+
+// One main number in steps, up to the day "to". An hour: that day, with the day before it. A longer step has its own, longer time:
+// one point for a chosen week would say nothing. count: null = nobody was counting then, or it has not come yet.
+export async function readSteps({ to, step, what, channel, now = new Date() }: { to: string; step: Step; what: Main; channel?: Channel; now?: Date }) {
+  await requireDb();
+  const today = tashkentDay(now);
+  // A week and a month are shown to their end.
+  const whole = step === "week" ? addDays(monday(to), 6) : step === "month" ? addDays(monthStart(to, -1), -1) : to;
+  const last = whole < today ? whole : today;
+  const count = step === "hour" ? 0 : POINTS[step];
+  const starts = Array.from({ length: count }, (_, index) => {
+    const back = count - 1 - index;
+    return step === "week" ? addDays(monday(last), -7 * back) : step === "month" ? monthStart(last, back) : addDays(last, -back);
+  });
+  const first = starts[0] ?? addDays(last, -1);
+
+  const [records, oldest, counted] = await Promise.all([
+    StatDay.find({ day: { $gte: first, $lte: last }, ...(channel && { channel }) }).select(`day n.${what}${step === "hour" ? " h" : ""}`).lean<Record_[]>(),
+    StatDay.findOne().sort({ day: 1 }).select("day").lean(),
+    StatDay.distinct("day", { day: { $gte: first, $lte: last } }),
+  ]);
+  const since = oldest?.day;
+  const countedDays = new Set<string>(counted);
+  if (since && since <= today && last === today) countedDays.add(today);
+
+  if (step === "hour") {
+    const hours = (day: string) => {
+      const own = records.filter((record) => record.day === day);
+      // On the first day the counting began in the middle of it.
+      const begun = day === since ? Math.min(24, ...own.flatMap(({ h }) => Object.keys(h ?? {}).map(Number))) : 0;
+      return Array.from({ length: 24 }, (_, hour) => ({
+        start: day,
+        hour,
+        coming: day === today && hour > tashkentHour(now),
+        count: !countedDays.has(day) || hour < begun || (day === today && hour > tashkentHour(now)) ? null : own.reduce((sum, { h }) => sum + (h?.[hour]?.[what] ?? 0), 0),
+      }));
+    };
+    return { points: hours(last), before: countedDays.has(first) ? hours(first) : null, unfinished: last === today, since: undefined };
+  }
+
+  const points = starts.map((start, index) => {
+    const next = starts[index + 1] ?? addDays(last, 1);
+    const within = (day: string) => day >= start && day < next;
+    const any = [...countedDays].some(within);
+    return { start, end: addDays(next, -1), count: any ? records.reduce((sum, { day, n }) => sum + (within(day) ? (n?.[what] ?? 0) : 0), 0) : null };
+  });
+  // The counting began in the middle of this step, so its sum is smaller than it should be.
+  const partly = points.find(({ start, end }) => since !== undefined && start < since && since <= end);
+  return { points, before: null, unfinished: last === today, since: partly && since };
 }

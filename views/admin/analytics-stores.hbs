@@ -39,7 +39,7 @@
       {{#each rows}}
       <tr>
         <td class="name"><a href="{{url}}">{{name}}</a></td>
-        <td class="opens"><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="{{bar}}" height="10"/></svg> {{opens}}</td>
+        <td class="opens"><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="{{bar}}" height="10"/></svg> {{opens}}<span class="unit"> ochilgan</span></td>
         <td data-name="Qidirilgan">{{searches}}</td>
         {{#unless ../bot}}<td data-name="Marshrut">{{routes}}</td><td data-name="Aloqa">{{contacts}}</td><td data-name="Journey">{{journeys}}</td>{{/unless}}
       </tr>

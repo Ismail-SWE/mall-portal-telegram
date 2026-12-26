@@ -43,5 +43,8 @@ export const statsView = z.object({
   to: day,
 });
 
+// The chart of the page views: by the hour, day, week or month.
+export const statStep = z.object({ by: z.enum(["hour", "day", "week", "month"]).catch("hour") });
+
 const COUNTED = ["name", "opens", "searches", "routes", "contacts", "journeys"] as const;
 export const statStores = z.object({ q: words, sort: z.enum([...COUNTED, ...COUNTED.map((name) => `-${name}` as const)]).catch("-opens") });

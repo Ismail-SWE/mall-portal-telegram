@@ -1495,6 +1495,18 @@ label:has(> :is(input[type="radio"], input[type="checkbox"]):enabled) {
   outline-color: #ffffff;
 }
 
+/* The switch stands at the edge, the days beside it. */
+@media (min-width: 48rem) {
+  .head .key {
+    margin-left: auto;
+  }
+}
+
+.choice.small a {
+  padding: 0 0.875rem;
+  font-size: 0.875rem;
+}
+
 .dates {
   display: flex;
   flex-wrap: wrap;
@@ -1837,6 +1849,18 @@ main > .note {
 }
 
 /* The stores with their numbers. */
+.unit {
+  font-size: 0.875rem;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+@media (min-width: 72rem) {
+  .unit {
+    display: none;
+  }
+}
+
 .counts td {
   font-variant-numeric: tabular-nums;
 }
@@ -1861,6 +1885,10 @@ main > .note {
 
   .counts .opens {
     flex: 1 0 50%;
+  }
+
+  .counts .opens svg {
+    width: 35%;
   }
 
   .counts [data-name] {

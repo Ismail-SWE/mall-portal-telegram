@@ -46,10 +46,14 @@ if (filters) {
     list.setAttribute("aria-busy", "true");
     try {
       const answer = await fetch(address, { signal: last.signal });
-      const fresh = new DOMParser().parseFromString(await answer.text(), "text/html").querySelector("#list");
+      const page = new DOMParser().parseFromString(await answer.text(), "text/html");
+      const fresh = page.querySelector("#list");
       // Logged out meanwhile, or an error: the page itself tells more.
       if (!answer.ok || !fresh) return location.assign(address);
       list.replaceWith(fresh);
+      // The links to another time keep the search (statistics).
+      const links = page.querySelector(".choices");
+      if (links) document.querySelector(".choices").replaceWith(links);
       history.replaceState(null, "", address);
     } catch (error) {
       if (error.name !== "AbortError") location.assign(address);
@@ -106,3 +110,24 @@ if (password) {
 
 /* On a narrow phone the open tab of the statistics may lie behind the edge. */
 document.querySelector(".tabs [aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+
+/* By the hour, day, week or month: only this chart changes, the page stays where it is. */
+document.addEventListener("click", async (event) => {
+  const link = event.target.closest?.(".box .choice a");
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  event.preventDefault();
+  const box = link.closest(".box");
+  box.setAttribute("aria-busy", "true");
+  try {
+    const answer = await fetch(link.href);
+    const page = new DOMParser().parseFromString(await answer.text(), "text/html");
+    const fresh = page.getElementById(box.id);
+    if (!answer.ok || !fresh) return location.assign(link.href);
+    box.replaceWith(fresh);
+    fresh.querySelector(".choice [aria-current]").focus({ preventScroll: true });
+    document.querySelector(".choices").replaceWith(page.querySelector(".choices"));
+    history.replaceState(null, "", link.href.split("#")[0]);
+  } catch {
+    location.assign(link.href);
+  }
+});

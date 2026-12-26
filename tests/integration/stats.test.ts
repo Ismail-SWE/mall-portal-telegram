@@ -7,7 +7,7 @@ import { seedDemo } from "../../scripts/seed-lib.js";
 import { createApp } from "../../src/app.js";
 import { connectDb } from "../../src/db.js";
 import * as models from "../../src/models/index.js";
-import { readStats } from "../../src/services/statsReport.js";
+import { readStats, readSteps, type Step } from "../../src/services/statsReport.js";
 import { countEvents, MOST_SETS, type Source } from "../../src/services/statsService.js";
 import { startTestDb } from "../helpers/db.js";
 
@@ -193,16 +193,19 @@ describe("pages", () => {
 });
 
 describe("sets of stores", () => {
-  it("a record keeps no more than its first different ones, and goes on counting those", async () => {
+  it("a record keeps no more than 50 different ones: those that came once make room", async () => {
     const stores = (await Store.find().lean()).map((store) => store.slug).sort();
     const pairs = stores.flatMap((a, at) => stores.slice(at + 1).map((b) => [a, b])).slice(0, MOST_SETS + 5);
-    for (const pair of pairs) await countEvents(randomUUID(), phone, [{ type: "journeyStart", stores: pair }]);
-    await countEvents(randomUUID(), phone, [{ type: "journeyStart", stores: pairs[0]!.toReversed(), suggested: true }]);
+    const [often, ...rest] = pairs;
+    for (const pair of [often!, often!, ...rest]) await countEvents(randomUUID(), phone, [{ type: "journeyStart", stores: pair }]);
+    await countEvents(randomUUID(), phone, [{ type: "journeyStart", stores: often!.toReversed(), suggested: true }]);
     const day: any = await StatDay.findOne().lean();
     expect(Object.keys(day.sets)).toHaveLength(MOST_SETS);
-    expect(day.sets[pairs[0]!.join("+")]).toBe(2);
+    expect(day.sets[often!.join("+")]).toBe(3);
+    expect(day.sets[pairs.at(-1)!.join("+")]).toBe(1);
+    expect(day.sets[pairs[1]!.join("+")]).toBeUndefined();
     // Only the list is limited: every journey is in the sums.
-    expect(day.n).toMatchObject({ journeys: pairs.length + 1, journeysSuggested: 1 });
+    expect(day.n).toMatchObject({ journeys: pairs.length + 2, journeysSuggested: 1 });
   });
 });
 
@@ -259,13 +262,48 @@ describe("readStats", () => {
     await expect(readStats({ from: "2027-01-04", to: "2027-01-03", now })).rejects.toThrow(RangeError);
   });
 
+  it("steps: hours of a day, weeks from Monday, months", async () => {
+    const seen = async (moment: string, times = 1) => {
+      for (let index = 0; index < times; index++) await countEvents(randomUUID(), phone, [{ type: "view", page: "home" }], new Date(moment));
+    };
+    const read = (step: Step, to = "2027-01-05") => readSteps({ to, step, what: "views", now });
+    await seen("2026-12-31T11:00:00+05:00", 2);
+    await seen("2027-01-03T10:00:00+05:00", 3);
+    await seen("2027-01-04T09:00:00+05:00", 4);
+    await seen("2027-01-05T17:00:00+05:00", 5);
+
+    const hours = await read("hour");
+    expect(hours.points.map(({ count }) => count).slice(15)).toEqual([0, 0, 5, null, null, null, null, null, null]);
+    expect(hours.before!.map(({ count }) => count).slice(8, 11)).toEqual([0, 4, 0]);
+    // The first day of all: before its first hour nobody was counting.
+    const first = await read("hour", "2026-12-31");
+    expect(first.points.map(({ count }) => count).slice(9, 13)).toEqual([null, null, 2, 0]);
+    expect([first.before, first.unfinished]).toEqual([null, false]);
+
+    const days = (await read("day")).points;
+    expect(days).toHaveLength(30);
+    expect(days.slice(-6).map(({ count }) => count)).toEqual([2, null, null, 3, 4, 5]);
+    // 4 January 2027 is a Monday. The week is not over: it ends today.
+    const weeks = (await read("week")).points;
+    expect(weeks.slice(-2)).toEqual([{ start: "2026-12-28", end: "2027-01-03", count: 5 }, { start: "2027-01-04", end: "2027-01-05", count: 9 }]);
+    expect(weeks.at(-3)!.count).toBeNull();
+    // A week in the past is shown to its end, whatever day was chosen.
+    expect((await read("week", "2026-12-29")).points.at(-1)).toEqual({ start: "2026-12-28", end: "2027-01-03", count: 5 });
+    const months = await read("month");
+    expect(months.points).toHaveLength(12);
+    expect(months.points[0]).toMatchObject({ start: "2026-02-01", end: "2026-02-28" });
+    expect(months.points.slice(-2)).toEqual([{ start: "2026-12-01", end: "2026-12-31", count: 2 }, { start: "2027-01-01", end: "2027-01-05", count: 12 }]);
+    expect(months.since).toBe("2026-12-31");
+    expect(months.unfinished).toBe(true);
+  });
+
   it("the days of one store, and what was chosen together only on demand", async () => {
     const at = (day: string) => new Date(`2027-01-${day}T10:00:00+05:00`);
     const stores = (await Store.find({ isActive: true }).limit(2).lean()).map((store) => store.slug).sort();
     await countEvents(randomUUID(), phone, [{ type: "journeyStart", stores }], at("03"));
     await countEvents(randomUUID(), phone, [{ type: "view", page: "store", store: stores[0]! }], at("04"));
     const days = { from: "2027-01-03", to: "2027-01-04", now };
-    const one = await readStats({ ...days, store: stores[0], together: true });
+    const one = await readStats({ ...days, store: stores[0], together: "sets" });
     expect(one.days.map(({ count }) => count)).toEqual([0, 1]);
     expect(one.pairs).toEqual({ [stores.join("+")]: 1 });
     expect(one.sets).toEqual({ [stores.join("+")]: 1 });

@@ -1,15 +1,17 @@
 {{#if chart}}
-<section class="box whole">
+<section class="box whole"{{#if chart.id}} id="{{chart.id}}"{{/if}}>
   <div class="head">
     <h2>{{chart.title}}</h2>
-    {{#if chart.before}}<p class="key"><span><i class="now"></i>Tanlangan davr</span> <span><i class="before"></i>{{chart.before}}</span></p>{{/if}}
+    {{#if chart.before}}<p class="key"><span><i class="now"></i>{{#if chart.now}}{{chart.now}}{{else}}Tanlangan davr{{/if}}</span> <span><i class="before"></i>{{chart.before}}</span></p>{{else if chart.range}}<p class="key">{{chart.range}}</p>{{/if}}
+    {{#if chart.steps}}<nav class="choice small" aria-label="Qanday bo'lib ko'rsatish">{{#each chart.steps}}<a href="{{url}}"{{#if selected}} aria-current="true"{{/if}}>{{name}}</a>{{/each}}</nav>{{/if}}
   </div>
   {{#each chart.shapes}}{{> admin/line-chart title=../chart.title}}{{/each}}
-  {{#if chart.unfinished}}<p class="note">Bugungi kun hali tugamagan, u uzuq chiziq bilan ko'rsatilgan.</p>{{/if}}
+  {{#if chart.note}}<p class="note">{{chart.note}}</p>{{/if}}
+  {{#if chart.partly}}<p class="note">{{chart.partly}}</p>{{/if}}
   <details>
     <summary>Jadval ko'rinishida</summary>
     <table class="numbers">
-      <thead><tr><th scope="col">Kun</th><th scope="col">Soni</th>{{#if chart.before}}<th scope="col">{{chart.before}}</th>{{/if}}</tr></thead>
+      <thead><tr><th scope="col">{{chart.first}}</th><th scope="col">Soni</th>{{#if chart.before}}<th scope="col">{{chart.before}}</th>{{/if}}</tr></thead>
       <tbody>{{#each chart.rows}}<tr><th scope="row">{{day}}</th><td>{{count}}</td>{{#if ../chart.before}}<td>{{before}}</td>{{/if}}</tr>{{/each}}</tbody>
     </table>
   </details>

@@ -33,18 +33,22 @@ export async function countEvents(id: string, source: Source, events: (StatEvent
       await StatReceipt.collection.insertOne({ _id: id as never, at: now }, { session });
       const record = { _id: `${day}|${channel}|${lang}|${device}` as never };
       const counted = new Map(sums);
+      const dropped: Record<string, ""> = {};
       const sets = [...sums.keys()].filter((name) => name.startsWith("sets."));
       if (sets.length > 0) {
-        const kept = new Set(Object.keys((await StatDay.collection.findOne(record, { projection: { sets: 1 }, session }))?.sets ?? {}));
-        for (const name of sets) {
-          const id = name.slice("sets.".length);
-          if (kept.size >= MOST_SETS && !kept.has(id)) counted.delete(name);
-          else kept.add(id);
+        const kept: Record<string, number> = (await StatDay.collection.findOne(record, { projection: { sets: 1 }, session }))?.sets ?? {};
+        const left = sets.map((name) => name.slice("sets.".length)).filter((id) => !kept[id]);
+        const full = Object.keys(kept).length + left.length - MOST_SETS;
+        if (full > 0) {
+          // One that came only once makes room, so that a choice many people make is not kept out by the first ones of the day.
+          const once = Object.keys(kept).filter((id) => kept[id] === 1 && !sums.has(`sets.${id}`)).slice(0, full);
+          for (const id of once) dropped[`sets.${id}`] = "";
+          for (const id of left.slice(left.length - (full - once.length))) counted.delete(`sets.${id}`);
         }
       }
       await StatDay.collection.updateOne(
         record,
-        { $inc: withHour(counted, tashkentHour(now)), $setOnInsert: { day, channel, lang, device, expiresAt } },
+        { $inc: withHour(counted, tashkentHour(now)), $setOnInsert: { day, channel, lang, device, expiresAt }, ...(Object.keys(dropped).length > 0 && { $unset: dropped }) },
         { upsert: true, session },
       );
     });

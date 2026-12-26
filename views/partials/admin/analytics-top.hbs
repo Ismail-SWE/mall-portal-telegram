@@ -12,7 +12,7 @@
 {{#if dates}}
 <form class="dates" method="get" action="{{path}}">
   <input type="hidden" name="period" value="dates">
-  {{#if dates.channel}}<input type="hidden" name="channel" value="{{dates.channel}}">{{/if}}
+  {{#each dates.hidden}}<input type="hidden" name="{{name}}" value="{{value}}">{{/each}}
   <label><span>Boshlanishi</span> <input type="date" name="from" value="{{dates.from}}" max="{{dates.today}}" required></label>
   <label><span>Tugashi</span> <input type="date" name="to" value="{{dates.to}}" max="{{dates.today}}" required></label>
   <button class="button quiet">Ko'rsatish</button>

@@ -4,7 +4,7 @@ import { lineChart } from "../../lib/lineChart.js";
 import { readCookie } from "../../lib/readCookie.js";
 import { addDays, daysBetween, startOfDay, tashkentDay } from "../../lib/tashkentTime.js";
 import { NO_STATS } from "../../middleware/stats.js";
-import { MAX_DAYS, readStats } from "../../services/statsReport.js";
+import { MAX_DAYS, type readSteps, readStats, type Step } from "../../services/statsReport.js";
 import { statsView } from "../../validators/adminLists.js";
 import { address } from "./lists.js";
 
@@ -48,7 +48,8 @@ function daysOf({ period, from, to }: View, today: string, asked: boolean): { fr
 }
 
 // "path" is the address of this page. "tab" is the tab it belongs to, when the page is deeper than the tab.
-export async function analyticsPage(req: Request, path: string, { tab = path, store, together }: { tab?: string; store?: string; together?: boolean } = {}) {
+// "kept": what this page itself was asked for; it stays when another time or channel is chosen.
+export async function analyticsPage(req: Request, path: string, { tab = path, store, together, kept = {} }: { tab?: string; store?: string; together?: "pairs" | "sets"; kept?: Record<string, string> } = {}) {
   const now = new Date();
   const today = tashkentDay(now);
   const view = statsView.parse(req.query);
@@ -73,9 +74,9 @@ export async function analyticsPage(req: Request, path: string, { tab = path, st
       path,
       tabs: TABS.map(([url, name]) => ({ name, url: link(url), selected: url === tab })),
       when: from === to && to === today ? `Bugun, ${clock.format(now)} gacha` : rangeText(from, to),
-      periods: PERIODS.map(([value, name]) => ({ name, selected: value === period, url: `${path}?${address({ period: value, channel })}` })),
-      channels: Object.entries(CHANNELS).map(([value, name]) => ({ name, selected: value === (channel ?? ""), url: link(path, { channel: value }) })),
-      dates: period === "dates" && { from, to, today, problem, channel },
+      periods: PERIODS.map(([value, name]) => ({ name, selected: value === period, url: `${path}?${address({ period: value, channel, ...kept })}` })),
+      channels: Object.entries(CHANNELS).map(([value, name]) => ({ name, selected: value === (channel ?? ""), url: link(path, { channel: value, ...kept }) })),
+      dates: period === "dates" && { from, to, today, problem, hidden: Object.entries({ channel, ...kept }).flatMap(([name, value]) => (value ? [{ name, value }] : [])) },
       off: !statsOn(),
       // The first day is told only when the chosen days reach behind it.
       since: stats.since && stats.since > from ? `${dayText(stats.since)}, ${split(stats.since)[0]}` : undefined,
@@ -86,31 +87,92 @@ export async function analyticsPage(req: Request, path: string, { tab = path, st
   };
 }
 
-// One line for the chosen days and one for the days before them. Nothing for a single day.
-export function chartOf(stats: Stats, title: string, unfinished: boolean) {
-  const days = stats.days.length;
-  if (days < 2) return undefined;
-  const drawing = { now: stats.days, before: stats.daysBefore, labels: stats.days.map(({ day }) => shortText(day)), unfinished };
+type Count = { count: number | null; coming?: boolean };
+type Drawing = { title: string; first: string; now: Count[]; before: Count[] | null; beforeName?: string; names: string[]; beforeNames?: string[]; labels: string[]; note?: string; wide: number; narrow: number };
+
+const said = ({ count, coming }: Count) => (count !== null ? number.format(count) : coming ? "hali kelmagan" : "hisoblanmagan");
+
+// "names" stand in the table and beside the mouse, the short "labels" under the drawing. "note": the last point is not finished.
+function drawn({ title, first, now, before, beforeName, names, beforeNames, labels, note, wide, narrow }: Drawing) {
+  const drawing = { now, before, labels, unfinished: Boolean(note) };
   return {
     title,
-    before: stats.daysBefore && `Oldingi ${days} kun`,
-    unfinished,
+    first,
+    before: before ? beforeName : undefined,
+    note,
     // A drawing that only shrinks has letters too small to read on a phone.
-    shapes: [lineChart({ ...drawing, width: 1000, height: 270, names: 8 }), lineChart({ ...drawing, width: 340, height: 220, names: 4 })].map((shape, index) => ({
+    shapes: [lineChart({ ...drawing, width: 1000, height: 270, names: wide }), lineChart({ ...drawing, width: 340, height: 220, names: narrow })].map((shape, index) => ({
       ...shape,
       size: index === 0 ? "wide" : "narrow",
-      strips: shape.strips.map((strip, at) => ({ ...strip, title: dayTitle(stats, at) })),
+      strips: shape.strips.map((strip, at) => ({ ...strip, title: `${names[at]}: ${said(now[at]!)}${before ? `\n${beforeNames![at]}: ${said(before[at]!)}` : ""}` })),
     })),
-    rows: stats.days.map(({ day, count }, index) => ({ day: dayText(day), count: count ?? "–", before: stats.daysBefore?.[index]?.count ?? "–" })).reverse(),
+    rows: now.flatMap(({ count, coming }, index) => (coming ? [] : [{ day: names[index], count: count ?? "–", before: before?.[index]?.count ?? "–" }])).reverse(),
   };
 }
 
-function dayTitle({ days, daysBefore }: Stats, at: number): string {
-  const [day, earlier] = [days[at]!, daysBefore?.[at]];
-  return `${dayText(day.day)}: ${day.count ?? "hisoblanmagan"}${earlier ? `\n${dayText(earlier.day)}: ${earlier.count ?? "hisoblanmagan"}` : ""}`;
+// One line for the chosen days and one for the days before them. Nothing for a single day.
+export function chartOf({ days, daysBefore }: Stats, title: string, unfinished: boolean) {
+  if (days.length < 2) return undefined;
+  return drawn({
+    title,
+    first: "Kun",
+    now: days,
+    before: daysBefore,
+    beforeName: `Oldingi ${days.length} kun`,
+    names: days.map(({ day }) => dayText(day)),
+    beforeNames: daysBefore?.map(({ day }) => dayText(day)),
+    labels: days.map(({ day }) => shortText(day)),
+    note: unfinished ? "Bugungi kun hali tugamagan, u uzuq chiziq bilan ko'rsatilgan." : undefined,
+    wide: 8,
+    narrow: 4,
+  });
 }
 
-export const percent = (part: number, whole: number) => (whole ? `${Math.round((part / whole) * 100)}%` : "–");
+export const STEPS: Record<Step, { name: string; title: string; first: string; note: string }> = {
+  hour: { name: "Soat", title: "soatma-soat", first: "Soat", note: "Hozirgi soat hali tugamagan, u uzuq chiziq bilan ko'rsatilgan." },
+  day: { name: "Kun", title: "kunma-kun", first: "Kun", note: "Bugungi kun hali tugamagan, u uzuq chiziq bilan ko'rsatilgan." },
+  week: { name: "Hafta", title: "haftama-hafta", first: "Hafta", note: "Bu hafta hali tugamagan, u uzuq chiziq bilan ko'rsatilgan." },
+  month: { name: "Oy", title: "oyma-oy", first: "Oy", note: "Bu oy hali tugamagan, u uzuq chiziq bilan ko'rsatilgan." },
+};
+
+const clockText = (hour: number) => `${String(hour).padStart(2, "0")}:00`;
+
+// The same number by the hour, day, week or month.
+export function stepsOf({ points, before, unfinished, since }: Awaited<ReturnType<typeof readSteps>>, step: Step, title: string) {
+  const { title: steps, first, note } = STEPS[step];
+  const nameOf = (point: (typeof points)[number]) => {
+    if ("hour" in point) return `${dayText(point.start)}, ${clockText(point.hour)}–${clockText(point.hour + 1)}`;
+    if (step === "month") return `${MONTHS[split(point.start)[1] - 1]}, ${split(point.start)[0]}`;
+    return step === "week" ? rangeText(point.start, point.end) : dayText(point.start);
+  };
+  const [from, last] = [points[0]!, points.at(-1)!];
+  return {
+    ...drawn({
+      title: `${title}, ${steps}`,
+      first,
+      now: points,
+      before,
+      beforeName: before ? dayText(before[0]!.start) : undefined,
+      names: points.map(nameOf),
+      beforeNames: before?.map(nameOf),
+      labels: points.map((point) => ("hour" in point ? clockText(point.hour) : step === "month" ? SHORT[split(point.start)[1] - 1]! : shortText(point.start))),
+      note: unfinished ? note : undefined,
+      wide: step === "hour" ? 24 : 12,
+      narrow: 6,
+    }),
+    partly: since && `Hisoblash ${dayText(since)} kuni boshlangan, shuning uchun birinchi ${first.toLowerCase()} to'liq emas.`,
+    now: "hour" in from ? dayText(from.start) : undefined,
+    range: "end" in last ? rangeText(from.start, last.end) : rangeText(from.start, from.start),
+  };
+}
+
+// 4 of 1000 is not nothing, and 996 of 1000 is not all.
+export function percent(part: number, whole: number): string {
+  if (!whole) return "–";
+  const share = Math.round((part / whole) * 100);
+  if (share === 0 && part > 0) return "<1%";
+  return share === 100 && part < whole ? ">99%" : `${share}%`;
+}
 
 // Rows with a small bar, the biggest first: [name, count][]. "whole" adds the share of each.
 export function bars(rows: [string, number][], whole?: number) {
@@ -122,5 +184,5 @@ export function bars(rows: [string, number][], whole?: number) {
 export function twoParts([first, a]: [string, number], [second, b]: [string, number]) {
   if (a + b === 0) return undefined;
   const width = Math.round((a / (a + b)) * 100);
-  return { width, rest: 100 - width, start: width + 0.5, parts: [{ name: first, count: number.format(a), percent: width, look: "site" }, { name: second, count: number.format(b), percent: 100 - width, look: "miniapp" }] };
+  return { width, rest: 100 - width, start: width + 0.5, parts: [{ name: first, count: number.format(a), percent: percent(a, a + b), look: "site" }, { name: second, count: number.format(b), percent: percent(b, a + b), look: "miniapp" }] };
 }
