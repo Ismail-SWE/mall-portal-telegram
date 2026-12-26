@@ -17,6 +17,12 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-26 — The whole promotion card can be pressed (1.0.1)
+Source: Khusniddin, 2026-12-26 ("Pasdagi aksiyalar ustiga borganda ham qo'l ishlashi kerak")
+
+### Changed
+- A press anywhere on the promotion of a store opens the store; on the home page a promotion of the whole mall opens all promotions. The mouse becomes a hand over them.
+
 ## 2026-12-26 — First full release (1.0.0)
 Source: docs/STAGES.md, Stage 6
 
