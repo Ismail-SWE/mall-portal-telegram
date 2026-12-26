@@ -1,5 +1,5 @@
 ## Now
-Phase 4 (Build): 0.4.0 (admin panel) and 0.5.0 (bot and Mini App) are live; a phone changed in the live panel showed on the site and in the Mini App. The bot buttons wait for scripts/set-webhook.ts on the developer's Mac. Next: Stage 6, the final check.
+Phase 4 (Build): 0.4.0 (admin panel) and 0.5.0 (bot and Mini App) are live; a phone changed in the live panel showed on the site, in the bot and in the Mini App. Next: Stage 6, the final check.
 Before 2026-12-29: renew the temporary Atlas network access. Deadline: 2026-12-27 23:59 Tashkent.
 A 3D model of the building for Three.js is ready outside the repo (~/Desktop/mohir-mall-3d), not on the site.
 
@@ -8,7 +8,6 @@ A 3D model of the building for Three.js is ready outside the repo (~/Desktop/moh
 - [ ] Stage 3: try pinch, drag and tap on a real phone, also inside Telegram
 - [ ] Stage 5: try the Mini App on a real phone: our colours also in a dark Telegram, Back button, map from a store message
 - [ ] Stage 5: release 0.5.0, run scripts/set-webhook.ts, set the Main Mini App in @BotFather
-- [ ] Stage 5: change a phone in the admin panel and check that the site, the bot and the Mini App show it (F12)
 - [ ] Later: picture upload for the admin (Vercel Blob)
 - [ ] 0.2.6: open the bot on a real phone and check how fast it starts
 - [ ] After the winter: set SNOW to false in src/app.ts
@@ -23,6 +22,7 @@ A 3D model of the building for Three.js is ready outside the repo (~/Desktop/moh
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 5: a phone changed in the live panel shows on the site, in the bot and in the Mini App (0.5.0)
 - [x] Stage 4: live login works, a changed phone shows at once on the site and in the history (0.4.0)
 - [x] Stage 5: bot with menu, search, categories, store message, language and /delete, tried by the developer with the development bot (0.5.0)
 - [x] Stage 5: Mini App bars, Back button, help pages, sitemap, security headers of the shopper pages (0.5.0)
