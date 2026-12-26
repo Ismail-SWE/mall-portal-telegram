@@ -14,7 +14,6 @@ A 3D model of the building for Three.js is ready outside the repo (~/Desktop/moh
 - [ ] After the winter: set SNOW to false in src/app.ts
 - [ ] 0.2.2: check in Telegram on a real phone that the banner moves by itself, with Low Power Mode on and off
 - [ ] After the live pictures are updated: delete public/img/demo/ and the old storefronts in public/img/3d/ (keep mall.webp)
-- [ ] Shopping Journey: try the bot search (reply) on a real phone
 - [ ] Decide with the developer whether and where the 3D building model goes on the site
 - [ ] 1.3.0: set STATS=on in Vercel (Production) and redeploy, then compare 20 bot messages with the count
 - [ ] 1.3.0: a look at the two questions and "For you" on a real phone and in Telegram
@@ -28,6 +27,7 @@ A 3D model of the building for Three.js is ready outside the repo (~/Desktop/moh
 ## Done
 - [x] Two questions, "For you" and the Analytics page of the admin (1.3.0)
 - [x] Warmer buttons in the bot (1.0.2)
+- [x] Shopping Journey: try the bot search (reply) on a real phone (1.0.1)
 - [x] The whole promotion card can be pressed (1.0.1)
 - [x] Stage 6: final check of 0.6.0 with Shopping Journey, first full release (1.0.0)
 - [x] The home page links to Shopping Journey beside its map (0.6.1)

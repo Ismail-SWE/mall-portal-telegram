@@ -8,7 +8,7 @@
 - [x] Sayt ishlaydi (jonli havola)
 - [x] Dizayn havolasi (Figma, skrinshotlar yoki `docs/design/`)
 - [x] `docs/`: PRD, OPEN_QUESTIONS, ARCHITECTURE, STAGES, `decisions.md` (kamida 3 ta qaror)
-- [ ] `VERSION`, `CHANGELOG.md` va git teglar (`v0.1.0`, `v0.2.0`, ...)
+- [x] `VERSION`, `CHANGELOG.md` va git teglar (`v0.1.0`, `v0.2.0`, ...)
 - [ ] `ai-log/raw/` va `ai-log/sessions/` — barcha promptlar, hech narsa o'chirilmagan
 - [ ] `ai-log/LEARNING.md`, `ai-log/PROGRESS.md` (`osish` buyrug'i) va `ai-log/COSTS.md` (jami vaqt va narx)
 - [ ] `PORTFOLIO.md` — o'z so'zlaringiz bilan

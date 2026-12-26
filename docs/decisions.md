@@ -52,6 +52,11 @@ Why: Safari deletes after 7 days what a script has stored, not a cookie of the s
 Rejected: remembering the refusal after /delete (would break the promise of /delete); a list of hashed chat numbers (still personal data).
 Revisit when: visitors ask why they are counted again.
 
+## 2026-12-26 — 1.0.2 is submitted, and the live site does not change until the grading is over
+Why: the developer decided it: a stable site matters more than one more feature while the mentors look at it. Statistics, onboarding and recommendations (1.1.0 to 1.4.0) are built meanwhile on their own branch, with a test database and the development bot, and reach main only later. Documents such as PORTFOLIO.md may still go to main: they change no page of the site.
+Rejected: releasing the new features during the grading (a fault would be seen by the graders).
+Revisit when: the grading is over, or a fault stops the site.
+
 ## 2026-12-26 — The bot's buttons: one emoji each, green only for the main step
 Why: the developer wanted the buttons warmer. Telegram draws the buttons itself; a bot can choose the words, an emoji and since Bot API 9.4 one of three colours (blue, green, red). Green is the colour of the site, and one green button shows where to go. Older apps show it without the colour.
 Rejected: custom emoji icons in our own style (the owner of the bot needs Telegram Premium or a Fragment username); every button in a colour (then none stands out); red for deleting the data (it would be the loudest button of the menu).
