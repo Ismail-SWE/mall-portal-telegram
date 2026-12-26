@@ -162,6 +162,14 @@ describe("promotions page", () => {
     expect(html).toContain('<source media="(min-width: 60rem)" srcset="/img/photos/promo-gift-large.webp?v&#x3D;dev"><img src="/img/photos/promo-gift.webp?v&#x3D;dev"');
   });
 
+  it("a promotion card leads to its store, and from the home page one of the whole mall leads to all promotions", async () => {
+    const all = await page("/uz/promotions");
+    expect(all).toContain('<a class="promotion-link" href="/uz/stores/gucci">Gucci</a>');
+    // Here such a link would lead to the page itself.
+    expect(all).not.toContain('class="promotion-link" href="/uz/promotions"');
+    expect(await page("/uz")).toContain('<a class="promotion-link" href="/uz/promotions">');
+  });
+
   it("hides the promotion of a closed store", async () => {
     await Store.updateOne({ slug: "adidas" }, { isActive: false });
     expect(await page("/uz/promotions")).not.toContain("Ikkinchi juft yarim narxda");
@@ -216,7 +224,7 @@ describe("home and about", () => {
     const opening = async () => {
       const html = await page("/uz");
       const start = Number(html.match(/promotions-large" data-start="(\d+)"/)![1]);
-      const titles = [...html.matchAll(/<article class="promotion">[\s\S]*?<h3>([^<]+)<\/h3>/g)].map(([, title]) => title);
+      const titles = [...html.matchAll(/<article class="promotion">[\s\S]*?<h3>(?:<a [^>]+>)?([^<]+)</g)].map(([, title]) => title);
       return titles[start];
     };
     expect(await opening()).toBe("Oilaviy dam olish kunlari");

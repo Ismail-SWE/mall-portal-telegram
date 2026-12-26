@@ -4,8 +4,9 @@
     {{#if discount}}<p class="badge">{{discount}}</p>{{/if}}
   </div>
   <div class="promotion-text">
-    <h3>{{title}}</h3>
-    {{#if store}}<p><a href="{{store.url}}">{{store.name}}</a></p>{{/if}}
+    {{!-- One link covers the whole card in CSS: to the store, or from the home page to all promotions when it is for the whole mall. --}}
+    <h3>{{#if store}}{{title}}{{else if @root.section.home}}<a class="promotion-link" href="/{{@root.lang}}/promotions">{{title}}</a>{{else}}{{title}}{{/if}}</h3>
+    {{#if store}}<p><a class="promotion-link" href="{{store.url}}">{{store.name}}</a></p>{{/if}}
     <p>{{terms}}</p>
     <p class="time-left">{{> icon id="clock"}}{{timeLeft}}</p>
     <p class="dates muted">{{@root.t.promotions.dates}} {{dates}}</p>
