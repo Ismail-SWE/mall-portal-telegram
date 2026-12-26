@@ -192,8 +192,8 @@ function journey() {
 }
 
 // A promotion is seen when half of it stands on the screen for a second.
-function promotions() {
-  const cards = document.querySelectorAll("[data-promotion]");
+function promotions(place) {
+  const cards = place.querySelectorAll("[data-promotion]");
   if (cards.length === 0 || !window.IntersectionObserver) return;
   const clocks = new Map();
   const seen = new IntersectionObserver(
@@ -241,6 +241,9 @@ document.addEventListener(
 
 document.addEventListener("map:chosen", ({ detail }) => route(detail));
 document.addEventListener("journey:shown", journey);
+// for-you.js: the questions of the home page and the section that it has put there.
+document.addEventListener("questions", ({ detail }) => add({ type: "questions", ...detail }));
+document.addEventListener("for-you:shown", ({ target }) => promotions(target));
 
 // The last moment when a phone surely lets us send: the page is closed, or another app is opened.
 document.addEventListener("visibilitychange", () => {
@@ -257,7 +260,7 @@ addEventListener("pageshow", (event) => {
   if (event.persisted) opened();
 });
 
-// The switch on the help page. The server sets the cookie, because Safari soon deletes what a script writes. Until the cookie is there,
+// The switch on the help page and among "My interests" on the home page. The server sets the cookie, because Safari soon deletes what a script writes. Until the cookie is there,
 // and in a browser that refuses it, a mark in the storage says the same, so the refusal is true from the first moment.
 const choice = document.getElementById("count-me");
 if (choice) {
@@ -293,7 +296,7 @@ if (choice) {
 opened();
 catalogue();
 journey();
-promotions();
+promotions(document);
 // A link that asked for a store. Without one the map itself shows some store as an example, and nobody has chosen that.
 if (first() && document.querySelector(".map a[data-go^='store='][aria-current]")) {
   const store = new URLSearchParams(location.search).get("store");

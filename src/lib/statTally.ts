@@ -73,6 +73,15 @@ export function tally(events: (StatEvent | BotEvent)[], known: Known): Sums {
       case "journeyEnd":
         add(event.all ? "n.journeysDone" : "n.journeysStopped");
         break;
+      case "questions":
+        // Each visitor answers once.
+        if (event.act !== "answered") add(event.act === "shown" ? "n.questions" : "n.questionsSkipped", 1);
+        else {
+          add("n.questionsAnswered", 1);
+          add(`aims.${event.aim}`, 1);
+          for (const slug of event.categories) if (known.categories.has(slug)) add(`categories.${slug}.wishes`, 1);
+        }
+        break;
       case "promotion":
         if (known.promotions.has(event.id)) add(`promotions.${event.id}.${event.act}`);
         break;

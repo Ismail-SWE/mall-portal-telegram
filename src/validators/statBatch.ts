@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { AIMS } from "../lib/forYou.js";
 import { MAX_STOPS } from "../lib/journeyPlan.js";
 
 export const MAX_EVENTS = 60;
@@ -19,6 +20,9 @@ const event = z.union([
   z.strictObject({ type: z.literal("route"), store: slug }),
   z.strictObject({ type: z.literal("journeyStart"), stores: z.array(slug).min(1).max(MAX_STOPS) }),
   z.strictObject({ type: z.literal("journeyEnd"), all: z.boolean() }),
+  // The two questions on the home page: shown, passed over or answered. Only the first answer is sent, not each change of it.
+  z.strictObject({ type: z.literal("questions"), act: z.enum(["shown", "skipped"]) }),
+  z.strictObject({ type: z.literal("questions"), act: z.literal("answered"), aim: z.enum(AIMS), categories: z.array(slug).max(20) }),
   z.strictObject({ type: z.literal("promotion"), act: z.enum(["seen", "opened"]), id: z.string().regex(/^[0-9a-f]{24}$/) }),
 ]);
 

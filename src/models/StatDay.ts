@@ -21,6 +21,8 @@ const statDaySchema = new Schema(
     stores: sums,
     categories: sums,
     promotions: sums,
+    // The answers to the first question on the home page.
+    aims: sums,
     pairs: sums,
   },
   // Not made at every start of the server but before the first event (statsService.ts): while counting is off, the database stays as it is.

@@ -26,6 +26,12 @@ describe("tally", () => {
     expect(sums([{ type: "route", store: "invented" }, { type: "promotion", act: "seen", id: "b".repeat(24) }, { type: "journeyStart", stores: ["constructor"] }])).toEqual({});
   });
 
+  it("counts the two questions, one answer from each visitor", () => {
+    const answer = { type: "questions" as const, act: "answered" as const, aim: "gifts" as const, categories: ["kids", "kids", "invented"] };
+    expect(sums([{ type: "questions", act: "shown" }, answer, answer])).toEqual({ "n.questions": 1, "n.questionsAnswered": 1, "aims.gifts": 1, "categories.kids.wishes": 1 });
+    expect(sums([{ type: "questions", act: "skipped" }])).toEqual({ "n.questionsSkipped": 1 });
+  });
+
   it("does not let one parcel raise a number without end", () => {
     const many = sums(Array.from({ length: 60 }, () => [{ type: "visit" as const, again: false }, { type: "map" as const }]).flat());
     expect(many).toEqual({ "n.visits": 1, "n.maps": 20 });
@@ -47,6 +53,9 @@ describe("statBatch", () => {
     expect(parcel({ type: "map" }, { channel: "bot" })).toBe(false);
     expect(parcel({ type: "route", store: "a.b" })).toBe(false);
     expect(parcel({ type: "route", store: "$inc" })).toBe(false);
+    expect(parcel({ type: "questions", act: "answered", aim: "gifts", categories: [] })).toBe(true);
+    expect(parcel({ type: "questions", act: "answered", aim: "$inc", categories: [] })).toBe(false);
+    expect(parcel({ type: "questions", act: "skipped", aim: "gifts" })).toBe(false);
     expect(parcel({ type: "bot", action: "start" })).toBe(false);
     expect(parcel({ type: "map" }, { events: Array(61).fill({ type: "map" }) })).toBe(false);
   });

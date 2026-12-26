@@ -195,3 +195,22 @@ it("the switch does not pretend: a refusal that cannot be taken back stays and s
   expect(button().getAttribute("aria-checked")).toBe("false");
   expect(document.querySelector("[data-text]").textContent).toBe("not kept");
 });
+
+it("the questions of the home page, and the promotions that arrive later", async () => {
+  let look;
+  vi.stubGlobal("IntersectionObserver", class { constructor(callback) { look = callback; } observe() {} unobserve() {} });
+  const sent = await open("/uz", '<div id="late"></div>');
+  document.dispatchEvent(new CustomEvent("questions", { detail: { act: "answered", aim: "gifts", categories: ["kids"] } }));
+  const place = document.getElementById("late");
+  place.innerHTML = `<p data-promotion="${"a".repeat(24)}"></p>`;
+  vi.useFakeTimers();
+  place.dispatchEvent(new Event("for-you:shown", { bubbles: true }));
+  look([{ target: place.firstChild, isIntersecting: true }]);
+  vi.advanceTimersByTime(1000);
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+  expect((await sent()).slice(2)).toEqual([
+    { type: "questions", act: "answered", aim: "gifts", categories: ["kids"] },
+    { type: "promotion", act: "seen", id: "a".repeat(24) },
+  ]);
+});
