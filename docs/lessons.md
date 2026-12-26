@@ -8,6 +8,7 @@ that prevents it next time. Newest first.
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
 
+- 2026-12-26 — Xaritadagi do'konlarni bosish faqat keng ekranga qo'shilgan edi: kompyuterdagi tor oynada (Telegram ichida) telefon chizmasi ochilib, sichqoncha strelka bo'lib qolardi → Rule: sichqoncha bilan ishlash keng (1366) va tor (400) oynada, barmoq bilan bosish esa telefon rejimida alohida sinaladi.
 - 2026-12-26 — SVG ichidagi havolada `link.href` matn emas, obyekt: testlar o'tdi, haqiqiy brauzerda esa xaritadagi do'konni bosish 404 ochdi → Rule: SVG ichidagi havola manzili `getAttribute("href")` bilan olinadi va xaritadagi har bir yangi bosish haqiqiy brauzerda sinaladi.
 - 2026-12-26 — Relizdan keyin botdagi tugmalar javob bermadi: Telegram'dagi webhook sozlamasi hali yangilanmagan edi, skriptning `Last error: none` yozuvi esa buni ko'rsatmaydi → Rule: webhook skriptidan keyin `getWebhookInfo` dagi `allowed_updates` da `callback_query` borligi tekshiriladi va jonli botda bitta tugma bosib ko'riladi.
 - 2026-12-26 — Ikkinchi review topdi: baza "osilib" qolsa, kech kelgan xatoni hech kim ushlamas, Node uni bot tokeni bilan jurnalga yozib, serverni to'xtatardi. Birinchi yozgan testim eski kodda ham o'tib ketdi, ya'ni hech narsani isbotlamagan → Rule: xato uchun yozilgan test avval eski kodda yiqilishi kerak; baza uchun "o'chiq" va "osilib qolgan" holatlari alohida sinaladi.
