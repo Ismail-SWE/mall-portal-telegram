@@ -18,7 +18,7 @@ taqdim etadi, rahbariyatga esa mijozlar ehtiyojlarini tahlil qilish va savdo mar
 ## 3. Mening rolim va jarayon
 Loyihada mening rolim g'oyalarni shakllantirish, texnik va dizayn bo'yicha qarorlar qabul qilish, ishlab chiqish jarayonini boshqarish hamda natijalarni tekshirishdan iborat bo'ldi.
 
-Avval buyurtmachining talablarini tushunishga harakat qildim, boshqa savdo markazlarining saytlarini o'rgandim va o'z g'oyalarimni shakllantirdim. Keyin loyihani bosqichlarga ajratib, Claude Code yordamida amalga oshirdim. Har bir bosqichda kamchiliklarni aniqlab, ularni tuzatdim va yangi g'oyalar qo'shib bordim. Shu tariqa oddiy g'oyadan ishlaydigan sayt, Telegram bot, Mini App va admin panelgacha yetib keldim.
+Avval buyurtmachining talablarini tushunishga harakat qildim, boshqa savdo markazlarining saytlarini o'rgandim va o'z g'oyalarimni shakllantirdim. Keyin loyihani bosqichlarga ajratib, Claude Code yordamida amalga oshirdim. Har bir bosqichda kamchiliklarni aniqlab, ularni tuzatdim va yangi g'oyalar qo'shib bordim. Har bir relizdan oldin funksiyalarning ishlashi, dizayn, xavfsizlik, tezlik va telefon orqali foydalanish qulayligini tekshirib bordim. Shu tariqa oddiy g'oyadan ishlaydigan sayt, Telegram bot, Mini App va admin panelgacha yetib keldim.
 
 Batafsil: [PRD](docs/PRD.md), [tadqiqot](docs/RESEARCH.md), [bosqichlar](docs/STAGES.md), [o'zgarishlar tarixi](CHANGELOG.md)
 
