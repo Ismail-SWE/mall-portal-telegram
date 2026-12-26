@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-26 — Shopping Journey on a phone: the whole floor and the next store on one screen, only the names of the journey
+Why: the developer tried it on a phone: the map filled the screen and still did not fit, the cards were too big, "too much detail". Now the drawing is 17 to 25rem high, other stores and room names are left out there, and the number in the list marks a visit. On a wide screen a click on a store in the drawing adds or removes it, an entrance starts the way there, an escalator opens the other floor (ASSUMPTION: this is what the asked-for hand cursor should mean; a hand over something that does nothing would mislead).
+Rejected: the hand cursor alone; clickable stores in the small phone drawing (narrower than a finger); a zoomable map (one more thing to learn).
+Revisit when: visitors on phones miss the names of the other stores.
+
 ## 2026-12-26 — Shopping Journey is a separate page, keeps its state in the address and comes after 1.0.0
 Why: The developer approved the plan with "after 1.0.0", so a new feature cannot delay the submission. `/journey` has its own controller, script and style file; the map page only gets a link. The chosen and visited stores are in the address, and in the bot in a link inside its own message, so the database and the promise "only the chat number, the language and the time" stay as they are. `src/lib/features.ts` switches the page, the links and the bot button off together.
 Rejected: Journeys in MongoDB — a new collection, more personal data and a live database change. The journey inside `map.js` — a mistake there would break the map that already works.
