@@ -75,7 +75,8 @@ document.addEventListener("click", (event) => {
   if (link.hasAttribute("data-end")) save(null);
   if (!link.hasAttribute("data-step")) return;
   event.preventDefault();
-  open(link.href);
+  // A link inside the drawing has an object as its href.
+  open(new URL(link.getAttribute("href"), location.href).href);
 });
 
 // The form for choosing: the count, the limit and a shorter address.

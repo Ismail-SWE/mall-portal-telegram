@@ -1,23 +1,26 @@
-{{!-- The floor of map-plan.hbs, quieter: nothing in it can be chosen, only the stores of the journey stand out. The list beside it says the same in words. --}}
+{{!-- The floor of map-plan.hbs, quieter: only the stores of the journey stand out. The list beside it says and does the same, so the links here are for the mouse.
+     On a phone it is small, so only those stores have names there. --}}
 <svg class="plan plan-{{shape}}" viewBox="0 0 {{width}} {{height}}" role="img" aria-label="{{@root.planName}}">
   {{#each begin}}
   <g transform="translate({{x}} 0)">
     {{#if ../phone}}
-    <g transform="translate({{hall}} 568) scale(0.77 0.8) translate(0 -550)">{{> map-hall name=hallName}}</g>
-    {{#if ground}}<g class="plan-entrance"><path class="plan-door" d="M-48 1335h96"/><text y="1379">{{name}}</text></g>{{/if}}
+    <g class="journey-hall{{#if used}} used{{/if}}" transform="translate({{hall}} 0)"><rect x="-85" y="568" width="170" height="204" rx="22"/><path d="M-28 720v-100m-24 24 24-24 24 24M28 620v100m-24-24 24 24 24-24"/></g>
+    {{#if ground}}<path class="plan-door" d="M-48 1335h96"/>{{/if}}
     {{else}}
-    {{> map-hall name=hallName}}
-    {{#if ground}}<g class="plan-entrance"><path class="plan-door" d="M-60 1120h120"/><path class="plan-arrow" d="M0 1242v-52m-22 22 22-22 22 22"/><text y="1170">{{name}}</text></g>{{/if}}
+    {{#if hallUrl}}<a href="{{hallUrl}}" data-step tabindex="-1">{{> map-hall name=hallName}}</a>{{else}}{{> map-hall name=hallName}}{{/if}}
+    {{#if ground}}{{#if fromUrl}}<a href="{{fromUrl}}" data-step tabindex="-1">{{/if}}<g class="plan-entrance"><rect x="-75" y="1100" width="150" height="150" fill="none" pointer-events="all"/><path class="plan-door" d="M-60 1120h120"/><path class="plan-arrow" d="M0 1242v-52m-22 22 22-22 22 22"/><text y="1170">{{name}}</text></g>{{#if fromUrl}}</a>{{/if}}{{/if}}
     {{/if}}
   </g>
   {{/each}}
   {{#each rooms}}<rect class="journey-room" x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}" rx="22"/>{{/each}}
   {{#each places}}
-  {{#if name}}
+  {{#if label}}
+  {{#if url}}<a href="{{url}}" data-step tabindex="-1">{{/if}}
   <g class="journey-place{{#if visited}} visited{{else if stop}} stop{{/if}}">
     <rect x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}" rx="22"/>
     <text class="place-name" transform="translate({{centre.x}} {{centre.y}})" font-size="{{name.size}}">{{#each name.lines}}<tspan x="0" y="{{y}}">{{text}}</tspan>{{/each}}</text>
   </g>
+  {{#if url}}</a>{{/if}}
   {{else}}<rect class="journey-room" x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}" rx="22"/>{{/if}}
   {{/each}}
   {{#each rest}}<polyline class="journey-rest" points="{{this}}"/>{{/each}}
@@ -26,7 +29,7 @@
   {{/if}}
   {{!-- The arch of the logo, with the number of the store, at its door. --}}
   {{#each marks}}
-  <g class="journey-arch{{#if visited}} visited{{else if next}} next{{/if}}" transform="translate({{pin.x}} {{pin.y}})">
+  <g class="journey-arch{{#if visited}} visited{{else if next}} next{{/if}}" transform="translate({{pin.x}} {{pin.y}}){{#if ../phone}} scale(1.25){{/if}}">
     <path d="M-30 4V-38a30 30 0 0 1 60 0V4Z"/>
     {{#if visited}}<path class="tick" d="M-13-28l9 10 17-20"/>{{else}}<text y="-16">{{number}}</text>{{/if}}
   </g>

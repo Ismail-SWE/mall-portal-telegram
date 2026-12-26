@@ -10,7 +10,7 @@
   <section class="journey-next" aria-live="polite">
     <span class="journey-number" aria-hidden="true">{{next.number}}</span>
     <div>
-      <p class="muted">{{t.journey.next}}</p>
+      <p class="muted journey-label">{{t.journey.next}}</p>
       <h2 tabindex="-1"><a href="{{next.url}}">{{next.name}}</a></h2>
       <p>{{#if next.change}}{{next.change}}{{else}}{{next.place}}{{/if}}</p>
     </div>
@@ -24,9 +24,10 @@
       {{#each stops}}
       <li class="{{#if visited}}visited{{else if next}}next{{/if}}">
         {{#if change}}<p class="journey-change">{{change}}</p>{{/if}}
-        <span class="journey-number" aria-hidden="true">{{#if visited}}{{> icon id="check"}}{{else}}{{number}}{{/if}}</span>
+        {{!-- The number itself marks the store as visited, or takes that back: for a visit out of turn. --}}
+        <a class="journey-number" href="{{markUrl}}" data-step aria-label="{{markText}}">{{#if visited}}{{> icon id="check"}}{{else}}{{number}}{{/if}}</a>
         <p><a href="{{url}}">{{name}}</a><small>{{place}}</small></p>
-        <a class="journey-mark" href="{{markUrl}}" data-step aria-label="{{markText}}">{{#if visited}}{{@root.t.journey.undo}}{{else}}{{@root.t.journey.visited}}{{/if}}</a>
+        {{#if visited}}<a class="journey-mark" href="{{markUrl}}" data-step aria-hidden="true" tabindex="-1">{{@root.t.journey.undo}}</a>{{/if}}
         {{#if removeUrl}}<a class="journey-remove" href="{{removeUrl}}" data-step aria-label="{{removeText}}">{{> icon id="close"}}</a>{{/if}}
       </li>
       {{/each}}

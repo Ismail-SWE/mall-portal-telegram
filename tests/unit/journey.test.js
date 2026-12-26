@@ -2,7 +2,7 @@
 import { expect, it, vi } from "vitest";
 
 const walking = (name, attributes = "data-walking") => `<div id="journey" ${attributes}><div class="journey-next"><h2 tabindex="-1">${name}</h2></div>
-  <a id="step" href="/uz/journey?stores=gucci,lego&done=gucci&from=1" data-step>Bordim</a><a id="cancel" href="#" data-end>Bekor</a></div>`;
+  <svg><a id="store" href="/uz/journey?stores=gucci,lego,dior&done=gucci&from=1" data-step></a></svg><a id="step" href="/uz/journey?stores=gucci,lego&done=gucci&from=1" data-step>Bordim</a><a id="cancel" href="#" data-end>Bekor</a></div>`;
 const tap = (id) => {
   const event = new MouseEvent("click", { bubbles: true, cancelable: true });
   document.getElementById(id).dispatchEvent(event);
@@ -27,6 +27,11 @@ it("puts the next step into the page, remembers it on this phone, and forgets it
   expect(saved()).toBe(location.search);
   // Tomorrow nobody wants to go on with it.
   expect(saved(Date.now() + 13 * 60 * 60 * 1000)).toBeNull();
+
+  // A store in the drawing: the browser gives no plain address for links inside an SVG.
+  Object.defineProperty(document.getElementById("store"), "href", { value: { baseVal: "" } });
+  tap("store");
+  await vi.waitFor(() => expect(location.search).toBe("?stores=gucci,lego,dior&done=gucci&from=1"));
 
   tap("cancel");
   expect(saved()).toBeNull();

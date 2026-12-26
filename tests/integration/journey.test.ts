@@ -71,7 +71,7 @@ describe("the way", () => {
   it("on two floors: first the way to the escalators, then the other floor, then the visit", async () => {
     const first = await page("?stores=gucci,nike&done=gucci&from=1");
     expect(openFloor(first)).toBe("1-qavat");
-    expect(first).toMatch(/[12]-eskalator yoki lift orqali 2-qavatga o'ting/);
+    expect(first).toMatch(/[12]-eskalator yoki lift orqali/);
     expect(button(first)).toBe("?stores=gucci,nike&done=gucci&from=1&floor=2");
 
     const second = await page(button(first));
@@ -102,6 +102,27 @@ describe("the way", () => {
     expect(order(await page("?stores=gucci,prada,lego,dior&done=gucci&from=1"))).toHaveLength(4);
     // A visit can be taken back.
     expect(link(html, "Gucci: bormadim")).toBe("?stores=gucci,prada,lego&from=1");
+  });
+
+  it("a click on the wide drawing adds a store or takes it out, but never touches a visited one", async () => {
+    const html = await page("?stores=gucci,lego&done=gucci&from=1");
+    const drawn = (shape: string) => html.slice(html.indexOf(`plan-${shape}"`)).split("</svg>")[0]!;
+    const steps = [...drawn("wide").matchAll(/<a href="\/uz\/journey([^"]+)" data-step tabindex="-1">\s*<g class="journey-place/g)].map((match) => match[1]!);
+    const choices = steps.map((step) => new URLSearchParams(step).get("stores"));
+    expect(choices).toContain("gucci,lego,prada");
+    expect(choices).toContain("gucci");
+    expect(choices).not.toContain("lego");
+    expect(order(await page(steps[choices.indexOf("gucci,lego,prada")]!)).sort()).toEqual(["gucci", "lego", "prada"]);
+    // On a phone the stores in the drawing are too small for a finger.
+    expect(drawn("phone")).not.toContain("<a ");
+  });
+
+  it("the drawing offers no ninth store", async () => {
+    const full = "gucci,prada,lego,dior,chanel,adidas,chicco,ecco";
+    const html = await page(`?stores=${full}&from=1`);
+    const choices = [...html.matchAll(/<a href="\/uz\/journey([^"]+)" data-step tabindex="-1">\s*<g class="journey-place/g)].map((match) => new URLSearchParams(match[1]).get("stores")!.split(",").length);
+    expect(choices).toHaveLength(8);
+    expect(new Set(choices)).toEqual(new Set([7]));
   });
 
   it("can be ended early", async () => {

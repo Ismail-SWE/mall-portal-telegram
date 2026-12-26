@@ -10,6 +10,9 @@ import { categoryIcon } from "./present.js";
 type StoreRecord = Awaited<ReturnType<typeof searchStores>>[number];
 type State = { stores: string[]; done: string[]; from: 1 | 2; floor?: number; edit?: "1"; end?: "1" };
 
+// The street in front of the building is not needed here: the drawing for a phone ends under its doors.
+const PHONE_HEIGHT = 1355;
+
 const line = (points: Point[]) => points.map(({ x, y }) => `${x},${y}`).join(" ");
 
 // Shopping Journey: the visitor chooses stores and gets one way through all of them. Everything is in the address, nothing in the
@@ -108,6 +111,13 @@ export const showJourney: RequestHandler = async (req, res) => {
   const nextFloor = floorOf(next.floorId.number)!;
   const changes = nextFloor.svgKey !== standing;
 
+  // On the wide drawing a click on a store adds it to the journey or takes it out. On a phone the stores are too small for that.
+  const toggle = (slug: string, floor: number) => {
+    if (done.includes(slug)) return undefined;
+    if (stores.includes(slug)) return step({ floor, stores: stores.filter((item) => item !== slug) });
+    return stores.length < MAX_STOPS ? step({ floor, stores: [...stores, slug] }) : undefined;
+  };
+
   const draw = (floor: (typeof floors)[number], shape: Shape) => {
     const key: FloorKey = floor.svgKey;
     const phone = shape === "phone";
@@ -122,14 +132,18 @@ export const showJourney: RequestHandler = async (req, res) => {
         visited: store && done.includes(store.slug),
         next: store === next,
         number: stop && numberOf(store.slug),
+        label: store && (stop || !phone),
+        url: store && !phone && toggle(store.slug, floor.number),
         name: store && placeName(store.name[lang], phone ? place.width + 10 : place.width, phone ? 0 : 12),
       };
     });
     const ground = floor === floors[0];
+    const other = used.length > 1 && used.find((item) => item !== floor);
     return {
       shape,
       phone,
       ...sizes[shape],
+      ...(phone && { height: PHONE_HEIGHT }),
       places,
       rooms: floorRooms(key, t.map.rooms, shape),
       // The next store last, so that its number stands over the others.
@@ -143,8 +157,12 @@ export const showJourney: RequestHandler = async (req, res) => {
         ...point,
         hall: index ? -140 : 140,
         ground,
+        used: journey.hall === index,
         name: (ground ? t.map.entranceNumber : t.map.escalatorNumber).replace("{n}", String(index + 1)),
         hallName: t.map.escalatorNumber.replace("{n}", String(index + 1)),
+        // For the mouse: an entrance is a beginning, an escalator leads to the other floor.
+        fromUrl: !phone && ground && !last && step({ from: index ? 2 : 1, floor: floor.number }),
+        hallUrl: !phone && other && step({ floor: other.number }),
       })),
     };
   };
@@ -167,7 +185,7 @@ export const showJourney: RequestHandler = async (req, res) => {
       name: next.name[lang],
       place: label(next),
       url: `/${lang}/stores/${next.slug}`,
-      change: changes && changeTo(t.journey.goUp, nextFloor.name[lang]),
+      change: changes && shown !== nextFloor && changeTo(t.journey.goUp, nextFloor.name[lang]),
       // First to the other floor; there the button says "visited".
       floorUrl: changes && shown !== nextFloor && step({ floor: nextFloor.number }),
       floorText: t.journey.showFloor.replace("{floor}", nextFloor.name[lang]),
