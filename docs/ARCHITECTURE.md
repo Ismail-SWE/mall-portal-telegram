@@ -209,6 +209,7 @@ Express 5 da `/:lang(uz|ru)` kabi regex yozuv ham yo'q. Shuning uchun:
 | `GET /{uz,ru}/stores?q=&category=&floor=` | Katalog + qidiruv + filtrlar (filtrlar URL'da) | F2, F3 |
 | `GET /{uz,ru}/stores/:slug` | Do'kon kartochkasi | F6 |
 | `GET /{uz,ru}/map?floor=&store=&room=&from=` | Xarita | F4, F5 |
+| `GET /{uz,ru}/journey?stores=&done=&from=&floor=` | Shopping Journey: tanlash, yo'l, yakun | F25 |
 | `GET /{uz,ru}/promotions` | Faol aksiyalar | F7, F8 |
 | `GET /{uz,ru}/about`, `/{uz,ru}/help` | Biz haqimizda; qisqa yo'riqnoma | F1, F24 |
 | `GET /api/search?q=&category=&floor=&lang=` | Jonli qidiruv JSON; **katalog bilan bir xil parametrlar** | F3 |
@@ -226,6 +227,11 @@ ochadi (bitta bosish). Kartochkada ham shu tugma. Xaritada zona bosilsa qisqa ka
 **`/map` qoidalari:** `store` va `floor` zid bo'lsa do'konning haqiqiy qavati ustun. Noma'lum yoki faolsiz do'kon: hech qaysi
 zona belgilanmaydi, "Do'kon topilmadi" xabari va katalogga havola, sahifa 404 holat kodi bilan. `from=1|2`: yo'l qaysi kirishdan
 (2-qavatda eskalatordan) boshlanadi; berilmasa, joyga yaqinrog'i.
+
+**`/journey`:** hamma holat manzilda (`stores`, `done`, `from`, `floor`), bazaga hech narsa yozilmaydi. `src/lib/journeyPlan.ts` xarita
+yo'laklaridan to'r tuzadi, ikki nuqta orasini Dijkstra, tartibni esa barcha variantlarni solishtirish topadi. Noma'lum yoki yashirilgan
+do'kon tushirib qoldiriladi va bu aytiladi. `public/js/journey.js` keyingi qadamni sahifani yangilamasdan ochadi va oxirgi sayohatni
+12 soat shu telefonda eslaydi. Botda tanlov xabar ichidagi havolada turadi. O'chirish: `src/lib/features.ts` dagi `JOURNEY = false`.
 
 ### 4.2 Admin panel (`/admin`)
 | Marshrut | Vazifa | PRD |

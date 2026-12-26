@@ -586,3 +586,19 @@
 - **Muqobil:** Cheksiz kutish: o'chirish yo'qolib qolishi mumkin.
 - **Tekshiruv savoli:** Baza "o'chiq" bo'lishi bilan "osilib qolishi" orasida qanday farq bor?
 - **Holat:** needs review
+
+## 2026-12-26 — Eng qisqa yo'l: Dijkstra va barcha tartiblarni sinash
+- **Faza / stage:** 4 (Shopping Journey)
+- **Qaror / vaziyat:** Yo'laklar nuqtalar to'riga aylantirildi. Ikki nuqta orasidagi yo'lni Dijkstra algoritmi topadi: har safar hali tugallanmagan eng yaqin nuqtadan davom etadi. Do'konlar tartibini esa hamma variantni solishtirib tanlaymiz.
+- **Nega:** 8 ta do'kon uchun bu aniq javobni bir necha millisekundda beradi. Bir xil savol qayta chiqsa, tayyor javob ishlatiladi (memoization), shuning uchun 47 ms o'rniga taxminan 7 ms ketadi.
+- **Muqobil:** Har safar eng yaqin do'konga borish: sodda, lekin umumiy yo'l uzunroq chiqishi mumkin. Do'konlar 15-20 ta bo'lsa, taxminiy usul kerak bo'lardi.
+- **Tekshiruv savoli:** Nega har safar eng yaqin do'konni tanlash umumiy yo'lni uzaytirib yuborishi mumkin?
+- **Holat:** needs review
+
+## 2026-12-26 — Holatni bazada emas, manzilda saqlash
+- **Faza / stage:** 4 (Shopping Journey)
+- **Qaror / vaziyat:** Tanlangan va borilgan do'konlar manzilda turadi: `?stores=gucci,lego&done=gucci`.
+- **Nega:** Bazani o'zgartirish shart emas, shaxsiy ma'lumot yig'ilmaydi, til almashsa ham sayohat saqlanadi, har qadamni test qilish oson.
+- **Muqobil:** Bazada sayohat yozuvi: bir nechta qurilmada davom ettirish kerak bo'lganda yaxshiroq.
+- **Tekshiruv savoli:** Manzilga yozib bo'lmaydigan ma'lumotga misol keltiring. Nega?
+- **Holat:** needs review

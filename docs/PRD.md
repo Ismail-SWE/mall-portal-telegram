@@ -88,6 +88,7 @@ Buyurtmachi tasdiqlamagan, o'zimiz taxmin qilgan joylar **ASSUMPTION** deb belgi
 | F18 | Qo'shimcha rollar: moderator, ijarachi, analitik | Should |
 | F19 | CSV/Excel import | Could |
 | F20 | QR kod orqali "Siz shu yerdasiz" navigatsiyasi | Could |
+| F25 | Shopping Journey: 8 tagacha do'konga bitta eng qisqa yo'l, raqamlar, "Bordim", qayta hisoblash; botda tanlash (dasturchi g'oyasi, buyurtmachi talabi emas; 1.0.0 dan keyin, 1.1.0) | Could |
 | F21 | Mahsulotlar katalogi, narxlar | Could |
 | F22 | Marketplace, onlayn buyurtma, to'lov (Click/Payme), yetkazib berish | Could |
 | F23 | Loyalty dasturi, CRM/POS integratsiyalari, murakkab analitika | Could |

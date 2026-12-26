@@ -11,6 +11,16 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-26 — Shopping Journey is a separate page, keeps its state in the address and comes after 1.0.0
+Why: The developer approved the plan with "after 1.0.0", so a new feature cannot delay the submission. `/journey` has its own controller, script and style file; the map page only gets a link. The chosen and visited stores are in the address, and in the bot in a link inside its own message, so the database and the promise "only the chat number, the language and the time" stay as they are. `src/lib/features.ts` switches the page, the links and the bot button off together.
+Rejected: Journeys in MongoDB — a new collection, more personal data and a live database change. The journey inside `map.js` — a mistake there would break the map that already works.
+Revisit when: Visitors want to share a journey between devices or see old ones.
+
+## 2026-12-26 — A journey tries every order, at most 8 stores, with one order for both drawings
+Why: With 8 stores every order of one floor takes about 7 ms, so the answer is exact. The wide and the phone drawing have different shapes: planned separately, 254 of 400 random journeys of 5 stores had different numbers on the two. The order is therefore the shortest for the sum of both. The floor where the visitor stands is finished first, so nobody rides the escalators twice.
+Rejected: "Always the nearest store next" — simpler, but often a longer way. An outside route library — the building has under 40 points.
+Revisit when: The real floor plan of a client replaces the demo drawing, or more than 8 stores are needed.
+
 ## 2026-12-26 — Forgetting a blocked chat gives up after 8 seconds and asks Telegram to repeat the message
 Why: grammY answers "received" after 10 s. A database that hangs longer lost the deletion, and its late error stopped the server and wrote the bot's token to the log (reproduced in a review with a paused MongoDB). Now the route answers 503 in time and Telegram sends the message again.
 Rejected: a time limit on the MongoDB query (`timeoutMS`): the reviewer tried it and the query still hung after 20 s.

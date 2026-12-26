@@ -12,6 +12,7 @@ A 3D model of the building for Three.js is ready outside the repo (~/Desktop/moh
 - [ ] 0.2.2: check in Telegram on a real phone that the banner moves by itself, with Low Power Mode on and off
 - [ ] After the live pictures are updated: delete public/img/demo/ and the old storefronts in public/img/3d/ (keep mall.webp)
 - [ ] Stage 2: on the live link and a real phone: 360 px pages, store page within 3 taps from home
+- [ ] 1.1.0: Shopping Journey is on its own branch; view it on localhost, try the bot search (reply) on a real phone, merge after 1.0.0
 - [ ] Decide with the developer whether and where the 3D building model goes on the site
 
 ## Phases
