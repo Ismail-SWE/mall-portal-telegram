@@ -45,7 +45,7 @@ Batafsil: `docs/decisions.md`
 - AI xato qilgan joy va men uni qanday topdim: Bir holatda xarita barcha testlardan o'tgan edi, lekin uni telefonda ochib, o'zim foydalanib ko'rganimda ayrim joylari noqulay ekanini payqadim. Claude'ga muammolarni tushuntirib, telefon uchun qulayroq qilishni so'radim. Shundan keyin testlarning muvaffaqiyatli o'tishi foydalanuvchi uchun hamma narsa qulay ishlayapti degani emasligini va AI bajargan ishni o'zim ham tekshirishim kerakligini tushundim.
 
 ## 7. Qiyinchiliklar
-<Nima qiyin bo'ldi, qanday hal qildingiz.>
+Menga eng qiyin bo'lgan paytlardan biri admin panel localhost'da ishlagan bo'lsa ham, jonli saytda 503 xatosini bergani bo'ldi. Xatoni tekshirganimizda Vercel'dagi Production muhitiga `JWT_SECRET` va `CSRF_SECRET` kalitlari qo'shilmagan ekan. Kerakli maxfiy kalitlarni yaratib, Vercel sozlamalariga qo'shdim va qayta deploy qilganimdan keyin admin panelning kirish sahifasi ochildi.
 
 ## 8. Keyingi qadam
 <Qaysi bilim bo'shlig'ini keyingi loyihada to'ldirmoqchisiz.>
