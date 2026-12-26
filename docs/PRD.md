@@ -130,7 +130,7 @@ Bu versiyada (MVP, 0.x) **qilinmaydi**:
 |---|---|---|---|
 | 4 ta rol (superadmin, kontent-menejer, ijarachi, analitik) | Bitta Admin roli | 7 kun; qaror `decisions.md` | Rollar va huquqlar qo'shiladi |
 | Ijarachi kabineti va moderatsiya | Yo'q (P1) | Vaqt | Alohida bosqich |
-| Analitika (qidiruv, ko'rishlar, bosishlar) | 1.3.0 dan bor (xarita issiqlik jadvali va aksiyalar hali yo'q) | Vaqt | KPI shu bilan o'lchanadi |
+| Analitika (qidiruv, ko'rishlar, bosishlar) | 1.3.0 dan bor, xarita 1.4.0 dan (aksiyalar bo'limi hali yo'q) | Vaqt | KPI shu bilan o'lchanadi |
 | Mini App 2-bosqichda | MVP da, faqat ochiq ma'lumot | Telegram asosiy kanal (A7) | `initData` tekshiruvi shaxsiy amal bilan birga |
 | Qavatlarni admin to'liq boshqaradi | Nom va zona yorliqlari; hozircha 2 ta tayyor qavat, yangi qavat yaratish keyingi versiyada (dasturchi tasdiqladi, #18) | SVG chizma ishi | Admin'da chizma yuklash yoki zona muharriri |
 | 2FA, avtomatik backup, monitoring, 99,5% uptime | Yo'q | Bepul rejalar | Pullik tarif va monitoring |

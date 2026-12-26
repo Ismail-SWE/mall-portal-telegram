@@ -1,5 +1,5 @@
 ## Now
-Phase 4 (Build), Stage 6: 1.3.0 is the version for the submission; results of the final check are in docs/PRD.md 9.2. Left: the demo video, the last checks on a real phone, the submission form.
+Phase 4 (Build), Stage 6: 1.4.0 is the version for the submission; results of the final check are in docs/PRD.md 9.2. Left: the demo video, the last checks on a real phone, the submission form.
 Before 2026-12-29: renew the temporary Atlas network access. Deadline: 2026-12-27 23:59 Tashkent.
 A 3D model of the building for Three.js is ready outside the repo (~/Desktop/mohir-mall-3d), not on the site.
 
@@ -16,7 +16,7 @@ A 3D model of the building for Three.js is ready outside the repo (~/Desktop/moh
 - [ ] Decide with the developer whether and where the 3D building model goes on the site
 - [ ] 1.3.0: STATS=on is live (seen 2026-12-26 22:17); compare 20 bot messages with the count
 - [ ] 1.3.0: a look at the two questions and "For you" on a real phone and in Telegram
-- [ ] 1.4.0: heatmap of the map, promotions and Telegram details on the Analytics page
+- [ ] 1.5.0: promotions and Telegram details on the Analytics page
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
@@ -24,6 +24,7 @@ A 3D model of the building for Three.js is ready outside the repo (~/Desktop/moh
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Heat map of the stores on the Analytics page (1.4.0)
 - [x] Stage 6: PORTFOLIO.md in the developer's own words (1.3.0)
 - [x] Two questions, "For you" and the Analytics page of the admin (1.3.0)
 - [x] Warmer buttons in the bot (1.0.2)

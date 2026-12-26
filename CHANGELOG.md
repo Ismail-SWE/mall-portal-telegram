@@ -17,6 +17,14 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-27 — Heat map of the stores for the admin (1.4.0)
+Source: Khusniddin, 2026-12-26 ("mana shuni ham loyihamizga kiritishni istayman")
+
+### Added
+- The Analytics page has a "Xarita" tab: the plan of each floor, its stores coloured from green to red by how often they were chosen (a way was drawn, or the store was in a started Shopping Journey).
+- A press on a store shows its numbers beside the plan, on a phone under it.
+- The page says when nothing was chosen yet, or when there are too few choices for the colours to mean much.
+
 ## 2026-12-26 — "For you" and the statistics for the admin (1.3.0)
 Source: Khusniddin, 2026-12-26 ("Hozir chiqarish kerak"). 1.1.0 and 1.2.0 were steps on the branch and were not released on their own.
 

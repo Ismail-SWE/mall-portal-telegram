@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-26 — Issiqlik xaritasi: rang nimaga nisbatan?
+- **Faza / stage:** 4 (1.4.0)
+- **Qaror / vaziyat:** Do'kon rangi butun savdo markazida eng ko'p tanlangan do'konga nisbatan olinadi, qat'iy songa nisbatan emas.
+- **Nega:** "40 dan ko'pi qizil" desak, mijoz ko'paygach hamma do'kon qizil bo'lib qoladi. Nisbat esa tashrif kam bo'lganda ham, ko'p bo'lganda ham ishlaydi.
+- **Muqobil:** Har qavatni alohida solishtirish: unda 2-qavatdagi qizil 1-qavatdagi sariqdan kam bo'lishi mumkin va admin adashadi.
+- **Tekshiruv savoli:** Dior 60 marta, Nike 30 marta tanlangan. Ertaga ikkalasi ham ikki barobar ko'paysa, ranglari o'zgaradimi?
+- **Holat:** needs review
+
 ## 2026-12-26 — "Nol" va "noma'lum" bir narsa emas
 - **Faza / stage:** 4 (1.3.0)
 - **Qaror / vaziyat:** Soatlik grafikda hali kelmagan soatlar va hisoblash boshlanmagan kunlar bo'sh qoldiriladi, nol qilib chizilmaydi.

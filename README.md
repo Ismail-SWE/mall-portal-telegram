@@ -96,10 +96,11 @@ Hisoblash `STATS=on` sozlamasi bilan yoqiladi, usiz hech narsa yozilmaydi.
   <sub>Rasmlardagi raqamlar sinov uchun o'ylab topilgan.</sub>
 </p>
 
-**Keyingi reja (1.4.0):** qaysi do'konlar ko'proq tanlanganini xaritada rang bilan ko'rsatish. Bu dizayn namunasi, saytda hali yo'q.
+**Xarita:** do'konlar qanchalik ko'p tanlanganiga qarab bo'yaladi. Tanlov: xaritada marshrut chizilgan yoki do'kon Journey'ga qo'shilgan.
 
 <p align="center">
-  <img src="docs/screenshots/plan-heatmap.webp" alt="Dizayn namunasi: do'konlar tanlanishiga qarab bo'yalgan qavat xaritasi" width="720">
+  <img src="docs/screenshots/heatmap-1.4.0.webp" alt="Analitikadagi xarita: do'konlar tanlanishiga qarab yashildan qizilgacha bo'yalgan, yonida Dior sonlari" width="720"><br>
+  <sub>Rasmdagi raqamlar sinov uchun o'ylab topilgan.</sub>
 </p>
 
 ---

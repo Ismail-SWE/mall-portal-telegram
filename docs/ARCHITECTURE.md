@@ -255,6 +255,7 @@ do'kon tushirib qoldiriladi va bu aytiladi. `public/js/journey.js` keyingi qadam
 | `GET/POST /admin/settings` | Savdo markazi ma'lumotlari | F11 |
 | `GET /admin/analytics`, `POST /admin/analytics/browser` | Statistika; shu brauzerni hisobdan chiqarish yoki qaytarish. `?by=hour\|day\|week\|month`: sahifa ko'rishlar grafigi | F14 |
 | `GET /admin/analytics/audience`, `/stores?q=&sort=`, `/stores/:slug`, `/journeys` | Auditoriya; do'konlar va qidiruv; bitta do'kon; Journey (1.3.0) | F14 |
+| `GET /admin/analytics/map?floor=&store=` | Qavat chizmasi, do'konlar tanlanishiga qarab bo'yalgan (1.4.0) | F14 |
 | `GET /admin/audit` | Audit log (sahifalangan, eng yangisi tepada) | F17 |
 
 ### 4.3 Telegram
