@@ -1,22 +1,27 @@
 import { Bot, type BotConfig, type Context, GrammyError, HttpError as NoAnswer } from "grammy";
 import type { MessageEntity } from "grammy/types";
 import { RateLimiterMemory, type RateLimiterRes } from "rate-limiter-flexible";
+import { statsOn } from "../config/env.js";
 import { isDbOutage } from "../db.js";
 import { type Lang, messages } from "../i18n/index.js";
+import { inBackground } from "../lib/background.js";
 import { JOURNEY } from "../lib/features.js";
 import { HttpError } from "../lib/httpError.js";
 import { MAX_STOPS } from "../lib/journeyPlan.js";
+import { type BotAction, type BotEvent } from "../lib/statTally.js";
 import { fresh } from "../lib/version.js";
-import { findChatLanguage, forgetChat, saveChatLanguage } from "../services/botChatService.js";
+import { findChat, forgetChat, saveChatLanguage } from "../services/botChatService.js";
 import { findMall, listCategories, listFloors } from "../services/mallService.js";
 import { findActivePromotions } from "../services/promotionService.js";
-import { searchStores } from "../services/searchService.js";
+import { meaningOf, searchStores } from "../services/searchService.js";
+import { countEvents } from "../services/statsService.js";
 import { findActiveStore } from "../services/storeService.js";
 import { journeyQuery, MAX_QUERY } from "../validators/searchQuery.js";
 import { type Screen, screens } from "./screens.js";
 
 // lang: chosen in this chat, or guessed from the visitor's Telegram until then.
-export type BotContext = Context & { lang: Lang };
+// did: what this message or tap was, for the statistics. Never the text of a message.
+export type BotContext = Context & { lang: Lang; did?: Omit<BotEvent, "type"> };
 
 // Everything the bot must be sent by Telegram (scripts/set-webhook.ts).
 export const UPDATES = ["message", "callback_query", "my_chat_member"] as const;
@@ -76,11 +81,24 @@ export function createBot(token: string, baseUrl: string, config?: BotConfig<Bot
       if ((refusal as RateLimiterRes).consumedPoints === limit.points + 1) await ctx.reply(messages[ctx.lang].bot.tooMany);
       return void (await answered);
     }
-    ctx.lang = (await findChatLanguage(ctx.chat.id)) ?? ctx.lang;
+    const known = await findChat(ctx.chat.id);
+    ctx.lang = known?.lang ?? ctx.lang;
+    // The answer may change the language; the visitor asked in this one.
+    const { lang } = ctx;
     await Promise.all([next(), answered]);
+    // After the answer, and nobody waits for it. Telegram gives each update its own number, so one sent twice is counted once.
+    if (ctx.did && !known?.noStats && statsOn()) {
+      inBackground("Counting a bot answer", countEvents(`bot:${ctx.update.update_id}`, { channel: "bot", lang, device: "none" }, [{ type: "bot", ...ctx.did }]));
+    }
   });
 
   const say = (ctx: BotContext) => screens(ctx.lang, baseUrl);
+
+  // Notes what the visitor asked for. "delete" is not among them: who wants to be forgotten is not counted at that moment.
+  const did = (action: BotAction) => (ctx: BotContext, next: () => Promise<void>) => {
+    ctx.did = { action };
+    return next();
+  };
 
   // Each screen can be opened with a command and with a button.
   const open = {
@@ -99,20 +117,24 @@ export function createBot(token: string, baseUrl: string, config?: BotConfig<Bot
     },
   };
 
-  chat.command("start", (ctx) => show(ctx, say(ctx).menu(true)));
-  chat.command("menu", open.menu);
-  chat.command("stores", open.find);
-  chat.command("promotions", open.promotions);
-  chat.command("map", open.map);
-  chat.command("visit", open.visit);
-  chat.command("language", open.language);
+  chat.command("start", did("start"), (ctx) => show(ctx, say(ctx).menu(true)));
+  chat.command("menu", did("menu"), open.menu);
+  chat.command("stores", did("find"), open.find);
+  chat.command("promotions", did("promotions"), open.promotions);
+  chat.command("map", did("map"), open.map);
+  chat.command("visit", did("visit"), open.visit);
+  chat.command("language", did("language"), open.language);
   chat.command("delete", open.delete);
-  chat.command("help", (ctx) => show(ctx, say(ctx).help()));
+  chat.command("help", did("help"), (ctx) => show(ctx, say(ctx).help()));
 
-  for (const [name, handler] of Object.entries(open)) chat.callbackQuery(name, handler);
+  for (const [name, handler] of Object.entries(open)) {
+    if (name === "delete") chat.callbackQuery(name, handler);
+    else chat.callbackQuery(name, did(name as BotAction), handler);
+  }
 
   chat.callbackQuery(/^language:(uz|ru)$/, async (ctx) => {
     ctx.lang = ctx.match[1] as Lang;
+    ctx.did = { action: "language" };
     await saveChatLanguage(ctx.chat.id, ctx.lang);
     await show(ctx, { ...say(ctx).menu(), text: messages[ctx.lang].bot.languageSaved });
   });
@@ -122,12 +144,14 @@ export function createBot(token: string, baseUrl: string, config?: BotConfig<Bot
     const category = (await listCategories()).find((item) => item.slug === slug);
     // Hidden by the admin after the button was sent.
     if (!category) return open.find(ctx);
+    ctx.did = { action: "category", category: slug };
     await show(ctx, say(ctx).category(slug, category.name[ctx.lang], await searchStores({ q: "", category: slug, lang: ctx.lang })));
   });
 
   chat.callbackQuery(/^store:([a-z0-9-]{1,50})$/, async (ctx) => {
     const store = await findActiveStore(ctx.match[1]!);
     if (!store) return show(ctx, say(ctx).note(messages[ctx.lang].bot.gone));
+    ctx.did = { action: "store", store: store.slug };
     const [mall, promotions] = await Promise.all([store.workingHours ? null : findMall(), findActivePromotions({ storeId: store._id })]);
     await show(ctx, say(ctx).store({ ...store, imageUrl: store.imageUrl && fresh(store.imageUrl) }, mall, promotions));
   });
@@ -141,7 +165,7 @@ export function createBot(token: string, baseUrl: string, config?: BotConfig<Bot
     };
     const tapped = (ctx: BotContext) => readChosen(ctx, ctx.callbackQuery?.message);
 
-    chat.callbackQuery(["journey", "trip"], async (ctx) => {
+    chat.callbackQuery(["journey", "trip"], did("journey"), async (ctx) => {
       const [{ chosen }, categories] = await Promise.all([tapped(ctx), listCategories()]);
       await show(ctx, say(ctx).journey(chosen, categories));
     });
@@ -156,13 +180,13 @@ export function createBot(token: string, baseUrl: string, config?: BotConfig<Bot
       const inside = open.filter((store) => store.categoryId.slug === slug);
       await show(ctx, say(ctx).journeyCategory(category.name[ctx.lang], inside, slugs(chosen), full));
     };
-    chat.callbackQuery(/^trip-category:([a-z0-9-]{1,50})$/, async (ctx) => {
+    chat.callbackQuery(/^trip-category:([a-z0-9-]{1,50})$/, did("journey"), async (ctx) => {
       const { open, chosen } = await tapped(ctx);
       await showCategory(ctx, ctx.match[1]!, open, chosen);
     });
 
     // Adds the store or takes it away. "here" stays in its category, "list" goes to the chosen stores.
-    chat.callbackQuery(/^trip-(here|list):([a-z0-9-]{1,50})$/, async (ctx) => {
+    chat.callbackQuery(/^trip-(here|list):([a-z0-9-]{1,50})$/, did("journey"), async (ctx) => {
       const [, screen, slug] = ctx.match;
       const { open, chosen } = await tapped(ctx);
       const store = open.find((item) => item.slug === slug);
@@ -173,7 +197,7 @@ export function createBot(token: string, baseUrl: string, config?: BotConfig<Bot
       await show(ctx, say(ctx).journey(after, await listCategories(), full));
     });
 
-    chat.callbackQuery("trip-find", async (ctx) => {
+    chat.callbackQuery("trip-find", did("journey"), async (ctx) => {
       const { text, placeholder } = say(ctx).journeyQuestion(slugs((await tapped(ctx)).chosen));
       await ctx.reply(text, { parse_mode: "HTML", link_preview_options: { is_disabled: true }, reply_markup: { force_reply: true, input_field_placeholder: placeholder } });
     });
@@ -184,6 +208,7 @@ export function createBot(token: string, baseUrl: string, config?: BotConfig<Bot
       const q = ctx.message.text.trim().slice(0, MAX_QUERY).toWellFormed();
       if (!q || q.startsWith("/") || question?.from?.id !== ctx.me.id || !chosenIn(question, baseUrl)) return next();
       const [{ chosen }, stores] = await Promise.all([readChosen(ctx, question), searchStores({ q, lang: ctx.lang })]);
+      ctx.did = { action: "search", ...meaningOf(q, stores) };
       await show(ctx, say(ctx).journeyResults(q, stores, slugs(chosen)));
     });
   }
@@ -194,6 +219,7 @@ export function createBot(token: string, baseUrl: string, config?: BotConfig<Bot
     const q = ctx.message.text.trim().slice(0, MAX_QUERY).toWellFormed();
     if (!q || q.startsWith("/")) return open.menu(ctx);
     const stores = await searchStores({ q, lang: ctx.lang });
+    ctx.did = { action: "search", ...meaningOf(q, stores) };
     await show(ctx, say(ctx).results(q, stores, stores.length ? [] : await listCategories()));
   });
 

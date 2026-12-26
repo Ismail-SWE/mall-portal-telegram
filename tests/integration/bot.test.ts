@@ -1,12 +1,13 @@
 import type { Bot } from "grammy";
 import { GrammyError } from "grammy";
 import request from "supertest";
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { seedDemo } from "../../scripts/seed-lib.js";
 import { createApp } from "../../src/app.js";
 import { type BotContext, createBot } from "../../src/bot/bot.js";
 import { connectDb } from "../../src/db.js";
-import { BotChat, Category, MallSettings, Promotion, Store } from "../../src/models/index.js";
+import { BotChat, Category, MallSettings, Promotion, StatDay, StatReceipt, Store } from "../../src/models/index.js";
+import { saveChatStats } from "../../src/services/botChatService.js";
 import { startTestDb } from "../helpers/db.js";
 
 const BASE = "https://mall.example";
@@ -424,5 +425,62 @@ describe("Shopping Journey", () => {
       expect(keyboard.inline_keyboard.every((row) => row.length > 0)).toBe(true);
     }
     expect(Buffer.byteLength(`trip-category:${"x".repeat(50)}`)).toBeLessThanOrEqual(64);
+  });
+});
+
+describe("counting the answers", () => {
+  beforeEach(async () => {
+    process.env.STATS = "on";
+    await StatDay.deleteMany();
+  });
+  afterEach(() => void delete process.env.STATS);
+
+  const counted = async () => ((await StatDay.findOne().lean())?.bot ?? {}) as Record<string, number>;
+  // The counting goes on after the answer, so a moment has to pass.
+  const settled = (expected: object) => vi.waitFor(async () => expect(await counted()).toEqual(expected));
+
+  it("counts commands, buttons and searches, never the text or the chat", async () => {
+    await write("/start");
+    const { slug, name } = (await Store.findOne({ isActive: true }).lean())!;
+    await tap(`store:${slug}`);
+    await write(name.uz);
+    await write("telefonim 90 123 45 67");
+    await settled({ start: 1, store: 1, search: 2 });
+    const [day] = await StatDay.find().lean();
+    expect(day).toMatchObject({ _id: expect.stringMatching(/\|bot\|uz\|none$/), n: { botAnswers: 4, searches: 2, searchesEmpty: 1, storeOpens: 1 }, stores: { [slug]: { opens: 1, searches: 1 } } });
+    const everything = JSON.stringify([day, await StatReceipt.find().lean()]);
+    for (const secret of ["telefonim", "secret_name", "Ism"]) expect(everything).not.toContain(secret);
+  });
+
+  it("counts an update that Telegram sent twice only once", async () => {
+    await write("/start");
+    updateId--;
+    await write("/start");
+    await write("/help");
+    await settled({ start: 1, help: 1 });
+  });
+
+  it("does not count who refused; after /delete the chat is unknown again", async () => {
+    await saveChatStats(CHAT, false, "uz");
+    // Choosing a language keeps the refusal.
+    await tap("language:ru");
+    await write("/start");
+    expect((await BotChat.findOne({ chatId: CHAT }).lean())).toMatchObject({ lang: "ru", noStats: true });
+    await write("/delete");
+    expect(await BotChat.countDocuments()).toBe(0);
+    await write("/map");
+    await settled({ map: 1 });
+    await saveChatStats(CHAT, false, "uz");
+    await saveChatStats(CHAT, true, "uz");
+    expect(Object.keys((await BotChat.collection.findOne({ chatId: CHAT }))!).sort()).toEqual(["_id", "chatId", "lang", "lastActiveAt"]);
+  });
+
+  it("the visitor gets the answer although the counting fails", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    const broken = vi.spyOn(StatReceipt.collection, "insertOne").mockRejectedValue(new Error("mongodb://name:password@host"));
+    expect((await write("/start")).text).not.toBe("");
+    await vi.waitFor(() => expect(log).toHaveBeenCalledWith("Counting a bot answer failed:", "Error"));
+    broken.mockRestore();
+    log.mockRestore();
   });
 });
