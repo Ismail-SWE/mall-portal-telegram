@@ -1,5 +1,7 @@
 <h1 align="center">Mohir Mall</h1>
 
+<p align="center"><img src="docs/screenshots/demo-1.3.0.webp" alt="Saytning harakatli ko'rinishi: bosh sahifa, Siz uchun, xarita, aksiyalar va do'konlar" width="830"></p>
+
 <p align="center">
   Savdo markazi uchun veb-portal, interaktiv qavat xaritasi, admin panel, Telegram bot va Mini App: xaridor kerakli do'konni 2–3 bosishda topadi.<br>
   <sub>Version 1.3.0 · web + Telegram · Express 5, TypeScript, Handlebars, MongoDB, grammY</sub>
@@ -8,13 +10,7 @@
 <p align="center"><b>Holat:</b> 1.3.0 jonli: do'konlar katalogi, qidiruv, aksiyalar, interaktiv qavat xaritasi, Shopping Journey, shaxsiy tavsiyalar va Telegram bot, o'zbek va rus tilida; admin panel · <a href="#part-2-for-engineers">For engineers</a></p>
 
 <p align="center">
-  <a href="https://mall-portal-telegram.vercel.app/uz"><b>Jonli demo</b></a> · Telegram: <a href="https://t.me/MohirMall_bot">@MohirMall_bot</a> (<code>/start</code>)<br><br>
-  <img src="docs/screenshots/demo-1.3.0.webp" alt="Saytning harakatli ko'rinishi: bosh sahifa, Siz uchun, xarita, aksiyalar va do'konlar" width="720"><br>
-  <img src="docs/screenshots/map-0.3.3.webp" alt="Qavat xaritasi: tanlangan do'kon, unga boradigan yo'l va do'kon ma'lumoti" width="720"><br>
-  <img src="docs/screenshots/map-phone-0.3.2.webp" alt="Telefonda xarita va pastdan chiqqan do'kon kartochkasi" width="240">
-  <img src="docs/screenshots/stores-0.2.5.webp" alt="Telefonda do'konlar katalogi va filtrlar" width="240">
-  <img src="docs/screenshots/carousel-0.2.5.webp" alt="Telefonda do'konlar karuseli" width="240"><br>
-  <img src="docs/screenshots/admin-home-0.4.0.webp" alt="Admin panel: do'konlar, aksiyalar va bo'sh joylar soni, ikki qavatdagi joylar" width="720">
+  <a href="https://mall-portal-telegram.vercel.app/uz"><b>Jonli demo</b></a> · Telegram: <a href="https://t.me/MohirMall_bot">@MohirMall_bot</a> (<code>/start</code>)
 </p>
 
 > Bu README loyihaning **hozirgi** holatini aytadi. Yakuniy sinov natijalari va dalillari: [PRD 9.2](docs/PRD.md).
@@ -39,11 +35,21 @@ ma'muriyat esa hammasini bitta admin paneldan boshqaradi.
 aynan mos natijani birinchi qo'yadi. 2027-yil aprelidan eski lotin, yangi lotin (Ş, Ç, Ö, Ğ) va kirill yozuvlari birga
 ishlatiladi, shuning uchun bu qulaylik emas, zarurat.
 
+<p align="center">
+  <img src="docs/screenshots/stores-0.2.5.webp" alt="Telefonda do'konlar katalogi va filtrlar" width="240">
+  <img src="docs/screenshots/carousel-0.2.5.webp" alt="Telefonda do'konlar karuseli" width="240">
+</p>
+
 ## Do'konni tanlang, xarita to'g'ri qavatni ochadi
 
 Katalogda do'kon tanlanganda xaritada uning qavati ochiladi, joyi belgilanadi va unga boradigan yo'l chiziladi. Yo'lni ikki
 kirishdan biridan boshlash, xaritani telefonda kattalashtirish va qavatlarni almashtirish mumkin. Bankomat, hojatxona va
 boshqa xonalarni ham bosib topsa bo'ladi. Reja demo uchun o'ylab topilgan.
+
+<p align="center">
+  <img src="docs/screenshots/map-0.3.3.webp" alt="Qavat xaritasi: tanlangan do'kon, unga boradigan yo'l va do'kon ma'lumoti" width="720"><br>
+  <img src="docs/screenshots/map-phone-0.3.2.webp" alt="Telefonda xarita va pastdan chiqqan do'kon kartochkasi" width="240">
+</p>
 
 ## Shopping Journey: bir necha do'konga bitta yo'l
 
@@ -61,7 +67,8 @@ Tanlov faqat havolada turadi, bazaga yozilmaydi.
 Bosh sahifa ikki narsani so'raydi: nima maqsadda keldingiz va qaysi kategoriyalar qiziq. Shunga qarab 4 ta do'kon, aksiya va
 tayyor yo'l taklif qiladi. Registratsiya yo'q, javob faqat brauzerda saqlanadi, uni istalgan payt o'zgartirish yoki o'chirish mumkin.
 
-<p align="center"><img src="docs/screenshots/for-you-1.3.0.webp" alt="Siz uchun bo'limi: mos do'konlar, aksiya va tayyor yo'l" width="720"></p>
+<p align="center"><img src="docs/screenshots/for-you-1.3.0.webp" alt="Siz uchun bo'limi: mos do'konlar, aksiya va tayyor yo'l" width="720"><br><br>
+<img src="docs/screenshots/for-you-phone-1.3.0.webp" alt="Telefonda ikki savol, Siz uchun bo'limi va Qiziqishlarim oynasi" width="720"></p>
 
 ## Telegram'dan chiqmasdan
 
@@ -69,13 +76,16 @@ Botga "sharf" deb yozsangiz, mos do'konlarni topib beradi: rasmi, qavati va tele
 manzil va ish vaqti ham bor. "Xaritada ko'rish" tugmasi saytni Telegram ichida (Mini App), kerakli qavatda ochadi. Bot faqat siz
 tanlagan tilni eslab qoladi, `/delete` uni o'chiradi. Qisqa yo'riqnoma: [Qo'llanma](https://mall-portal-telegram.vercel.app/uz/help).
 
+<p align="center"><img src="docs/screenshots/bot-1.3.0.webp" alt="Telegram bot: salomlashish va menyu tugmalari" width="300"></p>
+
 ## Admin paneli va audit log
 
 Admin do'konlar, kategoriyalar, aksiyalar, joylar va savdo markazi ma'lumotini bitta joydan boshqaradi; o'zgarish saytda keyingi
 so'rovda ko'rinadi. Muddati o'tgan aksiya o'zi yopiladi. Har bir o'zgarish kim, nima, qachon deb tarixga yoziladi: yozuv saqlanmasa,
 o'zgarish ham saqlanmaydi. Rasmlar hozircha tayyor ro'yxatdan tanlanadi. Yo'riqnoma: [docs/ADMIN_GUIDE.md](docs/ADMIN_GUIDE.md).
 
-<p align="center"><img src="docs/screenshots/admin-stores-0.4.0.webp" alt="Admin panelda do'konlar ro'yxati: qidiruv, filtrlar va holat" width="720"></p>
+<p align="center"><img src="docs/screenshots/admin-home-0.4.0.webp" alt="Admin panel: do'konlar, aksiyalar va bo'sh joylar soni, ikki qavatdagi joylar" width="720"><br>
+<img src="docs/screenshots/admin-stores-0.4.0.webp" alt="Admin panelda do'konlar ro'yxati: qidiruv, filtrlar va holat" width="720"></p>
 
 ## Analitika: faqat umumiy sonlar
 
@@ -83,7 +93,17 @@ Admin tashriflar, qidiruvlar, do'konlar, auditoriya va Shopping Journey sonlarin
 qidiruv matni yoki bot xabari yozilmaydi, har kim statistikada qatnashmaslikni tanlashi mumkin. Ma'lumot bo'lmasa, sahifa shuni aytadi.
 Hisoblash `STATS=on` sozlamasi bilan yoqiladi, usiz hech narsa yozilmaydi.
 
-<p align="center"><img src="docs/screenshots/analytics-1.3.0.webp" alt="Analitika sahifasi, sinov raqamlari bilan" width="720"><br><sub>Rasmdagi raqamlar sinov uchun o'ylab topilgan.</sub></p>
+<p align="center">
+  <img src="docs/screenshots/analytics-1.3.0.webp" alt="Analitika sahifasi, sinov raqamlari bilan" width="720"><br><br>
+  <img src="docs/screenshots/analytics-phone-1.3.0.webp" alt="Telefonda analitika: umumiy sonlar, auditoriya va Shopping Journey" width="720"><br>
+  <sub>Rasmlardagi raqamlar sinov uchun o'ylab topilgan.</sub>
+</p>
+
+**Keyingi reja (1.4.0):** qaysi do'konlar ko'proq tanlanganini xaritada rang bilan ko'rsatish. Bu dizayn namunasi, saytda hali yo'q.
+
+<p align="center">
+  <img src="docs/screenshots/plan-heatmap.webp" alt="Dizayn namunasi: do'konlar tanlanishiga qarab bo'yalgan qavat xaritasi" width="720">
+</p>
 
 ---
 
