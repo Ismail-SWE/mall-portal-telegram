@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-26 — The bot's buttons: one emoji each, green only for the main step
+Why: the developer wanted the buttons warmer. Telegram draws the buttons itself; a bot can choose the words, an emoji and since Bot API 9.4 one of three colours (blue, green, red). Green is the colour of the site, and one green button shows where to go. Older apps show it without the colour.
+Rejected: custom emoji icons in our own style (the owner of the bot needs Telegram Premium or a Fragment username); every button in a colour (then none stands out); red for deleting the data (it would be the loudest button of the menu).
+Revisit when: the bot's owner has Telegram Premium.
+
 ## 2026-12-26 — Shopping Journey goes out as 0.6.0, before 1.0.0
 Why: the developer tried it on localhost and in the dev bot, liked it and asked for it on main ("mainga push qil"). It changes no data, needs no new webhook settings, and one line (`JOURNEY` in `src/lib/features.ts`) takes it away. This supersedes "comes after 1.0.0" in the entry about the separate page below.
 Rejected: waiting for 1.0.0 (the finished feature would miss the submission if time runs out); putting it on main switched off.

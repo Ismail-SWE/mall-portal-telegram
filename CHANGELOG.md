@@ -17,6 +17,13 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-26 — Warmer buttons in the bot (1.0.2)
+Source: Khusniddin, 2026-12-26 ("telegram botdagi tugmalarni biroz iliqroq holatga keltirish iloji bormi shunchaki tugma emas")
+
+### Changed
+- The buttons of the bot have small pictures, and the main step of a screen is green.
+- The greeting and the menu text are friendlier, in both languages.
+
 ## 2026-12-26 — The whole promotion card can be pressed (1.0.1)
 Source: Khusniddin, 2026-12-26 ("Pasdagi aksiyalar ustiga borganda ham qo'l ishlashi kerak")
 

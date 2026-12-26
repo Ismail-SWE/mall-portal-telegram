@@ -23,6 +23,7 @@ A 3D model of the building for Three.js is ready outside the repo (~/Desktop/moh
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Warmer buttons in the bot (1.0.2)
 - [x] The whole promotion card can be pressed (1.0.1)
 - [x] Stage 6: final check of 0.6.0 with Shopping Journey, first full release (1.0.0)
 - [x] The home page links to Shopping Journey beside its map (0.6.1)
