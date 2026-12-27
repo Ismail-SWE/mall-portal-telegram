@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-27 — 1.8.0 is released with Smart Search switched off
+Why: the developer tried it on localhost and asked for main on 2026-12-27 at 21:42. With `SMART_SEARCH` empty the search answers as in 1.7.0, so the release and the switch can be checked one after the other. Rollback: take the switch away, or Vercel Instant Rollback to 1.7.0. Nothing in the database changes.
+Rejected: waiting for the end of the grading.
+Revisit when: Smart Search is switched on.
+
 ## 2026-12-27 — Smart Search 2.0: our own Damerau-Levenshtein, only after the ordinary search found nothing
 Why: on 68 wished searches the ordinary search answers 17, the new one 58 and asks a right question for 8 more. On 116 unrelated words the only new guess is a question ("bosh" → BOSS). Fuse.js 0.3 found 52 and was wrong on 16. It needs no library, no change of the database and no extra query; a corrected search takes about 1.5 ms instead of 0.15 ms. The words come from the open stores that were just read, so a hidden store cannot appear. Below the certainty limits it only asks.
 Rejected: Fuse.js (more wrong answers), a search service or an AI model (money and another place for the visitors' texts; 24 stores), MongoDB Atlas Search (the free tests run without Atlas), saving the texts that found nothing (privacy: only counts are kept).

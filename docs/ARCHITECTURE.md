@@ -428,7 +428,7 @@ Barcha qoidalar bitta joyda: `src/services/couponService.ts`. Sayt, bot va kassa
 
 Yoqish: `QR_NAV=on`. O'chiq holatda sahifalar o'zgarmaydi, `/q/<id>` oddiy xaritani ochadi.
 
-### 5.12 Smart Search 2.0 (F3, 1.8.0 ga rejalangan)
+### 5.12 Smart Search 2.0 (F3, 1.8.0)
 1. **Oddiy qidiruv o'zgarmaydi (5.1).** Hech narsa topilmasagina `smartSearch.ts` ishlaydi: butun matn → qo'shimchalar (`sumkalar`) → sinonimlar (`src/lib/synonyms.ts`)
    → imlo (`src/lib/fuzzy.ts`, Damerau-Levenshtein) → shu tartib har bir so'z uchun. Lug'at hozirgina o'qilgan **faol** do'konlardan tuziladi: bazaga qo'shimcha so'rov yo'q, yashirin do'kon chiqmaydi.
 2. **Chegaralar.** 1–3 harf: taxmin yo'q. 4–6 harf: 1 xato, 7+ harf: 2 xato. 4 harfli so'zda va 2 ta xatoda birinchi harf mos bo'lishi shart. 6+ harf va o'xshashlik 0,75 dan yuqori bo'lsa natija darrov ko'rsatiladi,
