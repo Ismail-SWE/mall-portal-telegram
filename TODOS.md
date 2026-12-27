@@ -13,7 +13,6 @@ Next: print the QR signs from /admin/qr of the live site (a live code was scanne
 - [ ] After the live pictures are updated: delete public/img/demo/ and the old storefronts in public/img/3d/ (keep mall.webp)
 - [ ] Decide with the developer whether and where the 3D building model goes on the site
 - [ ] 1.3.0: STATS=on is live (seen 2026-12-26 22:17); compare 20 bot messages with the count
-- [ ] 1.8.0: switch Smart Search on: SMART_SEARCH=on on Vercel, Redeploy, then try it on the live site, on a phone and in the bot (docs/DEPLOY.md)
 - [ ] Later: Telegram details on the Analytics page
 - [ ] 1.7.0: print the signs from /admin/qr of the live site
 - [ ] 1.7.0: try the scan on the other kind of phone too (iPhone or Android)
@@ -25,6 +24,7 @@ Next: print the QR signs from /admin/qr of the live site (a live code was scanne
 
 ## Done
 - [x] QR navigation is switched on on the live site; a live code scanned in the live bot (1.7.0)
+- [x] Smart Search switched on on the live site, checked there and in the bot (1.8.0)
 - [x] Smart Search 2.0 (1.8.0)
 - [x] QR navigation and the button "I am here" (1.7.0)
 - [x] Coupons switched on on the live site and tried with a cashier on a phone (1.6.0)
