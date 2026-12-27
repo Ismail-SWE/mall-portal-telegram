@@ -238,7 +238,8 @@
 - **Nega:** Buzilgan kod foydalanuvchiga yetib bormaydi (AGENTS.md 7). Test haqiqiy Atlas ma'lumotini buzmaydi va internetsiz ishlaydi.
 - **Muqobil:** GitHub Actions — pull request'larda yaxshi, lekin Vercel baribir push'da deploy qiladi; ikkinchi dasturchi qo'shilganda qo'shiladi.
 - **Tekshiruv savoli:** Nega testlar haqiqiy Atlas bazasiga emas, xotiradagi bazaga ulanadi?
-- **Holat:** needs review
+- **Javob (2026-12-27, so'zma-so'z):** "Chunki test paytida haqiqiy bazadagi do'konlarni ham o'chirib yoki o'zgartirib yuborishimiz mumkin. Shunga testlar uchun alohida vaqtinchalik baza ochganmiz."
+- **Holat:** understood
 
 ## 2026-12-20 — Vaqt zonasi: aksiya Toshkent vaqtida tugaydi
 - **Faza / stage:** 3 (Planning)
