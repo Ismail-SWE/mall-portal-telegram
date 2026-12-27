@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-27 — The marked place on the map has the sign of the QR codes, not a blue dot
+Why: the developer's brief for QR navigation says that a marked place must not look like live GPS. A blue dot and a crosshair promise that the place moves with the phone; it does not. The corner of a QR code already stands for the place in Shopping Journey and on the printed signs. Supersedes only the look of the dot of 2026-12-26.
+Rejected: two different signs, for a scanned and for a shown place (one more thing to understand, and the ways are the same).
+Revisit when: the map can really follow a visitor.
+
 ## 2026-12-27 — One button "I am here": on the map itself, with the scanner of QR navigation
 Why: two features had each put a button with the same name on the map page. The one on the map stays, because the visitor does not leave the map; with `QR_NAV=on` it also offers the scanner, and both pages read the same `at` (a QR point, a store or a service room). Service rooms have their own net, so no way of Shopping Journey changed.
 Rejected: two buttons (nobody knows which to press); only the button that opens the journey page (no way from or to a service room).

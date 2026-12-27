@@ -125,7 +125,7 @@ export function setUpMap(root, load = (url) => location.assign(url)) {
     }
   }
 
-  // The blue dot in front of the place where the visitor stands.
+  // The sign in front of the place where the visitor stands.
   function showDot(spot) {
     for (const drawing of plans) {
       const dot = drawing.querySelector(".here");

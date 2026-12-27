@@ -1309,7 +1309,7 @@ h3 .promotion-link {
   }
 }
 
-/* Blue is only for where the visitor stands: the button, the dot and the places to choose from. */
+/* Blue is only for where the visitor stands: the words of the button and the places to choose from. */
 .map-starts .map-here {
   display: flex;
   flex: 1 1 auto;
@@ -1321,12 +1321,6 @@ h3 .promotion-link {
 
 .map-starts .map-here[hidden] {
   display: none;
-}
-
-.map-here .icon {
-  flex: none;
-  width: 1.125rem;
-  height: 1.125rem;
 }
 
 .map-starts .map-here span {
@@ -1660,16 +1654,14 @@ a.option {
 }
 
 .here {
-  fill: var(--here);
+  fill: var(--surface);
+  stroke: var(--accent-dark);
+  stroke-width: 10;
 }
 
-.here circle:first-child {
-  opacity: 0.2;
-}
-
-.here circle:last-child {
-  stroke: #fff;
-  stroke-width: 6;
+.here .here-eye {
+  fill: #b98a3e;
+  stroke: none;
 }
 
 .route,
