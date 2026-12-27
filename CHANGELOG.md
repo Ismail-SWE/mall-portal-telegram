@@ -17,6 +17,13 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-27 — Less empty space above the promotions (1.8.4)
+Source: Khusniddin, 2026-12-27 ("orasi juda katta ochiq, pasdagilarni tepaga biroz ko'tar, ekranimda ostki qismi sig'may qolyabdi")
+
+### Changed
+- On a computer the title of the promotions page stands in the row of the switch, so the first promotion begins 140 px higher.
+- On a phone and on "My coupons" the space under the switch is smaller too.
+
 ## 2026-12-27 — Short instructions on the map and for coupons (1.8.3)
 Source: Khusniddin, 2026-12-27 ("devordagi qrni skanerlaysiz degan yozuv chiqsin va kupon bo'limida telegramda qanday qilib kupon olish ketma ketligi yozilsin")
 
