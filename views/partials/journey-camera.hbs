@@ -1,9 +1,9 @@
 {{!-- The camera of public/js/scan.js. The picture stays on the phone: only the text of the code is read. --}}
-<dialog class="qr-camera" id="camera" aria-labelledby="camera-title" data-foreign="{{t.qr.foreign}}" data-coupon="{{t.qr.coupon}}" data-no-camera="{{t.qr.noCamera}}"{{#if site}} data-site="{{site}}"{{/if}}>
+<dialog class="qr-camera" id="camera" aria-labelledby="camera-title" data-foreign="{{t.qr.foreign}}" data-coupon="{{t.qr.coupon}}" data-no-camera="{{#if onMap}}{{t.qr.noCameraMap}}{{else}}{{t.qr.noCamera}}{{/if}}"{{#if site}} data-site="{{site}}"{{/if}}>
   <h2 id="camera-title">{{t.qr.aim}}</h2>
   <form method="dialog"><button class="qr-close" aria-label="{{t.qr.close}}">{{> icon id="close"}}</button></form>
   <div class="qr-view"><video muted playsinline></video><i></i></div>
   <p>{{t.qr.signs}}</p>
   <p class="qr-problem" role="alert" hidden></p>
-  <form method="dialog"><button class="button">{{t.qr.list}}</button></form>
+  <form method="dialog"><button class="button">{{#if onMap}}{{t.qr.byMap}}{{else}}{{t.qr.list}}{{/if}}</button></form>
 </dialog>

@@ -162,8 +162,30 @@ it("search engines do not read the codes", async () => {
   expect((await request(app).get("/robots.txt")).text).toContain("Disallow: /q/");
 });
 
-it("the map leads to the question, only while the feature is on", async () => {
-  const map = async (from: typeof app) => (await request(from).get("/ru/map").expect(200)).text;
-  expect(await map(app)).toContain('href="/ru/journey?where=1"');
-  expect(await map(createApp())).not.toMatch(/where=1|qr\.css/);
+it("the button of the map has the scanner, only while the feature is on", async () => {
+  const map = async (from: typeof app, query = "") => (await request(from).get(`/ru/map${query}`).expect(200)).text.replaceAll("&#x3D;", "=").replaceAll("&amp;", "&");
+  const html = await map(app);
+  // One button "I am here", not two.
+  expect(html.match(/class="map-here"/g)).toHaveLength(1);
+  expect(html).not.toContain("qr-chip");
+  expect(html).toMatch(/data-scan hidden/);
+  expect(html).toContain('id="camera"');
+  expect(await map(createApp())).not.toMatch(/data-scan|qr\.css|id="camera"/);
+  // The journey begins at the same place; without the feature it would not know it.
+  for (const at of ["1-03", "z-1-03", "r-1-bank"]) {
+    expect(await map(app, `?at=${at}`)).toContain(`href="/ru/journey?at=${at}"`);
+    expect((await request(app).get(`/ru/journey?at=${at}`)).text, at).toContain("data-nowhere");
+  }
+  expect(await map(createApp(), "?at=z-1-03")).not.toContain("journey?at=");
+});
+
+it("the way on the map begins at the code itself, on both drawings", async () => {
+  for (const { id, floor, spot } of navPoints) {
+    const store = floor === "floor-1" ? "chicco" : "nike";
+    const html = (await request(app).get(`/uz/map?store=${store}&at=${id}`).expect(200)).text.replaceAll("&#x3D;", "=");
+    for (const { x, y } of [spot.wide, spot.phone]) {
+      expect(html, id).toContain(`<g class="here" transform="translate(${x} ${y})" aria-hidden="true">`);
+      expect(html, id).toContain(`<polyline points="${x},${y} `);
+    }
+  }
 });

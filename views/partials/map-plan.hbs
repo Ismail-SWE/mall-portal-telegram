@@ -20,7 +20,7 @@
   </g>
   {{/each}}
   {{#each rooms}}
-  <a class="room" href="/{{@root.lang}}/map?{{go}}" data-go="{{go}}" data-pin="{{pin.x}} {{pin.y}}" data-near="{{near}}" data-routes="{{routes}}" aria-label="{{name}}"{{#if selected}} aria-current="true"{{/if}}>
+  <a class="room" href="{{url}}" data-go="{{go}}" data-at="{{spot}}" data-pin="{{pin.x}} {{pin.y}}" data-near="{{near}}" data-routes="{{routes}}"{{#if hall}} data-hall="{{hall}}"{{/if}} aria-label="{{name}}"{{#if selected}} aria-current="true"{{/if}}>
     <rect x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}" rx="22"/>
     <use href="/img/icons.svg?v={{@root.assets}}#{{room}}" x="{{icon.x}}" y="{{icon.y}}" width="{{icon.size}}" height="{{icon.size}}" aria-hidden="true"/>
     {{#if lines}}<text font-size="{{size}}" text-anchor="{{anchor}}">{{#each lines}}<tspan x="{{x}}" y="{{y}}">{{text}} </tspan>{{/each}}</text>{{/if}}
@@ -28,7 +28,7 @@
   {{/each}}
   {{#each places}}
   {{#if store}}
-  <a class="place" href="{{store.mapUrl}}" data-store="{{store.slug}}" data-go="store={{store.slug}}" data-zone="{{zoneId}}" data-pin="{{pin.x}} {{pin.y}}" data-near="{{near}}" data-routes="{{routes}}" aria-label="{{spoken}}"{{#if store.selected}} aria-current="true"{{/if}}>
+  <a class="place" href="{{url}}" data-store="{{store.slug}}" data-go="store={{store.slug}}" data-at="{{spot}}" data-zone="{{zoneId}}" data-pin="{{pin.x}} {{pin.y}}" data-near="{{near}}" data-routes="{{routes}}"{{#if hall}} data-hall="{{hall}}"{{/if}} aria-label="{{spoken}}"{{#if store.selected}} aria-current="true"{{/if}}>
     <rect x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}" rx="22"/>
     <g transform="translate({{centre.x}} {{centre.y}})" aria-hidden="true">
       {{#unless ../phone}}<text class="place-number" y="-38">{{label}}</text>{{/unless}}
@@ -43,11 +43,12 @@
   </g>
   {{/if}}
   {{/each}}
-  <g class="route" aria-hidden="true"{{#unless target}} hidden{{/unless}}>
-    <polyline points="{{target.route}}"/>
+  <g class="route" aria-hidden="true"{{#unless way}} hidden{{/unless}}>
+    <polyline points="{{way.route}}"/>
     <circle cx="{{start.x}}" cy="{{start.y}}" r="13"/>
   </g>
-  <g class="map-pin" transform="translate({{#if target}}{{target.pin.x}} {{target.pin.y}}{{else}}0 0{{/if}})" aria-hidden="true"{{#unless target}} hidden{{/unless}}>
+  <g class="here" transform="translate({{#if here}}{{here.x}} {{here.y}}{{else}}0 0{{/if}})" aria-hidden="true"{{#unless here}} hidden{{/unless}}><circle r="38"/><circle r="19"/></g>
+  <g class="map-pin" transform="translate({{#if way}}{{way.pin.x}} {{way.pin.y}}{{else}}0 0{{/if}})" aria-hidden="true"{{#unless way}} hidden{{/unless}}>
     <g><path d="M0 0C-7-18-28-32-28-54a28 28 0 1 1 56 0C28-32 7-18 0 0Z"/><circle cy="-54" r="10"/></g>
   </g>
 </svg>

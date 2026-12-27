@@ -8,7 +8,7 @@ export const PHONE = { width: 1000, height: 1500 };
 const along = [270, 730] as const;
 const across = { top: 218, bottom: 1160 };
 export const phonePassages = { along, across: Object.values(across) };
-const street = 1392;
+export const phoneStreet = 1392;
 
 const top = (column: number): Place => ({ x: 15 + 245 * column, y: 15, width: 235, height: 105, side: "top" });
 const row = (index: number) => 235 + 111 * index;
@@ -54,7 +54,7 @@ export const phoneStarts: Record<FloorKey, [Point, Point]> = {
 
 export function phoneRoute(svgKey: FloorKey, { side, pin: end }: { side: Place["side"]; pin: Point }, from: 0 | 1): Point[] {
   const start = phoneStarts[svgKey][from];
-  if (side === "outside") return [start, { x: start.x, y: street }, { x: end.x, y: street }, end];
+  if (side === "outside") return [start, { x: start.x, y: phoneStreet }, { x: end.x, y: phoneStreet }, end];
   if (side === "top") return [start, { x: start.x, y: end.y }, end];
   if (side === "bottom") return [start, { x: start.x, y: across.bottom }, { x: end.x, y: across.bottom }, end];
   const own = along[end.x < 500 ? 0 : 1];

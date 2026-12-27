@@ -1,6 +1,7 @@
 // Shopping Journey, quicker: the next step comes into the page without loading it again, and a journey that was closed by accident
 // can be continued. Without this file every step is an ordinary link and the choice an ordinary form.
 import "./live.js";
+import { say, showScanButtons } from "./scan-button.js";
 
 const KEY = "journey";
 // The one on the screen, while an older one with visits is still offered.
@@ -70,23 +71,6 @@ async function place(id) {
   if (query.has("stores") && root.querySelector(".qr-place")) say(root.dataset.updated.replace("{n}", query.get("done")?.split(",").length ?? 0));
 }
 
-// A short message over the page, for a few seconds.
-function say(text) {
-  document.querySelector(".qr-toast")?.remove();
-  const toast = document.createElement("p");
-  toast.className = "qr-toast";
-  toast.setAttribute("role", "status");
-  document.body.append(toast);
-  toast.textContent = text;
-  setTimeout(() => toast.remove(), 5000);
-}
-
-// Only on a phone or a tablet: nobody carries a computer to the wall.
-function setUpScan() {
-  const possible = matchMedia("(pointer: coarse)").matches && (navigator.mediaDevices?.getUserMedia || window.Telegram?.WebApp);
-  for (const button of root.querySelectorAll("[data-scan]")) button.hidden = !possible;
-}
-
 // True when the new step is on the screen.
 async function open(url, continued = false) {
   if (busy) return false;
@@ -113,7 +97,7 @@ async function open(url, continued = false) {
     // The last store was removed: nothing to continue.
     if (hadStores && !new URLSearchParams(location.search).has("stores")) save(null);
     setUpForm();
-    setUpScan();
+    showScanButtons(root);
     remember(true);
     // For stats.js.
     document.dispatchEvent(new Event("journey:shown"));
@@ -177,5 +161,5 @@ function setUpForm() {
 }
 
 setUpForm();
-setUpScan();
+showScanButtons(root);
 remember();

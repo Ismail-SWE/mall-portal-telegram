@@ -1,4 +1,4 @@
-import { type FloorKey, floorPlan, passages, type Point, type Shape, starts } from "./floorPlan.js";
+import { type FloorKey, floorPlan, passages, type Point, roomSpots, type Shape, starts, streets } from "./floorPlan.js";
 import { navPoints } from "./navPoints.js";
 
 // Shopping Journey: the shortest way through several stores. floorPlan.ts knows the way to one place; here the same passages
@@ -27,8 +27,15 @@ const key = ({ x, y }: Point) => `${x} ${y}`;
 const nearestTo = (lines: readonly number[], value: number) =>
   lines.reduce((best, line) => (Math.abs(line - value) < Math.abs(best - value) ? line : best));
 
+// The name of a service room in the net and in the address of the map: "r-1-bank". Zones have such names already: "z-1-03".
+export const roomPlace = (floor: FloorKey, id: string) => `r-${floor.slice("floor-".length)}-${id}`;
+// The number of the floor in the name of a place: "1-03", "z-1-03", "r-1-bank".
+export const floorNumber = (place: string) => /\d/.exec(place)?.[0];
+const isRoom = (place: string) => place.startsWith("r-");
+
 // The net of one floor: the named places (zones, entrances, escalators, QR codes) and which points are joined by a straight walk.
-function buildNet(floor: FloorKey, shape: Shape) {
+// The service rooms only join a net of their own: more points would change some ways of the journey for others of the same length.
+function buildNet(floor: FloorKey, shape: Shape, withRooms: boolean) {
   const { along, across } = passages[shape];
   const joined = new Map<string, { to: Point; length: number }[]>();
   const join = (a: Point, b: Point) => {
@@ -50,7 +57,9 @@ function buildNet(floor: FloorKey, shape: Shape) {
     join(place, door);
   };
 
-  for (const { zoneId, side, pin } of floorPlan(floor, shape)) {
+  const rooms = withRooms ? roomSpots(floor, shape) : [];
+  const inside = [...floorPlan(floor, shape), ...rooms.filter(({ side }) => side !== "outside").map(({ id, ...room }) => ({ ...room, zoneId: roomPlace(floor, id) }))];
+  for (const { zoneId, side, pin } of inside) {
     addTo(side === "left" || side === "right" || side === "middle" ? "down" : "over", zoneId, pin);
   }
   for (const side of [0, 1] as const) {
@@ -64,6 +73,20 @@ function buildNet(floor: FloorKey, shape: Shape) {
     // Most codes hang at an entrance or at the escalators: only another name for a point that is there already.
     if ([...places.values()].some((place) => key(place) === key(spot[shape]))) places.set(id, spot[shape]);
     else addTo("over", id, spot[shape]);
+  }
+
+  // What is outside stands along the street, and only the two doors lead there.
+  if (withRooms) {
+    const street = streets[shape];
+    const outside = rooms.filter(({ side }) => side === "outside");
+    for (const { id, pin } of outside) {
+      places.set(roomPlace(floor, id), pin);
+      join(pin, { x: pin.x, y: street });
+    }
+    const doors = starts[shape][floor].map(({ x, y }) => ({ x, y: floor === GROUND ? y : Math.max(...across) }));
+    for (const door of doors) join(door, { x: door.x, y: street });
+    const corners = [...doors, ...outside.map(({ pin }) => pin)].map(({ x }) => ({ x, y: street })).sort((a, b) => a.x - b.x);
+    corners.slice(1).forEach((point, index) => join(corners[index]!, point));
   }
 
   for (const [lines, axis] of [[down, "y"], [over, "x"]] as const) {
@@ -109,19 +132,19 @@ function shortestWay({ places, joined }: ReturnType<typeof buildNet>, from: stri
 // The drawing never changes while the server runs, so each net and each way is worked out once.
 const nets = new Map<string, ReturnType<typeof buildNet>>();
 const ways = new Map<string, Way>();
-function net(floor: FloorKey, shape: Shape) {
-  const name = `${floor} ${shape}`;
-  if (!nets.has(name)) nets.set(name, buildNet(floor, shape));
+function net(floor: FloorKey, shape: Shape, withRooms: boolean) {
+  const name = `${floor} ${shape} ${withRooms}`;
+  if (!nets.has(name)) nets.set(name, buildNet(floor, shape, withRooms));
   return nets.get(name)!;
 }
 export function wayBetween(floor: FloorKey, from: string, to: string, shape: Shape): Way {
   const name = `${floor} ${shape} ${from} ${to}`;
-  if (!ways.has(name)) ways.set(name, shortestWay(net(floor, shape), from, to));
+  if (!ways.has(name)) ways.set(name, shortestWay(net(floor, shape, isRoom(from) || isRoom(to)), from, to));
   return ways.get(name)!;
 }
 
 // Is there such a place in the drawing? The database could name one that is not.
-export const isOnPlan = ({ floor, zoneId }: Pick<Stop, "floor" | "zoneId">) => net(floor, "wide").places.has(zoneId);
+export const isOnPlan = ({ floor, zoneId }: Pick<Stop, "floor" | "zoneId">) => net(floor, "wide", isRoom(zoneId)).places.has(zoneId);
 
 // The two drawings have different shapes, so the best order in one is not always the best in the other. The length is the sum of
 // both: every screen then shows the same numbers, and turning the phone changes nothing.

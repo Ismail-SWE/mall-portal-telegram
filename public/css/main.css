@@ -53,6 +53,9 @@
   --field-line: #7d8a86;
   --tint: #e4efe9;
   --accent-line: #5a9280;
+  /* Where the visitor stands on the map. */
+  --here: #1558b0;
+  --here-tint: #e3eefc;
   --radius: 1rem;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --lift: 0 0.75rem 1.75rem rgb(10 66 54 / 0.16);
@@ -1153,6 +1156,79 @@ h3 .promotion-link {
   background: #fbeae8;
 }
 
+.map-starts {
+  min-width: 0;
+}
+
+/* A phone has no room for the word beside three buttons; the name of the group stays for a screen reader. */
+@media (max-width: 39.99rem) {
+  .map-starts > span {
+    display: none;
+  }
+
+  .map-starts a {
+    padding: 0 0.375rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/* Blue is only for where the visitor stands: the button, the dot and the places to choose from. */
+.map-starts .map-here {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 0.375rem;
+  justify-content: center;
+  min-width: 0;
+  color: var(--here);
+}
+
+.map-here .icon {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.map-starts .map-here span {
+  overflow: hidden;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  text-overflow: ellipsis;
+}
+
+.map-starts .map-here:is([aria-current], :hover) {
+  color: var(--here);
+  background: var(--here-tint);
+}
+
+.map-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0.25rem 1rem;
+  color: var(--here);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  background: var(--here-tint);
+}
+
+.map-note[hidden] {
+  display: none;
+}
+
+.map-note span {
+  flex: 1 1 12rem;
+}
+
+.map-note a {
+  padding: 0.5rem 0;
+  color: inherit;
+  font-weight: 700;
+}
+
 a.option {
   color: var(--ink);
   text-decoration: none;
@@ -1428,7 +1504,26 @@ a.option {
   stroke-width: 10;
 }
 
+.map[data-picking] :is(.place, .room) rect {
+  stroke: var(--here);
+  stroke-width: 4;
+}
+
+.here {
+  fill: var(--here);
+}
+
+.here circle:first-child {
+  opacity: 0.2;
+}
+
+.here circle:last-child {
+  stroke: #fff;
+  stroke-width: 6;
+}
+
 .route,
+.here,
 .map-pin {
   pointer-events: none;
 }

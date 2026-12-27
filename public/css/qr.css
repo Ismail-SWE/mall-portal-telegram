@@ -99,9 +99,24 @@
   margin-left: 0.5rem;
 }
 
-.map-head .qr-chip {
-  width: max-content;
-  margin: 0.625rem 0 0;
+/* The scanner in the line "what is beside you?" of the map. */
+.map-scan {
+  display: flex;
+  flex: none;
+  gap: 0.5rem;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--accent-dark);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+
+.map-scan[hidden] {
+  display: none;
 }
 
 .qr-note {

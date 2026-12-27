@@ -1,7 +1,7 @@
 import type { RequestHandler } from "express";
 import type { Lang, messages } from "../i18n/index.js";
-import { type FloorKey, floorPlan, floorRooms, placeName, type Point, type Shape, sizes, starts } from "../lib/floorPlan.js";
-import { isOnPlan, MAX_STOPS, planJourney, type Stop } from "../lib/journeyPlan.js";
+import { type FloorKey, floorPlan, floorRooms, placeName, type Point, roomSpots, type Shape, sizes, starts } from "../lib/floorPlan.js";
+import { floorNumber, isOnPlan, MAX_STOPS, planJourney, roomPlace, type Stop } from "../lib/journeyPlan.js";
 import { publicBaseUrl } from "../config/env.js";
 import { findPoint, navPoints } from "../lib/navPoints.js";
 import { listCategories, listFloorPlans } from "../services/mallService.js";
@@ -46,6 +46,12 @@ export const showJourney: RequestHandler = async (req, res) => {
   const findHere = (id: string): Here | undefined => {
     const point = findPoint(id);
     if (point) return { stop: { slug: "", floor: point.floor, zoneId: point.id }, ...t.qr.points[point.id as keyof typeof t.qr.points], mark: point.mark };
+    const inRoom = floors.find(({ svgKey }) => svgKey === `floor-${floorNumber(id)}`)?.svgKey;
+    const room = (shape: Shape) => (inRoom ? roomSpots(inRoom, shape).find((spot) => roomPlace(inRoom, spot.id) === id) : undefined);
+    if (inRoom && room("wide")) {
+      const name = t.map.rooms[room("wide")!.room];
+      return { stop: { slug: "", floor: inRoom, zoneId: id }, name: t.qr.near.replace("{store}", name), short: name, mark: { wide: room("wide")!.pin, phone: room("phone")!.pin } };
+    }
     const store = [...open.values()].find(({ zoneId }) => zoneId === id);
     if (!store) return undefined;
     const stop = stopOf(store);
