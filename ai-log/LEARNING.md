@@ -270,7 +270,8 @@
 - **Nega:** Vercel bir nechta nusxa ishga tushirishi mumkin va har birining o'z xotirasi bor. Birida keshni tozalash boshqasiga ta'sir qilmaydi, shuning uchun bir xil ma'lumot turli joyda turlicha ko'rinadi.
 - **Muqobil:** Umumiy kesh servisi (Redis): 12 do'kon uchun ortiqcha.
 - **Tekshiruv savoli:** Nega bu muammo bitta doimiy serverda bo'lmasdi?
-- **Holat:** needs review
+- **Javob (2026-12-27, so'zma-so'z; savol: login urinishlari hisobi 3 nusxada alohida yoki bazada tursa nechta urinish bo'ladi?):** "Umumiy 15 ta saqlanadi agar har birini o'zini sahifasida saqlansa ushbu urinishlar undan keyin esa xatolik beradi. Agar mongodb da saqlansa 5 marta."
+- **Holat:** understood (sonlari to'g'ri; sababi, umumiy hisob, qo'shib aytildi)
 
 ## 2026-12-20 — Sessiya versiyasi: logout'dan keyin eski token ishlamasligi
 - **Faza / stage:** 3 (Planning, audit'dan keyin)
