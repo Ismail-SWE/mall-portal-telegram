@@ -38,6 +38,13 @@
 - **Tekshiruv savoli:** Nega belgilarni 1.7.0 chiqishidan oldin devorga yopishtirmaymiz?
 - **Holat:** needs review
 
+## 2026-12-26 — Holatni sahifa manzilida saqlash
+- **Faza / stage:** 4 (1.0.2 dan keyingi yangilik)
+- **Qaror / vaziyat:** Mijoz turgan joy bazaga ham, telefon xotirasiga ham yozilmaydi. U faqat manzilda turadi: `/uz/map?store=chicco&at=z-1-03`.
+- **Nega:** Shunda havolani ulashsa yoki sahifani yangilasa, joy yo'qolmaydi, maxfiy ma'lumot esa saqlanmaydi. Keyin QR kod qilish ham oson: kod ichida shu manzil bo'ladi, xolos.
+- **Muqobil:** Bazaga yozish: ortiqcha ma'lumot va rozilik so'rash kerak. Bir necha qurilmada bir xil holat kerak bo'lsa, baza yaxshiroq.
+- **Tekshiruv savoli:** Nega QR kod uchun yangi sahifa yoki baza jadvali kerak emas?
+
 ## 2026-12-26 — Issiqlik xaritasi: rang nimaga nisbatan?
 - **Faza / stage:** 4 (1.4.0)
 - **Qaror / vaziyat:** Do'kon rangi butun savdo markazida eng ko'p tanlangan do'konga nisbatan olinadi, qat'iy songa nisbatan emas.

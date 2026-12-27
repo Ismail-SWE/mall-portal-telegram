@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-27 — One button "I am here": on the map itself, with the scanner of QR navigation
+Why: two features had each put a button with the same name on the map page. The one on the map stays, because the visitor does not leave the map; with `QR_NAV=on` it also offers the scanner, and both pages read the same `at` (a QR point, a store or a service room). Service rooms have their own net, so no way of Shopping Journey changed.
+Rejected: two buttons (nobody knows which to press); only the button that opens the journey page (no way from or to a service room).
+Revisit when: visitors look for the scanner and do not find it behind the button.
+
 ## 2026-12-27 — A QR code on the wall holds only the address of a point, and the points are in the code
 Why: the developer wants no GPS, no registration, no paid service and no new collection. The code says `<site>/q/<id>`; `/q/<id>` checks the id against eight points in `src/lib/navPoints.ts` and leads to `/<lang>/journey?at=<id>`. A point is also a place in the net of ways, so an admin who could add one freely could also draw a way through a wall. A test over all points and stores found no way through a wall, and the 1160 ways of before are the same.
 Rejected: the points in MongoDB (a new collection and a form for something that changes when the building does); the whole journey inside the code (an old print could never be corrected); GPS (inaccurate indoors and needs a permission).
@@ -35,6 +40,11 @@ Revisit when: Safari gets BarcodeDetector.
 Why: The project is reviewed after the 2026-12-27 deadline and stays in the portfolio; with the old entry the live site would lose its database around 2026-12-29. The developer changed it.
 Rejected: Renewing it every week — one forgotten renewal takes the site down.
 Revisit when: The demo is no longer shown (delete the entry), or the hosting gets fixed outgoing addresses.
+
+## 2026-12-26 — The visitor shows on the map where they stand; the phone does not look for them
+Why: GPS is unreliable inside a building and cannot tell the floor. A tap on the nearest store or room is enough, works in every browser and in Telegram, and asks for no permission. The place is only in the address (`at=z-1-03`, `at=r-1-bank`): never saved, never counted. The ways come from the same net as Shopping Journey.
+Rejected: GPS (see above); Bluetooth beacons or Wi-Fi positioning (equipment in the building, and a browser cannot use them everywhere).
+Revisit when: phones can find a place inside a building without equipment and permissions.
 
 ## 2026-12-26 — The heat map compares every store with the first one of the whole mall
 Why: the colours stand for shares of the store that was chosen most (from 70%, 50% and 25%), so both floors have the same measure and the page works with 20 choices and with 20,000. It counts drawn ways and journeys, which are already in the sums of 1.3.0: no new counting and no change of the database. Below 10 choices for the first store the page warns that the colours may change quickly.
