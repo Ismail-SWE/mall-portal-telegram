@@ -132,6 +132,19 @@ function searched({ q, meaning }) {
   ends = setTimeout(endSearch, SEARCH_ENDS);
 }
 
+// What Smart Search offered was used: its word, or one of the stores that it showed. Once for each word.
+const HINT = "stats:hint";
+let hinted = null;
+function hint(link) {
+  const word = document.querySelector("[data-guess]:not([hidden]) [data-word]");
+  if (!word || !link.closest("[data-guess], #results .cards")) return;
+  // The page of that word opens with a search of its own, which nobody has typed.
+  if (link === word && !silent()) keep("sessionStorage", HINT, "1");
+  if (hinted === word.textContent) return;
+  hinted = word.textContent;
+  add({ type: "hint" });
+}
+
 let lastCategory = null;
 function category(slug) {
   if (isSlug(slug) && slug !== lastCategory) add({ type: "category", category: slug });
@@ -158,7 +171,9 @@ function catalogue() {
   lastQ = q;
   if (first() && !hadBefore("category", chosen)) category(chosen);
   lastCategory = chosen;
-  if (results.dataset.meaning && first() && !hadBefore("q", q)) add({ type: "search", ...JSON.parse(results.dataset.meaning) });
+  const offered = kept("sessionStorage", HINT);
+  keep("sessionStorage", HINT, null);
+  if (results.dataset.meaning && !offered && first() && !hadBefore("q", q)) add({ type: "search", ...JSON.parse(results.dataset.meaning) });
 }
 
 // Shopping Journey: begun when the way is shown for the first time, ended on its last page. What was counted already is kept until the
@@ -226,6 +241,7 @@ document.addEventListener(
     }
     if (!link) return;
     const href = link.getAttribute("href") ?? "";
+    hint(link);
     const promotion = link.closest("[data-promotion]");
     if (promotion) add({ type: "promotion", act: "opened", id: promotion.dataset.promotion });
 

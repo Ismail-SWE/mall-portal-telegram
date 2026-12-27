@@ -7,8 +7,10 @@ export const HOURLY = ["visits", "views", "searches", "storeOpens", "contacts", 
 
 export const BOT_ACTIONS = ["start", "menu", "find", "promotions", "map", "about", "visit", "contact", "language", "help", "category", "store", "search", "journey"] as const;
 export type BotAction = (typeof BOT_ACTIONS)[number];
-// What the bot has just answered.
-export type BotEvent = { type: "bot"; action: BotAction; found?: boolean; store?: string; category?: string };
+// Smart Search: "fixed" = shown the stores of another word, "asked" = only asked "did you mean".
+type Help = "fixed" | "asked";
+// What the bot has just answered. hint: a store that such a help had offered.
+export type BotEvent = { type: "bot"; action: BotAction; found?: boolean; help?: Help; hint?: boolean; store?: string; category?: string };
 
 // Names that exist in the database. An invented one is left out: otherwise anybody could fill the records with rubbish.
 export type Known = { stores: Set<string>; floors: Map<string, string>; categories: Set<string>; promotions: Set<string> };
@@ -25,8 +27,9 @@ export function tally(events: (StatEvent | BotEvent)[], known: Known): Sums {
   const store = (slug: string | undefined, what: string) => slug && known.stores.has(slug) && add(`stores.${slug}.${what}`);
   const category = (slug: string | undefined, what: string) => slug && known.categories.has(slug) && add(`categories.${slug}.${what}`);
 
-  const search = ({ found, ...event }: { found: boolean; store?: string; category?: string }) => {
+  const search = ({ found, help, ...event }: { found: boolean; help?: Help; store?: string; category?: string }) => {
     add("n.searches");
+    if (help) add(help === "fixed" ? "n.searchesFixed" : "n.searchesAsked");
     if (!found) return add("n.searchesEmpty");
     store(event.store, "searches");
     category(event.category, "searches");
@@ -50,6 +53,9 @@ export function tally(events: (StatEvent | BotEvent)[], known: Known): Sums {
         break;
       case "search":
         search(event);
+        break;
+      case "hint":
+        add("n.hintsUsed");
         break;
       case "contact":
         add("n.contacts");
@@ -92,8 +98,11 @@ export function tally(events: (StatEvent | BotEvent)[], known: Known): Sums {
       case "bot":
         add("n.botAnswers");
         add(`bot.${event.action}`);
-        if (event.action === "search") search({ found: event.found ?? false, store: event.store, category: event.category });
-        else if (event.action === "store") openStore(event.store);
+        if (event.action === "search") search({ found: event.found ?? false, help: event.help, store: event.store, category: event.category });
+        else if (event.action === "store") {
+          openStore(event.store);
+          if (event.hint) add("n.hintsUsed");
+        }
         else if (event.action === "category") category(event.category, "opens");
         break;
     }

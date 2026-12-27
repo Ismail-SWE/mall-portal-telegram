@@ -363,6 +363,12 @@ describe("Shopping Journey", () => {
     await press("trip-list:nike");
     expect(route()).toBe(`${BASE}/uz/journey?stores=gucci,nike`);
 
+    process.env.SMART_SEARCH = "on";
+    const guessed = await reply("nkie", question.text);
+    expect(guessed.text).toContain("Balki siz <b>Nike</b> demoqchidirsiz?\n«Nike» bo'yicha topildi");
+    expect(guessed.data).toContain("trip-list:nike");
+    delete process.env.SMART_SEARCH;
+
     expect((await reply("<b>yoq", question.text)).text).toContain("«&lt;b&gt;yoq»");
     expect(last.data).toContain("trip");
   });
@@ -425,6 +431,46 @@ describe("Shopping Journey", () => {
       expect(keyboard.inline_keyboard.every((row) => row.length > 0)).toBe(true);
     }
     expect(Buffer.byteLength(`trip-category:${"x".repeat(50)}`)).toBeLessThanOrEqual(64);
+  });
+});
+
+describe("Smart Search in the bot", () => {
+  beforeEach(() => void (process.env.SMART_SEARCH = "on"));
+  afterEach(() => void delete process.env.SMART_SEARCH);
+
+  it("shows the stores of the corrected word", async () => {
+    const { text, data, buttons } = await write("krasovka");
+    expect(text).toBe("Balki siz <b>krossovka</b> demoqchidirsiz?\nTopildi: 2");
+    expect(data).toEqual(["hint:adidas", "hint:nike", "menu"]);
+    expect(buttons.find((button) => button.web_app).web_app.url).toBe(`${BASE}/uz/stores?q=krossovka`);
+    expect((await tap("hint:nike")).text).toContain("Nike");
+    expect((await write("красовка", "ru")).text).toContain("Возможно, вы имели в виду <b>кроссовки</b>?");
+  });
+
+  it("only asks when it is not sure", async () => {
+    const { text, data } = await write("nkie");
+    expect(text).toBe("Aniq mos do'kon topilmadi. Balki siz <b>Nike</b> demoqchidirsiz?");
+    expect(data).toEqual(["hint:nike", "menu"]);
+  });
+
+  it("leaves right words and unknown ones as they were", async () => {
+    expect(storesIn(await write("krossovka"))).toEqual(["adidas", "nike"]);
+    expect((await write("noutbuk")).text).toContain("«noutbuk» bo'yicha do'kon topilmadi");
+    delete process.env.SMART_SEARCH;
+    expect((await write("krasovka")).text).toContain("«krasovka» bo'yicha do'kon topilmadi");
+  });
+
+  it("counts the help and its use, not the text", async () => {
+    process.env.STATS = "on";
+    await StatDay.deleteMany();
+    await write("krasovka");
+    await write("nkie");
+    await tap("hint:nike");
+    await vi.waitFor(async () =>
+      expect((await StatDay.findOne().lean())?.n).toEqual({ botAnswers: 3, searches: 2, searchesFixed: 1, searchesAsked: 1, searchesEmpty: 1, storeOpens: 1, hintsUsed: 1 }),
+    );
+    expect(JSON.stringify(await StatDay.find().lean())).not.toMatch(/krasovka|nkie/);
+    delete process.env.STATS;
   });
 });
 

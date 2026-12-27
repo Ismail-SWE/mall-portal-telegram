@@ -22,9 +22,9 @@ beforeEach(async () => {
   isOpen = false;
   document.body.innerHTML = PAGE;
   document.documentElement.lang = "uz";
-  HTMLElement.prototype.popover = null;
-  HTMLElement.prototype.showPopover = () => (isOpen = true);
-  HTMLElement.prototype.hidePopover = () => (isOpen = false);
+  // happy-dom knows the attribute, but does not open anything.
+  HTMLElement.prototype.showPopover = () => void (isOpen = true);
+  HTMLElement.prototype.hidePopover = () => void (isOpen = false);
   answer = { stores: ["adidas", "nike"].map(store), guess, category: { name: "Oyoq kiyim", url: "/uz/stores?category=shoes" } };
   vi.stubGlobal("fetch", vi.fn(async () => Response.json(answer)));
   await import("../../public/js/suggest.js");
@@ -86,9 +86,10 @@ it("goes through the list with the arrows; Escape closes it and keeps the text",
 });
 
 it("closes when somewhere else is tapped", async () => {
+  // The scripts of the tests above still listen on this document, so only this field is asked.
   await type("krasovka");
   $("ul a").dispatchEvent(new Event("pointerdown", { bubbles: true }));
-  expect(isOpen).toBe(true);
+  expect($("input").getAttribute("aria-expanded")).toBe("true");
   $("#outside").dispatchEvent(new Event("pointerdown", { bubbles: true }));
-  expect(isOpen).toBe(false);
+  expect($("input").getAttribute("aria-expanded")).toBe("false");
 });

@@ -6,6 +6,7 @@
     {{#if searches}}
     <p class="big">{{searches.total}}</p>
     {{> admin/two-parts both=searches.parts}}
+    {{#if help}}<p class="key"><span>Imlo tuzatib ko'rsatildi <b>{{help.fixed}}</b></span> <span>«Balki siz…» deb so'raldi <b>{{help.asked}}</b></span> <span>Taklifdan foydalanildi <b>{{help.used}}</b> ({{help.share}})</span></p>{{/if}}
     <p class="note">Qidirilgan matn saqlanmaydi, shuning uchun aynan nima topilmagani ko'rinmaydi.</p>
     {{else}}<p class="muted">Bu davrda qidiruv bo'lmagan.</p>{{/if}}
   </section>

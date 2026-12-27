@@ -13,7 +13,8 @@ import { fresh } from "../lib/version.js";
 import { findChat, forgetChat, saveChatLanguage, saveChatStats } from "../services/botChatService.js";
 import { findMall, listCategories, listFloors } from "../services/mallService.js";
 import { findActivePromotions } from "../services/promotionService.js";
-import { meaningOf, searchStores } from "../services/searchService.js";
+import { searchStores } from "../services/searchService.js";
+import { findStores, meaningOfFound } from "../services/smartSearch.js";
 import { countEvents } from "../services/statsService.js";
 import { findActiveStore } from "../services/storeService.js";
 import { journeyQuery, MAX_QUERY } from "../validators/searchQuery.js";
@@ -160,10 +161,11 @@ export function createBot(token: string, baseUrl: string, config?: BotConfig<Bot
     await show(ctx, say(ctx).category(slug, category.name[ctx.lang], await searchStores({ q: "", category: slug, lang: ctx.lang })));
   });
 
-  chat.callbackQuery(/^store:([a-z0-9-]{1,50})$/, async (ctx) => {
-    const store = await findActiveStore(ctx.match[1]!);
+  // hint: the same store, offered by Smart Search.
+  chat.callbackQuery(/^(store|hint):([a-z0-9-]{1,50})$/, async (ctx) => {
+    const store = await findActiveStore(ctx.match[2]!);
     if (!store) return show(ctx, say(ctx).note(messages[ctx.lang].bot.gone));
-    ctx.did = { action: "store", store: store.slug };
+    ctx.did = { action: "store", store: store.slug, hint: ctx.match[1] === "hint" };
     const [mall, promotions] = await Promise.all([store.workingHours ? null : findMall(), findActivePromotions({ storeId: store._id })]);
     await show(ctx, say(ctx).store({ ...store, imageUrl: store.imageUrl && fresh(store.imageUrl) }, mall, promotions));
   });
@@ -219,9 +221,9 @@ export function createBot(token: string, baseUrl: string, config?: BotConfig<Bot
       const question = ctx.message.reply_to_message;
       const q = ctx.message.text.trim().slice(0, MAX_QUERY).toWellFormed();
       if (!q || q.startsWith("/") || question?.from?.id !== ctx.me.id || !chosenIn(question, baseUrl)) return next();
-      const [{ chosen }, stores] = await Promise.all([readChosen(ctx, question), searchStores({ q, lang: ctx.lang })]);
-      ctx.did = { action: "search", ...meaningOf(q, stores) };
-      await show(ctx, say(ctx).journeyResults(q, stores, slugs(chosen)));
+      const [{ chosen }, found] = await Promise.all([readChosen(ctx, question), findStores({ q, lang: ctx.lang })]);
+      ctx.did = { action: "search", ...meaningOfFound(q, found) };
+      await show(ctx, say(ctx).journeyResults(q, found, slugs(chosen)));
     });
   }
 
@@ -230,9 +232,9 @@ export function createBot(token: string, baseUrl: string, config?: BotConfig<Bot
   chat.on("message:text", async (ctx) => {
     const q = ctx.message.text.trim().slice(0, MAX_QUERY).toWellFormed();
     if (!q || q.startsWith("/")) return open.menu(ctx);
-    const stores = await searchStores({ q, lang: ctx.lang });
-    ctx.did = { action: "search", ...meaningOf(q, stores) };
-    await show(ctx, say(ctx).results(q, stores, stores.length ? [] : await listCategories()));
+    const found = await findStores({ q, lang: ctx.lang });
+    ctx.did = { action: "search", ...meaningOfFound(q, found) };
+    await show(ctx, say(ctx).results(q, found, found.stores.length || found.guess ? [] : await listCategories()));
   });
 
   // A picture, a voice message, a sticker.

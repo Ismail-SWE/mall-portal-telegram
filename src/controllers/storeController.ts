@@ -4,8 +4,7 @@ import { smartSearchOn, statsOn } from "../config/env.js";
 import { HttpError } from "../lib/httpError.js";
 import { findMall, listCategories, listFloors } from "../services/mallService.js";
 import { findActivePromotions } from "../services/promotionService.js";
-import { meaningOf } from "../services/searchService.js";
-import { findStores, type Found } from "../services/smartSearch.js";
+import { findStores, type Found, meaningOfFound } from "../services/smartSearch.js";
 import { findActiveStore } from "../services/storeService.js";
 import { MAX_QUERY, searchQuery } from "../validators/searchQuery.js";
 import { categoryIcon, phoneText, promotionCard, storeCard, storeCards } from "./present.js";
@@ -54,7 +53,7 @@ export const showStores: RequestHandler = async (req, res) => {
     // The empty places are filled in by search.js.
     guess: guess ?? { maybe: [] },
     nothing: stores.length === 0 && !guess,
-    meaning: q && statsOn() && JSON.stringify(meaningOf(q, stores)),
+    meaning: q && statsOn() && JSON.stringify(meaningOfFound(q, found)),
     // An empty card that search.js copies and fills in, so the card markup exists only once.
     blankCard: { url: "/", mapUrl: "/", imageUrl: "/", name: " ", category: " ", floor: " ", promotion: "", discount: "" },
   });
@@ -71,7 +70,7 @@ export const searchApi: RequestHandler = async (req, res) => {
     stores: storeCards(stores, promotions, lang),
     guess: guessView(found, promotions, lang),
     category: further && { name: further.name[lang], url: `/${lang}/stores?category=${further.slug}` },
-    ...(q && statsOn() && { meaning: meaningOf(q, stores) }),
+    ...(q && statsOn() && { meaning: meaningOfFound(q, found) }),
   });
 };
 

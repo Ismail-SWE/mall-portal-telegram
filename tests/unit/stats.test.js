@@ -84,6 +84,33 @@ it("a search is one search, not one for each letter, and its text is not sent", 
   expect(JSON.stringify(parcels)).not.toContain('"q"');
 });
 
+it("a suggestion that was used is counted once, and its page is not one more search", async () => {
+  const guess = '<div data-guess><a data-word href="#">krossovka</a></div><ul class="cards"><li><a id="card" href="#">Nike</a></li></ul>';
+  const page = (meaning, inside = "") => `<section id="results" data-meaning='${meaning}'>${inside}</section>`;
+  parcels = [];
+  const send = await open("/uz/stores?q=krasovka", page('{"found":true,"help":"fixed"}', guess));
+  const click = (selector) => document.querySelector(selector).dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+  click("#card");
+  click("[data-word]");
+  const all = await send();
+  expect(all.filter(({ type }) => type === "search" || type === "hint")).toEqual([{ type: "search", found: true, help: "fixed" }, { type: "hint" }]);
+
+  parcels = [];
+  const next = await (await open("/uz/stores?q=krossovka", page('{"found":true}'), { referrer: "/uz/stores?q=krasovka" }))();
+  expect(next.filter(({ type }) => type === "search")).toEqual([]);
+  // Only that one page: the next search is a search again.
+  parcels = [];
+  const later = await (await open("/uz/stores?q=lego", page('{"found":true,"store":"lego"}'), { referrer: "/uz/stores?q=krossovka" }))();
+  expect(later.filter(({ type }) => type === "search")).toHaveLength(1);
+});
+
+it("a store of an ordinary answer is not a used suggestion", async () => {
+  parcels = [];
+  const send = await open("/uz/stores?q=nike", '<section id="results"><div data-guess hidden><a data-word></a></div><ul class="cards"><li><a id="card" href="#">Nike</a></li></ul></section>');
+  document.querySelector("#card").dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+  expect((await send()).filter(({ type }) => type === "hint")).toEqual([]);
+});
+
 it("the search button after the live search does not count twice", async () => {
   const page = `<section id="results" data-meaning='{"found":true,"store":"gucci"}'></section>`;
   const searches = async (options) => {

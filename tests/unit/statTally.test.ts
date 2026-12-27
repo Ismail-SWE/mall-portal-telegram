@@ -7,6 +7,16 @@ const known: Known = { stores: new Set(["gucci", "lego"]), floors: new Map([["gu
 const sums = (events: Parameters<typeof tally>[0]) => Object.fromEntries(tally(events, known));
 
 describe("tally", () => {
+  it("counts the help of Smart Search beside the searches, and its use not as a search", () => {
+    expect(sums([{ type: "search", found: true, help: "fixed" }, { type: "search", found: false, help: "asked" }, { type: "hint" }])).toEqual({
+      "n.searches": 2,
+      "n.searchesFixed": 1,
+      "n.searchesAsked": 1,
+      "n.searchesEmpty": 1,
+      "n.hintsUsed": 1,
+    });
+  });
+
   it("adds up what happened", () => {
     expect(sums([{ type: "visit", again: true }, { type: "view", page: "store", store: "gucci" }, { type: "contact", by: "phone", store: "gucci" }])).toEqual({
       "n.visits": 1, "n.visitsAgain": 1, "n.views": 1, "pages.store": 1, "stores.gucci.opens": 1, "n.storeOpens": 1,

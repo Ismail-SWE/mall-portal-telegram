@@ -3,7 +3,7 @@ import type { Lang } from "../i18n/index.js";
 import { nearest } from "../lib/fuzzy.js";
 import { normalize } from "../lib/normalize.js";
 import { SYNONYMS } from "../lib/synonyms.js";
-import { loadStores, rankStores, type StoreRecord } from "./searchService.js";
+import { loadStores, type Meaning, meaningOf, rankStores, type StoreRecord } from "./searchService.js";
 
 type Search = { q: string; category?: string; floor?: number; lang: Lang };
 
@@ -12,6 +12,12 @@ type Search = { q: string; category?: string; floor?: number; lang: Lang };
 export type Guess = { text: string; synonym: boolean };
 // stores: the answer. maybe: when we are not sure enough to answer, the stores that the question "did you mean" is about.
 export type Found = { stores: StoreRecord[]; guess?: Guess; maybe: StoreRecord[] };
+
+// The same for the statistics: which store or category it was about, and whether we helped. Never the text itself.
+export function meaningOfFound(q: string, { stores, guess }: Found): Meaning & { help?: "fixed" | "asked" } {
+  if (!guess) return meaningOf(q, stores);
+  return stores.length > 0 ? { ...meaningOf(guess.text, stores), help: "fixed" } : { found: false, help: "asked" };
+}
 
 // A longer text is a sentence, and each word costs a comparison with every word of the stores.
 const MAX_WORDS = 6;
