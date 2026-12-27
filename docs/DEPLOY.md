@@ -65,7 +65,7 @@ Reliz tartibi: VERSION va CHANGELOG → testlar → push → jonli `/health` yan
 
 ## Kuponlarni yoqish (1.6.0 dan)
 
-1. Vercel → Settings → Environment Variables (Production): `COUPON_SECRET` (`openssl rand -hex 32`, lokaldagidan boshqa) va `COUPONS` = `on`, keyin Redeploy.
+1. Vercel → Settings → Environment Variables (Production): `COUPON_SECRET` (`openssl rand -hex 32`, lokaldagidan boshqa) va alohida o'zgaruvchi qilib `COUPONS` = `on`. Keyin Deployments'da ko'k **Production** belgili qatorda Redeploy (eng yuqoridagi qator boshqa branchning Preview'i bo'lishi mumkin).
 2. `npx tsx --env-file=.env.live scripts/set-webhook.ts`: botning buyruqlar ro'yxatiga `/coupons` qo'shiladi.
 3. Admin panel: **Kassirlar** da kassir, **Aksiyalar** da bitta sinov aksiyasida kupon (soni 1-2 ta).
 4. Telefonda `/cashier` ni ochib, sinov kuponini skanerlang. Shundan keyingina boshqa aksiyalarda yoqing.
