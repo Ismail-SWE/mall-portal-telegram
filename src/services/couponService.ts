@@ -7,7 +7,7 @@ import { isLivePin, newCode, newKey } from "../lib/couponCode.js";
 import { sameText } from "../lib/sameText.js";
 import { Cashier, Coupon, CouponCampaign, CouponHolder, Promotion } from "../models/index.js";
 import { forgetPages } from "./pageCache.js";
-import { activeFilter } from "./promotionService.js";
+import { activeFilter, findActivePromotions } from "./promotionService.js";
 
 // All rules of the coupons. The site, the bot and the tills ask only here (docs/ARCHITECTURE.md, 5.9).
 
@@ -73,6 +73,14 @@ export async function withCoupons(promotions: { _id: Types.ObjectId }[], now = n
     promotionId: { $in: promotions.map(({ _id }) => _id) }, status: "active", useUntil: { $gt: now }, $expr: { $lt: ["$issued", "$limit"] },
   }).select("promotionId").lean();
   return new Set(campaigns.map(({ promotionId }) => String(promotionId)));
+}
+
+// The addresses of the stores where a new person can get one now.
+export async function storesWithCoupons(): Promise<Set<string>> {
+  if (couponsMode() !== "on") return new Set();
+  const promotions = await findActivePromotions();
+  const coupons = await withCoupons(promotions);
+  return new Set(promotions.flatMap(({ _id, storeId }) => (storeId && coupons.has(String(_id)) ? storeId.slug : [])));
 }
 
 export type Person = { telegramId: number; channel: "miniapp" | "bot"; lang: Lang; counted: boolean };

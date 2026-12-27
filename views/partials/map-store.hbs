@@ -10,6 +10,7 @@
   <h2>{{name}}</h2>
   <p class="muted">{{category}}</p>
   {{#if promotion}}<p class="card-promotion">{{> icon id="promotions"}}{{promotion}}</p>{{/if}}
+  {{#if coupon}}<a class="coupon-word map-coupon" href="{{url}}#promotions">{{@root.t.coupons.get}}</a>{{/if}}
   {{#if workingHours}}<p class="map-hours">{{> icon id="clock"}}<span class="visually-hidden">{{@root.t.store.hours}}:</span>{{workingHours}}</p>{{/if}}
   {{> actions}}
   <a class="back" href="{{url}}">{{@root.t.map.details}}</a>

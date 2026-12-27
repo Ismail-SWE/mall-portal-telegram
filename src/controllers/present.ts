@@ -28,14 +28,19 @@ export function storeCard(store: StoreRecord, lang: Lang, promotion?: PromotionR
   };
 }
 
-// Cards with the promotion each store has now. The promotions arrive sorted, so the one that ends first is shown.
-export function storeCards(stores: StoreRecord[], promotions: PromotionRecord[], lang: Lang) {
+// Cards with the promotion each store has now. The promotions arrive sorted, so the one that ends first is shown; one with a coupon
+// goes before it, so that the mark "coupon" always belongs to the promotion beside it.
+export function storeCards(stores: StoreRecord[], promotions: PromotionRecord[], lang: Lang, coupons = new Set<string>()) {
   const byStore = new Map<string, PromotionRecord>();
-  for (const promotion of promotions) {
+  const has = (promotion: PromotionRecord | undefined) => Boolean(promotion && coupons.has(String(promotion._id)));
+  for (const promotion of promotions.toSorted((a, b) => Number(has(b)) - Number(has(a)))) {
     const id = promotion.storeId?._id.toString();
     if (id && !byStore.has(id)) byStore.set(id, promotion);
   }
-  return stores.map((store) => storeCard(store, lang, byStore.get(store._id.toString())));
+  return stores.map((store) => {
+    const promotion = byStore.get(store._id.toString());
+    return { ...storeCard(store, lang, promotion), ...(has(promotion) && { coupon: messages[lang].coupons.mark }) };
+  });
 }
 
 // endsAt is the first moment after the promotion, so the last day shown is one millisecond earlier.

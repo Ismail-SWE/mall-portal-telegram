@@ -31,7 +31,7 @@
         <button type="button" data-zoom="reset" aria-label="{{t.map.reset}}">{{> icon id="reset"}}</button>
         <button type="button" data-zoom="in" aria-label="{{t.map.zoomIn}}">{{> icon id="plus"}}</button>
       </div>
-      <p class="map-legend muted"><span class="legend-route"{{#unless target}} hidden{{/unless}}>{{#if ground}}{{t.map.routeEntrance}}{{else}}{{t.map.routeEscalator}}{{/if}}</span><span class="legend-sale">{{t.map.promotion}}</span><span class="legend-free">{{t.map.free}}</span></p>
+      <p class="map-legend muted"><span class="legend-route"{{#unless target}} hidden{{/unless}}>{{#if ground}}{{t.map.routeEntrance}}{{else}}{{t.map.routeEscalator}}{{/if}}</span><span class="legend-sale">{{t.map.promotion}}</span>{{#if withCoupons}}<span class="legend-coupon">{{t.coupons.mark}}</span>{{/if}}<span class="legend-free">{{t.map.free}}</span></p>
     </div>
 
     {{!-- map.js makes a card of it that slides up from the bottom of a phone. --}}

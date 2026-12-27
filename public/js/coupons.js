@@ -1,5 +1,6 @@
 // "My coupons" inside Telegram. In an ordinary browser this file changes nothing: the page then says how to go on in Telegram.
 // Who the visitor is says only Telegram's signed text; the server checks it with every question (src/lib/telegramAuth.ts).
+import { journeyWith } from "./journey-saved.js";
 import { pinAt, STEP_MS } from "./coupon-pin.js";
 
 const root = document.getElementById("coupons");
@@ -111,6 +112,10 @@ function showTicket(coupon) {
   const map = part.querySelector("[data-map]");
   if (coupon.mapUrl) map.href = coupon.mapUrl;
   else map.remove();
+  const journey = part.querySelector("[data-journey]");
+  // The way to a till where the coupon does not work any more is of no use.
+  if (journey && coupon.slug && live) journey.href = `/${lang}/journey${journeyWith(coupon.slug)}`;
+  else journey?.remove();
   root.replaceChildren(part);
   if (!live) return;
 

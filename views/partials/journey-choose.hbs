@@ -7,7 +7,7 @@
   <fieldset>
     <legend>{{> icon id=icon}}{{name}}</legend>
     <div class="journey-options">
-      {{#each stores}}<label class="option"><input type="checkbox" name="stores" value="{{slug}}"{{#if chosen}} checked{{/if}}>{{name}}<small>{{#if visited}}{{@root.t.journey.visitedAlready}}{{else}}{{floor}}{{/if}}</small></label>{{/each}}
+      {{#each stores}}<label class="option"><input type="checkbox" name="stores" value="{{slug}}"{{#if chosen}} checked{{/if}}>{{name}}{{#if coupon}} <span class="coupon-word">{{@root.t.coupons.mark}}</span>{{/if}}<small>{{#if visited}}{{@root.t.journey.visitedAlready}}{{else}}{{floor}}{{/if}}</small></label>{{/each}}
     </div>
   </fieldset>
   {{/each}}

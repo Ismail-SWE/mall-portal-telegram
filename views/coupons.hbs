@@ -59,6 +59,6 @@
     <li>{{> icon id="check"}}<span data-text="rules"></span></li>
     <li>{{> icon id="pin"}}<span data-text="place"></span></li>
   </ul>
-  <p class="actions"><a class="button" data-map>{{> icon id="map"}}{{t.actions.showOnMap}}</a><a class="button" href="/{{lang}}/coupons">{{t.coupons.all}}</a></p>
+  <p class="actions"><a class="button" data-map>{{> icon id="map"}}{{t.actions.showOnMap}}</a>{{#if journey}}<a class="button" data-journey>{{> icon id="pin"}}{{t.coupons.journey}}</a>{{/if}}<a class="button" href="/{{lang}}/coupons">{{t.coupons.all}}</a></p>
 </template>
 <script src="/js/coupons.js?v={{assets}}" type="module"></script>

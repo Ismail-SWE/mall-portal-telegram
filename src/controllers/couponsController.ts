@@ -62,6 +62,7 @@ function view(coupon: Mine, place: Place | undefined, mallHours: string | undefi
     store: campaign.storeName?.[lang] ?? messages[lang].site.name,
     // "1-qavat, har kuni 10:00–22:00"
     place: place ? [place.floorId.name[lang], hours.charAt(0).toLowerCase() + hours.slice(1)].filter(Boolean).join(", ") : hours,
+    slug: place?.slug ?? "",
     mapUrl: place ? `/${lang}/map?store=${place.slug}` : "",
   };
 }
