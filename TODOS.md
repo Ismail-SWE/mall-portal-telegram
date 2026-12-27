@@ -1,10 +1,9 @@
 ## Now
-Phase 4 (Build), Stage 6: 1.4.0 is the version for the submission; results of the final check are in docs/PRD.md 9.2. Left: the voice of the demo video, the submission form.
+Phase 4 (Build), Stage 6: 1.4.0 is the version for the submission; results of the final check are in docs/PRD.md 9.2. Left: the submission form.
 Deadline: 2026-12-27 23:59 Tashkent.
 A 3D model of the building for Three.js is ready outside the repo (~/Desktop/mohir-mall-3d), not on the site.
 
 ## Open
-- [ ] Stage 6: demo video, 1-2 minutes
 - [ ] Stage 6: try the rollback on Vercel after the next release and write the result into docs/DEPLOY.md
 - [ ] Delete public/img/photos/promo-lego*.webp (the LEGO promotion is hidden since 0.3.0)
 - [ ] Later: picture upload for the admin (Vercel Blob)
@@ -22,6 +21,7 @@ A 3D model of the building for Three.js is ready outside the repo (~/Desktop/moh
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 6: demo video of 60 seconds, in the developer's own voice (1.4.0)
 - [x] Stage 6: the developer checked the site and the bot on a real phone, everything is in place (1.4.0)
 - [x] The Atlas network access no longer expires (1.4.0)
 - [x] Heat map of the stores on the Analytics page (1.4.0)
