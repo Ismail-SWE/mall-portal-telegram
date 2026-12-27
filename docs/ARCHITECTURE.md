@@ -267,6 +267,7 @@ do'kon tushirib qoldiriladi va bu aytiladi. `public/js/journey.js` keyingi qadam
 | `GET /admin/analytics`, `POST /admin/analytics/browser` | Statistika; shu brauzerni hisobdan chiqarish yoki qaytarish. `?by=hour\|day\|week\|month`: sahifa ko'rishlar grafigi | F14 |
 | `GET /admin/analytics/audience`, `/stores?q=&sort=`, `/stores/:slug`, `/journeys` | Auditoriya; do'konlar va qidiruv; bitta do'kon; Journey (1.3.0) | F14 |
 | `GET /admin/analytics/map?floor=&store=` | Qavat chizmasi, do'konlar tanlanishiga qarab bo'yalgan (1.4.0) | F14 |
+| `GET /admin/analytics/promotions?store=&category=&promotion=&by=&sort=` | Aksiyalar va kuponlar: ko'rishdan kassagacha, foydalanish darajasi, dinamika (1.6.0) | F14, F27 |
 | `GET /admin/audit` | Audit log (sahifalangan, eng yangisi tepada) | F17 |
 
 | `/admin/promotions/:id/coupons`, `/admin/cashiers` | Kuponlar (to'xtatish, bekor qilish, kod bo'yicha topish), kassirlar. `COUPONS` o'chiq bo'lsa 404 | F27 |
@@ -402,6 +403,18 @@ Barcha qoidalar bitta joyda: `src/services/couponService.ts`. Sayt, bot va kassa
 6. **Limitlar.** Bir odam daqiqasiga 40 so'rov; kassir: 15 daqiqada 30 ta noto'g'ri kod, daqiqada 300 so'rov (o'z raqami bo'yicha); noto'g'ri login: bir manzildan 15 daqiqada 300 ta.
    Login bo'yicha limit yo'q: parolni tizim yaratadi, topib bo'lmaydi, limit esa begona odamga kassirni bloklash imkonini berardi.
 7. **Kalit.** `COUPONS=on`; `redeem`: yangi kupon berilmaydi, olinganlari ishlaydi; bo'sh: hammasi yopiq.
+8. **Kupon belgilari (1.6.0).** "Siz uchun", xarita va Shopping Journey qaysi do'konda hozir kupon olish mumkinligini ko'rsatadi (`withCoupons`, `storesWithCoupons`).
+   `COUPONS=on` bo'lmasa qo'shimcha so'rov ham, belgi ham yo'q. Kupondagi "Yo'lga qo'shish" telefonda saqlangan sayohatga shu do'konni qo'shadi
+   (`public/js/journey-saved.js`); 8 ta do'kon to'lgan bo'lsa, oxirgisi tushib qoladi va sahifa buni aytadi.
+
+### 5.10 Aksiyalar analitikasi (F14, F27, 1.6.0)
+1. **Ikki manba.** Ko'rish va ochish kunlik yig'indidan (`statDays.promotions`), kuponlar esa o'z yozuvlaridan sanaladi (`couponReport.ts`, faqat o'qiydi).
+   Bitta kupon bitta yozuv, shuning uchun ikki marta sanalmaydi, qaytarilgan amal esa sondan o'zi tushadi.
+2. **Foydalanish darajasi** = davrda berilganlardan hozirgacha ishlatilgani / davrda berilgani. Yangi davrning darajasi keyin ham o'sadi.
+   Grafikda ishlatilgan kupon ishlatilgan kunida turadi.
+3. **Voronka.** Statistikani rad etganlarning kuponi jami sonda bor, voronkada yo'q. Bitta kanal tanlansa, foiz yo'q: saytda bosgan odam kuponni botda oladi.
+4. **Bot.** Ro'yxatda ko'rsatilgan aksiya "ko'rildi", kupon tugmasi "ochildi". Sayt havolasidan kelgan odam saytda sanalgan, botda qayta sanalmaydi.
+5. O'chirilgan aksiya: kuponi bo'lsa o'z nomi bilan, bo'lmasa "O'chirilgan aksiyalar" qatorida qoladi.
 
 ---
 

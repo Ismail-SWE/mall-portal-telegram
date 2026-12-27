@@ -11,6 +11,21 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-27 — Promotion analytics: the rate follows the coupons that were given in the period, the drawing follows the day of the use
+Why: 340 used of 1 200 given has to mean the same coupons, so the rate can never pass 100%. The drawing answers another question (how busy was the till on that day), so there a use stands on its own day. Coupons are counted from their own records: nothing to count twice, and a use that was taken back leaves the numbers by itself.
+Rejected: used in the period / given in the period (over 100% in a week with few new coupons); counters in the sums of the day (they drift when a use is taken back).
+Revisit when: coupons are deleted before the 13 months of the statistics are over.
+
+## 2026-12-27 — The way from the view to the till has no percentages for one channel
+Why: who presses "get the coupon" on the site gets it in the bot, so the steps inside one channel are not the same people. Views are times, not persons, and the page says so. Coupons of people who refused the statistics are in the totals but not among the steps, because their views are not counted either.
+Rejected: following one person from the view to the till (no tracking of single people was decided on 2026-12-26).
+Revisit when: login with Telegram works on the site itself.
+
+## 2026-12-27 — ASSUMPTION: a promotion with a coupon stands first in "For you" and on the card of its store
+Why: it is the only promotion that a visitor can take along, and its mark has to stand beside the right promotion. Who said "discounts" still sees a percentage first.
+Rejected: no change of the order (the mark would often be hidden behind the first promotion).
+Revisit when: the numbers show that promotions without a coupon get far fewer views.
+
 ## 2026-12-27 — Cashiers: no limit for one login name, limits by the cashier's own number after the login
 Why: the independent review closed all tills from one phone on the shared Wi-Fi (600 openings of the login page) and locked a cashier out with five wrong passwords. The passwords are 12 random characters made by the system, so guessing is hopeless anyway.
 Rejected: 5 tries for one login as for the admin (anybody can use it against the cashier); a list of allowed addresses (the mall has one address for all).

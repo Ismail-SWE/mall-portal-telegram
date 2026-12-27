@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-27 — Foiz nimadan olinadi? (kogorta)
+- **Faza / stage:** 4 (1.6.0)
+- **Qaror / vaziyat:** Foydalanish darajasi "shu davrda berilgan kuponlarning qanchasi ishlatildi" deb hisoblanadi, "shu davrda ishlatilgan / shu davrda berilgan" deb emas.
+- **Nega:** Bu hafta 10 ta kupon berilib, o'tgan hafta olinganlardan 30 tasi ishlatilsa, ikkinchi usul 300% ko'rsatadi. Birinchi usulda surat va maxraj bir xil kuponlar. Bir davrda boshlagan guruhni kuzatish "kogorta" deyiladi.
+- **Muqobil:** Kunlik tushumni bilish uchun ishlatilgan kuni bo'yicha sanash to'g'ri, shuning uchun grafikda shunday.
+- **Tekshiruv savoli:** Nega bugun berilgan kuponlarning darajasi ertaga o'sishi mumkin, o'tgan yilniki esa yo'q?
+- **Holat:** needs review
+
 ## 2026-12-27 — Har 30 soniyada yangi QR, lekin internetsiz (TOTP)
 - **Faza / stage:** 4 (1.5.0). Pastdagi "QR ichidagi `#` va skrinshot" yozuvidagi "QR o'zgarmaydi" qarorining o'rniga
 - **Qaror / vaziyat:** Telefon va server bitta maxfiy kalitni biladi. Ikkalasi "kalit + hozirgi yarim daqiqa" dan bir xil 4 raqam hisoblaydi.

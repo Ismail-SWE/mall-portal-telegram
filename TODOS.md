@@ -1,7 +1,7 @@
 ## Now
 Phase 4 (Build): 1.4.0 is submitted and stays live until the grading is over.
-1.5.0 (digital coupons) is built on the branch claude/project-thread-fbkggp: 630 tests pass, the rollback was tried locally, the independent review is done. Not pushed, not released.
-Next: the developer looks at it, then a try on a real phone with the test bot; after that 1.6.0 (promotion analytics).
+1.5.0 (digital coupons, tried by the developer on a phone) is pushed to the branch claude/project-thread-fbkggp; 1.6.0 (promotion analytics, coupon marks) is built there too: 652 tests pass, reviewed. Not released.
+Next: the developer looks at 1.6.0; the release of both comes after the grading, with a separate permission.
 
 ## Open
 - [ ] Stage 6: try the rollback on Vercel after the next release and write the result into docs/DEPLOY.md
@@ -13,9 +13,9 @@ Next: the developer looks at it, then a try on a real phone with the test bot; a
 - [ ] After the live pictures are updated: delete public/img/demo/ and the old storefronts in public/img/3d/ (keep mall.webp)
 - [ ] Decide with the developer whether and where the 3D building model goes on the site
 - [ ] 1.3.0: STATS=on is live (seen 2026-12-26 22:17); compare 20 bot messages with the count
-- [ ] 1.5.0: try the coupon in Telegram and the camera of the cashier panel on real phones (Android and iPhone)
+- [ ] 1.5.0: try a phone (Android and iPhone) as the camera of the cashier panel
 - [ ] 1.5.0: release: VERSION, CHANGELOG, README with screenshots, COUPONS and COUPON_SECRET on Vercel, scripts/set-webhook.ts (each with permission)
-- [ ] 1.6.0: promotion analytics, coupon marks in "For you", Shopping Journey and on the map; Telegram details on the Analytics page
+- [ ] 1.6.0: release: VERSION, CHANGELOG, README with a screenshot (with permission); later: Telegram details on the Analytics page
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
