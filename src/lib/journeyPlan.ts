@@ -1,4 +1,5 @@
 import { type FloorKey, floorPlan, passages, type Point, type Shape, starts } from "./floorPlan.js";
+import { navPoints } from "./navPoints.js";
 
 // Shopping Journey: the shortest way through several stores. floorPlan.ts knows the way to one place; here the same passages
 // become a net of points, so that a way can also begin at a store and go on to another floor.
@@ -26,7 +27,7 @@ const key = ({ x, y }: Point) => `${x} ${y}`;
 const nearestTo = (lines: readonly number[], value: number) =>
   lines.reduce((best, line) => (Math.abs(line - value) < Math.abs(best - value) ? line : best));
 
-// The net of one floor: the named places (zones, entrances, escalators) and which points are joined by a straight walk.
+// The net of one floor: the named places (zones, entrances, escalators, QR codes) and which points are joined by a straight walk.
 function buildNet(floor: FloorKey, shape: Shape) {
   const { along, across } = passages[shape];
   const joined = new Map<string, { to: Point; length: number }[]>();
@@ -57,6 +58,12 @@ function buildNet(floor: FloorKey, shape: Shape) {
     const passage = shape === "phone" ? "down" : "over";
     addTo(passage, hall(side), starts[shape]["floor-2"][side]);
     if (floor === GROUND) addTo(passage, entrance(side), starts[shape][GROUND][side]);
+  }
+  for (const { id, floor: on, spot } of navPoints) {
+    if (on !== floor) continue;
+    // Most codes hang at an entrance or at the escalators: only another name for a point that is there already.
+    if ([...places.values()].some((place) => key(place) === key(spot[shape]))) places.set(id, spot[shape]);
+    else addTo("over", id, spot[shape]);
   }
 
   for (const [lines, axis] of [[down, "y"], [over, "x"]] as const) {
@@ -139,7 +146,8 @@ function bestOrder(floor: FloorKey, from: string, stops: Stop[], end?: string, k
   return best;
 }
 
-// "at" is where the visitor stands: one of the two entrances, or the store they visited last. The stores of that floor come first,
+// "at" is where the visitor stands: one of the two entrances, the store they visited last, or the place they have marked (a QR code
+// or a store beside them). The stores of that floor come first,
 // then the others: nobody wants to ride the escalators twice.
 export function planJourney(stops: Stop[], at: 0 | 1 | Stop): Journey {
   const floor = typeof at === "number" ? GROUND : at.floor;
