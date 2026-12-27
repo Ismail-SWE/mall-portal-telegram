@@ -8,6 +8,7 @@ that prevents it next time. Newest first.
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
 
+- 2026-12-27 — Sinov buyruqlaridan bittasi xato berdi, qolganlari esa boshqa papkada (0.3.4) davom etdi va 404 chiqardi → Rule: ketma-ket buyruqlar `&&` bilan bog'lanadi va oxirida `/health` dagi versiya tekshiriladi.
 - 2026-12-27 — Mustaqil tekshiruv topdi: umumiy Wi-Fi'dagi bitta odam kirish sahifasini ko'p ochib, barcha kassalarni to'xtata olardi → Rule: har bir limitga "buni begona odam boshqaga qarshi ishlata oladimi?" deb qaraladi; tizimga kirganlar o'z raqami bo'yicha sanaladi.
 - 2026-12-27 — Kamera tugmasi ko'rinib turardi, lekin ustida ko'rinmas video yotgani uchun bosilmasdi; testlar yashil edi → Rule: har bir tugma haqiqiy brauzerda bosib ko'riladi, faqat rasmga qaralmaydi.
 - 2026-12-26 — Mustaqil tekshiruv topdi: ko'rilayotgan qavatdagi oxirgi do'kon olib tashlansa, qavat tugmalari yo'qolib, odam bo'sh xaritada qolardi → Rule: ro'yxatdan biror narsa o'chiriladigan sahifada "oxirgisi o'chirildi" holati ham sinaladi.
