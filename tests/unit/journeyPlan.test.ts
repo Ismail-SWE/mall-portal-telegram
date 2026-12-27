@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import uz from "../../src/i18n/uz.json" with { type: "json" };
-import { type FloorKey, floorPlan, floorRooms, type Shape, starts } from "../../src/lib/floorPlan.js";
-import { MAX_STOPS, planJourney, type Stop, wayBetween } from "../../src/lib/journeyPlan.js";
+import { type FloorKey, floorPlan, floorRooms, roomSpots, type Shape, starts } from "../../src/lib/floorPlan.js";
+import { MAX_STOPS, planJourney, roomPlace, type Stop, wayBetween } from "../../src/lib/journeyPlan.js";
 import { mapZones } from "../fixtures/map-zones.js";
 
 const shapes: Shape[] = ["wide", "phone"];
@@ -78,16 +78,25 @@ describe("walls", () => {
     for (const shape of shapes) {
       for (const floor of ["floor-1", "floor-2"] as const) {
         const boxes = [...floorPlan(floor, shape), ...floorRooms(floor, uz.map.rooms, shape)];
-        const places = [...floorPlan(floor, shape).map(({ zoneId }) => zoneId), "hall-0", "hall-1", ...(floor === "floor-1" ? ["entrance-0", "entrance-1"] : [])];
+        const places = [...floorPlan(floor, shape).map(({ zoneId }) => zoneId), ...roomSpots(floor, shape).map(({ id }) => roomPlace(floor, id)), "hall-0", "hall-1", ...(floor === "floor-1" ? ["entrance-0", "entrance-1"] : [])];
+        const pins = new Map([
+          ...floorPlan(floor, shape).map(({ zoneId, pin }) => [zoneId, pin] as const),
+          ...roomSpots(floor, shape).map(({ id, pin }) => [roomPlace(floor, id), pin] as const),
+          ...([0, 1] as const).flatMap((side) => [[`hall-${side}`, starts[shape]["floor-2"][side]], [`entrance-${side}`, starts[shape]["floor-1"][side]]] as const),
+        ]);
         for (const from of places) {
           for (const to of places) {
             const { points } = wayBetween(floor, from, to, shape);
+            const names = `${shape} ${floor}: ${from} to ${to}`;
+            // The way ends at the pins of both places.
+            expect([points[0], points.at(-1)], names).toEqual([pins.get(from), pins.get(to)]);
             for (const [index, b] of points.slice(1).entries()) {
               const a = points[index]!;
+              // The pin of a place outside stands on the place itself.
               const free = boxes.every(
-                (box) => Math.max(a.x, b.x) <= box.x || Math.min(a.x, b.x) >= box.x + box.width || Math.max(a.y, b.y) <= box.y || Math.min(a.y, b.y) >= box.y + box.height,
+                (box) => ("room" in box && box.side === "outside" && [from, to].includes(roomPlace(floor, box.id))) || Math.max(a.x, b.x) <= box.x || Math.min(a.x, b.x) >= box.x + box.width || Math.max(a.y, b.y) <= box.y || Math.min(a.y, b.y) >= box.y + box.height,
               );
-              if (!free || (a.x !== b.x && a.y !== b.y)) expect.fail(`${shape} ${floor}: ${from} to ${to}`);
+              if (!free || (a.x !== b.x && a.y !== b.y)) expect.fail(names);
             }
           }
         }

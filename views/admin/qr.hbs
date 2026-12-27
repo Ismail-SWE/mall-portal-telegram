@@ -1,0 +1,31 @@
+<div class="qr-top">
+  <h1>{{title}}</h1>
+  {{#if base}}<a class="button" href="/admin/qr/print" target="_blank">{{> admin/icon id="print"}} Hammasini chop etish</a>{{/if}}
+</div>
+{{#if base}}
+<p class="muted">Har belgini o'z joyiga yopishtiring: kod xaridorning yo'lini aynan shu nuqtadan boshlaydi. Kodda faqat nuqta manzili bor, u <b>{{base}}</b> saytini ochadi. Sayt manzili o'zgarsa, belgilarni qayta chop eting.</p>
+{{#each floors}}
+<section class="qr-floor">
+  <h2>{{name}}</h2>
+  <ul class="qr-signs">
+    {{#each signs}}
+    <li>
+      <svg viewBox="0 0 {{code.size}} {{code.size}}" role="img" aria-label="QR kod: {{short}}" data-code="{{id}}"><path d="{{code.path}}"/></svg>
+      <div>
+        <b>{{uz}}</b>
+        <span lang="ru">{{ru}}</span>
+        <small>ID {{id}}, koordinata {{spot}}</small>
+      </div>
+      <p>
+        <button class="button quiet" type="button" data-png="{{id}}" aria-label="PNG yuklab olish: {{uz}}, {{floorUz}}" hidden>{{> admin/icon id="download"}} PNG</button>
+        <a class="button quiet" href="/admin/qr/print?id={{id}}" target="_blank" aria-label="PDF yoki chop etish: {{uz}}, {{floorUz}}">{{> admin/icon id="print"}} PDF, chop etish</a>
+      </p>
+    </li>
+    {{/each}}
+  </ul>
+</section>
+{{/each}}
+<script src="/js/admin-qr.js?v={{assets}}" defer></script>
+{{else}}
+<p class="muted">Kodlarni chizish uchun saytning ochiq manzili kerak. Serverda <b>PUBLIC_BASE_URL</b> sozlamasini https bilan boshlanadigan manzilga qo'ying.</p>
+{{/if}}

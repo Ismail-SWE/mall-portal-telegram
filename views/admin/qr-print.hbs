@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    {{!-- Browsers offer the title as the name of the PDF. --}}
+    <title>{{title}}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/qr-print.css?v={{assets}}">
+    <script src="/js/admin-qr.js?v={{assets}}" defer></script>
+  </head>
+  <body>
+    <div class="tools">
+      <button type="button" data-print hidden>Chop etish yoki PDF saqlash</button>
+      <p>PDF uchun printer o'rniga «PDF sifatida saqlash»ni tanlang. Qog'oz A4, masshtab 100%.</p>
+    </div>
+    {{#each signs}}
+    <section class="sheet">
+      <header><img src="/img/logo.svg" alt=""><b>Mohir Mall</b><span>{{floorUz}}<br><span lang="ru">{{floorRu}}</span></span></header>
+      <h1>Siz shu yerdasiz<small lang="ru">Вы здесь</small></h1>
+      <svg viewBox="0 0 {{code.size}} {{code.size}}" role="img" aria-label="QR kod: {{short}}"><path d="{{code.path}}"/></svg>
+      <div class="place"><i></i><p><b>{{uz}}</b><span lang="ru">{{ru}}</span></p></div>
+      <footer>
+        <p>Telefon kamerasini kodga qarating. Tanlagan do'konlaringizga eng qisqa yo'l shu yerdan boshlanadi.</p>
+        <p lang="ru">Наведите камеру телефона на код. Кратчайший путь к выбранным магазинам начнётся отсюда.</p>
+        <small>{{short}}</small>
+      </footer>
+    </section>
+    {{/each}}
+  </body>
+</html>

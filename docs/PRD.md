@@ -87,7 +87,7 @@ Buyurtmachi tasdiqlamagan, o'zimiz taxmin qilgan joylar **ASSUMPTION** deb belgi
 | F17 | Oddiy audit log: admin kimligi, qanday o'zgarish qilgani (qaysi yozuv, qo'shish/tahrir/o'chirish/faolsizlantirish, kirish/chiqish) va vaqti saqlanadi; admin panelda **alohida bo'lim** ("Audit log"). **Audit yozuvi va o'zgarish bitta tranzaksiyada**: audit yozilmasa o'zgarish ham saqlanmaydi. Murakkab imkoniyatlar (eski/yangi qiymat taqqoslash, filtr, eksport, qaytarish) keyingi versiyada. TZ da bu admin panelning qabul mezoni | Must |
 | F18 | Qo'shimcha rollar: moderator, ijarachi, analitik | Should |
 | F19 | CSV/Excel import | Could |
-| F20 | QR kod orqali "Siz shu yerdasiz" navigatsiyasi | Could |
+| F20 | QR kod orqali "Siz shu yerdasiz" navigatsiyasi: 8 nuqta, qayta skanerlashda yo'l yangilanadi, admin belgilarni chop etadi (1.7.0, `QR_NAV` bilan yoqiladi). ASSUMPTION: nuqtalar joyi demo xaritaga qarab tanlangan | Could |
 | F25 | Shopping Journey: 8 tagacha do'konga bitta eng qisqa yo'l, raqamlar, "Bordim", qayta hisoblash; botda tanlash (dasturchi g'oyasi, buyurtmachi talabi emas; 0.6.0) | Could |
 | F26 | Smart Onboarding va "Siz uchun": ikki savol, shularga mos 4 ta do'kon, aksiya va tayyor yo'l; javob brauzerda turadi, registratsiya yo'q (dasturchi g'oyasi, buyurtmachi talabi emas; 1.2.0) | Could |
 | F27 | Raqamli kuponlar: aksiyaga admin yoqadi; har kishiga bitta, faqat Telegram orqali; QR har 30 soniyada yangilanadi; kassir skanerlaydi, shartini ko'radi va tasdiqlaydi (skanerning o'zi ishlatmaydi); kassir faqat o'z do'koni; xatoni qaytarish; "Kuponlarim" (dasturchi g'oyasi, buyurtmachi talabi emas; 1.5.0). 1.6.0: aksiyalar analitikasi va kupon belgilari ("Siz uchun", xarita, Journey) | Could |

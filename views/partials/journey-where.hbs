@@ -1,0 +1,11 @@
+{{!-- Where the visitor is: a QR code, a place of the list or a store beside them. The button needs a camera, so journey.js shows it. --}}
+<button class="button button-main qr-scan" type="button" data-scan hidden><i class="qr-eye"></i>{{t.qr.scan}}</button>
+<p class="muted qr-camera-hint">{{t.qr.camera}}</p>
+<p class="muted">{{t.qr.orList}}</p>
+{{#each where.floors}}
+<div class="qr-floor">
+  <h3>{{name}}</h3>
+  <ul>{{#each points}}<li><a href="{{url}}" data-step data-place="{{id}}"{{#if selected}} aria-current="true"{{/if}}>{{name}}</a></li>{{/each}}</ul>
+</div>
+{{/each}}
+<p><a class="back" href="{{where.mapUrl}}" data-step>{{t.qr.store}}</a></p>

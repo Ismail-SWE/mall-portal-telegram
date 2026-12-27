@@ -18,5 +18,6 @@
 | 2026-12-26 | Claude Code (Claude ilovasi loyiha thread'i, bulut) | 4 (1.1.0 analitika) | unknown (17:19 dan) | unknown | unknown | Reja, dizayn namunalari, 1.1.0, 1.2.0 va 1.3.0 ning kodi. Token va narx noma'lum, taxmin qilinmadi |
 | 2026-12-27 | Claude Code (Claude ilovasi loyiha thread'i, bulut) | 3–4 (kuponlar, 1.5.0 va 1.6.0) | unknown (15:47 dan) | unknown | unknown | Audit, reja, ekran prototiplari, poyga sinovi, 1.5.0 va 1.6.0 kodi (alohida branch). Token va narx noma'lum, taxmin qilinmadi |
 | 2026-12-27 | Claude Code (Claude ilovasi loyiha thread'i, bulut) | 3–4 (Smart Search 2.0) | unknown (17:45 dan) | unknown | unknown | Audit, reja, dizayn, kod, mustaqil tekshiruv (alohida branch). Token va narx noma'lum, taxmin qilinmadi |
+| 2026-12-27 | Claude Code (Claude ilovasi loyiha thread'i, bulut) | 4 (1.7.0 QR navigatsiya) | unknown (16:18 dan) | unknown | unknown | QR navigatsiya va «Men shu yerdaman» birlashtirildi, telefonda sinaldi. Token va narx noma'lum, taxmin qilinmadi |
 
 **Jami:** unknown soat · unknown token · unknown narx (2026-12-26 holatida; Claude Pro obunasi ishlatilgan; Settings > Usage 22:44 da: haftalik limitning 59% i, shundan Claude Code 57%, 7-kun; qo'shimcha pullik sarf o'chiq)

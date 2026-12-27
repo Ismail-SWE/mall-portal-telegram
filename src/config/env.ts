@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { JOURNEY } from "../lib/features.js";
 
 // Each feature checks only its own variables, so a missing bot token never breaks the database.
 const databaseSchema = z.object({
@@ -30,6 +31,10 @@ export const statsOn = () => process.env.STATS === "on";
 
 // Smart Search: help when the ordinary search finds nothing (src/services/smartSearch.ts). Empty = only the ordinary search.
 export const smartSearchOn = () => process.env.SMART_SEARCH === "on";
+
+// The QR codes in the building. Off unless QR_NAV is "on": the buttons and the page of the admin are then not there, and a printed
+// code opens the plain map.
+export const qrNavOn = () => JOURNEY && process.env.QR_NAV === "on";
 
 export type CouponsMode = "off" | "redeem" | "on";
 
