@@ -73,6 +73,15 @@ Reliz tartibi: VERSION va CHANGELOG → testlar → push → jonli `/health` yan
 
 `COUPONS` bo'sh ekan, `/cashier` va kupon sahifalari 404 qaytaradi, bazada kupon kolleksiyalari yaratilmaydi.
 
+## QR navigatsiyani yoqish (1.7.0 dan)
+
+1. Vercel → Settings → Environment Variables (Production): `QR_NAV` = `on`, keyin Redeploy.
+2. `/admin/qr` da 8 ta kod ko'rinadi. Har birining ostidagi manzil jonli saytniki ekanini tekshiring.
+3. Bitta kodni telefon kamerasi, saytdagi «QR kodni skanerlash» va Telegram ichida (iPhone va Android) sinang.
+4. Shundan keyingina chop eting. Kodda sayt manzili turadi: domen o'zgarsa, belgilar qayta chop etiladi.
+
+O'chirish: `QR_NAV` ni bo'shatib, Redeploy. Devordagi kodlar shunda ham oddiy xaritani ochadi. Lekin **1.6.0 yoki undan eski versiyaga qaytilsa, `/q/...` 404 beradi**.
+
 ## Telegram webhook
 
 ```bash

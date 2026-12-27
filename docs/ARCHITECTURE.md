@@ -418,7 +418,7 @@ Barcha qoidalar bitta joyda: `src/services/couponService.ts`. Sayt, bot va kassa
 
 ---
 
-### 5.11 QR Navigation (F20, 1.7.0 ga rejalangan)
+### 5.11 QR Navigation (F20, 1.7.0)
 1. Nuqtalar: `src/lib/navPoints.ts` (8 ta: raqam, qavat, ikkala chizmadagi joyi). Ular `journeyPlan.ts` to'riga qo'shiladi, yo'lni mavjud Dijkstra topadi. Bazada kolleksiya yo'q.
 2. `GET /q/<id>`: raqam ro'yxatda bo'lsa `/<til>/journey?at=<id>` ga, bo'lmasa `at=0` ga yo'naltiradi (sahifa joyni so'raydi). Til brauzerdan, javob keshlanmaydi.
 3. `at` (nuqta yoki ochiq do'kon joyi) yo'l boshini belgilaydi, `where=1` joylar ro'yxatini, `where=map` do'konni xaritada ko'rsatishni ochadi. «Bordim» bosilsa `at` olib tashlanadi.

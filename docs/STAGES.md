@@ -231,7 +231,16 @@ Tayyor bo'lish mezoni: bitta kupon ikki kassada bir vaqtda faqat bir marta ishla
 
 Tayyor bo'lish mezoni: 1 200 ta berilib, 340 tasi ishlatilsa sahifada 28,3% chiqadi; qaytarilgan amal sonni kamaytiradi; `COUPONS` bo'sh bo'lsa saytda belgi yo'q.
 
-**1.7.0** — QR orqali navigatsiya (alohida reja). **1.8.0** — saytda Telegram bilan kirish, eslatma, chek summasi (so'ralsa).
+### 1.7.0: QR navigatsiya va «Men shu yerdaman» (F20)
+- [x] 8 nuqta, `/q/<id>`, skaner, yo'lni qayta hisoblash, admin'da chop etish
+- [x] Xaritada bitta tugma: joyni bosish yoki QR skanerlash
+- [x] Mustaqil tekshiruvlar, topilganlari tuzatildi
+- [x] Haqiqiy telefonda skanerlash (2026-12-27, dasturchi, tunnel orqali)
+- [ ] Telegram ichidagi skaner, iPhone va Android
+
+Tayyor bo'lish mezoni: kod skanerlangach yo'l o'sha joydan chiziladi, begona kod rad etiladi; `QR_NAV` bo'sh bo'lsa saytda tugma yo'q.
+
+**1.8.0** — saytda Telegram bilan kirish, eslatma, chek summasi (so'ralsa).
 
 ## Kechikilsa nima qilinadi (oldindan kelishilgan)
 

@@ -17,6 +17,20 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-27 — QR navigation: "you are here" (1.7.0)
+Source: Khusniddin, 2026-12-27 (brief for QR navigation; "Ha, bitta tugmaga birlashtir"; tried with a phone: "ishladi")
+
+### Added
+- QR navigation, off until `QR_NAV=on`: 8 places at the entrances, escalators and passages have a QR code, and a scan starts the way there. No GPS, no registration, no new collection.
+- One button "I am here" on the map: the visitor taps the store or room beside them or scans a code, and the way to a store or room starts from that place.
+- A code of the other floor first shows the way to the escalator or lift.
+- Shopping Journey starts from the scanned place and works out the rest again, keeping the stores and the visits.
+- The place has a red sign that beats like a heart; it stands still when animations are switched off.
+- Admin: the codes to look at, download and print (`/admin/qr`).
+- Codes that are not ours are refused and never opened.
+### Changed
+- The lists of stores and services under the map keep the chosen entrance or escalator.
+
 ## 2026-12-27 — Digital coupons and promotion analytics (1.6.0)
 Source: Khusniddin, 2026-12-27 ("reliz qil"). 1.5.0 (the coupons) was a step on the branch and was not released on its own.
 
