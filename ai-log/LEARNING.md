@@ -465,6 +465,7 @@
 - **Nega:** Vercel bir nechta server nusxasini ishlatishi mumkin, shuning uchun sanoq umumiy joyda turadi. Himoya buzilganda "hammani o'tkazish" yoki "hammani to'xtatish" ni oldindan tanlash kerak: qidiruv uchun yumshoqrog'i, login uchun qattiqrog'i to'g'ri.
 - **Muqobil:** Faqat xotirada sanash: har nusxa alohida sanaydi, cheklov zaiflashadi.
 - **Tekshiruv savoli:** Login sahifasida hisoblagich ishlamay qolsa, nega qidiruvdagidek yo'l tutish xavfliroq?
+- **Javob (2026-12-27, so'zma-so'z; savol: "login'da urinishlar cheklovi nega kerak?"):** "Parolimiz xeshlangan bo'lsa ham, inson tabiatiga hos narsa bor bu yerda. Hamma oson ehtimoliy parollarni qo'yishi mumkin, attack qilayotgan odam esa ana shu ehtimoliy parollarni kiritaverish orqali topib olishi mumkin." (to'g'ri; yuqoridagi fail open / fail closed savoli hali berilmagan)
 - **Holat:** needs review
 
 ## 2026-12-23 — ReDoS: sekin regex bilan serverni to'xtatish
