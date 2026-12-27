@@ -11,7 +11,8 @@ import type { searchStores } from "../services/searchService.js";
 import type { findActiveStore } from "../services/storeService.js";
 
 // What the bot says: a text (Telegram HTML) and the buttons under it. Nothing here reads the database or calls Telegram.
-export type Screen = { text: string; keyboard: InlineKeyboard; photo?: string };
+// promotions: the ones the message really shows, for the statistics.
+export type Screen = { text: string; keyboard: InlineKeyboard; photo?: string; promotions?: string[] };
 // A question whose answer has to be a reply to it: Telegram opens the reply by itself.
 export type Question = { text: string; placeholder: string };
 
@@ -115,12 +116,13 @@ export function screens(lang: Lang, baseUrl: string) {
     }),
 
     store: (store: FullStore, mall: Mall, promotions: Promotions): Screen => {
+      const shown = promotions.slice(0, 2);
       const hours = (store.workingHours ?? mall?.workingHours)?.[lang];
       const facts = [
         `${escapeHtml(store.categoryId.name[lang])}, ${escapeHtml(store.floorId.name[lang])}`,
         hours && `${escapeHtml(t.store.hours)}: ${escapeHtml(hours)}`,
         store.phone && `${escapeHtml(t.store.phone)}: ${phoneLink(store.phone)}`,
-        ...promotions.slice(0, 2).map((promotion) => `${escapeHtml(t.promotions.title)}: ${escapeHtml(cut(promotion.title[lang], 120))}`),
+        ...shown.map((promotion) => `${escapeHtml(t.promotions.title)}: ${escapeHtml(cut(promotion.title[lang], 120))}`),
       ].filter(Boolean);
       const keyboard = new InlineKeyboard().webApp(`📍 ${t.actions.showOnMap}`, page(`/map?store=${store.slug}`)).success().row().webApp(t.bot.details, page(`/stores/${store.slug}`));
       if (store.telegramUrl) keyboard.url(t.actions.telegram, store.telegramUrl);
@@ -131,6 +133,7 @@ export function screens(lang: Lang, baseUrl: string) {
         text: `${bold(store.name[lang])}\n\n${escapeHtml(cut(store.description[lang], Math.min(500, Math.max(1, room))))}${rest}`,
         keyboard: withMenu(keyboard),
         photo: store.imageUrl ? new URL(store.imageUrl, baseUrl).href : undefined,
+        promotions: shown.map(({ _id }) => String(_id)),
       };
     },
 
@@ -138,6 +141,7 @@ export function screens(lang: Lang, baseUrl: string) {
       const keyboard = new InlineKeyboard();
       if (promotions.length === 0) return { text: escapeHtml(t.promotions.empty), keyboard: withMenu(keyboard) };
       const parts: string[] = [bold(t.promotions.title)];
+      const seen: string[] = [];
       let length = parts[0]!.length;
       for (const promotion of promotions.slice(0, MAX_PROMOTIONS)) {
         const store = promotion.storeId;
@@ -149,12 +153,13 @@ export function screens(lang: Lang, baseUrl: string) {
         if (length + part.length + 2 > MAX_MESSAGE) break;
         length += part.length + 2;
         parts.push(part);
+        seen.push(String(promotion._id));
         if (coupons.has(String(promotion._id))) {
           const name = [promotion.discountPercent && `−${promotion.discountPercent}%`, store ? store.name[lang] : t.site.name].filter(Boolean).join(" ");
           keyboard.text(`🎟️ ${t.bot.coupons.get.replace("{name}", () => cut(name, 40))}`, `coupon:${promotion._id}`).row();
         }
       }
-      return { text: parts.join("\n\n"), keyboard: withMenu(keyboard.webApp(`🎁 ${t.home.allPromotions}`, page("/promotions")).success()) };
+      return { text: parts.join("\n\n"), keyboard: withMenu(keyboard.webApp(`🎁 ${t.home.allPromotions}`, page("/promotions")).success()), promotions: seen };
     },
 
     coupon: (coupon: Awaited<ReturnType<typeof readCoupons>>[number], isNew: boolean): Screen => {

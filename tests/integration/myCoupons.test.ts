@@ -1,13 +1,14 @@
 import type { Bot } from "grammy";
 import type { Express } from "express";
 import request from "supertest";
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { seedDemo } from "../../scripts/seed-lib.js";
 import { createApp } from "../../src/app.js";
 import { type BotContext, createBot } from "../../src/bot/bot.js";
 import { connectDb } from "../../src/db.js";
-import { Coupon, CouponCampaign, CouponHolder, Store } from "../../src/models/index.js";
+import { Coupon, CouponCampaign, CouponHolder, StatDay, Store } from "../../src/models/index.js";
 import { redeemCoupon } from "../../src/services/couponService.js";
+import { forgetNames } from "../../src/services/statsService.js";
 import { newCampaign, switchCoupons, ticketFor } from "../helpers/coupons.js";
 import { startTestDb } from "../helpers/db.js";
 import { BOT_TOKEN, initData } from "../helpers/initData.js";
@@ -177,6 +178,28 @@ describe("the bot", () => {
     expect((await tap(`coupon:${id}`)).text).toContain("sizda bor");
     expect((await write("/coupons")).text).toContain("1");
     expect((await write("/promotions")).buttons.map((button) => button.callback_data)).toContain(`coupon:${id}`);
+  });
+
+  it("counts what the bot has shown as seen, and a tap on the coupon as opened, but not the link that was counted on the site", async () => {
+    process.env.STATS = "on";
+    try {
+      const { id } = await newCampaign({ days: 0.4 });
+      forgetNames();
+      await StatDay.deleteMany();
+      const { write, tap } = chatWith(++people);
+      await write(`/start c_${id}`);
+      const shown = (await write("/promotions")).text;
+      await tap(`coupon:${id}`);
+      await vi.waitFor(async () => {
+        const [day] = await StatDay.find({ channel: "bot" }).lean<{ bot: object; promotions: Record<string, object> }[]>();
+        expect(day!.bot).toEqual({ start: 1, promotions: 1, coupons: 1 });
+        expect(day!.promotions[id]).toEqual({ seen: 1, opened: 1 });
+        // The message shows 8 of them; the others were not seen.
+        expect(Object.keys(day!.promotions)).toHaveLength(shown.split("\n\n").length - 1);
+      });
+    } finally {
+      delete process.env.STATS;
+    }
   });
 
   it("/delete asks first while there is an active coupon, then breaks every link", async () => {

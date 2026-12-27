@@ -111,7 +111,9 @@ export function createBot(token: string, baseUrl: string, config?: BotConfig<Bot
     find: async (ctx: BotContext) => show(ctx, say(ctx).find(await listCategories())),
     promotions: async (ctx: BotContext) => {
       const promotions = await findActivePromotions();
-      await show(ctx, say(ctx).promotions(promotions, new Date(), await withCoupons(promotions)));
+      const screen = say(ctx).promotions(promotions, new Date(), await withCoupons(promotions));
+      if (ctx.did) ctx.did.seen = screen.promotions;
+      await show(ctx, screen);
     },
     map: async (ctx: BotContext) => show(ctx, say(ctx).map(await listFloors())),
     about: async (ctx: BotContext) => show(ctx, say(ctx).about(await findMall())),
@@ -154,9 +156,13 @@ export function createBot(token: string, baseUrl: string, config?: BotConfig<Bot
   });
   // Switched off: these fall through, and the visitor gets the menu, as for any unknown command or old button.
   const withCouponsOn = chat.filter(() => couponsMode() !== "off");
-  withCouponsOn.command("coupons", showCoupons);
-  withCouponsOn.callbackQuery("coupons", showCoupons);
-  withCouponsOn.callbackQuery(/^coupon:([0-9a-f]{24})$/, (ctx) => giveCoupon(ctx, ctx.match[1]!));
+  withCouponsOn.command("coupons", did("coupons"), showCoupons);
+  withCouponsOn.callbackQuery("coupons", did("coupons"), showCoupons);
+  withCouponsOn.callbackQuery(/^coupon:([0-9a-f]{24})$/, (ctx) => {
+    // Only here: who comes from the site by a link was counted there when the button was pressed.
+    ctx.did = { action: "coupons", opened: ctx.match[1]! };
+    return giveCoupon(ctx, ctx.match[1]!);
+  });
   chat.callbackQuery(["coupons", /^coupon:/], open.menu);
   chat.callbackQuery("delete:yes", forget);
   chat.command("menu", did("menu"), open.menu);
@@ -199,9 +205,10 @@ export function createBot(token: string, baseUrl: string, config?: BotConfig<Bot
   chat.callbackQuery(/^store:([a-z0-9-]{1,50})$/, async (ctx) => {
     const store = await findActiveStore(ctx.match[1]!);
     if (!store) return show(ctx, say(ctx).note(messages[ctx.lang].bot.gone));
-    ctx.did = { action: "store", store: store.slug };
     const [mall, promotions] = await Promise.all([store.workingHours ? null : findMall(), findActivePromotions({ storeId: store._id })]);
-    await show(ctx, say(ctx).store({ ...store, imageUrl: store.imageUrl && fresh(store.imageUrl) }, mall, promotions));
+    const screen = say(ctx).store({ ...store, imageUrl: store.imageUrl && fresh(store.imageUrl) }, mall, promotions);
+    ctx.did = { action: "store", store: store.slug, seen: screen.promotions };
+    await show(ctx, screen);
   });
 
   if (JOURNEY) {
