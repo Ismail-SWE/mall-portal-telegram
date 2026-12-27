@@ -4,6 +4,7 @@ The coupons (1.6.0), QR navigation (1.7.0) and Smart Search are switched on on t
 Next: print the QR signs from /admin/qr of the live site (a live code was scanned in the live bot on 2026-12-27).
 
 ## Open
+- [ ] Next release: the admin link in the header and the UZ | RU switch (built, waits for the word of the developer)
 - [ ] Stage 6: try the rollback on Vercel after the next release and write the result into docs/DEPLOY.md
 - [ ] Delete public/img/photos/promo-lego*.webp (the LEGO promotion is hidden since 0.3.0)
 - [ ] Later: picture upload for the admin (Vercel Blob)

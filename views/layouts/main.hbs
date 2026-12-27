@@ -45,7 +45,12 @@
         <div class="header-end">
           {{!-- live.js shows it when something on the page may move. --}}
           {{#if snow}}{{> pause}}{{else if section.map}}{{> pause}}{{/if}}
-          <a id="switch" href="{{switchUrl}}" lang="{{otherLang}}" hreflang="{{otherLang}}">{{t.language.switch}}</a>
+          {{#if section.home}}<a class="admin-link" href="/admin" rel="nofollow" aria-label="{{t.site.admin}}">{{> icon id="admin"}}<span>{{t.site.adminShort}}</span></a>{{/if}}
+          {{!-- One link over the whole switch: a tap on either half changes the language. --}}
+          <div class="language" role="group" aria-label="{{t.language.title}}">
+            <span aria-current="true">{{lang}}</span>
+            <a id="switch" href="{{switchUrl}}" lang="{{otherLang}}" hreflang="{{otherLang}}" aria-label="{{otherLang}}, {{t.language.switch}}">{{otherLang}}</a>
+          </div>
         </div>
       </div>
     </header>
@@ -55,7 +60,7 @@
     <script>{{{inlineScripts.ready}}}</script>
     {{#if withCoupons}}{{> coupon-sheet}}{{/if}}
     {{> helper}}
-    <footer class="site-footer"><p class="wrap"><span class="footer-links"><a href="/{{lang}}/help">{{t.help.title}}</a>{{#if forYou}}<a href="/{{lang}}#my-interests">{{t.forYou.interests}}</a>{{/if}}{{#if section.home}}<a href="/admin" rel="nofollow">{{t.site.admin}}</a>{{/if}}</span>{{t.site.footer}}</p></footer>
+    <footer class="site-footer"><p class="wrap"><span class="footer-links"><a href="/{{lang}}/help">{{t.help.title}}</a>{{#if forYou}}<a href="/{{lang}}#my-interests">{{t.forYou.interests}}</a>{{/if}}</span>{{t.site.footer}}</p></footer>
     {{!-- Phones only; wider screens show the menu in the header. --}}
     <nav class="tab-bar" aria-label="{{t.site.nav}}">
       <a href="/{{lang}}"{{#if section.home}} aria-current="page"{{/if}}>{{> icon id="home"}}{{t.nav.home}}</a>
@@ -65,6 +70,7 @@
       <a href="/{{lang}}/about"{{#if section.about}} aria-current="true"{{/if}}>{{> icon id="about"}}{{t.nav.aboutShort}}</a>
     </nav>
     <script src="/js/telegram.js" type="module"></script>
+    <script src="/js/language.js" type="module" fetchpriority="low"></script>
     <script src="/js/helper.js" type="module" fetchpriority="low"></script>
     {{#if withCoupons}}<script src="/js/claim.js" type="module"></script>{{/if}}
     {{#if stats}}<script src="/js/stats.js" type="module" fetchpriority="low"></script>{{/if}}

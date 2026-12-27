@@ -437,9 +437,17 @@ describe("shared layout", () => {
   });
 });
 
-it("only the home page leads to the admin panel", async () => {
+it("shows the way to the admin panel once, before the languages, on the home page only", async () => {
   for (const [lang, name] of [["uz", "Admin panel"], ["ru", "Админ-панель"]]) {
-    expect((await request(app).get(`/${lang}`)).text).toContain(`<a href="/admin" rel="nofollow">${name}</a>`);
+    const html = (await request(app).get(`/${lang}`)).text;
+    expect(html).toContain(`href="/admin" rel="nofollow" aria-label="${name}"`);
+    expect(html.match(/href="\/admin"/g)).toHaveLength(1);
+    expect(html.indexOf('href="/admin"')).toBeLessThan(html.indexOf('id="switch"'));
     expect((await request(app).get(`/${lang}/stores`)).text).not.toContain('href="/admin"');
   }
+});
+
+it("marks the language of the page on the switch and links to the same page in the other one", async () => {
+  expect(await page("/uz/stores?floor=1")).toMatch(/<span aria-current="true">uz<\/span>\s*<a id="switch" href="\/ru\/stores\?floor(=|&#x3D;)1" lang="ru" hreflang="ru" aria-label="ru, Русский">ru<\/a>/);
+  expect(await page("/ru")).toMatch(/<span aria-current="true">ru<\/span>\s*<a id="switch" href="\/uz" lang="uz"/);
 });

@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-27 — Til tugmasi: havola yoki tugma (link va button)
+- **Faza / stage:** 4 (UZ | RU tugmasi)
+- **Qaror / vaziyat:** Til tugmasi ko'rinishidan toggle, lekin ichida oddiy `<a href>` havola. JavaScript faqat yashil doirani suradi.
+- **Nega:** Har bir til alohida manzil (/uz, /ru). Boshqa manzilga olib boradigan narsa havola bo'lishi kerak: JavaScript yuklanmasa ham ishlaydi, yangi oynada ochiladi, qidiruv tizimi ham uni ko'radi.
+- **Muqobil:** `<button>` va JavaScript: sahifa manzili o'zgarmaydigan narsalar uchun to'g'ri (masalan, qorni to'xtatish tugmasi).
+- **Tekshiruv savoli:** Qorni to'xtatish nega `<button>`, til almashtirish esa nega `<a>`?
+- **Holat:** needs review
+
 ## 2026-12-27 — Aniqlik va topuvchanlik (precision va recall)
 - **Faza / stage:** 4 (Smart Search 2.0)
 - **Qaror / vaziyat:** Qidiruv ikki xil ro'yxatda o'lchandi: topilishi kerak bo'lgan 68 ta so'rov va hech narsa chiqmasligi kerak bo'lgan 116 ta so'z.

@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-27 — The admin link stands in the header, before a UZ | RU switch
+Why: the developer asked for the link at the top, before the languages, and for a real switch instead of one word. Both languages are now visible and the green half shows the current one. The whole switch is one ordinary link (76 x 44 px, 68 on phones), so it works without JavaScript and the browser keeps the filters of the page. ASSUMPTION: the link stays on the home page only, as before. Supersedes the place (the footer) in "The home page links to the admin panel" of 2026-12-26; the login and its limits are unchanged.
+Rejected: a checkbox-like button (needs JavaScript to open the other page); flags (a flag is a country, not a language); the link on every page (shoppers would press it).
+Revisit when: a third language is added, or shoppers often open the login page by mistake.
+
 ## 2026-12-27 — 1.8.0 is released with Smart Search switched off
 Why: the developer tried it on localhost and asked for main on 2026-12-27 at 21:42. With `SMART_SEARCH` empty the search answers as in 1.7.0, so the release and the switch can be checked one after the other. Rollback: take the switch away, or Vercel Instant Rollback to 1.7.0. Nothing in the database changes.
 Rejected: waiting for the end of the grading.

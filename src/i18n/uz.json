@@ -6,6 +6,7 @@
     "skip": "Asosiy qismga o'tish",
     "nav": "Asosiy menyu",
     "admin": "Admin panel",
+    "adminShort": "Admin",
     "footer": "Mohir Mall — o'quv loyihasi uchun o'ylab topilgan savdo markazi. Brendlar namuna uchun, ular loyihaga aloqador emas. Aksiyalar ham o'ylab topilgan."
   },
   "nav": {
@@ -18,6 +19,7 @@
     "aboutShort": "Haqimizda"
   },
   "language": {
+    "title": "Til",
     "switch": "Русский"
   },
   "motion": {
@@ -465,7 +467,7 @@
       {
         "title": "Tilni almashtirish",
         "steps": [
-          "Saytda yuqoridagi «Русский» tugmasini bosing: shu sahifa rus tilida ochiladi.",
+          "Saytda yuqoridagi UZ / RU tugmasini bosing: shu sahifa rus tilida ochiladi.",
           "Botda menyudagi «Til» tugmasini bosing yoki /language deb yozing."
         ]
       }
