@@ -609,7 +609,8 @@
 - **Nega:** Oraliqda internet uzilsa, "telefon o'zgargan, lekin kim o'zgartirgani noma'lum" degan holat bo'lmaydi: yo ikkalasi saqlanadi, yo hech biri.
 - **Muqobil:** Avval telefonni, keyin tarixni alohida yozish: soddaroq, lekin tarix yo'qolib qolishi mumkin.
 - **Tekshiruv savoli:** Tarix yozuvi saqlanmasa, yangi telefon raqami bilan nima bo'ladi?
-- **Holat:** needs review
+- **Javob (2026-12-27, so'zma-so'z):** "Chunki biz ikkala ishni ham bitta tranzaksiya ichida qilganmiz. Agar tarixni saqlashda xatolik bo'lsa, rollback bo'ladi va telefon raqami ham o'zgarmasdan eski holida qoladi. Sababi keyinchalik kim nimani o'zgartirganini bilishimiz kerak."
+- **Holat:** understood
 
 ## 2026-12-25 — Parol o'rniga xesh (Argon2id)
 - **Faza / stage:** 4 (Stage 4)
