@@ -11,6 +11,48 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-27 — Digital coupons: the plan is approved with seven corrections; 1.5.0 is built on its own branch
+Why: the developer read the plan (coupons in 1.5.0, full analytics in 1.6.0, release after the grading) and asked for seven corrections before the code. The next entries are the answers. The code is written locally; push, merge, release, the live database and the live bot each need a separate OK.
+Rejected: everything in one release (three new interfaces at once, faults are hard to find).
+Revisit when: the developer asks for another order.
+
+## 2026-12-27 — A coupon used by mistake: the cashier takes it back within 10 minutes, later only the admin
+Why: a customer must not lose a coupon because of a wrong tap. The cashier can undo only the own operation, once for each coupon, and the coupon becomes active again. Each undo stays in the record of the coupon (when, who), so repeated undoing can be seen. A late repeat of the first request cannot use the coupon again: its number is kept in the undo.
+Rejected: no undo (the shop would give a discount "by word"); an undo without a limit (one coupon could give many discounts).
+Revisit when: the admin sees many undos of one cashier.
+
+## 2026-12-27 — Rollback keeps the coupons: own copy of the promise, own collections, and a "redeem" state
+Why: a campaign keeps its own copy of the title, the terms, the discount and the name of the store. Then even 1.4.0, which can delete a promotion, cannot take the promise away from a customer. First step in trouble: `COUPONS=redeem` (no new coupons, given ones work). Second: Instant Rollback; the old code does not know the new collections and leaves them alone. Time lost while the tills did not work is given back by moving the last day, which also moves the given coupons.
+Rejected: reading the promise from the promotion (lost when it is edited or deleted by the old version).
+Revisit when: a change of the data model is needed that the older version cannot live with.
+
+## 2026-12-27 — Telegram identity: signed initData only, 3 hours, in a header; supersedes "Mini App uses no user identity"
+Why: a coupon belongs to a person, so the condition of the 2026-12-20 decision is met: the signature is checked on the server first (HMAC-SHA256 with the bot token, compared in constant time). Also refused: a field that comes twice, a time in the future, data older than 3 hours, a bot, a text over 4 KB. It travels in the Authorization header, so it is in no address and no log, and another site cannot make the browser send it. When it is too old, the page sends the visitor to the bot, which always works.
+Rejected: `initDataUnsafe` (can be typed by anybody); 24 hours (a stolen text works longer); one hour (the visit to the mall is longer than that).
+Revisit when: Telegram changes the format, or visitors often see "open it again".
+
+## 2026-12-27 — Two at the same moment: the database decides, not the order of our questions
+Why: giving a coupon is one transaction (counter below the limit, mark of the person, coupon). Using it is one update with all conditions in the filter: active, this shop, not expired. Undoing and cancelling both write to the campaign, so they cannot pass each other. Each of these has a test with many requests at once.
+Rejected: read, check, then write (two tills both read "active"); a lock in the memory of the server (Vercel runs several copies).
+Revisit when: one campaign gives more than about 15 coupons a second (the free database allows 100 operations).
+
+## 2026-12-27 — /delete and coupons: the coupon loses its owner, a mark without a number stays until 30 days after the campaign
+Why: after /delete the active coupons are cancelled (the bot asks first), and the link between the person and the coupons is cut. Only a mark stays: HMAC of campaign and Telegram number with `COUPON_SECRET`. It says "somebody already had one" and nothing else; the number cannot be read from it without the secret. This partly supersedes 2026-12-26 "a list of hashed chat numbers" being rejected: there it was for statistics, here it stops endless coupons, it ends by itself, and the bot says it openly.
+Kept: mark: campaign end + 30 days; coupon without a person: 13 months, for the report; Telegram number: never.
+Rejected: deleting everything (claim, use, /delete, claim again); a plain hash (all Telegram numbers can be tried).
+Revisit when: a lawyer or a real customer of the mall asks for another rule.
+
+## 2026-12-27 — Coupon numbers: one record is one coupon, and the rate looks at the coupons given in the period
+Why: reports count the coupon records themselves, so nothing can be counted twice, and an undone use disappears from the number by itself. Rate = used among the coupons given in the period / given in the period; it still grows while they are valid, and the page says so. Coupons of people who refused the statistics are in the totals of the shop but not in the funnel, because their views are not counted either. Views are "times", not people, and are written so.
+Rejected: used in the period / given in the period (can be over 100%); separate counters.
+Revisit when: reading the records takes longer than a second.
+
+## 2026-12-27 — The QR changes every 30 seconds; supersedes the static QR of the plan
+Why: the developer pointed at the risk that somebody else uses the coupon from a screenshot. The QR and four digits beside the code change every 30 seconds, like in a bank app. They are computed on the customer's phone, so the open page works without internet too. The till refuses digits older than about a minute, so a picture sent to a friend does not work. The code became shorter (8 signs), because the digits protect it too.
+Limit: a friend who gets the digits by phone at the till can still use it; the coupon works once anyway, and the shop loses nothing.
+Rejected: a static QR with a warning (first version of the plan); asking for a name or a phone number (personal data).
+Revisit when: tills often refuse honest customers (clocks, slow scanning).
+
 ## 2026-12-27 — The 0.0.0.0/0 Atlas entry no longer expires (supersedes the 2026-12-22 one-week entry)
 Why: The project is reviewed after the 2026-12-27 deadline and stays in the portfolio; with the old entry the live site would lose its database around 2026-12-29. The developer changed it.
 Rejected: Renewing it every week — one forgotten renewal takes the site down.
