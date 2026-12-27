@@ -14,6 +14,7 @@
 | `PUBLIC_BASE_URL` | Saytning `https://` manzili (admin formalari ham faqat shu manzildan qabul qilinadi) | Vercel, `.env.live`, `.env` |
 | `JWT_SECRET`, `CSRF_SECRET` | Ikki xil tasodifiy matn (`openssl rand -hex 32`). Bo'lmasa `/admin` 503 beradi, sayt ishlayveradi | Vercel (jonli), `.env` (lokal, boshqa qiymatlar) |
 | `STATS` | `on` bo'lsa tashriflar sanaladi (1.3.0 dan). Bo'sh yoki yo'q bo'lsa hech narsa yozilmaydi. O'zgartirgach Redeploy kerak | Vercel (Production), ixtiyoriy |
+| `QR_NAV` | `on` bo'lsa QR Navigation ishlaydi (1.7.0 dan). Bo'sh yoki yo'q bo'lsa tugmalar va admin bo'limi ko'rinmaydi, devordagi kodlar oddiy xaritani ochadi. O'zgartirgach Redeploy kerak. Kodlarga `PUBLIC_BASE_URL` yoziladi | Vercel (Production), ixtiyoriy |
 | `ADMIN_SEED_EMAIL`, `ADMIN_SEED_PASSWORD` | Birinchi admin, parol 12+ belgi. Faqat `seed:admin` skripti o'qiydi | `.env`, `.env.live`; Vercel'ga **kiritilmaydi** |
 
 Haqiqiy qiymatlar faqat Vercel'da va Git'ga tushmaydigan `.env*` fayllarida. Namuna: `.env.example`.

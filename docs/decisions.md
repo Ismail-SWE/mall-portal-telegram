@@ -11,6 +11,26 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-27 — A QR code on the wall holds only the address of a point, and the points are in the code
+Why: the developer wants no GPS, no registration, no paid service and no new collection. The code says `<site>/q/<id>`; `/q/<id>` checks the id against eight points in `src/lib/navPoints.ts` and leads to `/<lang>/journey?at=<id>`. A point is also a place in the net of ways, so an admin who could add one freely could also draw a way through a wall. A test over all points and stores found no way through a wall, and the 1160 ways of before are the same.
+Rejected: the points in MongoDB (a new collection and a form for something that changes when the building does); the whole journey inside the code (an old print could never be corrected); GPS (inaccurate indoors and needs a permission).
+Revisit when: the mall wants to move or add signs without a developer.
+
+## 2026-12-27 — QR navigation is switched by QR_NAV, and a printed code works while it is off
+Why: the release must be easy to take back. Without `QR_NAV=on` no page changes and the admin section is not there, but `/q/<id>` still opens the plain map, because paper on a wall cannot be rolled back. The version is released with the switch off first; a rollback to a version older than 1.7.0 would answer 404, so the signs are printed only after it.
+Rejected: a constant in `features.ts` (every change would need a commit); 404 while it is off.
+Revisit when: the feature has been on for a season without trouble.
+
+## 2026-12-27 — The marked place is not remembered
+Why: the developer asked that no movement is stored without consent. The place is only in the address of the page. The journey kept in the browser for 12 hours has the stores and the visits, not the place, and the statistics do not get it. ASSUMPTION: the ordinary request log of the hosting contains the address of a page, as for every page; our code logs nothing.
+Rejected: keeping the last place in the browser (it would be old and wrong a minute later); counting scans of each point (useful for the mall, but needs its own decision).
+Revisit when: the client asks which signs are used.
+
+## 2026-12-27 — The site's own scanner uses Telegram's reader, the browser's, or the small `qr` package
+Why: the camera app of a phone opens our address in the browser, which does not know a journey begun inside Telegram. The scanner on the page keeps it. Telegram has a reader of its own, Android's Chrome too; an iPhone has none, so the `qr` package (already chosen for the coupons, served from our site) reads there. It is loaded only after the button is pressed. The text of a code is never opened: only the number of a point is taken from it.
+Rejected: a second QR library; opening whatever address the code contains.
+Revisit when: Safari gets BarcodeDetector.
+
 ## 2026-12-27 — The 0.0.0.0/0 Atlas entry no longer expires (supersedes the 2026-12-22 one-week entry)
 Why: The project is reviewed after the 2026-12-27 deadline and stays in the portfolio; with the old entry the live site would lose its database around 2026-12-29. The developer changed it.
 Rejected: Renewing it every week — one forgotten renewal takes the site down.

@@ -52,6 +52,14 @@ Qatordagi tugmalar: qalam tahrirlaydi, ko'z saytda ko'rsatadi yoki yashiradi, sa
 
 Aksiya birinchi kuni 00:00 dan oxirgi kuni 23:59 gacha (Toshkent vaqti) ko'rinadi va o'zi yo'qoladi. Do'koni yashirilgan aksiya ko'rinmaydi.
 
+## QR belgilar
+
+**QR Navigation** bo'limida 8 ta nuqta turadi. **PNG** kodning o'zini yuklaydi. **PDF, chop etish** tayyor A4 varaqni ochadi: printer o'rniga "PDF sifatida saqlash"ni tanlasangiz, PDF bo'ladi.
+
+- Belgini faqat unda yozilgan joyga yopishtiring, aks holda yo'l noto'g'ri joydan boshlanadi.
+- Yopishtirgandan keyin telefon kamerasi bilan bir marta tekshiring.
+- Sayt manzili o'zgarsa, hamma belgini qayta chop etish kerak.
+
 ## O'zgarish saytda ko'rinmasa
 
 Sahifani yangilang. Yordam bermasa, shu yozuvni ochib yana bir marta **Saqlash**ni bosing: bu saytdagi eski nusxalarni qaytadan tozalaydi.

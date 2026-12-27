@@ -14,6 +14,30 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-27 — QR kod ichida nima bo'lishi kerak?
+- **Faza / stage:** 4 (QR Navigation, 1.7.0)
+- **Qaror / vaziyat:** Kodda faqat `<sayt>/q/1-03` manzili bor. Server bu raqamni 8 ta tasdiqlangan nuqta bilan solishtiradi.
+- **Nega:** Devordagi qog'ozni masofadan o'zgartirib bo'lmaydi. Kod qisqa bo'lsa, manzil ortida nima ochilishini saytda istalgan payt o'zgartiramiz. Kodni hamma ko'radi, shuning uchun unda sir bo'lmasligi kerak.
+- **Muqobil:** Butun yo'lni kodga yozish: bitta do'kon ko'chsa, hamma belgini qayta chop etish kerak bo'lardi.
+- **Tekshiruv savoli:** Kimdir devorga `begona-sayt.uz/q/1-03` kodli qog'oz yopishtirsa, bizning skaner nima qiladi? Telefonning oddiy kamerasi-chi?
+- **Holat:** needs review
+
+## 2026-12-27 — Oxirgi aniq ma'lumot yutadi: QR nuqta va «Bordim»
+- **Faza / stage:** 4 (QR Navigation, 1.7.0)
+- **Qaror / vaziyat:** Yo'l odam oxirgi marta ma'lum bo'lgan joydan boshlanadi. QR skanerlansa, o'sha nuqtadan. Keyin do'konda «Bordim» bosilsa, o'sha do'kondan, QR belgisi olib tashlanadi.
+- **Nega:** Odam yurib ketgan, eski nuqtadan chizilgan yo'l uni orqaga qaytarardi.
+- **Muqobil:** Doim QR nuqtadan boshlash: birinchi do'kondan keyin yo'l noto'g'ri bo'lib qoladi.
+- **Tekshiruv savoli:** Xaridor QR kodni skanerlab, keyin Gucci'da «Bordim» bossa, keyingi yo'l qayerdan boshlanishi kerak va nega? (27-dekabrda berildi, javob kutilmoqda)
+- **Holat:** needs review
+
+## 2026-12-27 — Kalit (feature flag) va qaytarib bo'lmaydigan qog'oz
+- **Faza / stage:** 4 (QR Navigation, 1.7.0)
+- **Qaror / vaziyat:** `QR_NAV` o'chiq bo'lsa tugmalar yo'qoladi, lekin `/q/...` manzili oddiy xaritani ochaveradi.
+- **Nega:** Kodni orqaga qaytarish oson, devordagi belgilarni esa yo'q. O'chirilgan funksiya xaridorga xato sahifasini ko'rsatmasligi kerak.
+- **Muqobil:** O'chiqda 404: kod soddaroq, lekin har bir belgi buzilgan havolaga aylanadi.
+- **Tekshiruv savoli:** Nega belgilarni 1.7.0 chiqishidan oldin devorga yopishtirmaymiz?
+- **Holat:** needs review
+
 ## 2026-12-26 — Issiqlik xaritasi: rang nimaga nisbatan?
 - **Faza / stage:** 4 (1.4.0)
 - **Qaror / vaziyat:** Do'kon rangi butun savdo markazida eng ko'p tanlangan do'konga nisbatan olinadi, qat'iy songa nisbatan emas.

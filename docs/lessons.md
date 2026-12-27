@@ -8,6 +8,8 @@ that prevents it next time. Newest first.
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
 
+- 2026-12-27 — Mustaqil tekshiruv topdi: «Hozir qayerdasiz?» oynasini yopish brauzerda saqlangan sayohatni o'chirib yuborardi, chunki "sahifada yo'l yo'q" degani "sayohat bekor qilindi" deb olingan edi → Rule: saqlangan narsa faqat odam uni aniq bekor qilgan qadamda o'chiriladi, "ko'rinmayapti" degan belgi yetarli emas.
+- 2026-12-27 — Mustaqil tekshiruv topdi: kamera oynasi ochiq turganda sahifa bo'lagi almashsa, oyna yo'qolib, kamera ishlab qolardi → Rule: kamera ochadigan kod oynaning o'zi yo'qolgan holatni ham tekshiradi.
 - 2026-12-26 — Mustaqil tekshiruv topdi: ko'rilayotgan qavatdagi oxirgi do'kon olib tashlansa, qavat tugmalari yo'qolib, odam bo'sh xaritada qolardi → Rule: ro'yxatdan biror narsa o'chiriladigan sahifada "oxirgisi o'chirildi" holati ham sinaladi.
 - 2026-12-26 — Xaritadagi do'konlarni bosish faqat keng ekranga qo'shilgan edi: kompyuterdagi tor oynada (Telegram ichida) telefon chizmasi ochilib, sichqoncha strelka bo'lib qolardi → Rule: sichqoncha bilan ishlash keng (1366) va tor (400) oynada, barmoq bilan bosish esa telefon rejimida alohida sinaladi.
 - 2026-12-26 — SVG ichidagi havolada `link.href` matn emas, obyekt: testlar o'tdi, haqiqiy brauzerda esa xaritadagi do'konni bosish 404 ochdi → Rule: SVG ichidagi havola manzili `getAttribute("href")` bilan olinadi va xaritadagi har bir yangi bosish haqiqiy brauzerda sinaladi.
