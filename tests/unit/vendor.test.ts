@@ -26,3 +26,7 @@ it("has no old copies, and the pages load the current ones", () => {
   expect(readFileSync("views/partials/motion.hbs", "utf8")).toContain(`/vendor/${copies[0]!.name}`);
   expect(readFileSync("views/map.hbs", "utf8")).toContain(`/vendor/${copies[1]!.name}`);
 });
+
+it("the scanner loads the version that is on the site", () => {
+  expect(readFileSync("public/js/scan.js", "utf8")).toContain(`../vendor/${qr}/decode.js`);
+});

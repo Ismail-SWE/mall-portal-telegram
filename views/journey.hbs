@@ -1,7 +1,7 @@
 <link rel="stylesheet" href="/css/journey.css?v={{assets}}">
 {{#if qrNav}}<link rel="stylesheet" href="/css/qr.css?v={{assets}}">{{/if}}
 {{!-- One of these: choosing the stores, walking, the end; with the QR codes also the question where the visitor is. "data-nowhere": only their place is known, no stores yet. journey.js puts the next step into this place without loading the page. --}}
-<div class="journey" id="journey"{{#if walking}} data-walking{{#unless next}} data-nowhere{{/unless}}{{/if}}{{#if ended}} data-ended{{/if}}>
+<div class="journey" id="journey"{{#if where}} data-updated="{{t.qr.updated}}"{{/if}}{{#if walking}} data-walking{{#unless next}} data-nowhere{{/unless}}{{/if}}{{#if ended}} data-ended{{/if}}>
   <div class="journey-head">
     <h1>{{#if ended}}{{t.journey.ended}}{{else if asking}}{{t.qr.where}}{{else if pointing}}{{t.qr.pointing}}{{else}}{{t.journey.title}}{{/if}}</h1>
     {{#if choosing}}<p class="muted">{{t.journey.lead}}</p>{{/if}}
@@ -14,8 +14,9 @@
     <form method="dialog"><button class="qr-close" aria-label="{{t.qr.close}}">{{> icon id="close"}}</button></form>
     {{> journey-where}}
   </dialog>
+  {{> journey-camera}}
   {{/if}}
-  {{else if asking}}<div class="panel qr-asking">{{> journey-where}}<p><a class="back" href="{{back}}" data-step>{{t.qr.close}}</a></p></div>
+  {{else if asking}}<div class="panel qr-asking">{{> journey-where}}<p><a class="back" href="{{back}}" data-step>{{t.qr.close}}</a></p></div>{{> journey-camera}}
   {{else if pointing}}
   <div class="map qr-pointing" id="map"><div class="map-frame">
     {{> journey-bar}}

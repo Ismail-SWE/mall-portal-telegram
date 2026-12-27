@@ -141,6 +141,16 @@ it("Shopping Journey: one beginning, one end", async () => {
   expect(await journeys("/uz/journey?stores=gucci,lego&done=lego,gucci", "data-ended")).toEqual([{ type: "journeyEnd", all: true }]);
 });
 
+it("a journey that goes on in a new tab after a QR code is not counted as a new one, but its end is", async () => {
+  const journeys = async (address, attribute) => {
+    parcels = [];
+    return (await (await open(address, `<div id="journey" ${attribute}></div>`))()).filter(({ type }) => type.startsWith("journey"));
+  };
+  sessionStorage.clear();
+  expect(await journeys("/uz/journey?stores=gucci,lego&at=1-03", "data-walking data-continued")).toEqual([]);
+  expect(await journeys("/uz/journey?stores=gucci,lego&done=lego,gucci", "data-ended")).toEqual([{ type: "journeyEnd", all: true }]);
+});
+
 it("the page works when the storage is closed and the browser knows no beacon", async () => {
   vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
     throw new Error("closed");

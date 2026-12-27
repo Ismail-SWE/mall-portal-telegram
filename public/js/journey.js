@@ -15,7 +15,9 @@ export function saved(now = Date.now()) {
     return null;
   }
 }
-function save(query) {
+function save(address) {
+  // Where the visitor stood is not kept: only the stores and the visits are.
+  const query = address?.replace(/([?&])at=[^&]*&?/, "$1").replace(/[?&]$/, "");
   try {
     if (query) localStorage.setItem(KEY, JSON.stringify({ query, at: Date.now() }));
     else localStorage.removeItem(KEY);
@@ -33,6 +35,11 @@ function remember(stepped = false) {
   const old = saved();
   const begun = (query) => Boolean(query && new URLSearchParams(query).get("done"));
   if (root.hasAttribute("data-ended")) return save(null);
+  if (root.hasAttribute("data-nowhere")) {
+    // The camera of the phone has opened this page at a new place, while a journey is waiting: it goes on from here.
+    if (old && !stepped) place(new URLSearchParams(location.search).get("at"));
+    return;
+  }
   if (root.hasAttribute("data-walking") && (stepped || begun(location.search) || !begun(old))) return save(location.search);
   const offer = root.querySelector("[data-resume]");
   // While the stores of the same journey are being changed there is nothing to go back to.
@@ -41,7 +48,37 @@ function remember(stepped = false) {
   offer.hidden = false;
 }
 
-async function open(url) {
+// The visitor has marked where they stand: the same stores and visits, a new beginning.
+async function place(id) {
+  const here = new URLSearchParams(location.search);
+  const continued = !here.has("stores") && saved();
+  const query = continued ? new URLSearchParams(continued) : here;
+  for (const name of ["floor", "where", "edit", "end"]) query.delete(name);
+  query.set("at", id);
+  // Commas as in the addresses of the server.
+  await open(`${location.pathname}?${query.toString().replaceAll("%2C", ",")}`, Boolean(continued));
+  // An unknown place has no sign, and the page says so itself.
+  if (query.has("stores") && root.querySelector(".qr-place")) say(root.dataset.updated.replace("{n}", query.get("done")?.split(",").length ?? 0));
+}
+
+// A short message over the page, for a few seconds.
+function say(text) {
+  document.querySelector(".qr-toast")?.remove();
+  const toast = document.createElement("p");
+  toast.className = "qr-toast";
+  toast.setAttribute("role", "status");
+  document.body.append(toast);
+  toast.textContent = text;
+  setTimeout(() => toast.remove(), 5000);
+}
+
+// Only on a phone or a tablet: nobody carries a computer to the wall.
+function setUpScan() {
+  const possible = matchMedia("(pointer: coarse)").matches && (navigator.mediaDevices?.getUserMedia || window.Telegram?.WebApp);
+  for (const button of root.querySelectorAll("[data-scan]")) button.hidden = !possible;
+}
+
+async function open(url, continued = false) {
   if (busy) return;
   busy = true;
   root.setAttribute("aria-busy", "true");
@@ -51,6 +88,8 @@ async function open(url) {
     const next = new DOMParser().parseFromString(await response.text(), "text/html").getElementById("journey");
     root.replaceWith(next);
     root = next;
+    // For stats.js: not a new journey.
+    root.toggleAttribute("data-continued", continued);
     // The steps replace each other: "Back" leaves the journey instead of walking it backwards.
     history.replaceState(history.state, "", url);
     const language = document.getElementById("switch");
@@ -58,8 +97,9 @@ async function open(url) {
     // The keyboard goes on from the next store; the button that was pressed is gone.
     root.querySelector(".journey-next h2, h1")?.focus({ preventScroll: true });
     // The last store was removed: nothing to continue.
-    if (!root.hasAttribute("data-walking")) save(null);
+    if (!root.hasAttribute("data-walking") && !/[?&](where|at)=/.test(location.search)) save(null);
     setUpForm();
+    setUpScan();
     remember(true);
     // For stats.js.
     document.dispatchEvent(new Event("journey:shown"));
@@ -72,12 +112,22 @@ async function open(url) {
 }
 
 document.addEventListener("click", (event) => {
+  if (event.target.closest?.("[data-scan]")) {
+    const camera = document.getElementById("camera");
+    import("./scan.js").then(({ scan }) => scan(camera, place, say)).catch(() => say(camera.dataset.noCamera));
+    return;
+  }
+  // Beside the window with the question.
+  if (event.target.id === "where") return event.target.close();
   const link = event.target.closest?.("#journey a");
   if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
   // Finished or cancelled.
   if (link.hasAttribute("data-end")) save(null);
   if (!link.hasAttribute("data-step")) return;
   event.preventDefault();
+  if (link.dataset.place) return place(link.dataset.place);
+  const question = link.hasAttribute("data-where") && document.getElementById("where");
+  if (question) return question.showModal();
   // A link inside the drawing has an object as its href.
   open(new URL(link.getAttribute("href"), location.href).href);
 });
@@ -110,4 +160,5 @@ function setUpForm() {
 }
 
 setUpForm();
+setUpScan();
 remember();

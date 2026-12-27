@@ -1,7 +1,9 @@
+{{#if qrNav}}<link rel="stylesheet" href="/css/qr.css?v={{assets}}">{{/if}}
 <section class="section">
   <div class="map-head">
     <h1>{{t.map.title}}</h1>
     {{#if journey}}<p><a href="/{{lang}}/journey">{{t.journey.invite}}</a></p>{{/if}}
+    {{#if qrNav}}<a class="qr-chip" href="/{{lang}}/journey?where=1"><i class="qr-eye"></i><b>{{t.qr.here}}</b></a>{{/if}}
   </div>
 
   {{#if missing}}

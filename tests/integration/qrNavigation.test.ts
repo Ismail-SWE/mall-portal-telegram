@@ -161,3 +161,9 @@ describe("marking the place by hand", () => {
 it("search engines do not read the codes", async () => {
   expect((await request(app).get("/robots.txt")).text).toContain("Disallow: /q/");
 });
+
+it("the map leads to the question, only while the feature is on", async () => {
+  const map = async (from: typeof app) => (await request(from).get("/ru/map").expect(200)).text;
+  expect(await map(app)).toContain('href="/ru/journey?where=1"');
+  expect(await map(createApp())).not.toMatch(/where=1|qr\.css/);
+});

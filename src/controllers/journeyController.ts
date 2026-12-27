@@ -2,6 +2,7 @@ import type { RequestHandler } from "express";
 import type { Lang, messages } from "../i18n/index.js";
 import { type FloorKey, floorPlan, floorRooms, placeName, type Point, type Shape, sizes, starts } from "../lib/floorPlan.js";
 import { isOnPlan, MAX_STOPS, planJourney, type Stop } from "../lib/journeyPlan.js";
+import { publicBaseUrl } from "../config/env.js";
 import { findPoint, navPoints } from "../lib/navPoints.js";
 import { listCategories, listFloorPlans } from "../services/mallService.js";
 import { searchStores } from "../services/searchService.js";
@@ -79,6 +80,8 @@ export const showJourney: RequestHandler = async (req, res) => {
     map: `/${lang}/map`,
     start: `/${lang}/journey`,
     // The question "where are you now?": in a window over the map, or as a page of its own.
+    // The printed codes carry this address, which may differ from the one of this page (a preview, a phone in the local network).
+    site: publicBaseUrl(),
     where: qrNav && {
       floors: floors.map(({ name, svgKey }) => ({
         name: name[lang],
