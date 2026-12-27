@@ -1,7 +1,7 @@
 ## Now
-Phase 4 (Build): 1.7.0 (QR navigation and the button "I am here") is ready on the branch feature/qr-navigation and waits for the release.
+Phase 4 (Build): 1.7.0 (QR navigation and the button "I am here") is released on 2026-12-27 at the developer's word.
 QR navigation and the coupons (1.6.0) stay off on the live site until QR_NAV, COUPONS and COUPON_SECRET are set on Vercel (docs/DEPLOY.md).
-Next: release 1.7.0 at the developer's word, try Telegram's own scanner, then switch both on; after that 1.8.0 (Smart Search).
+Next: try Telegram's own scanner, then switch both on; after that 1.8.0 (Smart Search).
 
 ## Open
 - [ ] Stage 6: try the rollback on Vercel after the next release and write the result into docs/DEPLOY.md

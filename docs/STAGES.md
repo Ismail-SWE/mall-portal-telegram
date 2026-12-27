@@ -237,6 +237,7 @@ Tayyor bo'lish mezoni: 1 200 ta berilib, 340 tasi ishlatilsa sahifada 28,3% chiq
 - [x] Mustaqil tekshiruvlar, topilganlari tuzatildi
 - [x] Haqiqiy telefonda skanerlash (2026-12-27, dasturchi, tunnel orqali)
 - [ ] Telegram ichidagi skaner, iPhone va Android
+- [x] VERSION, CHANGELOG, README, reliz (2026-12-27, `QR_NAV` o'chiq holda)
 
 Tayyor bo'lish mezoni: kod skanerlangach yo'l o'sha joydan chiziladi, begona kod rad etiladi; `QR_NAV` bo'sh bo'lsa saytda tugma yo'q.
 

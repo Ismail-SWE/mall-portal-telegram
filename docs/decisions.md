@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-27 — 1.7.0 is released before the end of the grading, with QR navigation switched off
+Why: the developer chose it on 2026-12-27 at 21:35. With `QR_NAV` empty a shopper sees no difference from 1.6.0 (the pages of both were compared). Rollback: Vercel Instant Rollback to 1.6.0.
+Rejected: switching it on in the same step (Telegram's own scanner has not been tried yet).
+Revisit when: QR navigation is switched on.
+
 ## 2026-12-27 — The sign of the visitor's place is red and beats like a heart
 Why: the developer asked for it after the first scan with a phone: a still green sign was hard to find among the shops. It is the same QR corner, on the map and in Shopping Journey, and beats in its place, so it does not look like live GPS. Supersedes only the colour of the entry below. It stands still for a visitor who has switched animations off.
 Rejected: a different sign in Shopping Journey (the same place would look like two things).
