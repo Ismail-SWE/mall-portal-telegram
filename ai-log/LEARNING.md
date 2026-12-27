@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-27 — Imlo xatosini o'lchash: Damerau-Levenshtein
+- **Faza / stage:** 4 (Smart Search 2.0, reja)
+- **Qaror / vaziyat:** Hozirgi qidiruv hech narsa topmasa, so'z do'konlardagi so'zlar bilan harflar farqi bo'yicha solishtiriladi. Tayyor kutubxona (Fuse.js) olinmadi.
+- **Nega:** Farq "nechta harfni qo'shish, o'chirish, almashtirish yoki o'rnini almashtirish kerak" degan son. Qoidasi aniq, kodi qisqa. Prototipda 116 ta aloqasiz so'zdan 2 tasida adashdi, Fuse.js esa 16 tasida.
+- **Muqobil:** Fuse.js: minglab yozuvda va ko'p maydonda qulayroq. Tashqi qidiruv servisi: 24 do'kon uchun ortiqcha.
+- **Tekshiruv savoli:** Nega 4 harfli so'zda 2 ta xatoga ruxsat bermaymiz, "krasovka"da esa beramiz?
+- **Holat:** needs review
+
 ## 2026-12-26 — Issiqlik xaritasi: rang nimaga nisbatan?
 - **Faza / stage:** 4 (1.4.0)
 - **Qaror / vaziyat:** Do'kon rangi butun savdo markazida eng ko'p tanlangan do'konga nisbatan olinadi, qat'iy songa nisbatan emas.
