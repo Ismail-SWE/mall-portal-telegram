@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-27 — Aniqlik va topuvchanlik (precision va recall)
+- **Faza / stage:** 4 (Smart Search 2.0)
+- **Qaror / vaziyat:** Qidiruv ikki xil ro'yxatda o'lchandi: topilishi kerak bo'lgan 68 ta so'rov va hech narsa chiqmasligi kerak bo'lgan 116 ta so'z.
+- **Nega:** Faqat birinchisi o'lchansa, "hamma narsaga hamma do'konni ko'rsatadigan" qidiruv 100% olardi. Ikkinchisi yolg'on natijani ushlaydi. Birini yaxshilash ko'pincha ikkinchisini yomonlashtiradi, shuning uchun shubhali holatda natija emas, savol chiqadi.
+- **Muqobil:** Faqat ko'z bilan bir nechta so'zni sinash: tez, lekin bir tuzatish boshqa joyni buzganini ko'rsatmaydi.
+- **Tekshiruv savoli:** Xatolar chegarasini hamma so'z uchun 3 ga ko'tarsak, ikki ro'yxatdagi sonlar qanday o'zgaradi?
+- **Holat:** needs review
+
 ## 2026-12-27 — Imlo xatosini o'lchash: Damerau-Levenshtein
 - **Faza / stage:** 4 (Smart Search 2.0, reja)
 - **Qaror / vaziyat:** Hozirgi qidiruv hech narsa topmasa, so'z do'konlardagi so'zlar bilan harflar farqi bo'yicha solishtiriladi. Tayyor kutubxona (Fuse.js) olinmadi.

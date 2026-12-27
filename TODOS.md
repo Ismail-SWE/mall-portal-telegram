@@ -15,6 +15,7 @@ Next: switch the coupons on with one test promotion; then 1.7.0 (QR navigation) 
 - [ ] 1.3.0: STATS=on is live (seen 2026-12-26 22:17); compare 20 bot messages with the count
 - [ ] 1.6.0: before coupons are announced: a phone as the camera of the cashier panel, on the live site (needs no tunnel)
 - [ ] 1.6.0: switch the coupons on: COUPON_SECRET and COUPONS on Vercel, scripts/set-webhook.ts (docs/DEPLOY.md)
+- [ ] Smart Search 2.0 (branch feature/smart-search, ready): push, look on a phone, merge after 1.7.0, release as 1.8.0 with SMART_SEARCH=on
 - [ ] Later: Telegram details on the Analytics page
 
 ## Phases

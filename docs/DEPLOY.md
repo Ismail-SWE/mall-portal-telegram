@@ -14,6 +14,7 @@
 | `PUBLIC_BASE_URL` | Saytning `https://` manzili (admin formalari ham faqat shu manzildan qabul qilinadi) | Vercel, `.env.live`, `.env` |
 | `JWT_SECRET`, `CSRF_SECRET` | Ikki xil tasodifiy matn (`openssl rand -hex 32`). Bo'lmasa `/admin` 503 beradi, sayt ishlayveradi | Vercel (jonli), `.env` (lokal, boshqa qiymatlar) |
 | `STATS` | `on` bo'lsa tashriflar sanaladi (1.3.0 dan). Bo'sh yoki yo'q bo'lsa hech narsa yozilmaydi. O'zgartirgach Redeploy kerak | Vercel (Production), ixtiyoriy |
+| `SMART_SEARCH` | `on`: imlo xatosi, sinonim va bosh sahifa takliflari ishlaydi; bo'sh: avvalgi qidiruv (1.8.0 ga rejalangan). O'zgartirgach Redeploy kerak | Vercel, ixtiyoriy |
 | `COUPONS` | `on`: kuponlar ishlaydi; `redeem`: yangisi berilmaydi, olinganlari ishlaydi; bo'sh: yopiq (1.5.0 dan). O'zgartirgach Redeploy kerak | Vercel, ixtiyoriy |
 | `COUPON_SECRET` | 32+ tasodifiy belgi. Kupon berila boshlagach **o'zgartirilmaydi**: "bir kishiga bitta" izi shundan olinadi | Vercel (jonli), `.env` (boshqa qiymat) |
 | `ADMIN_SEED_EMAIL`, `ADMIN_SEED_PASSWORD` | Birinchi admin, parol 12+ belgi. Faqat `seed:admin` skripti o'qiydi | `.env`, `.env.live`; Vercel'ga **kiritilmaydi** |
@@ -96,6 +97,8 @@ Rollback baza ma'lumotini, environment o'zgaruvchilarini va webhook sozlamasini 
 2. Yetmasa Instant Rollback. Bu vaqtda kassir paneli va "Kuponlarim" ochilmaydi, yozuvlar esa bazada turadi. **1.4.0 dagi `/delete` kuponlarga tegmaydi**: shu paytda so'raganlar 1.6.0 qaytgach yana yozishi kerak.
 3. Yangi versiya qaytgach, admin aksiyaning kupon muddatini yo'qotilgan kunlarga uzaytiradi: berilgan kuponlar ham uzayadi.
 `COUPON_SECRET` hech qaysi qadamda o'zgarmaydi.
+
+**Smart Search'ni o'chirish:** `SMART_SEARCH` ni olib tashlang va Redeploy. Baza o'zgarmagan, tiklash kerak emas.
 
 1.3.0 dan 1.0.2 ga qaytilsa, `statDays` va `statReceipts` kolleksiyalari bazada qoladi va zarar qilmaydi (muddati tugab o'zi o'chadi).
 0.5.0 dan 0.4.0 ga qaytilsa, botda faqat `/start` va chatdagi menyu tugmasi ishlaydi, eski xabarlardagi tugmalar javob bermaydi.

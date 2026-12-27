@@ -11,6 +11,16 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-27 — Smart Search 2.0: our own Damerau-Levenshtein, only after the ordinary search found nothing
+Why: on 68 wished searches the ordinary search answers 17, the new one 58 and asks a right question for 8 more. On 116 unrelated words the only new guess is a question ("bosh" → BOSS). Fuse.js 0.3 found 52 and was wrong on 16. It needs no library, no change of the database and no extra query; a corrected search takes about 1.5 ms instead of 0.15 ms. The words come from the open stores that were just read, so a hidden store cannot appear. Below the certainty limits it only asks.
+Rejected: Fuse.js (more wrong answers), a search service or an AI model (money and another place for the visitors' texts; 24 stores), MongoDB Atlas Search (the free tests run without Atlas), saving the texts that found nothing (privacy: only counts are kept).
+Revisit when: there are several hundred stores or a catalogue of products.
+
+## 2026-12-27 — The suggestions of the home page have their own address and counter
+Why: the independent review showed that typing on the home page used up the 60 searches a minute of the whole Wi-Fi address. /api/suggest allows 300 a minute, counted in memory like the page views; /api/search keeps its limit.
+Rejected: a higher limit for every search (weaker protection of the shared counter).
+Revisit when: the suggestions make a noticeable load on the database.
+
 ## 2026-12-27 — 1.6.0 is released before the end of the grading, with the coupons switched off
 Why: the developer wrote "reliz qil" on 2026-12-27 at 17:58. This replaces "release after the grading" of the same day. The live site changes little: coupons stay off until `COUPONS` is set, so only the "Aksiyalar" tab of the Analytics page is new. Rollback: Vercel Instant Rollback to 1.4.0.
 Rejected: switching the coupons on in the same step (a phone as the cashier's camera has not been tried yet).

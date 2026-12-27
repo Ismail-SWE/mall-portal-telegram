@@ -8,6 +8,9 @@ that prevents it next time. Newest first.
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
 
+- 2026-12-27 — Mustaqil tekshiruv topdi: "to'y" so'zi apostrofsiz "toy" bo'lib, LEGO'ni taklif qilardi; "часы работы" esa soat do'konini → Rule: sinonim yoki taxmin qoidasi qo'shilganda aloqasiz, lekin o'xshash gaplar ham testga yoziladi.
+- 2026-12-27 — Mustaqil tekshiruv topdi: yozayotganda chiqadigan takliflar umumiy qidiruv limitini sarflab, boshqalarni ham to'xtatardi → Rule: o'zi yuboriladigan so'rovga foydalanuvchi bosadigan so'rovdan alohida limit beriladi.
+- 2026-12-27 — "Bunday mahsulot haqida ma'lumotimiz yo'q" deyilardi, aslida filtr xalaqit bergandi → Rule: bo'sh natija matni filtr tanlangan holatda ham tekshiriladi.
 - 2026-12-27 — Sinov buyruqlaridan bittasi xato berdi, qolganlari esa boshqa papkada (0.3.4) davom etdi va 404 chiqardi → Rule: ketma-ket buyruqlar `&&` bilan bog'lanadi va oxirida `/health` dagi versiya tekshiriladi.
 - 2026-12-27 — Mustaqil tekshiruv topdi: umumiy Wi-Fi'dagi bitta odam kirish sahifasini ko'p ochib, barcha kassalarni to'xtata olardi → Rule: har bir limitga "buni begona odam boshqaga qarshi ishlata oladimi?" deb qaraladi; tizimga kirganlar o'z raqami bo'yicha sanaladi.
 - 2026-12-27 — Kamera tugmasi ko'rinib turardi, lekin ustida ko'rinmas video yotgani uchun bosilmasdi; testlar yashil edi → Rule: har bir tugma haqiqiy brauzerda bosib ko'riladi, faqat rasmga qaralmaydi.
