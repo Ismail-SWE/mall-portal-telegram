@@ -13,7 +13,7 @@ taqdim etadi, rahbariyatga esa mijozlar ehtiyojlarini tahlil qilish va savdo mar
 - Telegram bot: https://t.me/MohirMall_bot
 - Repo: https://github.com/Ismail-SWE/mall-portal-telegram
 - Dizayn: [docs/design/README.md](docs/design/README.md)
-- Demo video (60 soniya): [docs/demo/mohir-mall-demo-1.4.0.mp4](docs/demo/mohir-mall-demo-1.4.0.mp4)
+- Demo video (60 soniya): https://youtu.be/tiI2n_Dwbv8 (asl fayl: [docs/demo/mohir-mall-demo-1.4.0.mp4](docs/demo/mohir-mall-demo-1.4.0.mp4))
 
 ## 3. Mening rolim va jarayon
 Loyihada mening rolim g'oyalarni shakllantirish, texnik va dizayn bo'yicha qarorlar qabul qilish, ishlab chiqish jarayonini boshqarish hamda natijalarni tekshirishdan iborat bo'ldi.

@@ -10,7 +10,7 @@
 <p align="center"><b>Holat:</b> 1.4.0 jonli: do'konlar katalogi, qidiruv, aksiyalar, interaktiv qavat xaritasi, Shopping Journey, shaxsiy tavsiyalar va Telegram bot, o'zbek va rus tilida; admin panel · <a href="#2-qism-dasturchilar-uchun">Dasturchilar uchun</a></p>
 
 <p align="center">
-  <a href="https://mall-portal-telegram.vercel.app/uz"><b>Jonli demo</b></a> · <a href="docs/demo/mohir-mall-demo-1.4.0.mp4"><b>▶ Demo video (60 soniya)</b></a> · Telegram: <a href="https://t.me/MohirMall_bot">@MohirMall_bot</a> (<code>/start</code>)
+  <a href="https://mall-portal-telegram.vercel.app/uz"><b>Jonli demo</b></a> · <a href="https://youtu.be/tiI2n_Dwbv8"><b>▶ Demo video (60 soniya)</b></a> · Telegram: <a href="https://t.me/MohirMall_bot">@MohirMall_bot</a> (<code>/start</code>)
 </p>
 
 > Bu README loyihaning **hozirgi** holatini aytadi. Yakuniy sinov natijalari va dalillari: [PRD 9.2](docs/PRD.md).
