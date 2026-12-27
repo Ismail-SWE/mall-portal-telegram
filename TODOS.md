@@ -1,6 +1,6 @@
 ## Now
-Phase 4 (Build), Stage 6: 1.4.0 is the version for the submission; results of the final check are in docs/PRD.md 9.2. Left: the submission form.
-Deadline: 2026-12-27 23:59 Tashkent.
+Phase 4 (Build), Stage 6: 1.4.0 is submitted and stays live until the grading is over.
+Next feature: digital coupons and promotion analytics (1.5.0 and 1.6.0). Audit, plan and screens are ready and wait for the developer's approval; no feature code yet.
 A 3D model of the building for Three.js is ready outside the repo (~/Desktop/mohir-mall-3d), not on the site.
 
 ## Open

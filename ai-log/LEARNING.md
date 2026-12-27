@@ -14,6 +14,38 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-27 — Ikki kassa, bitta kupon: atomik yangilash
+- **Faza / stage:** 3 (kuponlar rejasi)
+- **Qaror / vaziyat:** Kupon "holati faol bo'lsa, ishlatilgan deb belgila" degan bitta buyruq bilan ishlatiladi.
+- **Nega:** Avval o'qib, keyin yozsak, orada bo'sh lahza qoladi va ikki kassa ham "faol" deb o'qib ulguradi. Bitta buyruqda tekshirish va yozish bo'linmaydi.
+- **Muqobil:** Tranzaksiya: bir nechta hujjat birga o'zgarganda kerak (kupon berishda shunday). Bitta hujjatga u ortiqcha.
+- **Tekshiruv savoli:** Ikki kassir bitta kuponni bir vaqtda tasdiqlasa, nega "avval o'qib tekshir, keyin yoz" yetarli emas?
+- **Holat:** needs review
+
+## 2026-12-27 — Bir kishiga bitta, lekin raqamini saqlamasdan (HMAC)
+- **Faza / stage:** 3 (kuponlar rejasi)
+- **Qaror / vaziyat:** Bazada Telegram raqami emas, undan va kampaniyadan maxfiy kalit bilan olingan iz turishi taklif qilindi.
+- **Nega:** Bir odam har safar bir xil iz beradi, shuning uchun unique index ikkinchi kuponni to'xtatadi. Baza o'g'irlansa, kalitsiz raqamni tiklab bo'lmaydi.
+- **Muqobil:** Oddiy hash: Telegram raqamlari oson sanab chiqiladi, hammasini hash qilib solishtirsa, kimligi topiladi.
+- **Tekshiruv savoli:** Nega raqamni oddiy SHA-256 bilan yashirish yetarli emas?
+- **Holat:** needs review
+
+## 2026-12-27 — Kassir nega adminlar jadvalida emas
+- **Faza / stage:** 3 (kuponlar rejasi)
+- **Qaror / vaziyat:** Kassirlar uchun alohida jadval, alohida cookie va alohida manzil taklif qilindi.
+- **Nega:** Hozirgi tekshiruv faqat "admin bormi" deb so'raydi, rolini so'ramaydi. Bir jadvalda bo'lsa, bitta unutilgan tekshiruv kassirga butun panelni ochardi.
+- **Muqobil:** Bitta jadval va rollar: rollar ko'payganda qulay, lekin har sahifada rol tekshiruvi shart.
+- **Tekshiruv savoli:** Kassirning do'konini nega formadan emas, sessiyadan olamiz?
+- **Holat:** needs review
+
+## 2026-12-27 — QR ichidagi `#` va skrinshot
+- **Faza / stage:** 3 (kuponlar rejasi)
+- **Qaror / vaziyat:** QR o'zgarmaydi, kod havolada `#` dan keyin turadi, uni faqat tizimga kirgan kassir ishlata oladi.
+- **Nega:** `#` dan keyingi qismni brauzer serverga yubormaydi, kod jurnallarga tushmaydi. Skrinshotni to'sib bo'lmaydi, lekin kupon bir marta ishlagani uchun do'kon ikki marta chegirma bermaydi.
+- **Muqobil:** Har 30 soniyada yangilanadigan QR: skrinshot eskiradi, lekin kassada internet kerak va kodni qo'lda yozib bo'lmaydi.
+- **Tekshiruv savoli:** Skrinshot ikki do'stga ham yuborilsa va ikkalasi kassaga kelsa, nima bo'ladi?
+- **Holat:** needs review
+
 ## 2026-12-26 — Issiqlik xaritasi: rang nimaga nisbatan?
 - **Faza / stage:** 4 (1.4.0)
 - **Qaror / vaziyat:** Do'kon rangi butun savdo markazida eng ko'p tanlangan do'konga nisbatan olinadi, qat'iy songa nisbatan emas.
