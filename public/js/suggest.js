@@ -3,7 +3,6 @@
 import { makeHit } from "./store-hit.js";
 
 const LEAST = 2;
-const MOST = 4;
 const box = document.getElementById("suggest");
 const form = box.closest("form");
 const input = form.querySelector("input");
@@ -19,7 +18,6 @@ let request;
 if ("popover" in HTMLElement.prototype) {
   input.autocomplete = "off";
   input.setAttribute("aria-controls", "suggest");
-  input.setAttribute("aria-expanded", "false");
   input.addEventListener("input", () => {
     clearTimeout(timer);
     // An answer to the older text must not open the list for the newer one.
@@ -35,14 +33,15 @@ if ("popover" in HTMLElement.prototype) {
   addEventListener("resize", () => isOpen() && place());
 }
 
-const isOpen = () => input.getAttribute("aria-expanded") === "true";
+// The status line tells a screen reader that the list is there: aria-expanded is not allowed on a search field.
+const isOpen = () => "open" in box.dataset;
 
 async function ask() {
   request = new AbortController();
   const { signal } = request;
   try {
     const query = new URLSearchParams({ q: input.value.trim(), lang: document.documentElement.lang });
-    const response = await fetch(`/api/search?${query}`, { signal });
+    const response = await fetch(`/api/suggest?${query}`, { signal });
     if (!response.ok) throw new Error(`Search failed: ${response.status}`);
     const answer = await response.json();
     if (!signal.aborted) show(answer);
@@ -53,7 +52,7 @@ async function ask() {
 }
 
 function show({ stores, guess, category: more }) {
-  const shown = (stores.length > 0 ? stores : (guess?.maybe ?? [])).slice(0, MOST);
+  const shown = stores.length > 0 ? stores : (guess?.maybe ?? []);
   if (shown.length === 0) return close();
   word.hidden = !guess;
   word.textContent = guess ? guess.before + guess.text + guess.after : "";
@@ -65,7 +64,7 @@ function show({ stores, guess, category: more }) {
   }
   said.textContent = [word.textContent, said.dataset.text.replace("{n}", String(shown.length))].filter(Boolean).join(" ");
   if (!isOpen()) box.showPopover();
-  input.setAttribute("aria-expanded", "true");
+  box.dataset.open = "";
   place();
 }
 
@@ -75,7 +74,7 @@ function close() {
   said.textContent = "";
   if (!isOpen()) return;
   box.hidePopover();
-  input.setAttribute("aria-expanded", "false");
+  delete box.dataset.open;
 }
 
 // A popover stands above the page and is measured from its beginning, so it scrolls together with the field.

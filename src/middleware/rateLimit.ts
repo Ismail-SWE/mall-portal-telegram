@@ -67,6 +67,15 @@ export const limitVisits: RequestHandler = async (req, res, next) => {
   next();
 };
 
+// The list under the search field of the home page asks after every pause in the typing, and the visitors of the mall may share one
+// Wi-Fi address. With its own counter it cannot use up the searches of the catalogue. In memory, like the pages.
+const suggestions = new RateLimiterMemory({ points: 300, duration: 60, keyPrefix: "suggest" });
+
+export const limitSuggestions: RequestHandler = async (req, res, next) => {
+  await suggestions.consume(addressKey(req.ip ?? "unknown")).catch((error: unknown) => refuse(res, error));
+  next();
+};
+
 // Parcels of events have their own counters. The visitors of the mall may share one Wi-Fi address: their statistics must not use up
 // the pages of the limit above. The second counter is for all addresses together, so that a flood cannot keep the database busy.
 const parcels = new RateLimiterMemory({ points: 240, duration: 60, keyPrefix: "parcel" });

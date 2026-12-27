@@ -135,11 +135,11 @@ function searched({ q, meaning }) {
 // What Smart Search offered was used: its word, or one of the stores that it showed. Once for each word.
 const HINT = "stats:hint";
 let hinted = null;
-function hint(link) {
+function hint(link, { ctrlKey, metaKey, shiftKey }) {
   const word = document.querySelector("[data-guess]:not([hidden]) [data-word]");
   if (!word || !link.closest("[data-guess], #results .cards")) return;
-  // The page of that word opens with a search of its own, which nobody has typed.
-  if (link === word && !silent()) keep("sessionStorage", HINT, "1");
+  // The page of that word opens with a search of its own, which nobody has typed. A new tab would not see the mark.
+  if (link === word && !(ctrlKey || metaKey || shiftKey) && !silent()) keep("sessionStorage", HINT, "1");
   if (hinted === word.textContent) return;
   hinted = word.textContent;
   add({ type: "hint" });
@@ -241,7 +241,7 @@ document.addEventListener(
     }
     if (!link) return;
     const href = link.getAttribute("href") ?? "";
-    hint(link);
+    hint(link, event);
     const promotion = link.closest("[data-promotion]");
     if (promotion) add({ type: "promotion", act: "opened", id: promotion.dataset.promotion });
 

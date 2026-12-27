@@ -46,7 +46,7 @@ describe("answer: spelling", () => {
     ["nkie", ["nike"], "Nike"],
     ["guci", ["gucci"], "Gucci"],
     ["гучи", ["gucci"], "Gucci"],
-    ["нйак", ["nike"], "найк"],
+    ["нйак", ["nike"], "Nike"],
     // A curtain. The visitor may mean it, so we ask.
     ["parda", ["prada"], "Prada"],
     ["прадо", ["prada"], "Prada"],
@@ -81,6 +81,38 @@ describe("answer: endings, synonyms, several words", () => {
 
   it("every synonym leads to a store: a line in synonyms.ts that finds nothing is a mistake", () => {
     for (const [typed, word] of SYNONYMS) expect(find(typed).stores.length, `${typed} → ${word}`).toBeGreaterThan(0);
+  });
+
+  it.each([
+    ["gucchi", "Gucci"],
+    ["blekberi", "BlackBerry"],
+    ["naik", "Nike"],
+    ["chiko", "Chicco"],
+    ["есть ли у вас макс мара", "Max Mara"],
+    ["adidasda chegirma", "Adidas"],
+  ])("%s: a brand is shown as the store writes it", (q, text) => {
+    expect(find(q).text).toBe(text);
+  });
+
+  it("two wishes that we have both of are both answered", () => {
+    expect(find("nike adidas")).toEqual({ stores: ["nike", "adidas"], text: undefined, maybe: [] });
+    expect(find("sumka va tufli").stores).toEqual(["gucci", "prada", "ecco"]);
+    expect(find("nkie adidas")).toEqual({ stores: [], text: "Nike Adidas", maybe: ["nike", "adidas"] });
+    // The brand is the wish, the thing only describes it.
+    expect(find("parfum chanel")).toEqual({ stores: [], text: "Chanel", maybe: ["chanel"] });
+  });
+
+  it.each(["to'y", "той", "плата", "плату", "часы работы", "soat nechada ochiladi", "ayollar hojatxonasi", "детская площадка", "мужская куртка"])("%s is about something else", (q) => {
+    expect(find(q)).toEqual({ stores: [], text: undefined, maybe: [] });
+  });
+
+  it("платья finds платье", () => {
+    expect(find("платья").stores).toEqual(slugs(rankStores(demoStores, "платье", "uz")));
+  });
+
+  it("a store without keywords does not break the search", () => {
+    const { keywords: _none, ...bare } = demoStores[0]!;
+    expect(slugs(answer([bare as (typeof demoStores)[0], ...demoStores.slice(1)], "adiddas", "uz").stores)).toEqual(["adidas"]);
   });
 
   it("asks only about the part that is known and does not promise the rest", () => {

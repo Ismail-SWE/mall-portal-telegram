@@ -15,7 +15,8 @@ const GROUPS: Record<string, string[]> = {
   shokolad: ["chocolate"],
   shirinliklar: ["сладкое", "конфетки", "sweets"],
   tort: ["cake", "пирог", "pirog"],
-  "o'yinchoq": ["игрушка", "toy", "toys"],
+  // No "toy": without its apostrophe it is to'y, a wedding.
+  "o'yinchoq": ["игрушка", "toys"],
   soat: ["часы", "chasi", "watch"],
   hamyon: ["кошелек", "кошелёк", "koshelek", "wallet"],
   kamar: ["belt", "пояс"],

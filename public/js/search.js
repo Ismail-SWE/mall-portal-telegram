@@ -56,7 +56,13 @@ function show(stores, filters, guess) {
   list.dispatchEvent(new CustomEvent("stores:shown", { bubbles: true }));
   count.textContent = stores.length;
   results.querySelector("[data-empty]").hidden = stores.length > 0 || Boolean(guess);
-  if (guessBox) showGuess(guess);
+  if (guessBox) {
+    showGuess(guess);
+    // A chosen category or floor may be the reason that nothing was found.
+    const narrowed = filters.has("category") || filters.has("floor");
+    results.querySelector("[data-narrowed]").hidden = !narrowed;
+    results.querySelector("[data-unknown]").hidden = narrowed;
+  }
   results.querySelector("[data-clear]").hidden = filters.size === 0;
 
   const query = filters.size ? `?${filters}` : "";

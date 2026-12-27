@@ -63,10 +63,10 @@ export async function loadStores({ category, floor }: Pick<Search, "category" | 
     ...(categoryDoc && { categoryId: categoryDoc._id }),
     ...(floorDoc && { floorId: floorDoc._id }),
   })
-    .populate<{ categoryId: { _id: Types.ObjectId; slug: string; name: Text } }>({
+    .populate<{ categoryId: { _id: Types.ObjectId; slug: string; name: Text; isActive?: boolean } }>({
       path: "categoryId",
       model: Category,
-      select: "slug name",
+      select: "slug name isActive",
     })
     .populate<{ floorId: { _id: Types.ObjectId; number: number; name: Text } }>({
       path: "floorId",

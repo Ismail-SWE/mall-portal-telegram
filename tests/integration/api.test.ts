@@ -4,6 +4,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 import { seedDemo } from "../../scripts/seed-lib.js";
 import { createApp } from "../../src/app.js";
 import { connectDb } from "../../src/db.js";
+import { Category } from "../../src/models/index.js";
 import { startTestDb } from "../helpers/db.js";
 
 let app: ReturnType<typeof createApp>;
@@ -181,6 +182,33 @@ describe("Smart Search on the catalogue page", () => {
     expect(isHidden(right)).toBe(true);
     expect(emptyIsHidden(right)).toBe(true);
     expect((await get("/api/search?q=krossovka")).body.guess).toBeUndefined();
+  });
+
+  it("blames the filter, not the mall, when a filter is chosen", async () => {
+    const { text } = await get("/uz/stores?q=gucci&category=shoes");
+    expect(text).toContain("<p data-narrowed>");
+    expect(text).toContain("<div data-unknown hidden>");
+    expect((await get("/uz/stores?q=noutbuk")).text).toContain("<p data-narrowed hidden>");
+  });
+
+  it("the list of the home page has its own counter and does not use up the searches", async () => {
+    const { body } = await get("/api/suggest?q=krasovka");
+    expect(body.guess.text).toBe("krossovka");
+    expect(body.category.url).toBe("/uz/stores?category=shoes");
+    expect(body.meaning).toBeUndefined();
+    expect(new Set(await sendMany(60, "/api/suggest?q=nike"))).toEqual(new Set([200]));
+    expect((await get("/api/search?q=nike")).status).toBe(200);
+    expect(new Set(await sendMany(240, "/api/suggest"))).toContain(429);
+  });
+
+  it("does not offer a hidden category, and is closed while Smart Search is off", async () => {
+    await Category.updateOne({ slug: "shoes" }, { isActive: false });
+    const { body } = await get("/api/suggest?q=krasovka");
+    await Category.updateOne({ slug: "shoes" }, { isActive: true });
+    expect(body.stores).toHaveLength(2);
+    expect(body.category).toBeUndefined();
+    delete process.env.SMART_SEARCH;
+    expect((await get("/api/suggest?q=nike")).status).toBe(404);
   });
 
   it("a hostile text comes back only escaped", async () => {

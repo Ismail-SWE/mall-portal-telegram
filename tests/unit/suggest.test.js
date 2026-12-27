@@ -43,11 +43,11 @@ it("asks once after a pause, and not for one letter", async () => {
   }
   await vi.advanceTimersByTimeAsync(400);
   expect(fetch).toHaveBeenCalledTimes(1);
-  expect(fetch.mock.calls[0][0]).toBe("/api/search?q=kras&lang=uz");
+  expect(fetch.mock.calls[0][0]).toBe("/api/suggest?q=kras&lang=uz");
 });
 
-it("shows the word, four stores at most and the category", async () => {
-  answer.stores = ["a", "b", "c", "d", "e"].map(store);
+it("shows the word, the stores and the category", async () => {
+  answer.stores = ["a", "b", "c", "d"].map(store);
   await type("krasovka");
   expect(isOpen).toBe(true);
   expect($("[data-word]").textContent).toBe("Balki siz krossovka demoqchidirsiz?");
@@ -89,7 +89,7 @@ it("closes when somewhere else is tapped", async () => {
   // The scripts of the tests above still listen on this document, so only this field is asked.
   await type("krasovka");
   $("ul a").dispatchEvent(new Event("pointerdown", { bubbles: true }));
-  expect($("input").getAttribute("aria-expanded")).toBe("true");
+  expect("open" in $("#suggest").dataset).toBe(true);
   $("#outside").dispatchEvent(new Event("pointerdown", { bubbles: true }));
-  expect($("input").getAttribute("aria-expanded")).toBe("false");
+  expect("open" in $("#suggest").dataset).toBe(false);
 });

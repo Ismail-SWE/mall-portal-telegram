@@ -51,6 +51,8 @@ export const showStores: RequestHandler = async (req, res) => {
     floors: floors.map((item) => ({ value: item.number, name: item.name[lang], selected: item.number === floor })),
     stores: storeCards(stores, promotions, lang),
     smart: smartSearchOn(),
+    // A chosen category or floor may be the reason that nothing was found.
+    narrowed: Boolean(category || floor !== undefined),
     // The empty places are filled in by search.js.
     guess: guess ?? { maybe: [] },
     nothing: stores.length === 0 && !guess,
@@ -65,13 +67,24 @@ export const searchApi: RequestHandler = async (req, res) => {
   const { q, category, floor, lang } = searchQuery.parse(req.query);
   const [found, promotions] = await Promise.all([findStores({ q, category, floor, lang }), findActivePromotions()]);
   const { stores } = found;
-  // For the list under the search field of the home page: where to look further.
-  const further = smartSearchOn() && q ? (stores[0] ?? found.maybe[0])?.categoryId : undefined;
   res.set("Cache-Control", "no-store").json({
     stores: storeCards(stores, promotions, lang),
     guess: guessView(found, promotions, lang),
-    category: further && { name: further.name[lang], url: `/${lang}/stores?category=${further.slug}` },
     ...(q && statsOn() && { meaning: meaningOfFound(q, found) }),
+  });
+};
+
+// The list under the search field of the home page: a few stores and the category where one can look further. Not a search for the statistics.
+const MAX_SUGGESTIONS = 4;
+
+export const suggestApi: RequestHandler = async (req, res) => {
+  const { q, lang } = searchQuery.parse(req.query);
+  const [found, promotions] = q ? await Promise.all([findStores({ q, lang }), findActivePromotions()]) : [{ stores: [], maybe: [] }, []];
+  const further = (found.stores[0] ?? found.maybe[0])?.categoryId;
+  res.set("Cache-Control", "no-store").json({
+    stores: storeCards(found.stores.slice(0, MAX_SUGGESTIONS), promotions, lang),
+    guess: guessView(found, promotions, lang),
+    category: further?.isActive ? { name: further.name[lang], url: `/${lang}/stores?category=${further.slug}` } : undefined,
   });
 };
 
