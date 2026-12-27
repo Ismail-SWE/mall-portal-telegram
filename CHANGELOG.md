@@ -17,6 +17,12 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-27 — The title of the promotions on its own line (1.8.5)
+Source: Khusniddin, 2026-12-27 ("teng bo'lib qolibdi, biroz pastroq degandim, keyingi satrdan yozganga o'xshab")
+
+### Changed
+- On a computer the title stands under the switch again, on its own line, with little space around it.
+
 ## 2026-12-27 — Less empty space above the promotions (1.8.4)
 Source: Khusniddin, 2026-12-27 ("orasi juda katta ochiq, pasdagilarni tepaga biroz ko'tar, ekranimda ostki qismi sig'may qolyabdi")
 

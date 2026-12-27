@@ -1,5 +1,5 @@
 ## Now
-Phase 4 (Build): 1.8.0 (Smart Search 2.0) is released on 2026-12-27 at the developer's word; 1.8.1 (a sign on the map), 1.8.2 (the header), 1.8.3 (short instructions) and 1.8.4 (the promotions page) are small changes of the design.
+Phase 4 (Build): 1.8.0 (Smart Search 2.0) is released on 2026-12-27 at the developer's word; 1.8.1 (a sign on the map), 1.8.2 (the header), 1.8.3 (short instructions) and 1.8.4-1.8.5 (the promotions page) are small changes of the design.
 The coupons (1.6.0), QR navigation (1.7.0) and Smart Search are switched on on the live site (checked on 2026-12-27 at 22:03).
 Next: print the QR signs from /admin/qr of the live site (a live code was scanned in the live bot on 2026-12-27).
 
@@ -23,6 +23,7 @@ Next: print the QR signs from /admin/qr of the live site (a live code was scanne
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] The title of the promotions under the switch again (1.8.5)
 - [x] Less empty space above the promotions (1.8.4)
 - [x] Short instructions: the QR sentence on the map, the steps of a coupon in Telegram (1.8.3)
 - [x] The admin link in the header and the UZ | RU switch (1.8.2)
