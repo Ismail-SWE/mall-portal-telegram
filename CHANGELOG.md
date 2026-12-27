@@ -17,6 +17,13 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-27 — The admin link at the top and a UZ | RU switch (1.8.2)
+Source: Khusniddin, 2026-12-27 ("Admin panelini eng yuqoriga qo'yish kerak tillar oldiga, va tillarni ham chiroyli dizayn bilan toggle")
+
+### Changed
+- The link to the admin panel stands in the header of the home page, before the languages, not in the footer.
+- The language is a UZ | RU switch: both languages are visible and the green half shows the current one.
+
 ## 2026-12-27 — A clearer sign on the button "I am here" (1.8.1)
 Source: Khusniddin, 2026-12-27 ("yanada yaxshiroq dizayn qil, balki QR ga o'xshatib")
 

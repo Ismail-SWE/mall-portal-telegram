@@ -1,10 +1,9 @@
 ## Now
-Phase 4 (Build): 1.8.0 (Smart Search 2.0) is released on 2026-12-27 at the developer's word; 1.8.1 is a small change of a sign on the map.
+Phase 4 (Build): 1.8.0 (Smart Search 2.0) is released on 2026-12-27 at the developer's word; 1.8.1 (a sign on the map) and 1.8.2 (the header) are small changes of the design.
 The coupons (1.6.0), QR navigation (1.7.0) and Smart Search are switched on on the live site (checked on 2026-12-27 at 22:03).
 Next: print the QR signs from /admin/qr of the live site (a live code was scanned in the live bot on 2026-12-27).
 
 ## Open
-- [ ] Next release: the admin link in the header and the UZ | RU switch (built, waits for the word of the developer)
 - [ ] Stage 6: try the rollback on Vercel after the next release and write the result into docs/DEPLOY.md
 - [ ] Delete public/img/photos/promo-lego*.webp (the LEGO promotion is hidden since 0.3.0)
 - [ ] Later: picture upload for the admin (Vercel Blob)
@@ -24,6 +23,7 @@ Next: print the QR signs from /admin/qr of the live site (a live code was scanne
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] The admin link in the header and the UZ | RU switch (1.8.2)
 - [x] A clearer sign on the button "I am here" (1.8.1)
 - [x] QR navigation is switched on on the live site; a live code scanned in the live bot (1.7.0)
 - [x] Smart Search switched on on the live site, checked there and in the bot (1.8.0)
