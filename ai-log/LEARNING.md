@@ -627,7 +627,8 @@
 - **Nega:** Brauzer cookie'ni o'zi qo'shib yuboradi. Himoya bo'lmasa, siz kirib turganingizda begona sahifa yashirin forma bilan do'konni o'chirib yuborishi mumkin edi. U tokenni bilmaydi.
 - **Muqobil:** Faqat `SameSite` cookie: yaxshi, lekin bitta himoya qatlami.
 - **Tekshiruv savoli:** Begona sayt cookie'ni ishlata olsa ham, nega tokenni bila olmaydi?
-- **Holat:** needs review
+- **Javob (2026-12-27, so'zma-so'z):** avval "bilmayman"; tushuntirishdan keyin: "Chunki cookie'ni brauzer o'zi qo'shib yuborishi mumkin, tokenni esa begona sayt bizning saytimizdan o'qib ololmaydi. Shunga qo'shimcha himoya sifatida token ham ishlatganmiz."
+- **Holat:** understood (tushuntirishdan keyin)
 
 ## 2026-12-26 — Osilib qolgan baza va kechikkan xato
 - **Faza / stage:** 4 (Stage 5)
