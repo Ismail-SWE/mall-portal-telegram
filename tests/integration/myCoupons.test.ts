@@ -5,6 +5,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vites
 import { seedDemo } from "../../scripts/seed-lib.js";
 import { createApp } from "../../src/app.js";
 import { type BotContext, createBot } from "../../src/bot/bot.js";
+import { messages } from "../../src/i18n/index.js";
 import { connectDb } from "../../src/db.js";
 import { Coupon, CouponCampaign, CouponHolder, StatDay, Store } from "../../src/models/index.js";
 import { redeemCoupon } from "../../src/services/couponService.js";
@@ -123,6 +124,20 @@ describe("the pages", () => {
     expect(page.headers["x-robots-tag"]).toBe("noindex");
     expect(page.text).toContain(`?start&#x3D;c_${id}`);
     expect((await request(app).get('/uz/coupons?promotion="><script>')).text).toContain("?start&#x3D;coupons");
+    // The steps are for who has not chosen a promotion yet: with one the bot gives the coupon at once.
+    expect(page.text).not.toContain("coupon-steps");
+    expect((await request(app).get("/uz/coupons")).text).toContain("coupon-steps");
+  });
+
+  it("the steps name the buttons as the bot writes them", () => {
+    for (const { coupons, bot } of [messages.uz, messages.ru]) {
+      const [open, promotions, get, qr, mine] = coupons.steps;
+      expect(open).toContain(`«${coupons.open}»`);
+      expect(promotions).toContain(`«🎁 ${bot.promotions}»`);
+      expect(get).toContain(`«🎟️ ${bot.coupons.get.split(":")[0]}»`);
+      expect(qr).toContain(`«🎟️ ${bot.coupons.open}»`);
+      expect(mine).toContain(`«🎟️ ${bot.coupons.button}»`);
+    }
   });
 
   it("disappear with the switch; with redeem only new coupons do", async () => {

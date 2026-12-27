@@ -151,6 +151,15 @@
   display: none;
 }
 
+/* On a computer there is no button for the scanner, so a sentence says where the scanner is. */
+.map-note .map-phone {
+  flex: 2 1 12rem;
+}
+
+.map-scan:not([hidden]) + .map-phone {
+  display: none;
+}
+
 .qr-note {
   padding: 0.5rem 0.25rem;
   font-size: 0.875rem;

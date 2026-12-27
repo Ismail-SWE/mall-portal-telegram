@@ -5,8 +5,15 @@
 <div id="coupons" data-lang="{{lang}}" data-old="{{t.coupons.old}}" data-reopen="{{t.coupons.reopen}}" data-failed="{{t.coupons.failed}}" data-again="{{t.coupons.again}}"
   data-none="{{t.coupons.none}}" data-over="{{t.coupons.over}}" data-deleted="{{t.coupons.deleted}}">
   <section class="panel coupon-door">
+    {{#if chosen}}
     <h2>{{t.coupons.inTelegram}}</h2>
     <p>{{t.coupons.inTelegramText}}</p>
+    {{else}}
+    <h2>{{t.coupons.howTo}}</h2>
+    <ol class="coupon-steps">
+      {{#each t.coupons.steps}}<li>{{this}}</li>{{/each}}
+    </ol>
+    {{/if}}
     {{#if botUrl}}<a class="button button-main" href="{{botUrl}}" rel="noopener" data-bot>{{> icon id="telegram"}}{{t.coupons.open}}</a>{{/if}}
     <p class="muted">{{t.coupons.privacy}}</p>
   </section>

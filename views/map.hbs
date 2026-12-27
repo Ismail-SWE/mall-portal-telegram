@@ -27,7 +27,7 @@
         </nav>
       </div>
       <div role="status">
-        <p class="map-note" data-note="pick"{{#unless picking}} hidden{{/unless}}><span>{{t.map.pick}}</span> {{#if qrNav}}<button class="map-scan" type="button" data-scan hidden><i class="qr-eye"></i>{{t.qr.scan}}</button> {{/if}}<a href="{{cancelUrl}}">{{t.map.cancel}}</a></p>
+        <p class="map-note" data-note="pick"{{#unless picking}} hidden{{/unless}}><span>{{t.map.pick}}</span> {{#if qrNav}}<button class="map-scan" type="button" data-scan hidden><i class="qr-eye"></i>{{t.qr.scan}}</button> <span class="map-phone">{{t.qr.phoneHint}}</span> {{/if}}<a href="{{cancelUrl}}">{{t.map.cancel}}</a></p>
         <p class="map-note" data-note="change" data-text="{{change.template}}" data-halls="{{change.halls}}"{{#if change.hidden}} hidden{{/if}}><span>{{change.text}}</span> <a href="{{change.url}}">{{change.link}}</a></p>
       </div>
       <div class="map-view">

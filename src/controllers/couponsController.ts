@@ -17,6 +17,8 @@ const clock = new Intl.DateTimeFormat("ru", { timeStyle: "short", timeZone: "Asi
 export const showCoupons: RequestHandler = (req, res) => {
   const t = res.locals.t as (typeof messages)["uz"];
   const promotion = String(req.query.promotion ?? "");
+  // With a chosen promotion the bot gives the coupon at once; without one the page explains the way to it.
+  const chosen = OBJECT_ID.test(promotion);
   const bot = res.locals.mallTelegram as string | undefined;
   res.set("X-Robots-Tag", "noindex").render("coupons", {
     title: `${t.coupons.title} | ${t.site.name}`,
@@ -24,7 +26,8 @@ export const showCoupons: RequestHandler = (req, res) => {
     links: null,
     mine: true,
     bot,
-    botUrl: bot && `${bot}?start=${OBJECT_ID.test(promotion) ? `c_${promotion}` : "coupons"}`,
+    chosen,
+    botUrl: bot && `${bot}?start=${chosen ? `c_${promotion}` : "coupons"}`,
   });
 };
 

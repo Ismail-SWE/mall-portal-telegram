@@ -282,6 +282,7 @@
     "updated": "Yo'l yangilandi. Borilgan do'konlar saqlandi: {n}",
     "unknown": "Bu QR kod nuqtasi topilmadi. Joyingizni quyidan tanlang.",
     "scan": "QR kodni skanerlash",
+    "phoneHint": "Telefonda bo'lsangiz, qayerdaligingizni bilish uchun devordagi QR kodni skanerlang.",
     "camera": "Telefon kamerasini devordagi «Siz shu yerdasiz» belgisiga qarating.",
     "orList": "Yoki joyni ro'yxatdan tanlang",
     "store": "Yonimdagi do'konni xaritada ko'rsataman",
@@ -567,6 +568,14 @@
     "close": "Yopish",
     "inTelegram": "Kupon Telegram'da saqlanadi",
     "inTelegramText": "Ro'yxatdan o'tish shart emas. Botda «Boshlash» (Start) tugmasini bossangiz, kupon shu zahoti keladi va uni istalgan payt qayta ochasiz.",
+    "howTo": "Telegram'da kupon olish",
+    "steps": [
+      "«Telegram'da ochish» ni, keyin botda «Boshlash» (Start) ni bosing.",
+      "Botda «🎁 Aksiyalar» tugmasini bosing.",
+      "Yoqqan aksiyaning «🎟️ Kupon» tugmasini bosing: kupon shu zahoti keladi.",
+      "To'lovdan oldin «🎟️ QR kodni ochish» ni bosib, kodni kassirga ko'rsating.",
+      "Olgan kuponlaringiz bot menyusidagi «🎟️ Kuponlarim» da turadi."
+    ],
     "privacy": "Har kishiga bitta. Ismingiz va telefoningiz so'ralmaydi.",
     "active": "Faol",
     "history": "Tarix",

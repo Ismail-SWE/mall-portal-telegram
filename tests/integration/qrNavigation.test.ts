@@ -169,8 +169,9 @@ it("the button of the map has the scanner, only while the feature is on", async 
   expect(html.match(/class="map-here"/g)).toHaveLength(1);
   expect(html).not.toContain("qr-chip");
   expect(html).toMatch(/data-scan hidden/);
+  expect(html).toContain("map-phone");
   expect(html).toContain('id="camera"');
-  expect(await map(createApp())).not.toMatch(/data-scan|qr\.css|id="camera"/);
+  expect(await map(createApp())).not.toMatch(/data-scan|map-phone|qr\.css|id="camera"/);
   // The journey begins at the same place; without the feature it would not know it.
   for (const at of ["1-03", "z-1-03", "r-1-bank"]) {
     expect(await map(app, `?at=${at}`)).toContain(`href="/ru/journey?at=${at}"`);
