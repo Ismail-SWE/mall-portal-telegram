@@ -3,6 +3,7 @@
 <form class="journey-choose" action="{{start}}" data-max="{{max}}" data-chosen="{{t.journey.chosen}}" data-nothing="{{t.journey.nothing}}">
   {{#if done}}<input type="hidden" name="done" value="{{done}}">{{/if}}
   {{#if from}}<input type="hidden" name="from" value="{{from}}">{{/if}}
+  {{#if at}}<input type="hidden" name="at" value="{{at}}">{{/if}}
   {{#each groups}}
   <fieldset>
     <legend>{{> icon id=icon}}{{name}}</legend>

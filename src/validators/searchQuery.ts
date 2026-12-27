@@ -38,6 +38,11 @@ export const journeyQuery = z.object({
   done: slugs,
   from: z.enum(["1", "2"]).optional().catch(undefined),
   floor,
+  // The place that the visitor has marked: a QR code ("1-03") or a store beside them ("z-1-02"). An impossible one becomes "": the page
+  // then says that there is no such place.
+  at: z.string().regex(/^(\d-\d{2}|z-\d-\d{2})$/).optional().catch(""),
+  // Asking for that place: "1" the list of the codes, "map" a store in the drawing.
+  where: z.enum(["1", "map"]).optional().catch(undefined),
   // edit: choose the stores again; end: the visitor finished the journey.
   edit: z.literal("1").optional().catch(undefined),
   end: z.literal("1").optional().catch(undefined),

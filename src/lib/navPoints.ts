@@ -4,14 +4,24 @@ import { type FloorKey, type Point, passages, type Shape, starts } from "./floor
 // never get another place. The names are texts in "qr.points" of the language files.
 // They stand here and not in the database, because they belong to the drawing: beside a wrong number the way would go through a wall.
 // ASSUMPTION: chosen for the demo plan, the client has not sent a real one.
-type NavPoint = { id: string; floor: FloorKey; spot: Record<Shape, Point> };
+// "spot" is where the ways begin; "mark" is where the sign of the place is drawn, so that it covers no text and no number.
+type NavPoint = { id: string; floor: FloorKey; spot: Record<Shape, Point>; mark: Record<Shape, Point> };
 
-const beside = (id: string, floor: FloorKey, place: FloorKey, side: 0 | 1): NavPoint => ({ id, floor, spot: { wide: starts.wide[place][side], phone: starts.phone[place][side] } });
-const entrance = (id: string, side: 0 | 1) => beside(id, "floor-1", "floor-1", side);
+const moved = ({ x, y }: Point, right: number, down: number) => ({ x: x + right, y: y + down });
+const entrance = (id: string, side: 0 | 1): NavPoint => {
+  const [wide, phone] = [starts.wide["floor-1"][side], starts.phone["floor-1"][side]];
+  return { id, floor: "floor-1", spot: { wide, phone }, mark: { wide, phone: moved(phone, 0, -42) } };
+};
 // The escalators and the lift stand at the same place on both floors.
-const hall = (id: string, floor: FloorKey, side: 0 | 1) => beside(id, floor, "floor-2", side);
+const hall = (id: string, floor: FloorKey, side: 0 | 1): NavPoint => {
+  const [wide, phone] = [starts.wide["floor-2"][side], starts.phone["floor-2"][side]];
+  return { id, floor, spot: { wide, phone }, mark: { wide: moved(wide, 0, 42), phone: moved(phone, side ? -48 : 48, 0) } };
+};
 // In the middle of the upper passage: in front of the bank, upstairs in front of the playground.
-const corridor = (id: string, floor: FloorKey): NavPoint => ({ id, floor, spot: { wide: { x: 1000, y: passages.wide.across[0]! }, phone: { x: 622, y: passages.phone.across[0]! } } });
+const corridor = (id: string, floor: FloorKey): NavPoint => {
+  const spot = { wide: { x: 1000, y: passages.wide.across[0]! }, phone: { x: 622, y: passages.phone.across[0]! } };
+  return { id, floor, spot, mark: spot };
+};
 
 export const navPoints: readonly NavPoint[] = [
   entrance("1-01", 0),

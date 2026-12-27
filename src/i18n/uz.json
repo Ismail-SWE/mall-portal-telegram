@@ -258,7 +258,7 @@
     "updated": "Yo'l yangilandi. Borilgan do'konlar saqlandi: {n}",
     "unknown": "Bu QR kod nuqtasi topilmadi. Joyingizni quyidan tanlang.",
     "scan": "QR kodni skanerlash",
-    "camera": "Yoki telefon kamerasini devordagi «Siz shu yerdasiz» belgisiga qarating.",
+    "camera": "Telefon kamerasini devordagi «Siz shu yerdasiz» belgisiga qarating.",
     "orList": "Yoki joyni ro'yxatdan tanlang",
     "store": "Yonimdagi do'konni xaritada ko'rsataman",
     "pointing": "Yoningizdagi do'konni bosing",

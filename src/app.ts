@@ -7,7 +7,8 @@ import { botRouter } from "./routes/bot.js";
 import { errorHandler, notFound } from "./middleware/errors.js";
 import { setLanguage } from "./middleware/language.js";
 import { limitVisits } from "./middleware/rateLimit.js";
-import { statsOn } from "./config/env.js";
+import { qrNavOn, statsOn } from "./config/env.js";
+import { openPoint } from "./controllers/qrController.js";
 import { FOR_YOU, JOURNEY } from "./lib/features.js";
 import { inlineScripts } from "./lib/inlineScripts.js";
 import { styles } from "./lib/styles.js";
@@ -39,6 +40,7 @@ export function createApp(extraRoutes?: Router) {
   app.locals.journey = JOURNEY;
   app.locals.forYou = FOR_YOU;
   app.locals.stats = statsOn();
+  app.locals.qrNav = qrNavOn();
   // Part of the address of the style file.
   app.locals.assets = assets;
   app.locals.styles = styles;
@@ -66,6 +68,7 @@ export function createApp(extraRoutes?: Router) {
     const lang = req.acceptsLanguages("uz", "ru") || "uz";
     res.vary("Accept-Language").redirect(302, `/${lang}`);
   });
+  app.get("/q/:id", openPoint);
   app.use("/uz", publicRouter);
   app.use("/ru", publicRouter);
 

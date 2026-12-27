@@ -2,11 +2,12 @@
 <p data-resume hidden><a class="button" href="{{start}}">{{t.journey.resume}}</a></p>
 <div class="map journey-map" id="map">
   <div class="map-frame">
-    {{#if floors}}{{> journey-bar}}{{else if entrances}}{{> journey-bar}}{{/if}}
+    {{#if floors}}{{> journey-bar}}{{else if entrances}}{{> journey-bar}}{{else if place}}{{> journey-bar}}{{/if}}
     <div class="map-view">{{#each drawings}}{{> journey-plan}}{{/each}}</div>
-    <p class="map-legend muted"><span class="legend-route">{{t.journey.legendNext}}</span><span class="legend-rest">{{t.journey.legendRest}}</span></p>
+    {{#if next}}<p class="map-legend muted"><span class="legend-route">{{t.journey.legendNext}}</span><span class="legend-rest">{{t.journey.legendRest}}</span></p>{{/if}}
   </div>
 
+  {{#if next}}
   <section class="journey-next" aria-live="polite">
     <span class="journey-number" aria-hidden="true">{{next.number}}</span>
     <div>
@@ -35,4 +36,16 @@
     <a class="button" href="{{editUrl}}">{{t.journey.add}}</a>
     <p class="journey-ways"><a class="back" href="{{endUrl}}" data-end>{{t.journey.finish}}</a><a class="back" href="{{start}}" data-end>{{t.journey.cancel}}</a></p>
   </section>
+  {{else}}
+  {{!-- Only the place is known: now the stores. --}}
+  <section class="journey-next" aria-live="polite">
+    <i class="qr-eye qr-eye-large"></i>
+    <div>
+      <p class="muted">{{place.floor}}</p>
+      <h2 tabindex="-1">{{place.name}}</h2>
+    </div>
+    <a class="button button-main" href="{{chooseUrl}}" data-step>{{t.qr.go}}</a>
+  </section>
+  <p class="qr-note muted">{{t.qr.note}}</p>
+  {{/if}}
 </div>
