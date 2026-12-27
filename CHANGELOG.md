@@ -17,6 +17,13 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-27 — Short instructions on the map and for coupons (1.8.3)
+Source: Khusniddin, 2026-12-27 ("devordagi qrni skanerlaysiz degan yozuv chiqsin va kupon bo'limida telegramda qanday qilib kupon olish ketma ketligi yozilsin")
+
+### Added
+- On a computer, "I am here" also says that a phone can scan the QR code on the wall. On a phone the scan button stands there as before.
+- The page "My coupons" lists the five steps of taking a coupon in Telegram, with the names of the buttons as the bot shows them.
+
 ## 2026-12-27 — The admin link at the top and a UZ | RU switch (1.8.2)
 Source: Khusniddin, 2026-12-27 ("Admin panelini eng yuqoriga qo'yish kerak tillar oldiga, va tillarni ham chiroyli dizayn bilan toggle")
 
