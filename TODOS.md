@@ -1,7 +1,7 @@
 ## Now
 Phase 4 (Build): 1.8.0 (Smart Search 2.0) is released on 2026-12-27 at the developer's word.
-The coupons (1.6.0) are on on the live site; Smart Search and QR navigation stay off until SMART_SEARCH and QR_NAV are set on Vercel (docs/DEPLOY.md).
-Next: switch Smart Search on and try it live; then Telegram's own scanner and QR navigation.
+The coupons (1.6.0) and Smart Search are on on the live site; QR navigation stays off until QR_NAV is set on Vercel (docs/DEPLOY.md).
+Next: try Smart Search in the bot on a phone; then Telegram's own scanner and QR navigation.
 
 ## Open
 - [ ] Stage 6: try the rollback on Vercel after the next release and write the result into docs/DEPLOY.md
@@ -13,7 +13,7 @@ Next: switch Smart Search on and try it live; then Telegram's own scanner and QR
 - [ ] After the live pictures are updated: delete public/img/demo/ and the old storefronts in public/img/3d/ (keep mall.webp)
 - [ ] Decide with the developer whether and where the 3D building model goes on the site
 - [ ] 1.3.0: STATS=on is live (seen 2026-12-26 22:17); compare 20 bot messages with the count
-- [ ] 1.8.0: switch Smart Search on: SMART_SEARCH=on on Vercel, Redeploy, then try it on the live site, on a phone and in the bot (docs/DEPLOY.md)
+- [ ] 1.8.0: try Smart Search in the bot on a real phone
 - [ ] Later: Telegram details on the Analytics page
 - [ ] 1.7.0: before QR_NAV is switched on: Telegram's own scanner on an iPhone and an Android phone
 - [ ] 1.7.0: switch QR navigation on, check /admin/qr on the live site, only then print the signs (docs/DEPLOY.md)
@@ -24,6 +24,7 @@ Next: switch Smart Search on and try it live; then Telegram's own scanner and QR
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Smart Search switched on on the live site and checked there (1.8.0)
 - [x] Smart Search 2.0 (1.8.0)
 - [x] QR navigation and the button "I am here" (1.7.0)
 - [x] Coupons switched on on the live site and tried with a cashier on a phone (1.6.0)
