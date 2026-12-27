@@ -33,6 +33,26 @@
       {{> admin/field name="lastDay" label="Oxirgi kuni" value=values.lastDay error=errors.lastDay type="date" required=true hint="Shu kun oxirigacha (Toshkent vaqti) ko'rinadi"}}
     </div>
   </section>
+  {{#if coupons}}
+  <section class="part" id="kupon">
+    <h2>Kupon</h2>
+    {{#if coupons.campaign}}<p class="muted">{{coupons.campaign.limit}} tadan {{coupons.campaign.issued}} tasi berilgan. <a href="/admin/promotions/{{id}}/coupons">Kuponlarni boshqarish</a></p>{{/if}}
+    {{#if coupons.over}}
+    <p class="muted">Bu aksiyaning kuponlari bekor qilingan. Yana kupon berish uchun yangi aksiya oching.</p>
+    {{else}}
+    <input type="hidden" name="couponPart" value="1">
+    <label class="switch"><input id="couponOn" name="couponOn" type="checkbox" value="1"{{#if values.couponOn}} checked{{/if}}> <span>Bu aksiyada kupon berilsin</span></label>
+    {{#if errors.couponOn}}<p class="note bad">{{errors.couponOn}}</p>{{/if}}
+    <div class="pair coupon-fields">
+      {{> admin/field name="couponLimit" label="Kuponlar soni" value=values.couponLimit error=errors.couponLimit mode="numeric" max=5 needed=true hint="Keyin ko'paytirish mumkin"}}
+      {{> admin/field name="couponLastDay" label="Ishlatish muddati" value=values.couponLastDay error=errors.couponLastDay type="date" needed=true hint="Shu kun oxirigacha. Keyin uzaytirish mumkin"}}
+      {{> admin/field name="couponRules_uz" label="Qo'shimcha shart, o'zbekcha" value=values.couponRules_uz error=errors.couponRules_uz max=200 hint="Masalan: bitta xaridga, boshqa chegirma bilan qo'shilmaydi"}}
+      {{> admin/field name="couponRules_ru" label="Qo'shimcha shart, ruscha" value=values.couponRules_ru error=errors.couponRules_ru max=200}}
+    </div>
+    <p class="muted">Birinchi kupon berilgach, do'kon, chegirma va shartlar qulflanadi: mijoz olgan va'da o'zgarmaydi.</p>
+    {{/if}}
+  </section>
+  {{/if}}
   {{> admin/pictures}}
   <div class="save">
     <button class="button">Saqlash</button>

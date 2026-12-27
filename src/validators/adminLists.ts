@@ -23,7 +23,7 @@ export const promotionList = z.object({
 
 export const auditList = z.object({
   page: z.string().regex(/^[1-9]\d{0,4}$/).transform(Number).catch(1),
-  entity: oneOf(["store", "category", "promotion", "floor", "settings", "admin"]),
+  entity: oneOf(["store", "category", "promotion", "floor", "settings", "admin", "coupons", "cashier"]),
   action: oneOf(["create", "update", "activate", "deactivate", "delete", "login", "logout"]),
 });
 

@@ -7,7 +7,7 @@ import { botRouter } from "./routes/bot.js";
 import { errorHandler, notFound } from "./middleware/errors.js";
 import { setLanguage } from "./middleware/language.js";
 import { limitVisits } from "./middleware/rateLimit.js";
-import { statsOn } from "./config/env.js";
+import { couponsMode, statsOn } from "./config/env.js";
 import { FOR_YOU, JOURNEY } from "./lib/features.js";
 import { inlineScripts } from "./lib/inlineScripts.js";
 import { styles } from "./lib/styles.js";
@@ -39,6 +39,7 @@ export function createApp(extraRoutes?: Router) {
   app.locals.journey = JOURNEY;
   app.locals.forYou = FOR_YOU;
   app.locals.stats = statsOn();
+  app.locals.coupons = couponsMode() !== "off";
   // Part of the address of the style file.
   app.locals.assets = assets;
   app.locals.styles = styles;
