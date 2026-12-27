@@ -8,6 +8,7 @@ import type { readCoupons } from "../services/couponService.js";
 import type { findMall, listCategories, listFloors } from "../services/mallService.js";
 import type { findActivePromotions } from "../services/promotionService.js";
 import type { searchStores } from "../services/searchService.js";
+import type { Found, Guess } from "../services/smartSearch.js";
 import type { findActiveStore } from "../services/storeService.js";
 
 // What the bot says: a text (Telegram HTML) and the buttons under it. Nothing here reads the database or calls Telegram.
@@ -69,8 +70,14 @@ export function screens(lang: Lang, baseUrl: string) {
     stores.slice(0, MAX_STORES).map(({ slug, name }) => ({ text: `${chosen.includes(slug) ? "✓ " : ""}${name[lang]}`, data: `trip-${action}:${slug}` }));
   const fill = (text: string, chosen: string[]) => escapeHtml(text.replace("{n}", String(chosen.length)).replace("{max}", String(MAX_STOPS)));
 
-  const storeButtons = (stores: Stores) =>
-    pairs(stores.slice(0, MAX_STORES).map((store) => ({ text: store.name[lang], data: `store:${store.slug}` })));
+  const storeButtons = (stores: Stores, action: "store" | "hint" = "store") =>
+    pairs(stores.slice(0, MAX_STORES).map((store) => ({ text: store.name[lang], data: `${action}:${store.slug}` })));
+
+  // "Did you mean ...", in the words of the catalogue page.
+  const guessLine = ({ text, synonym }: Guess) => {
+    const { before, after } = synonym ? t.catalog.guess.synonym : t.catalog.guess.maybe;
+    return `${escapeHtml(before)}${bold(text)}${escapeHtml(after)}`;
+  };
 
   return {
     menu: (welcome = false): Screen => ({
@@ -102,11 +109,12 @@ export function screens(lang: Lang, baseUrl: string) {
     }),
 
     // The answer to a text. The order is the one of the catalogue page.
-    results: (q: string, stores: Stores, categories: Awaited<ReturnType<typeof listCategories>>): Screen => {
+    results: (q: string, { stores, guess, maybe }: Found, categories: Awaited<ReturnType<typeof listCategories>>): Screen => {
+      if (guess && stores.length === 0) return { text: `${escapeHtml(t.catalog.guess.noteMaybe)} ${guessLine(guess)}`, keyboard: withMenu(storeButtons(maybe, "hint")) };
       if (stores.length === 0) return { text: escapeHtml(t.bot.notFound).replace("{q}", () => escapeHtml(q)), keyboard: withMenu(categoryButtons(categories)) };
       return {
-        text: escapeHtml(t.bot.found.replace("{n}", String(stores.length))),
-        keyboard: withMenu(storeButtons(stores).row().webApp(t.bot.more, page(`/stores?${new URLSearchParams({ q })}`))),
+        text: (guess ? `${guessLine(guess)}\n` : "") + escapeHtml(t.bot.found.replace("{n}", String(stores.length))),
+        keyboard: withMenu(storeButtons(stores, guess ? "hint" : "store").row().webApp(t.bot.more, page(`/stores?${new URLSearchParams({ q: guess?.text ?? q })}`))),
       };
     },
 
@@ -244,9 +252,9 @@ export function screens(lang: Lang, baseUrl: string) {
       placeholder: t.bot.journey.placeholder,
     }),
 
-    journeyResults: (q: string, stores: Stores, chosen: string[]): Screen => ({
-      text: `${journeyTitle(chosen)}\n\n${escapeHtml(stores.length ? t.bot.journey.found : t.bot.journey.notFound).replace("{q}", () => escapeHtml(q))}`,
-      keyboard: pairs(tickButtons("list", stores, chosen)).row().text(`🔎 ${t.bot.journey.find}`, "trip-find").text(`‹ ${t.bot.journey.list} (${chosen.length})`, "trip"),
+    journeyResults: (q: string, { stores, guess, maybe }: Found, chosen: string[]): Screen => ({
+      text: `${journeyTitle(chosen)}\n\n${guess ? `${guessLine(guess)}\n` : ""}${escapeHtml(stores.length || guess ? t.bot.journey.found : t.bot.journey.notFound).replace("{q}", () => escapeHtml(guess?.text ?? q))}`,
+      keyboard: pairs(tickButtons("list", stores.length ? stores : maybe, chosen)).row().text(`🔎 ${t.bot.journey.find}`, "trip-find").text(`‹ ${t.bot.journey.list} (${chosen.length})`, "trip"),
     }),
 
     language: (): Screen => ({

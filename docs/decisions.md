@@ -11,6 +11,21 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-27 — 1.8.0 is released with Smart Search switched off
+Why: the developer tried it on localhost and asked for main on 2026-12-27 at 21:42. With `SMART_SEARCH` empty the search answers as in 1.7.0, so the release and the switch can be checked one after the other. Rollback: take the switch away, or Vercel Instant Rollback to 1.7.0. Nothing in the database changes.
+Rejected: waiting for the end of the grading.
+Revisit when: Smart Search is switched on.
+
+## 2026-12-27 — Smart Search 2.0: our own Damerau-Levenshtein, only after the ordinary search found nothing
+Why: on 68 wished searches the ordinary search answers 17, the new one 58 and asks a right question for 8 more. On 116 unrelated words the only new guess is a question ("bosh" → BOSS). Fuse.js 0.3 found 52 and was wrong on 16. It needs no library, no change of the database and no extra query; a corrected search takes about 1.5 ms instead of 0.15 ms. The words come from the open stores that were just read, so a hidden store cannot appear. Below the certainty limits it only asks.
+Rejected: Fuse.js (more wrong answers), a search service or an AI model (money and another place for the visitors' texts; 24 stores), MongoDB Atlas Search (the free tests run without Atlas), saving the texts that found nothing (privacy: only counts are kept).
+Revisit when: there are several hundred stores or a catalogue of products.
+
+## 2026-12-27 — The suggestions of the home page have their own address and counter
+Why: the independent review showed that typing on the home page used up the 60 searches a minute of the whole Wi-Fi address. /api/suggest allows 300 a minute, counted in memory like the page views; /api/search keeps its limit.
+Rejected: a higher limit for every search (weaker protection of the shared counter).
+Revisit when: the suggestions make a noticeable load on the database.
+
 ## 2026-12-27 — 1.7.0 is released before the end of the grading, with QR navigation switched off
 Why: the developer chose it on 2026-12-27 at 21:35. With `QR_NAV` empty a shopper sees no difference from 1.6.0 (the pages of both were compared). Rollback: Vercel Instant Rollback to 1.6.0.
 Rejected: switching it on in the same step (Telegram's own scanner has not been tried yet).

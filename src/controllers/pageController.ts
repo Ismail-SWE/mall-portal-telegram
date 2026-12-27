@@ -1,4 +1,5 @@
 import type { RequestHandler } from "express";
+import { smartSearchOn } from "../config/env.js";
 import { FOR_YOU } from "../lib/features.js";
 import { AIMS } from "../lib/forYou.js";
 import { fresh } from "../lib/version.js";
@@ -61,6 +62,7 @@ export const showHome: RequestHandler = async (_req, res) => {
       second: t.forYou.question.replace("{n}", "2"),
     },
     maxQuery: MAX_QUERY,
+    smart: smartSearchOn(),
     heroImageUrl: fresh(heroImageUrl),
     // A mall with its own picture must not get the video of our building.
     heroVideoUrl: heroImageUrl === MALL_PICTURE ? fresh(MALL_VIDEO) : "",

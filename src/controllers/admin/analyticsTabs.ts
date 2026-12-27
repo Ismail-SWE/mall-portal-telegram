@@ -83,6 +83,7 @@ export const showStoreStats: RequestHandler = async (req, res) => {
     bars(group.flatMap(({ id, numbers }): [string, number][] => (numbers[what] ? [[names.get(id) ?? id, numbers[what]]] : [])));
   const [searches, empty] = [stats.total.searches ?? 0, stats.total.searchesEmpty ?? 0];
   const params = { ...chosen, q, sort };
+  const { searchesFixed: fixed = 0, searchesAsked: asked = 0, hintsUsed: used = 0 } = stats.total;
 
   res.render("admin/analytics-stores", {
     ...page,
@@ -99,6 +100,8 @@ export const showStoreStats: RequestHandler = async (req, res) => {
     rows: rows.map((one) => ({ ...one, url: link(`${path}/${one.slug}`), bar: Math.round((one.opens / most) * 100) })),
     floors: interest > 0 && bars([...perFloor], interest),
     searches: searches > 0 && { parts: twoParts(["Natija bor", searches - empty], ["Natijasiz", empty]), total: number.format(searches) },
+    // In the bot one list can be used several times, so the share is never shown above 100%.
+    help: fixed + asked > 0 && { fixed: number.format(fixed), asked: number.format(asked), used: number.format(used), share: percent(Math.min(used, fixed + asked), fixed + asked) },
     categorySearches: listed(stats.categories, "searches", categoryNames),
     categoryOpens: listed(stats.categories, "opens", categoryNames),
   });

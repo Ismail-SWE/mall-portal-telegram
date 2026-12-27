@@ -244,6 +244,13 @@ describe("the other pages of the statistics", () => {
     expect(wrong).not.toContain("<script>x");
   });
 
+  it("the help of Smart Search, only when there was any", async () => {
+    await save(0, { searches: 10, searchesEmpty: 2 });
+    expect(words(await open("/stores"))).not.toContain("Imlo tuzatib");
+    await save(1, { searches: 10, searchesFixed: 3, searchesAsked: 1, hintsUsed: 2 });
+    expect(words(await open("/stores"))).toContain("Imlo tuzatib ko'rsatildi 3 «Balki siz…» deb so'raldi 1 Taklifdan foydalanildi 2 (50%)");
+  });
+
   it("one store: its numbers, its days and its companions", async () => {
     await save(0, { visits: 1 }, { stores: { gucci: { opens: 3, searches: 1, routes: 2, contacts: 4, journeys: 5 }, dior: { opens: 9 }, "closed-shop": { opens: 1 } }, pairs: { "dior+gucci": 7, "dior+lego": 2 } });
     const html = await open("/stores/gucci");

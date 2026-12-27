@@ -17,6 +17,17 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-27 — Smart Search 2.0: finds a store in spite of spelling mistakes (1.8.0)
+Source: Khusniddin, 2026-12-27 (brief for Smart Search 2.0; tried on localhost: "ishlayabdi tekshirdim")
+
+### Added
+- Smart Search, off until `SMART_SEARCH=on`: when the ordinary search finds nothing, spelling mistakes, endings and synonyms are taken into account, on the site and in the bot.
+- "Balki siz … demoqchidirsiz?": a sure correction shows the stores at once, a doubtful one only asks.
+- Several words together: "adidas krossovka", "sumka va tufli".
+- The search field of the home page suggests stores and a category while the visitor is typing.
+- An empty result offers the categories.
+- Admin: how many searches were corrected or asked about and how often a suggestion was used. The text of a search is not saved.
+
 ## 2026-12-27 — QR navigation: "you are here" (1.7.0)
 Source: Khusniddin, 2026-12-27 (brief for QR navigation; "Ha, bitta tugmaga birlashtir"; tried with a phone: "ishladi")
 

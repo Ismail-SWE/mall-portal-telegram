@@ -8,6 +8,9 @@ that prevents it next time. Newest first.
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
 
+- 2026-12-27 — Mustaqil tekshiruv topdi: "to'y" so'zi apostrofsiz "toy" bo'lib, LEGO'ni taklif qilardi; "часы работы" esa soat do'konini → Rule: sinonim yoki taxmin qoidasi qo'shilganda aloqasiz, lekin o'xshash gaplar ham testga yoziladi.
+- 2026-12-27 — Mustaqil tekshiruv topdi: yozayotganda chiqadigan takliflar umumiy qidiruv limitini sarflab, boshqalarni ham to'xtatardi → Rule: o'zi yuboriladigan so'rovga foydalanuvchi bosadigan so'rovdan alohida limit beriladi.
+- 2026-12-27 — "Bunday mahsulot haqida ma'lumotimiz yo'q" deyilardi, aslida filtr xalaqit bergandi → Rule: bo'sh natija matni filtr tanlangan holatda ham tekshiriladi.
 - 2026-12-27 — Telefon sinovida eski `trycloudflare` manzili ochilmadi: vaqtinchalik tunnel uzilgach manzili qaytmaydi → Rule: tunnel, sayt va telefon uchun QR bitta buyruqda yonadi, manzil qo'lda ko'chirilmaydi.
 - 2026-12-27 — Mustaqil tekshiruv topdi: «Hozir qayerdasiz?» oynasini yopish brauzerda saqlangan sayohatni o'chirib yuborardi, chunki "sahifada yo'l yo'q" degani "sayohat bekor qilindi" deb olingan edi → Rule: saqlangan narsa faqat odam uni aniq bekor qilgan qadamda o'chiriladi, "ko'rinmayapti" degan belgi yetarli emas.
 - 2026-12-27 — Mustaqil tekshiruv topdi: kamera oynasi ochiq turganda sahifa bo'lagi almashsa, oyna yo'qolib, kamera ishlab qolardi → Rule: kamera ochadigan kod oynaning o'zi yo'qolgan holatni ham tekshiradi.

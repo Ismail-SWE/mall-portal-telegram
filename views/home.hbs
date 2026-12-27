@@ -14,6 +14,16 @@
       <label class="visually-hidden" for="q">{{t.catalog.search}}</label>
       <input type="search" id="q" name="q" maxlength="{{maxQuery}}" placeholder="{{t.catalog.placeholder}}">
       <button>{{> icon id="search"}}<span>{{t.catalog.submit}}</span></button>
+      {{#if smart}}
+      {{!-- Filled by suggest.js while the visitor is typing. A popover, because the banner cuts off what leaves it. --}}
+      <div id="suggest" class="suggest" popover="manual" role="group" aria-label="{{t.catalog.suggestions}}">
+        <p data-word hidden></p>
+        <ul class="hits"></ul>
+        <a data-category hidden>{{> icon id="all"}}<span></span></a>
+        <template>{{> store-hit imageUrl="/" url="/"}}</template>
+      </div>
+      <p class="visually-hidden" id="suggest-said" role="status" data-text="{{t.catalog.suggested}}"></p>
+      {{/if}}
     </form>
   </div>
 </section>
@@ -99,6 +109,7 @@
 
 {{#if heroVideoUrl}}<script src="/js/hero.js" type="module" fetchpriority="low"></script>{{/if}}
 {{#if questions}}{{> questions}}<script src="/js/for-you.js" type="module" fetchpriority="low"></script>{{/if}}
+{{#if smart}}<script src="/js/suggest.js" type="module" fetchpriority="low"></script>{{/if}}
 <script src="/js/home-map.js" type="module" fetchpriority="low"></script>
 <script src="/js/carousel.js" type="module" fetchpriority="low"></script>
 {{> motion}}

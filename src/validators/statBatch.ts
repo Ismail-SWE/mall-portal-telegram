@@ -13,7 +13,9 @@ const event = z.union([
   z.strictObject({ type: z.literal("view"), page: z.enum(PAGES) }),
   z.strictObject({ type: z.literal("view"), page: z.literal("store"), store: slug }),
   z.strictObject({ type: z.literal("category"), category: slug }),
-  z.strictObject({ type: z.literal("search"), found: z.boolean(), store: slug.optional(), category: slug.optional() }),
+  z.strictObject({ type: z.literal("search"), found: z.boolean(), help: z.enum(["fixed", "asked"]).optional(), store: slug.optional(), category: slug.optional() }),
+  // The visitor used what Smart Search had offered. Not a new search.
+  z.strictObject({ type: z.literal("hint") }),
   z.strictObject({ type: z.literal("contact"), by: z.enum(["phone", "telegram"]), store: slug.optional() }),
   // The visitor used the map; the map page or the one on the home page.
   z.strictObject({ type: z.literal("map") }),

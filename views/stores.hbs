@@ -25,12 +25,27 @@
     <a href="/{{lang}}/stores" data-clear{{#unless filtered}} hidden{{/unless}}>{{t.catalog.clear}}</a>
   </div>
   <p data-error role="alert"></p>
+  {{#if smart}}
+  <div data-guess aria-live="polite"{{#unless guess.text}} hidden{{/unless}}>
+    <div class="guess">{{> icon id="search"}}
+      <p><span data-before>{{guess.before}}</span><a href="{{guess.url}}" data-word>{{guess.text}}</a><span data-after>{{guess.after}}</span> <small data-note>{{guess.note}}</small></p>
+    </div>
+    <ul class="hits" data-maybe>{{#each guess.maybe}}{{> store-hit}}{{/each}}</ul>
+    <template>{{> store-hit blankCard}}</template>
+  </div>
+  {{/if}}
   <ul class="cards" data-reveal>{{#each stores}}{{> store-card}}{{/each}}</ul>
-  <div class="panel" data-empty{{#if stores}} hidden{{/if}}>
+  <div class="panel" data-empty{{#unless nothing}} hidden{{/unless}}>
     <h2>{{t.catalog.empty}}</h2>
-    <p>{{t.catalog.emptyHint}}</p>
+    {{#if smart}}
+    <p data-narrowed{{#unless narrowed}} hidden{{/unless}}>{{t.catalog.emptyHint}}</p>
+    <div data-unknown{{#if narrowed}} hidden{{/if}}>
+    <p>{{t.catalog.emptyCategories}}</p>
+    <p class="chips">{{#each categories}}<a class="option" href="/{{@root.lang}}/stores?category={{value}}">{{> icon id=icon}}{{name}}</a>{{/each}}</p>
+    </div>
+    {{else}}<p>{{t.catalog.emptyHint}}</p>{{/if}}
   </div>
   <template>{{> store-card blankCard}}</template>
 </section>
-<script src="/js/search.js" defer></script>
+<script src="/js/search.js" type="module"></script>
 {{> motion}}

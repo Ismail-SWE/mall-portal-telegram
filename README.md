@@ -4,10 +4,10 @@
 
 <p align="center">
   Savdo markazi uchun veb-portal, interaktiv qavat xaritasi, admin panel, Telegram bot va Mini App: xaridor kerakli do'konni 2–3 bosishda topadi.<br>
-  <sub>Version 1.7.0 · web + Telegram · Express 5, TypeScript, Handlebars, MongoDB, grammY</sub>
+  <sub>Version 1.8.0 · web + Telegram · Express 5, TypeScript, Handlebars, MongoDB, grammY</sub>
 </p>
 
-<p align="center"><b>Holat:</b> 1.7.0 jonli: do'konlar katalogi, qidiruv, aksiyalar, interaktiv qavat xaritasi, Shopping Journey, shaxsiy tavsiyalar va Telegram bot, o'zbek va rus tilida; admin panel · <a href="#2-qism-dasturchilar-uchun">Dasturchilar uchun</a></p>
+<p align="center"><b>Holat:</b> 1.8.0 jonli: do'konlar katalogi, qidiruv, aksiyalar, interaktiv qavat xaritasi, Shopping Journey, shaxsiy tavsiyalar va Telegram bot, o'zbek va rus tilida; admin panel · <a href="#2-qism-dasturchilar-uchun">Dasturchilar uchun</a></p>
 
 <p align="center">
   <a href="https://mall-portal-telegram.vercel.app/uz"><b>Jonli demo</b></a> · <a href="https://youtu.be/tiI2n_Dwbv8"><b>▶ Demo video (60 soniya)</b></a> · Telegram: <a href="https://t.me/MohirMall_bot">@MohirMall_bot</a> (<code>/start</code>)
@@ -38,6 +38,13 @@ ishlatiladi, shuning uchun bu qulaylik emas, zarurat.
 <p align="center">
   <img src="docs/screenshots/stores-0.2.5.webp" alt="Telefonda do'konlar katalogi va filtrlar" width="240">&nbsp;&nbsp;&nbsp;&nbsp;<img src="docs/screenshots/carousel-0.2.5.webp" alt="Telefonda do'konlar karuseli" width="240">
 </p>
+
+Imlo xatosi ham to'siq emas: "krasovka" yozilsa, krossovka sotadigan do'konlar chiqadi, "nkie" yozilsa, "Balki siz Nike demoqchidirsiz?" deb so'raladi.
+Sinonimlar ("sneakers", "кеды") ham tushuniladi. Bosh sahifada yozayotgandayoq do'konlar taklif qilinadi. Qidirilgan matn saqlanmaydi.
+
+<p align="center"><img src="docs/screenshots/smart-search-1.8.0.webp" alt="Telefonda: tuzatilgan so'z bo'yicha natijalar, aniqlashtiruvchi savol va bosh sahifadagi takliflar" width="720"></p>
+
+Bu yordam `SMART_SEARCH=on` sozlamasi bilan yoqiladi: [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Do'konni tanlang, xarita to'g'ri qavatni ochadi
 

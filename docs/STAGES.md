@@ -217,7 +217,8 @@ Maqsad: xaridorga shaxsiy kupon, rahbariyatga aksiyaning haqiqiy natijasi. Asos:
 - [x] Xaridor: "Kupon olish", "Kuponlarim", bot
 - [x] Rollback sinovi (1.4.0 kuponli bazada) va mustaqil xavfsizlik tekshiruvi
 - [x] Haqiqiy telefonda Telegram ichida kupon (2026-12-27, dasturchi, test bot)
-- [ ] Telefon kassir kamerasi sifatida (Android va iPhone)
+- [x] Telefon kassir kamerasi sifatida, jonli saytda (2026-12-27, dasturchi; telefon modeli yozilmagan)
+- [ ] Xuddi shu sinov boshqa turdagi telefonda (Android va iPhone, ikkalasi ham)
 - [x] VERSION, CHANGELOG, README, reliz (2026-12-27, 1.6.0 bo'lib)
 
 Tayyor bo'lish mezoni: bitta kupon ikki kassada bir vaqtda faqat bir marta ishlaydi; eski versiyaga qaytib, yana yangisiga o'tilganda kupon yo'qolmaydi.

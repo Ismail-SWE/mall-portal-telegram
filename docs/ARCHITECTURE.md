@@ -416,8 +416,6 @@ Barcha qoidalar bitta joyda: `src/services/couponService.ts`. Sayt, bot va kassa
 4. **Bot.** Ro'yxatda ko'rsatilgan aksiya "ko'rildi", kupon tugmasi "ochildi". Sayt havolasidan kelgan odam saytda sanalgan, botda qayta sanalmaydi.
 5. O'chirilgan aksiya: kuponi bo'lsa o'z nomi bilan, bo'lmasa "O'chirilgan aksiyalar" qatorida qoladi.
 
----
-
 ### 5.11 QR Navigation (F20, 1.7.0)
 1. Nuqtalar: `src/lib/navPoints.ts` (8 ta: raqam, qavat, ikkala chizmadagi joyi). Ular `journeyPlan.ts` to'riga qo'shiladi, yo'lni mavjud Dijkstra topadi. Bazada kolleksiya yo'q.
 2. `GET /q/<id>`: raqam ro'yxatda bo'lsa `/<til>/journey?at=<id>` ga, bo'lmasa `at=0` ga yo'naltiradi (sahifa joyni so'raydi). Til brauzerdan, javob keshlanmaydi.
@@ -429,6 +427,18 @@ Barcha qoidalar bitta joyda: `src/services/couponService.ts`. Sayt, bot va kassa
 7. `/map` dagi «Men shu yerdaman»: bitta tugma, joy xaritada bosiladi yoki skanerlanadi. `at` do'kon (`z-1-03`), xona (`r-1-bank`) yoki nuqta (`1-03`); `pick=<qavat>` joyni ko'rsatish holati; `first=1` avval eskalatorgacha yo'l. Xonalar alohida to'rda, shuning uchun Shopping Journey yo'llari o'zgarmagan.
 
 Yoqish: `QR_NAV=on`. O'chiq holatda sahifalar o'zgarmaydi, `/q/<id>` oddiy xaritani ochadi.
+
+### 5.12 Smart Search 2.0 (F3, 1.8.0)
+1. **Oddiy qidiruv o'zgarmaydi (5.1).** Hech narsa topilmasagina `smartSearch.ts` ishlaydi: butun matn → qo'shimchalar (`sumkalar`) → sinonimlar (`src/lib/synonyms.ts`)
+   → imlo (`src/lib/fuzzy.ts`, Damerau-Levenshtein) → shu tartib har bir so'z uchun. Lug'at hozirgina o'qilgan **faol** do'konlardan tuziladi: bazaga qo'shimcha so'rov yo'q, yashirin do'kon chiqmaydi.
+2. **Chegaralar.** 1–3 harf: taxmin yo'q. 4–6 harf: 1 xato, 7+ harf: 2 xato. 4 harfli so'zda va 2 ta xatoda birinchi harf mos bo'lishi shart. 6+ harf va o'xshashlik 0,75 dan yuqori bo'lsa natija darrov ko'rsatiladi,
+   aks holda faqat "Balki siz … demoqchidirsiz?" deb so'raladi. 6 tadan ko'p so'zda taxmin qilinmaydi.
+3. **Va'da berilmaydi.** So'rovning bir qismi topilsa, faqat o'sha qism so'raladi. "Kimga" so'zlari ("ayollar") yolg'iz o'zi taklif bo'lmaydi, ish vaqti va to'lov haqidagi savollar do'konga olib bormaydi. Eslatmada "mahsulot borligini do'kondan aniqlang" deyiladi.
+4. **Bosh sahifa takliflari:** `/api/suggest`, 4 tagacha do'kon va kategoriya. O'z limiti bor (bir manzildan daqiqada 300, xotirada): umumiy Wi-Fi'da yozayotganlar katalog qidiruvining 60 talik limitini yeb qo'ymaydi.
+5. **Statistika:** faqat sonlar (`searchesFixed`, `searchesAsked`, `hintsUsed`). Yozilgan matn saqlanmaydi. So'ralgan qidiruv "natijasiz" hisoblanadi, bosh sahifadagi yozish sanalmaydi.
+6. **Kalit:** `SMART_SEARCH=on`. Bo'sh bo'lsa sayt, API va bot avvalgidek, `/api/suggest` 404.
+
+---
 
 ## 6. Texnik tanlovlar va audit natijalari
 
@@ -485,6 +495,7 @@ CSRF va upload, Stage 5 da bot handler'lari. Topilganlar `docs/lessons.md` ga.
 | `PUBLIC_BASE_URL` | Bot, Mini App, sitemap | Bot tugmalari yaratilmaydi |
 | `BOT_TOKEN`, `BOT_WEBHOOK_SECRET` | Bot | `/bot/webhook` 503 |
 | `STATS` | Statistika (`on`) | Hech narsa sanalmaydi |
+| `SMART_SEARCH` | Qidiruv yordami (`on`) | Qidiruv 1.7.0 dagidek |
 | `QR_NAV` | QR Navigation (`on`) | Tugmalar yo'q, `/q/<id>` oddiy xaritani ochadi |
 | `COUPONS`, `COUPON_SECRET` | Kuponlar (`on`, `redeem`); 32+ belgili sir | Kuponlar yopiq, kolleksiyalar yaratilmaydi |
 | `BLOB_READ_WRITE_TOKEN` | Rasm yuklash | Yuklash o'chiq, qolgan admin ishlaydi |
