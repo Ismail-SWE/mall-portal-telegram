@@ -1,0 +1,12 @@
+<div class="till-gate">
+  <img src="/img/logo.svg" width="52" height="52" alt="Mohir Mall">
+  <h1>{{t.cashier.loginTitle}}</h1>
+  {{#if failed}}<p class="verdict no" role="alert">{{> icon id="close"}} {{t.cashier.failed}}</p>{{/if}}
+  <form method="post" action="/cashier/login">
+    <label class="till-field">{{t.cashier.login}}<input name="login" value="{{login}}" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="40" required></label>
+    <label class="till-field">{{t.cashier.password}}<input name="password" type="password" autocomplete="current-password" maxlength="60" required></label>
+    <button class="button button-main">{{t.cashier.enter}}</button>
+  </form>
+  <p class="quiet">{{t.cashier.help}}</p>
+  <p><a href="/cashier/language/{{otherLang}}" lang="{{otherLang}}">{{t.language.switch}}</a></p>
+</div>

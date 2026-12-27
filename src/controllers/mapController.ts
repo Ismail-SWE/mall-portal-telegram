@@ -3,6 +3,7 @@ import type { Lang, messages } from "../i18n/index.js";
 import { floorPlan, floorRooms, nearest, placeName, route, type Shape, sizes, starts } from "../lib/floorPlan.js";
 import { doNotKeep } from "../middleware/pageCache.js";
 import { type findMall, listFloorPlans } from "../services/mallService.js";
+import { withCoupons } from "../services/couponService.js";
 import { findActivePromotions } from "../services/promotionService.js";
 import { searchStores } from "../services/searchService.js";
 import { findActiveStore } from "../services/storeService.js";
@@ -34,7 +35,7 @@ export const showMap: RequestHandler = async (req, res) => {
     findActivePromotions(),
   ]);
   const mall = res.locals.mallRecord as Awaited<ReturnType<typeof findMall>>;
-  const cards = storeCards(records, promotions, lang);
+  const cards = storeCards(records, promotions, lang, await withCoupons(promotions));
   const stores = records.map((record, index) => ({
     ...cards[index]!,
     slug: record.slug,
@@ -70,7 +71,7 @@ export const showMap: RequestHandler = async (req, res) => {
         label: floor.zones.find((zone) => zone.zoneId === place.zoneId)?.label ?? "",
         store,
         name: store && (shape === "phone" ? placeName(store.name, place.width + 10, 0) : placeName(store.name, place.width)),
-        spoken: store && [store.name, t.map.place.replace("{n}", store.label), store.promotion].filter(Boolean).join(", "),
+        spoken: store && [store.name, t.map.place.replace("{n}", store.label), store.promotion, store.coupon].filter(Boolean).join(", "),
       };
     });
     const rooms = floorRooms(key, t.map.rooms, shape).map((room) => ({
@@ -122,6 +123,7 @@ export const showMap: RequestHandler = async (req, res) => {
     chosenRoom,
     floorName: floor?.name[lang],
     begin: drawings[0]?.begin,
+    withCoupons: stores.some((store) => store.coupon),
     from: query.from,
     target: drawings[0]?.target,
   });

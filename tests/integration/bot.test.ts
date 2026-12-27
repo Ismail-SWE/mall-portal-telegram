@@ -8,6 +8,7 @@ import { type BotContext, createBot } from "../../src/bot/bot.js";
 import { connectDb } from "../../src/db.js";
 import { BotChat, Category, MallSettings, Promotion, StatDay, StatReceipt, Store } from "../../src/models/index.js";
 import { saveChatStats } from "../../src/services/botChatService.js";
+import { switchCoupons } from "../helpers/coupons.js";
 import { startTestDb } from "../helpers/db.js";
 
 const BASE = "https://mall.example";
@@ -84,6 +85,7 @@ describe("menu and language", () => {
   });
 
   it("every command of the list that Telegram shows gets its own answer", async () => {
+    switchCoupons();
     const { messages } = await import("../../src/i18n/index.js");
     const menu = (await write("/unknown")).text;
     for (const command of Object.keys(messages.uz.bot.commands)) {
@@ -91,6 +93,7 @@ describe("menu and language", () => {
       expect(text).not.toBe("");
       if (command !== "menu") expect(text, command).not.toBe(menu);
     }
+    process.env.COUPONS = "";
   });
 
   it("remembers the chosen language, and stores nothing except the chat, the language and the time", async () => {
@@ -496,6 +499,16 @@ describe("counting the answers", () => {
     expect(day).toMatchObject({ _id: expect.stringMatching(/\|bot\|uz\|none$/), n: { botAnswers: 4, searches: 2, searchesEmpty: 1, storeOpens: 1 }, stores: { [slug]: { opens: 1, searches: 1 } } });
     const everything = JSON.stringify([day, await StatReceipt.find().lean()]);
     for (const secret of ["telefonim", "secret_name", "Ism"]) expect(everything).not.toContain(secret);
+  });
+
+  it("does not count promotions as seen again when the same button changes nothing", async () => {
+    await tap("promotions");
+    refuse.editMessageText = "Bad Request: message is not modified";
+    await tap("promotions");
+    await settled({ promotions: 2 });
+    const [day] = await StatDay.find().lean<{ promotions: Record<string, object> }[]>();
+    expect(Object.values(day!.promotions).length).toBeGreaterThan(0);
+    for (const numbers of Object.values(day!.promotions)) expect(numbers).toEqual({ seen: 1 });
   });
 
   it("counts an update that Telegram sent twice only once", async () => {

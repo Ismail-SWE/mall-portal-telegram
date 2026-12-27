@@ -1,0 +1,4 @@
+<nav class="switch" aria-label="{{t.promotions.title}}">
+  <a href="/{{lang}}/promotions"{{#unless mine}} aria-current="page"{{/unless}}>{{t.promotions.title}}</a>
+  <a href="/{{lang}}/coupons"{{#if mine}} aria-current="page"{{/if}}>{{t.coupons.title}} <b data-count></b></a>
+</nav>

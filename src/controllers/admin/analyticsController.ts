@@ -17,7 +17,7 @@ const CARDS: Record<Main, string> = {
 };
 const BOT: Record<BotAction, string> = {
   start: "Botni boshlash", menu: "Menyu", find: "Do'kon topish", promotions: "Aksiyalar", map: "Xarita", about: "Biz haqimizda", visit: "Manzil va ish vaqti",
-  contact: "Bog'lanish", language: "Til", help: "Qo'llanma", category: "Kategoriya", store: "Do'kon", search: "Qidiruv", journey: "Shopping Journey",
+  contact: "Bog'lanish", language: "Til", help: "Qo'llanma", category: "Kategoriya", store: "Do'kon", search: "Qidiruv", journey: "Shopping Journey", coupons: "Kuponlar",
 };
 const TOP_STORES = 5;
 // Below this a percentage says more than the numbers know: 1 → 2 would be "100% more".

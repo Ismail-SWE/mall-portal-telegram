@@ -206,6 +206,33 @@ PRD F11 qabul mezoni ochiq o'zgartiriladi. Login, audit va CSRF qisqartirilmaydi
 
 ---
 
+## Kuponlar va aksiyalar analitikasi (dasturchi g'oyasi, 1.0.0 dan keyin)
+
+Maqsad: xaridorga shaxsiy kupon, rahbariyatga aksiyaning haqiqiy natijasi. Asos: `docs/decisions.md`, 2026-12-27.
+
+**1.5.0 — Raqamli kuponlar**
+- [x] Kupon qoidalari, poyga testlari
+- [x] Admin: aksiyada kupon, kuponlar sahifasi, kassirlar
+- [x] Kassir paneli: kamera, tasdiqlash, qaytarish, tarix
+- [x] Xaridor: "Kupon olish", "Kuponlarim", bot
+- [x] Rollback sinovi (1.4.0 kuponli bazada) va mustaqil xavfsizlik tekshiruvi
+- [x] Haqiqiy telefonda Telegram ichida kupon (2026-12-27, dasturchi, test bot)
+- [ ] Telefon kassir kamerasi sifatida (Android va iPhone)
+- [x] VERSION, CHANGELOG, README, reliz (2026-12-27, 1.6.0 bo'lib)
+
+Tayyor bo'lish mezoni: bitta kupon ikki kassada bir vaqtda faqat bir marta ishlaydi; eski versiyaga qaytib, yana yangisiga o'tilganda kupon yo'qolmaydi.
+
+**1.6.0 — Aksiyalar analitikasi**
+- [x] Admin sahifasi: ko'rish, berilgan, ishlatilgan, foiz, dinamika, voronka; do'kon, kategoriya, kanal va sana filtrlari
+- [x] Botda ko'rilgan va ochilgan aksiyalarni sanash
+- [x] "Siz uchun", Journey va xaritada kupon belgisi, kuponda "Yo'lga qo'shish"
+- [x] Mustaqil tekshiruv, topilganlari tuzatildi
+- [x] VERSION, CHANGELOG, README, reliz (2026-12-27, 1.6.0 bo'lib)
+
+Tayyor bo'lish mezoni: 1 200 ta berilib, 340 tasi ishlatilsa sahifada 28,3% chiqadi; qaytarilgan amal sonni kamaytiradi; `COUPONS` bo'sh bo'lsa saytda belgi yo'q.
+
+**1.7.0** — QR orqali navigatsiya (alohida reja). **1.8.0** — saytda Telegram bilan kirish, eslatma, chek summasi (so'ralsa).
+
 ## Kechikilsa nima qilinadi (oldindan kelishilgan)
 
 **Qisqartirilishi mumkin** (har biri `decisions.md` ga yoziladi va PRD qabul mezoni ochiq o'zgartiriladi):

@@ -200,6 +200,15 @@ JWT ichida `sv` bor; har himoyalangan so'rovda admin faol va `sv === sessionVers
 - Hajm: hamma maydon to'la bo'lgan eng yomon holatda 13 oyda 53 MB (2026-12-26 da mahalliy bazada `sets` siz o'lchandi).
   `sets` eng yomon holatda yana taxminan 17 MB qo'shadi (o'lchanmagan, hisoblab chiqilgan).
 
+### 3.12 Kuponlar (1.5.0, faqat `COUPONS` yoqilganda, birinchi ishlatishda yaratiladi)
+- `couponCampaigns`: bitta aksiyaning kuponlari. `promotionId` (unique), `limit`, `issued`, `useUntil`, `status` (`active`, `paused`, `cancelled`) va
+  va'daning **nusxasi** (sarlavha, shart, foiz, do'kon nomi): aksiya o'zgarsa yoki o'chsa ham kupon o'zgarmaydi.
+- `coupons`: bitta yozuv = bitta kupon. `code` (8 belgi, unique), `key` (o'zgaruvchi raqamlar kaliti, oddiy so'rovda qaytmaydi), `status`, `expiresAt`, `used`, `undone`,
+  `counted`. Kimniki ekani yozilmaydi. TTL: oxirgi kundan 13 oy keyin.
+- `couponHolders`: `_id` = HMAC(`COUPON_SECRET`, kampaniya + Telegram raqami), `couponId`. "Bir kishiga bitta" qoidasi shu `_id` ning takrorlanmasligi. Raqamning o'zi yo'q.
+  TTL: oxirgi kundan 30 kun keyin. `/delete` faqat `couponId` ni o'chiradi.
+- `cashiers`: `login` (unique), Argon2id parol izi, `storeId`, `sessionVersion`, `isActive`. Adminlardan alohida jadval.
+
 ---
 
 ## 4. Marshrutlar va ularning tartibi
@@ -222,6 +231,8 @@ Express 5 da `/:lang(uz|ru)` kabi regex yozuv ham yo'q. Shuning uchun:
 | `GET /{uz,ru}/journey?stores=&done=&from=&floor=` | Shopping Journey: tanlash, yo'l, yakun | F25 |
 | `GET /{uz,ru}/for-you?aim=&categories=` | "Siz uchun" bo'limining ichi, sahifasiz (bosh sahifa uni o'zi oladi) | F26 |
 | `GET /{uz,ru}/promotions` | Faol aksiyalar | F7, F8 |
+| `GET /{uz,ru}/coupons?coupon=&promotion=` | "Kuponlarim": hammaga bitta sahifa, ichini `public/js/coupons.js` to'ldiradi (1.5.0) | F27 |
+| `GET/POST /api/coupons?lang=` | Shu odamning kuponlari; kupon olish. `Authorization: tma <initData>`, `no-store` | F27 |
 | `GET /{uz,ru}/about`, `/{uz,ru}/help` | Biz haqimizda; qisqa yo'riqnoma | F1, F24 |
 | `GET /api/search?q=&category=&floor=&lang=` | Jonli qidiruv JSON; **katalog bilan bir xil parametrlar** | F3 |
 | `POST /api/stats`, `POST /api/stats/choice` | Hodisalar to'plami; statistikada qatnashish tanlovi. Javobda ma'lumot yo'q (204) | F14 |
@@ -256,7 +267,13 @@ do'kon tushirib qoldiriladi va bu aytiladi. `public/js/journey.js` keyingi qadam
 | `GET /admin/analytics`, `POST /admin/analytics/browser` | Statistika; shu brauzerni hisobdan chiqarish yoki qaytarish. `?by=hour\|day\|week\|month`: sahifa ko'rishlar grafigi | F14 |
 | `GET /admin/analytics/audience`, `/stores?q=&sort=`, `/stores/:slug`, `/journeys` | Auditoriya; do'konlar va qidiruv; bitta do'kon; Journey (1.3.0) | F14 |
 | `GET /admin/analytics/map?floor=&store=` | Qavat chizmasi, do'konlar tanlanishiga qarab bo'yalgan (1.4.0) | F14 |
+| `GET /admin/analytics/promotions?store=&category=&promotion=&by=&sort=` | Aksiyalar va kuponlar: ko'rishdan kassagacha, foydalanish darajasi, dinamika (1.6.0) | F14, F27 |
 | `GET /admin/audit` | Audit log (sahifalangan, eng yangisi tepada) | F17 |
+
+| `/admin/promotions/:id/coupons`, `/admin/cashiers` | Kuponlar (to'xtatish, bekor qilish, kod bo'yicha topish), kassirlar. `COUPONS` o'chiq bo'lsa 404 | F27 |
+
+**Kassir paneli (`/cashier`, 1.5.0):** `login`, `language/:lang`, bosh sahifa (skaner), `POST check`, `POST redeem`, `POST undo`, `history`, `POST logout`.
+O'z cookie'si (`mm_cashier`, `Path=/cashier`, 12 soat), o'z ko'rinishi (`views/layouts/cashier.hbs`) va o'z limitlari bor.
 
 ### 4.3 Telegram
 `POST /bot/webhook`: `X-Telegram-Bot-Api-Secret-Token` mos kelmasa 401. Admin cookie yoki CSRF talab qilinmaydi.
@@ -317,7 +334,7 @@ Login formasida CSRF token yo'q, faqat qat'iy `Origin` tekshiruvi: yo'q, `null` 
 - Do'kon xabari: rasm, tavsif, qavat, telefon, Telegram + "Xaritada ko'rish" `web_app` tugmasi. URL **to'liq HTTPS**:
   `PUBLIC_BASE_URL + "/" + lang + "/map?store=" + slug`. `PUBLIC_BASE_URL` = production domeni (Vercel preview havolalari
   himoyalangan bo'lishi mumkin, Telegram'da ishlatilmaydi).
-- Handler'lar kontent kolleksiyalarini faqat o'qiydi. Ular yozadigan yagona kolleksiya `botChats`: til tanlash, `lastActiveAt` (24 soatda bir marta), `/delete` va bloklash. Bu amallarning hammasi takrorlansa zarar qilmaydi (bir xil qiymatni qayta yozish, bo'lmagan yozuvni o'chirish), shuning uchun Telegram bir update'ni qayta yuborsa ham tanlov buzilmaydi va `update_id` saqlanmaydi (6-bo'lim). Qolgan xavf: bir xil update ikki marta kelsa, foydalanuvchiga javob xabari ikki marta yuborilishi mumkin; webhook tez javob berishi (2xx) buni deyarli yo'q qiladi, qolgan kam hollar MVP uchun qabul qilinadi.
+- Handler'lar kontent kolleksiyalarini faqat o'qiydi. Kuponlardan tashqari (5.9) ular yozadigan yagona kolleksiya `botChats`: til tanlash, `lastActiveAt` (24 soatda bir marta), `/delete` va bloklash. Bu amallarning hammasi takrorlansa zarar qilmaydi (bir xil qiymatni qayta yozish, bo'lmagan yozuvni o'chirish), shuning uchun Telegram bir update'ni qayta yuborsa ham tanlov buzilmaydi va `update_id` saqlanmaydi (6-bo'lim). Qolgan xavf: bir xil update ikki marta kelsa, foydalanuvchiga javob xabari ikki marta yuborilishi mumkin; webhook tez javob berishi (2xx) buni deyarli yo'q qiladi, qolgan kam hollar MVP uchun qabul qilinadi.
 - **Ikki bot:** `@MohirMallBot` (production, faqat webhook) va `@MohirMallDevBot` (lokal, long polling). Bitta bot bir vaqtda
   webhook va polling bilan ishlay olmaydi ([Bot API getUpdates](https://core.telegram.org/bots/api#getupdates)).
 - **Fayllar:** `src/bot/bot.ts` (buyruq va tugmalar), `src/bot/screens.ts` (matn va tugmalar, bazaga murojaat qilmaydi), `src/services/botChatService.ts` (til).
@@ -333,9 +350,8 @@ xaritaga kirilgan) shu tildagi katalogga, undan bosh sahifaga o'tadi. Bu o'tish 
 
 **Ranglar.** Telegram temasi qanday bo'lsa ham saytning o'z ranglari qoladi (dasturchi qarori, 2026-12-25); Telegram'ning yuqori va pastki paneli sahifa rangiga bo'yaladi. `views/inline/telegram-start.js` Telegram ma'lumotini keyingi sahifalar uchun saqlab qo'yadi.
 
-**Foydalanuvchi kimligi ishlatilmaydi.** Mini App faqat ochiq ma'lumotni ko'rsatadi; Telegram bergan ism yoki ID ga qarab hech
-qanday huquq berilmaydi. Kelajakda shaxsiy amal qo'shilsa, avval serverda `initData` imzosi tekshiriladi, `initDataUnsafe`
-ishonchli manba emas ([Telegram](https://core.telegram.org/bots/webapps#validating-data-received-via-the-mini-app)). PRD NFR shu bilan moslandi.
+**Foydalanuvchi kimligi faqat kuponlarda ishlatiladi (1.5.0).** Qolgan sahifalar hammaga bir xil. Kuponda server `initData` imzosini tekshiradi
+(`src/lib/telegramAuth.ts`): HMAC, 3 soatdan eski emas, takror maydon yo'q. `initDataUnsafe` ishonchli manba emas ([Telegram](https://core.telegram.org/bots/webapps#validating-data-received-via-the-mini-app)). PRD NFR shu bilan moslandi.
 
 ### 5.6 Xarita (F4, F5)
 - Server to'g'ri qavat SVG sini render qiladi va tanlangan zonaga `aria-current` qo'shadi (JS siz ham ishlaydi). Joylar o'lchami `src/lib/floorPlan.ts` da, chizma `views/partials/map-plan.hbs` da. Sahifa Vercel'da faqat 1 daqiqa saqlanadi.
@@ -373,6 +389,32 @@ Kun o'rtasida o'chirib-yoqilsa, o'sha kunning sonlari chala bo'ladi va foiz buni
    "Chegirmalar" aksiyasi borlarni oldinga qo'yadi. Navbat har kuni suriladi, shunda hamma do'kon ko'rinadi. Yo'lni `planJourney` tuzadi.
 5. Javob kelmasa bo'lim chiqmaydi, bosh sahifa avvalgidek ishlaydi. O'chirish: `src/lib/features.ts` dagi `FOR_YOU = false`.
 6. Statistikaga faqat birinchi javob tushadi: `n.questions`, `n.questionsSkipped`, `n.questionsAnswered`, `aims.*`, `categories.*.wishes`. O'zgartirish sanalmaydi.
+
+### 5.9 Raqamli kuponlar (F27, 1.5.0)
+Barcha qoidalar bitta joyda: `src/services/couponService.ts`. Sayt, bot va kassa faqat shundan so'raydi.
+1. **Berish.** Mini App: `POST /api/coupons`. Bot: `/start c_<aksiya>` yoki aksiyalar ro'yxatidagi tugma. Bitta tranzaksiyada: `issued` +1 (limitdan oshmaydi),
+   odamning izi, kupon. Qayta bosgan odam o'sha kuponni oladi.
+2. **Ko'rsatish.** QR va 4 raqam har 30 soniyada almashadi. Ularni telefonning o'zi `key` dan hisoblaydi (`public/js/coupon-pin.js`), server bilan bir xil. Ochiq turgan
+   kupon internetsiz ham ishlaydi. QR: `<sayt>/cashier#<8 belgi><4 raqam>`; `#` dan keyingisi serverga yuborilmaydi.
+3. **Kassa.** `check` faqat ko'radi va 10 daqiqalik imzolangan chipta beradi. `redeem` bitta atomik yangilash: holat, do'kon va muddat sharti bilan. Chiptada amal raqami bor,
+   shuning uchun aloqa uzilib qayta bosilsa ham bitta amal bo'lib qoladi. Oldingi, hozirgi va keyingi 30 soniyaning raqamlari qabul qilinadi.
+4. **Qaytarish.** Kassir o'z amalini 10 daqiqa ichida bir marta, keyin faqat admin. Yozuv `undone` da qoladi.
+5. **O'chirish.** `/delete` faol kupon bo'lsa avval so'raydi, keyin uni bekor qiladi, bog'lanish va kalitni o'chiradi. Botni bloklash kuponni bekor qilmaydi.
+6. **Limitlar.** Bir odam daqiqasiga 40 so'rov; kassir: 15 daqiqada 30 ta noto'g'ri kod, daqiqada 300 so'rov (o'z raqami bo'yicha); noto'g'ri login: bir manzildan 15 daqiqada 300 ta.
+   Login bo'yicha limit yo'q: parolni tizim yaratadi, topib bo'lmaydi, limit esa begona odamga kassirni bloklash imkonini berardi.
+7. **Kalit.** `COUPONS=on`; `redeem`: yangi kupon berilmaydi, olinganlari ishlaydi; bo'sh: hammasi yopiq.
+8. **Kupon belgilari (1.6.0).** "Siz uchun", xarita va Shopping Journey qaysi do'konda hozir kupon olish mumkinligini ko'rsatadi (`withCoupons`, `storesWithCoupons`).
+   `COUPONS=on` bo'lmasa qo'shimcha so'rov ham, belgi ham yo'q. Kupondagi "Yo'lga qo'shish" telefonda saqlangan sayohatga shu do'konni qo'shadi
+   (`public/js/journey-saved.js`); 8 ta do'kon to'lgan bo'lsa, oxirgisi tushib qoladi va sahifa buni aytadi.
+
+### 5.10 Aksiyalar analitikasi (F14, F27, 1.6.0)
+1. **Ikki manba.** Ko'rish va ochish kunlik yig'indidan (`statDays.promotions`), kuponlar esa o'z yozuvlaridan sanaladi (`couponReport.ts`, faqat o'qiydi).
+   Bitta kupon bitta yozuv, shuning uchun ikki marta sanalmaydi, qaytarilgan amal esa sondan o'zi tushadi.
+2. **Foydalanish darajasi** = davrda berilganlardan hozirgacha ishlatilgani / davrda berilgani. Yangi davrning darajasi keyin ham o'sadi.
+   Grafikda ishlatilgan kupon ishlatilgan kunida turadi.
+3. **Voronka.** Statistikani rad etganlarning kuponi jami sonda bor, voronkada yo'q. Bitta kanal tanlansa, foiz yo'q: saytda bosgan odam kuponni botda oladi.
+4. **Bot.** Ro'yxatda ko'rsatilgan aksiya "ko'rildi", kupon tugmasi "ochildi". Sayt havolasidan kelgan odam saytda sanalgan, botda qayta sanalmaydi.
+5. O'chirilgan aksiya: kuponi bo'lsa o'z nomi bilan, bo'lmasa "O'chirilgan aksiyalar" qatorida qoladi.
 
 ---
 
@@ -413,6 +455,10 @@ Batafsil: `docs/decisions.md`. Bu yerda faqat qisqa sabab.
 | Zararli fayl | Rasm haqiqatan ochiladi (`sharp`), o'lcham ≤ 4000 px, 1 fayl ≤ 2 MB, nomni server beradi, avval auth/Origin | `uploadService` |
 | Begona havolalar | Telefon E.164; Telegram → `https://t.me/...`; xarita va rasm URL'lari ruxsat etilgan domenlardan | `validators/` |
 | Ochiq endpoint'lar | `/api/search` va matnli katalog qidiruvi birgalikda: IP bo'yicha 60/daqiqa, keyin 429 va `Retry-After`; umumiy hisoblagich ishlamasa har server nusxasi xotirada sanaydi. Barcha sahifalar va `/health`: IP bo'yicha 300/daqiqa, xotirada; bot webhook'i bundan mustasno | `middleware/rateLimit.ts` |
+| Kuponni ikki marta ishlatish | Bitta shartli yangilash, amal raqami | `couponService.redeemCoupon` |
+| Skrinshot, kodni topish | Har 30 soniyada yangi raqamlar; 15 daqiqada 30 ta xato urinish | `couponCode.ts`, `rateLimit.ts` |
+| Soxta Telegram kimligi | `initData` imzosi va yoshi, sarlavhada yuboriladi | `telegramAuth.ts` |
+| Kassir boshqa do'konda yoki adminda | Do'kon sessiyadan olinadi; alohida jadval, cookie va token turi (`aud`) | `cashierService.ts` |
 | Baza tarmoqda ochiq | 9-bo'lim | Atlas |
 | Sirlar repoga tushishi | `.env`, `.env.example` bo'sh; `security_check.py` hook; sirlar xato matniga, logga va ai-log'ga yozilmaydi | ildiz |
 
@@ -427,6 +473,7 @@ CSRF va upload, Stage 5 da bot handler'lari. Topilganlar `docs/lessons.md` ga.
 | `PUBLIC_BASE_URL` | Bot, Mini App, sitemap | Bot tugmalari yaratilmaydi |
 | `BOT_TOKEN`, `BOT_WEBHOOK_SECRET` | Bot | `/bot/webhook` 503 |
 | `STATS` | Statistika (`on`) | Hech narsa sanalmaydi |
+| `COUPONS`, `COUPON_SECRET` | Kuponlar (`on`, `redeem`); 32+ belgili sir | Kuponlar yopiq, kolleksiyalar yaratilmaydi |
 | `BLOB_READ_WRITE_TOKEN` | Rasm yuklash | Yuklash o'chiq, qolgan admin ishlaydi |
 | `ADMIN_SEED_EMAIL`, `ADMIN_SEED_PASSWORD` | Faqat `seed:admin` skripti | Faqat shu skript to'xtaydi |
 

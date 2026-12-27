@@ -22,6 +22,70 @@
 - **Tekshiruv savoli:** Nega 4 harfli so'zda 2 ta xatoga ruxsat bermaymiz, "krasovka"da esa beramiz?
 - **Holat:** needs review
 
+## 2026-12-27 — Foiz nimadan olinadi? (kogorta)
+- **Faza / stage:** 4 (1.6.0)
+- **Qaror / vaziyat:** Foydalanish darajasi "shu davrda berilgan kuponlarning qanchasi ishlatildi" deb hisoblanadi, "shu davrda ishlatilgan / shu davrda berilgan" deb emas.
+- **Nega:** Bu hafta 10 ta kupon berilib, o'tgan hafta olinganlardan 30 tasi ishlatilsa, ikkinchi usul 300% ko'rsatadi. Birinchi usulda surat va maxraj bir xil kuponlar. Bir davrda boshlagan guruhni kuzatish "kogorta" deyiladi.
+- **Muqobil:** Kunlik tushumni bilish uchun ishlatilgan kuni bo'yicha sanash to'g'ri, shuning uchun grafikda shunday.
+- **Tekshiruv savoli:** Nega bugun berilgan kuponlarning darajasi ertaga o'sishi mumkin, o'tgan yilniki esa yo'q?
+- **Holat:** needs review
+
+## 2026-12-27 — Har 30 soniyada yangi QR, lekin internetsiz (TOTP)
+- **Faza / stage:** 4 (1.5.0). Pastdagi "QR ichidagi `#` va skrinshot" yozuvidagi "QR o'zgarmaydi" qarorining o'rniga
+- **Qaror / vaziyat:** Telefon va server bitta maxfiy kalitni biladi. Ikkalasi "kalit + hozirgi yarim daqiqa" dan bir xil 4 raqam hisoblaydi.
+- **Nega:** Raqamlar tarmoqdan kelmaydi, shuning uchun kassada internet bo'lmasa ham almashadi. Skrinshot esa bir daqiqada eskiradi. Bank ilovalaridagi 6 xonali kod ham shunday ishlaydi.
+- **Muqobil:** Serverdan har 30 soniyada yangi kod olish: soddaroq, lekin internet uzilsa kupon ishlamaydi.
+- **Tekshiruv savoli:** Telefon soati 5 daqiqa oldinda bo'lsa, raqamlar nega baribir to'g'ri chiqadi?
+- **Holat:** needs review
+
+## 2026-12-27 — Aloqa uzilsa, qayta bosish xavfsizmi? (idempotentlik)
+- **Faza / stage:** 4 (1.5.0)
+- **Qaror / vaziyat:** Tekshirishda kassir bitta amal raqami yozilgan chipta oladi, tasdiqlash shu raqam bilan ketadi.
+- **Nega:** Server ishlatib bo'lgan, javob yo'lda yo'qolgan bo'lishi mumkin. O'sha raqam bilan qayta kelsa, server "bu o'sha amal" deb eski javobni beradi va kassir "allaqachon ishlatilgan" degan qo'rqinchli xabarni ko'rmaydi.
+- **Muqobil:** Tugmani bir bosishda o'chirib qo'yish: javob yo'qolganda kassir nima bo'lganini bilmay qoladi.
+- **Tekshiruv savoli:** Qaytarilgan amalning raqamini nega o'chirmay, saqlab qo'yamiz?
+- **Holat:** needs review
+
+## 2026-12-27 — Limit himoyami yoki qurolmi?
+- **Faza / stage:** 4 (1.5.0, mustaqil tekshiruv topdi)
+- **Qaror / vaziyat:** "5 ta xato paroldan keyin login yopiladi" qoidasi kassirlardan olib tashlandi, tizimga kirgan kassir esa manzil bo'yicha emas, o'z raqami bo'yicha sanaladi.
+- **Nega:** Begona odam ataylab 5 marta xato yozib, kassirni ishdan to'xtata olardi. Parolni tizim yaratadi (12 tasodifiy belgi), uni topib bo'lmaydi, demak bu limit himoya bermay, faqat zarar keltirardi.
+- **Muqobil:** Admin'da limit qoladi: u parolni o'zi tanlaydi, oson parol bo'lishi mumkin.
+- **Tekshiruv savoli:** Savdo markazi Wi-Fi'sida hamma bitta manzildan chiqsa, manzil bo'yicha limit kimga zarar qiladi?
+- **Holat:** needs review
+
+## 2026-12-27 — Ikki kassa, bitta kupon: atomik yangilash
+- **Faza / stage:** 3 (kuponlar rejasi)
+- **Qaror / vaziyat:** Kupon "holati faol bo'lsa, ishlatilgan deb belgila" degan bitta buyruq bilan ishlatiladi.
+- **Nega:** Avval o'qib, keyin yozsak, orada bo'sh lahza qoladi va ikki kassa ham "faol" deb o'qib ulguradi. Bitta buyruqda tekshirish va yozish bo'linmaydi.
+- **Muqobil:** Tranzaksiya: bir nechta hujjat birga o'zgarganda kerak (kupon berishda shunday). Bitta hujjatga u ortiqcha.
+- **Tekshiruv savoli:** Ikki kassir bitta kuponni bir vaqtda tasdiqlasa, nega "avval o'qib tekshir, keyin yoz" yetarli emas?
+- **Holat:** needs review
+
+## 2026-12-27 — Bir kishiga bitta, lekin raqamini saqlamasdan (HMAC)
+- **Faza / stage:** 3 (kuponlar rejasi)
+- **Qaror / vaziyat:** Bazada Telegram raqami emas, undan va kampaniyadan maxfiy kalit bilan olingan iz turishi taklif qilindi.
+- **Nega:** Bir odam har safar bir xil iz beradi, shuning uchun unique index ikkinchi kuponni to'xtatadi. Baza o'g'irlansa, kalitsiz raqamni tiklab bo'lmaydi.
+- **Muqobil:** Oddiy hash: Telegram raqamlari oson sanab chiqiladi, hammasini hash qilib solishtirsa, kimligi topiladi.
+- **Tekshiruv savoli:** Nega raqamni oddiy SHA-256 bilan yashirish yetarli emas?
+- **Holat:** needs review
+
+## 2026-12-27 — Kassir nega adminlar jadvalida emas
+- **Faza / stage:** 3 (kuponlar rejasi)
+- **Qaror / vaziyat:** Kassirlar uchun alohida jadval, alohida cookie va alohida manzil taklif qilindi.
+- **Nega:** Hozirgi tekshiruv faqat "admin bormi" deb so'raydi, rolini so'ramaydi. Bir jadvalda bo'lsa, bitta unutilgan tekshiruv kassirga butun panelni ochardi.
+- **Muqobil:** Bitta jadval va rollar: rollar ko'payganda qulay, lekin har sahifada rol tekshiruvi shart.
+- **Tekshiruv savoli:** Kassirning do'konini nega formadan emas, sessiyadan olamiz?
+- **Holat:** needs review
+
+## 2026-12-27 — QR ichidagi `#` va skrinshot
+- **Faza / stage:** 3 (kuponlar rejasi)
+- **Qaror / vaziyat:** QR o'zgarmaydi, kod havolada `#` dan keyin turadi, uni faqat tizimga kirgan kassir ishlata oladi.
+- **Nega:** `#` dan keyingi qismni brauzer serverga yubormaydi, kod jurnallarga tushmaydi. Skrinshotni to'sib bo'lmaydi, lekin kupon bir marta ishlagani uchun do'kon ikki marta chegirma bermaydi.
+- **Muqobil:** Har 30 soniyada yangilanadigan QR: skrinshot eskiradi, lekin kassada internet kerak va kodni qo'lda yozib bo'lmaydi.
+- **Tekshiruv savoli:** Skrinshot ikki do'stga ham yuborilsa va ikkalasi kassaga kelsa, nima bo'ladi?
+- **Holat:** needs review
+
 ## 2026-12-26 — Issiqlik xaritasi: rang nimaga nisbatan?
 - **Faza / stage:** 4 (1.4.0)
 - **Qaror / vaziyat:** Do'kon rangi butun savdo markazida eng ko'p tanlangan do'konga nisbatan olinadi, qat'iy songa nisbatan emas.

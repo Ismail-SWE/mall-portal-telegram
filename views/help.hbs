@@ -10,6 +10,14 @@
   </ol>
 </section>
 {{/each}}
+{{#if coupons}}
+<section class="section" id="coupons">
+  <h2>{{t.coupons.help.title}}</h2>
+  <ol class="panel help-steps">
+    {{#each t.coupons.help.steps}}<li>{{this}}</li>{{/each}}
+  </ol>
+</section>
+{{/if}}
 {{#if stats}}
 <section class="section" id="statistics">
   <h2>{{t.help.stats.title}}</h2>

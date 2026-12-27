@@ -1,0 +1,64 @@
+<link rel="stylesheet" href="/css/coupons.css?v={{assets}}">
+<h1 class="visually-hidden">{{t.coupons.title}}</h1>
+{{> coupon-switch}}
+{{!-- In an ordinary browser this stays. Inside Telegram public/js/coupons.js puts the coupons here. --}}
+<div id="coupons" data-lang="{{lang}}" data-old="{{t.coupons.old}}" data-reopen="{{t.coupons.reopen}}" data-failed="{{t.coupons.failed}}" data-again="{{t.coupons.again}}"
+  data-none="{{t.coupons.none}}" data-over="{{t.coupons.over}}" data-deleted="{{t.coupons.deleted}}">
+  <section class="panel coupon-door">
+    <h2>{{t.coupons.inTelegram}}</h2>
+    <p>{{t.coupons.inTelegramText}}</p>
+    {{#if botUrl}}<a class="button button-main" href="{{botUrl}}" rel="noopener" data-bot>{{> icon id="telegram"}}{{t.coupons.open}}</a>{{/if}}
+    <p class="muted">{{t.coupons.privacy}}</p>
+  </section>
+</div>
+
+<template id="message">
+  <section class="panel coupon-door"><p role="alert"></p><a class="button button-main"></a></section>
+</template>
+
+<template id="empty">
+  <section class="panel coupon-door">
+    <h2>{{t.coupons.empty}}</h2>
+    <p>{{t.coupons.emptyText}}</p>
+    <a class="button button-main" href="/{{lang}}/promotions">{{t.home.allPromotions}}</a>
+  </section>
+</template>
+
+<template id="list">
+  <section class="section" data-group="active"><h2 class="stubs-title">{{t.coupons.active}}</h2><ul class="stubs"></ul></section>
+  <section class="section" data-group="old"><h2 class="stubs-title">{{t.coupons.history}}</h2><ul class="stubs"></ul></section>
+</template>
+
+<template id="stub">
+  <li><a class="stub"><b data-text="discount">{{> icon id="promotions"}}</b><span class="stub-text"><strong data-text="store"></strong><span data-text="title"></span><span class="stub-note" data-text="note"></span></span></a></li>
+</template>
+
+<template id="ticket">
+  <article class="ticket">
+    <div class="ticket-paper">
+      <div class="ticket-top">
+        <svg class="ticket-arches" viewBox="0 0 100 78" aria-hidden="true"><path d="M4 78V28a23 23 0 0 1 46 0V78M50 78V28a23 23 0 0 1 46 0V78M11 78V29a16 16 0 0 1 32 0V78M57 78V29a16 16 0 0 1 32 0V78"/></svg>
+        <p class="ticket-store"><span data-text="store"></span> <span class="ticket-state" data-text="stateName"></span></p>
+        <p class="ticket-big" data-text="discount"></p>
+        <h2 data-text="title"></h2>
+      </div>
+      <div class="ticket-stub">
+        <div class="ticket-live">
+          <svg class="ticket-qr" role="img" aria-label="{{t.coupons.qr}}"><path/></svg>
+          <span class="ticket-time" aria-hidden="true"><i></i></span>
+          <p class="ticket-code"><span data-text="shownCode"></span> <b data-pin></b></p>
+          <p class="ticket-hint">{{t.coupons.hint}}</p>
+        </div>
+        <p class="ticket-over" data-text="note"></p>
+      </div>
+    </div>
+  </article>
+  <ul class="ticket-facts">
+    <li>{{> icon id="clock"}}<span data-text="until"></span></li>
+    <li>{{> icon id="info"}}<span data-text="terms"></span></li>
+    <li>{{> icon id="check"}}<span data-text="rules"></span></li>
+    <li>{{> icon id="pin"}}<span data-text="place"></span></li>
+  </ul>
+  <p class="actions"><a class="button" data-map>{{> icon id="map"}}{{t.actions.showOnMap}}</a>{{#if journey}}<a class="button" data-journey>{{> icon id="pin"}}{{t.coupons.journey}}</a>{{/if}}<a class="button" href="/{{lang}}/coupons">{{t.coupons.all}}</a></p>
+</template>
+<script src="/js/coupons.js?v={{assets}}" type="module"></script>

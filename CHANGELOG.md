@@ -17,6 +17,20 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-27 — Digital coupons and promotion analytics (1.6.0)
+Source: Khusniddin, 2026-12-27 ("reliz qil"). 1.5.0 (the coupons) was a step on the branch and was not released on its own.
+
+### Added
+- Digital coupons, off until `COUPONS=on`: the admin switches them on for a promotion, a shopper gets one in Telegram without an account, and it works once.
+- The QR code and its 4 digits change every 30 seconds, also without internet, so a screenshot does not work.
+- A panel for cashiers (`/cashier`): scan or type the code, see the terms, confirm, undo within 10 minutes, history.
+- Admin: the coupons of each promotion (stop, cancel, find by code) and the cashiers of each store.
+- The Analytics page has an "Aksiyalar" tab: from the view to the till, the share of used coupons, by day, week and month, filters by store and category.
+- "For you", the map and Shopping Journey show where a coupon can be had; a coupon can add its store to the journey.
+### Changed
+- The bot counts which promotions it showed and which were opened (only with `STATS=on`, never for who refused).
+- `/delete` in the bot also cancels the active coupons, and asks first.
+
 ## 2026-12-27 — Heat map of the stores for the admin (1.4.0)
 Source: Khusniddin, 2026-12-26 ("mana shuni ham loyihamizga kiritishni istayman")
 

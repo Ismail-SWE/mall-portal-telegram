@@ -1,0 +1,61 @@
+<p class="up"><a href="/admin/promotions/{{promotionId}}">{{> admin/icon id="back"}} Aksiyani tahrirlash</a></p>
+<h1>{{title}}</h1>
+<p class="muted">Kuponlar</p>
+<div class="edit">
+  <div class="stack">
+    {{> admin/figures list=figures}}
+    <section class="box">
+      <h2>{{#if left}}Yana {{left}} ta kupon bor{{else}}Hamma kupon berildi{{/if}}</h2>
+      <progress max="{{limit}}" value="{{issued}}">{{issued}} / {{limit}}</progress>
+      <dl class="facts">
+        <dt>Do'kon</dt><dd>{{store}}</dd>
+        {{#if discount}}<dt>Chegirma</dt><dd>{{discount}}</dd>{{/if}}
+        <dt>Shartlari</dt><dd>{{terms}}{{#if rules}}<br>{{rules}}{{/if}}</dd>
+        <dt>Muddati</dt><dd>{{until}} oxirigacha</dd>
+      </dl>
+    </section>
+    <section class="box">
+      <h2>Bitta kuponni topish</h2>
+      <form class="find" method="get" action="{{home}}">
+        <label class="search"><span class="hidden">Kupon kodi</span>{{> admin/icon id="search"}}<input name="code" value="{{typed}}" maxlength="30" placeholder="Kupon kodi, masalan 7K4Q 9XHD" autocomplete="off" autocapitalize="characters"></label>
+        <button class="button quiet">Topish</button>
+      </form>
+      {{#if missing}}<p class="muted">Bu aksiyada bunday kodli kupon yo'q.</p>{{/if}}
+      {{#with found}}
+      <dl class="facts">
+        <dt>Kod</dt><dd>{{code}}</dd>
+        <dt>Holati</dt><dd>{{state}}</dd>
+        <dt>Berilgan</dt><dd>{{issued}}</dd>
+        {{#with used}}<dt>Ishlatilgan</dt><dd>{{at}}, {{store}}, {{cashier}}</dd>{{/with}}
+        {{#each undone}}<dt>Qaytarilgan</dt><dd>{{at}}, qaytargan: {{by}}</dd>{{/each}}
+      </dl>
+      {{#if isUsed}}
+      <form method="post" action="{{@root.home}}/undo"><input type="hidden" name="csrf" value="{{@root.csrf}}"><input type="hidden" name="couponId" value="{{id}}"><input type="hidden" name="code" value="{{@root.found.code}}">
+        <button class="button quiet">Ishlatilganini qaytarish</button></form>
+      <p class="muted">Kassir adashgan bo'lsa bosing: kupon yana faol bo'ladi, amal tarixda qoladi.</p>
+      {{/if}}
+      {{#if isActive}}
+      <form method="post" action="{{@root.home}}/cancel-one"><input type="hidden" name="csrf" value="{{@root.csrf}}"><input type="hidden" name="couponId" value="{{id}}"><input type="hidden" name="code" value="{{@root.found.code}}">
+        <button class="button quiet bad">Shu kuponni bekor qilish</button></form>
+      {{/if}}
+      {{/with}}
+    </section>
+  </div>
+  <aside class="state-panel">
+    <h2>Tarqatish</h2>
+    <p><span class="status{{#unless live}} off{{/unless}}">{{state}}</span></p>
+    {{#unless over}}
+    <form method="post" action="{{home}}/{{#if paused}}resume{{else}}pause{{/if}}"><input type="hidden" name="csrf" value="{{csrf}}">
+      <button class="button quiet">{{#if paused}}{{> admin/icon id="show"}} Davom ettirish{{else}}{{> admin/icon id="hide"}} To'xtatib turish{{/if}}</button></form>
+    <button class="button quiet bad" type="button" popovertarget="cancel-all">{{> admin/icon id="close"}} Bekor qilish</button>
+    <p class="muted">To'xtatilsa, yangi kupon berilmaydi, olinganlari ishlayveradi.</p>
+    <div class="confirm" id="cancel-all" popover role="dialog" aria-labelledby="cancel-all-title">
+      <h2 id="cancel-all-title">Hamma kupon bekor qilinsinmi?</h2>
+      <p>Mijozlardagi {{active}} ta faol kupon ishlamay qoladi, ortga qaytarib bo'lmaydi. Faqat yangi kupon bermaslik uchun to'xtatib turish yetarli.</p>
+      <form method="post" action="{{home}}/cancel"><input type="hidden" name="csrf" value="{{csrf}}">
+        <button class="button quiet" type="button" popovertarget="cancel-all" popovertargetaction="hide" autofocus>Yo'q</button>
+        <button class="button danger">Ha, bekor qilinsin</button></form>
+    </div>
+    {{/unless}}
+  </aside>
+</div>

@@ -47,6 +47,11 @@ describe("tally", () => {
     expect(sums([{ type: "questions", act: "skipped" }])).toEqual({ "n.questionsSkipped": 1 });
   });
 
+  it("counts the promotions of a bot message once each, and only known ones", () => {
+    expect(sums([{ type: "bot", action: "promotions", seen: [PROMOTION, PROMOTION, "0".repeat(24)] }])).toEqual({ "n.botAnswers": 1, "bot.promotions": 1, [`promotions.${PROMOTION}.seen`]: 1 });
+    expect(sums([{ type: "bot", action: "coupons", opened: PROMOTION }])).toEqual({ "n.botAnswers": 1, "bot.coupons": 1, [`promotions.${PROMOTION}.opened`]: 1 });
+  });
+
   it("does not let one parcel raise a number without end", () => {
     const many = sums(Array.from({ length: 60 }, () => [{ type: "visit" as const, again: false }, { type: "map" as const }]).flat());
     expect(many).toEqual({ "n.visits": 1, "n.maps": 20 });

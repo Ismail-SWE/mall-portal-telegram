@@ -28,8 +28,25 @@ export function publicBaseUrl(): string | null {
 // without changing the code.
 export const statsOn = () => process.env.STATS === "on";
 
-// Smart Search: help when the ordinary search finds nothing (src/services/smartSearch.ts). Empty = the search of 1.4.0.
+// Smart Search: help when the ordinary search finds nothing (src/services/smartSearch.ts). Empty = only the ordinary search.
 export const smartSearchOn = () => process.env.SMART_SEARCH === "on";
+
+export type CouponsMode = "off" | "redeem" | "on";
+
+// Digital coupons. "redeem" gives no new coupons, but the given ones still work at the tills: the first step when something is wrong.
+// Without the secret the coupons stay off: the marks "one for each person" are made with it (src/services/couponService.ts).
+export function couponsMode(): CouponsMode {
+  const mode = process.env.COUPONS;
+  if (mode !== "on" && mode !== "redeem") return "off";
+  if (couponSecretSchema.safeParse(process.env.COUPON_SECRET).success) return mode;
+  console.warn("COUPONS is set, but COUPON_SECRET is missing or shorter than 32 characters: coupons stay off");
+  return "off";
+}
+
+const couponSecretSchema = z.string().min(32);
+// Also true while coupons are switched off: /delete must still reach the ones given before.
+export const hasCouponSecret = () => couponSecretSchema.safeParse(process.env.COUPON_SECRET).success;
+export const couponSecret = () => couponSecretSchema.parse(process.env.COUPON_SECRET);
 
 const botSchema = z.object({
   // Given by @BotFather.

@@ -32,6 +32,13 @@ export const errorHandler: ErrorRequestHandler = (error, req, res, next) => {
     return;
   }
 
+  // So has the cashier panel (src/routes/cashier.ts).
+  if (res.locals.cashierArea) {
+    const { errors: texts } = (res.locals.t as (typeof messages)["uz"]).cashier;
+    res.status(status).render("cashier/error", { layout: "cashier", text: texts[String(status) as "404"] ?? texts.other });
+    return;
+  }
+
   const errors = (res.locals.t as (typeof messages)["uz"]).errors;
   let page = errors.server;
   if (status === 404) page = errors.notFound;

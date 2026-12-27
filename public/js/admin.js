@@ -29,6 +29,18 @@ if (toast) {
   history.replaceState(null, "", address);
 }
 
+// The forms beside the changed part carry the other choices along (statistics): they have to be the new ones too.
+function renew(page) {
+  const choices = page.querySelector(".choices");
+  if (choices) document.querySelector(".choices")?.replaceWith(choices);
+  for (const form of document.querySelectorAll(".dates, .filters")) {
+    const fresh = page.querySelector(`.${form.classList[0]}`);
+    if (!fresh) continue;
+    for (const old of form.querySelectorAll("input[type=hidden]")) old.remove();
+    form.prepend(...fresh.querySelectorAll("input[type=hidden]"));
+  }
+}
+
 /* The list follows the search and the filters. The server draws it, so the rules are only there. */
 const filters = document.querySelector(".filters");
 if (filters) {
@@ -52,8 +64,7 @@ if (filters) {
       if (!answer.ok || !fresh) return location.assign(address);
       list.replaceWith(fresh);
       // The links to another time keep the search (statistics).
-      const links = page.querySelector(".choices");
-      if (links) document.querySelector(".choices").replaceWith(links);
+      renew(page);
       history.replaceState(null, "", address);
     } catch (error) {
       if (error.name !== "AbortError") location.assign(address);
@@ -125,7 +136,7 @@ document.addEventListener("click", async (event) => {
     if (!answer.ok || !fresh) return location.assign(link.href);
     box.replaceWith(fresh);
     fresh.querySelector(".choice [aria-current]").focus({ preventScroll: true });
-    document.querySelector(".choices").replaceWith(page.querySelector(".choices"));
+    renew(page);
     history.replaceState(null, "", link.href.split("#")[0]);
   } catch {
     location.assign(link.href);

@@ -357,6 +357,10 @@
   text-decoration: none;
 }
 
+.journey-order li > p .coupon-word {
+  color: #fff;
+}
+
 .journey-order small {
   font-size: 0.8125rem;
   color: var(--muted);

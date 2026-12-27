@@ -23,7 +23,7 @@ export const promotionList = z.object({
 
 export const auditList = z.object({
   page: z.string().regex(/^[1-9]\d{0,4}$/).transform(Number).catch(1),
-  entity: oneOf(["store", "category", "promotion", "floor", "settings", "admin"]),
+  entity: oneOf(["store", "category", "promotion", "floor", "settings", "admin", "coupons", "cashier"]),
   action: oneOf(["create", "update", "activate", "deactivate", "delete", "login", "logout"]),
 });
 
@@ -51,3 +51,13 @@ export const statStep = z.object({ by: z.enum(["hour", "day", "week", "month"]).
 
 const COUNTED = ["name", "opens", "searches", "routes", "contacts", "journeys"] as const;
 export const statStores = z.object({ q: words, sort: z.enum([...COUNTED, ...COUNTED.map((name) => `-${name}` as const)]).catch("-opens") });
+
+// The promotions and their coupons. store "mall": the promotions of the whole mall.
+const PROMOTION_NUMBERS = ["seen", "opened", "issued", "used", "rate"] as const;
+export const statPromotions = z.object({
+  store: z.string().regex(/^[a-z0-9-]{1,50}$/).optional().catch(undefined),
+  category: z.string().regex(/^[a-z0-9-]{1,50}$/).optional().catch(undefined),
+  promotion: id,
+  by: z.enum(["day", "week", "month"]).catch("day"),
+  sort: z.enum(["name", "-name", ...PROMOTION_NUMBERS, ...PROMOTION_NUMBERS.map((name) => `-${name}` as const)]).catch("-used"),
+});

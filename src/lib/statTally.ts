@@ -5,12 +5,13 @@ import type { StatEvent } from "../validators/statBatch.js";
 // The numbers that are kept for every hour too.
 export const HOURLY = ["visits", "views", "searches", "storeOpens", "contacts", "routes", "botAnswers"] as const;
 
-export const BOT_ACTIONS = ["start", "menu", "find", "promotions", "map", "about", "visit", "contact", "language", "help", "category", "store", "search", "journey"] as const;
+export const BOT_ACTIONS = ["start", "menu", "find", "promotions", "map", "about", "visit", "contact", "language", "help", "category", "store", "search", "journey", "coupons"] as const;
 export type BotAction = (typeof BOT_ACTIONS)[number];
 // Smart Search: "fixed" = shown the stores of another word, "asked" = only asked "did you mean".
 type Help = "fixed" | "asked";
-// What the bot has just answered. hint: a store that such a help had offered.
-export type BotEvent = { type: "bot"; action: BotAction; found?: boolean; help?: Help; hint?: boolean; store?: string; category?: string };
+// What the bot has just answered. seen: the promotions in the message, as on a page of the site. opened: the one whose coupon was asked for.
+// hint: a store that Smart Search had offered.
+export type BotEvent = { type: "bot"; action: BotAction; found?: boolean; help?: Help; hint?: boolean; store?: string; category?: string; seen?: string[]; opened?: string };
 
 // Names that exist in the database. An invented one is left out: otherwise anybody could fill the records with rubbish.
 export type Known = { stores: Set<string>; floors: Map<string, string>; categories: Set<string>; promotions: Set<string> };
@@ -34,6 +35,7 @@ export function tally(events: (StatEvent | BotEvent)[], known: Known): Sums {
     store(event.store, "searches");
     category(event.category, "searches");
   };
+  const promotion = (id: string, what: "seen" | "opened") => known.promotions.has(id) && add(`promotions.${id}.${what}`);
   const openStore = (slug: string | undefined) => store(slug, "opens") && add("n.storeOpens");
 
   for (const event of events) {
@@ -93,7 +95,7 @@ export function tally(events: (StatEvent | BotEvent)[], known: Known): Sums {
         }
         break;
       case "promotion":
-        if (known.promotions.has(event.id)) add(`promotions.${event.id}.${event.act}`);
+        promotion(event.id, event.act);
         break;
       case "bot":
         add("n.botAnswers");
@@ -104,6 +106,9 @@ export function tally(events: (StatEvent | BotEvent)[], known: Known): Sums {
           if (event.hint) add("n.hintsUsed");
         }
         else if (event.action === "category") category(event.category, "opens");
+        // The site counts the claim button as "opened" too, so both mean the same.
+        for (const id of new Set(event.seen)) promotion(id, "seen");
+        if (event.opened) promotion(event.opened, "opened");
         break;
     }
   }

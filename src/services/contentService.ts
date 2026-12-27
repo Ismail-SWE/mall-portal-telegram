@@ -4,9 +4,11 @@ import { FormError } from "../lib/formError.js";
 import { HttpError } from "../lib/httpError.js";
 import { normalize } from "../lib/normalize.js";
 import { addDays, startOfDay } from "../lib/tashkentTime.js";
-import { Category, Floor, MallSettings, Promotion, Store } from "../models/index.js";
+import { Cashier, Category, Floor, MallSettings, Promotion, Store } from "../models/index.js";
 import type { CategoryInput, FloorInput, PromotionInput, SettingsInput, StoreInput } from "../validators/adminForms.js";
 import { type Actor, withAudit } from "./auditService.js";
+import { dropCampaign, saveCampaign } from "./couponAdmin.js";
+import { prepareCoupons } from "./couponService.js";
 import { searchFields } from "./searchFields.js";
 
 // Everything the admin panel changes. Each function is one transaction together with its audit record (auditService.ts).
@@ -89,6 +91,9 @@ export async function deleteStore(actor: Actor, id: string): Promise<void> {
     if (await Promotion.exists({ storeId: store._id }).session(session)) {
       throw new FormError({ form: "Bu do'konning aksiyalari bor. Avval ularni o'chiring yoki do'konni yashiring" });
     }
+    if (await Cashier.exists({ storeId: store._id }).session(session)) {
+      throw new FormError({ form: "Bu do'konga kassir biriktirilgan. Do'konni yashiring: kassirlari ham kira olmaydi" });
+    }
     await store.deleteOne({ session });
     return { action: "delete", entityType: "store", entityId: store._id, entityName: store.name.uz };
   });
@@ -135,10 +140,12 @@ export async function deleteCategory(actor: Actor, id: string): Promise<void> {
 /* Promotions */
 
 export async function savePromotion(actor: Actor, id: string | null, input: PromotionInput): Promise<void> {
-  const { firstDay, lastDay, ...rest } = input;
+  const { firstDay, lastDay, coupons, ...rest } = input;
+  if (coupons) await prepareCoupons();
   await withAudit(actor, async (session) => {
     const promotion = id ? await take(Promotion, id, session) : new Promotion();
-    if (input.storeId && !(await hold(Store, input.storeId, session))) throw new FormError({ storeId: "Do'konni tanlang" });
+    const store = input.storeId ? await hold(Store, input.storeId, session) : null;
+    if (input.storeId && !store) throw new FormError({ storeId: "Do'konni tanlang" });
     promotion.set({
       ...rest,
       type: input.storeId ? "store" : "mall",
@@ -146,8 +153,9 @@ export async function savePromotion(actor: Actor, id: string | null, input: Prom
       // The day after the last day, because endsAt itself is not included.
       endsAt: startOfDay(addDays(lastDay, 1)),
     });
-    if (!promotion.isModified()) return null;
-    const fields = id ? changed(promotion) : undefined;
+    const newCoupons = await saveCampaign(promotion, coupons, store?.name, session);
+    if (!promotion.isModified() && !newCoupons) return null;
+    const fields = id ? [...changed(promotion), ...(newCoupons ? ["coupons"] : [])] : undefined;
     await promotion.save({ session });
     return { fields, action: id ? "update" : "create", entityType: "promotion", entityId: promotion._id, entityName: promotion.title.uz };
   });
@@ -166,6 +174,7 @@ export async function setPromotionActive(actor: Actor, id: string, isActive: boo
 export async function deletePromotion(actor: Actor, id: string): Promise<void> {
   await withAudit(actor, async (session) => {
     const promotion = await take(Promotion, id, session);
+    await dropCampaign(promotion._id, session);
     await promotion.deleteOne({ session });
     return { action: "delete", entityType: "promotion", entityId: promotion._id, entityName: promotion.title.uz };
   });

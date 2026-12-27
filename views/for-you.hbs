@@ -9,6 +9,7 @@
       <h3><a class="card-link" href="{{url}}">{{name}}</a></h3>
       <p class="muted">{{category}}, <span class="whole">{{floor}}</span></p>
       {{#if discount}}<p class="for-you-discount">{{discount}}</p>{{/if}}
+      {{#if coupon}}<p><span class="coupon-word">{{coupon}}</span></p>{{/if}}
     </div>
   </li>
   {{/each}}
@@ -21,6 +22,7 @@
     <div class="card-text">
       <h3><a class="card-link" href="{{url}}">{{title}}</a></h3>
       <p class="muted">{{from}}</p>
+      {{#if coupon}}<p><span class="coupon-word">{{@root.t.coupons.mark}}</span></p>{{/if}}
     </div>
   </li>
   {{/each}}

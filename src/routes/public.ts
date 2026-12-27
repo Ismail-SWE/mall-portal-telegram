@@ -1,4 +1,6 @@
 import { Router } from "express";
+import { couponsMode } from "../config/env.js";
+import { showCoupons } from "../controllers/couponsController.js";
 import { showForYou } from "../controllers/forYouController.js";
 import { showJourney } from "../controllers/journeyController.js";
 import { showMap } from "../controllers/mapController.js";
@@ -23,5 +25,7 @@ publicRouter.get("/map", keepMinute, showMap);
 if (JOURNEY) publicRouter.get("/journey", mallTelegram, keepMinute, showJourney);
 if (FOR_YOU) publicRouter.get("/for-you", keepMinute, showForYou);
 publicRouter.get("/promotions", showPromotions);
+// Asked each time and not once at the start: the tests switch it.
+publicRouter.get("/coupons", (_req, _res, next) => next(couponsMode() === "off" ? "route" : undefined), mallTelegram, showCoupons);
 publicRouter.get("/about", showAbout);
 publicRouter.get("/help", showHelp);

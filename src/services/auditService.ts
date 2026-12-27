@@ -4,7 +4,7 @@ import { AuditLog } from "../models/index.js";
 import { forgetPages } from "./pageCache.js";
 
 export type Actor = { _id: Types.ObjectId; name: string };
-export type EntityType = "admin" | "store" | "category" | "promotion" | "floor" | "settings";
+export type EntityType = "admin" | "store" | "category" | "promotion" | "floor" | "settings" | "coupons" | "cashier";
 export type Action = "create" | "update" | "delete" | "deactivate" | "activate" | "login" | "logout";
 export type Entry = { action: Action; entityType: EntityType; entityId?: Types.ObjectId; entityName?: string; fields?: string[] };
 
@@ -22,7 +22,7 @@ export async function withAudit(actor: Actor, work: (session: ClientSession) => 
   });
   const saved = entry as Entry | null;
   // Also when nothing was different: saving again is how the admin repairs a site that still shows the old text.
-  if (saved?.entityType !== "admin") await forgetPages();
+  if (saved?.entityType !== "admin" && saved?.entityType !== "cashier") await forgetPages();
   return saved;
 }
 

@@ -2,6 +2,7 @@ import type { RequestHandler } from "express";
 import type { Lang, messages } from "../i18n/index.js";
 import { type FloorKey, floorPlan, floorRooms, placeName, type Point, type Shape, sizes, starts } from "../lib/floorPlan.js";
 import { isOnPlan, MAX_STOPS, planJourney, type Stop } from "../lib/journeyPlan.js";
+import { storesWithCoupons } from "../services/couponService.js";
 import { listCategories, listFloorPlans } from "../services/mallService.js";
 import { searchStores } from "../services/searchService.js";
 import { journeyQuery } from "../validators/searchQuery.js";
@@ -25,7 +26,7 @@ export const showJourney: RequestHandler = async (req, res) => {
   // The menu shows where the visitor is: at the map.
   res.locals.section = { map: true };
 
-  const [records, floors, categories] = await Promise.all([searchStores({ q: "", lang }), listFloorPlans(), listCategories()]);
+  const [records, floors, categories, coupons] = await Promise.all([searchStores({ q: "", lang }), listFloorPlans(), listCategories(), storesWithCoupons()]);
   const floorOf = (number: number) => floors.find((floor) => floor.number === number);
   const stopOf = (store: StoreRecord): Stop => ({ slug: store.slug, zoneId: store.zoneId, floor: floorOf(store.floorId.number)!.svgKey });
   // Hidden stores are not in the list at all. One without a place in the drawing cannot be walked to.
@@ -65,7 +66,7 @@ export const showJourney: RequestHandler = async (req, res) => {
     for (const store of [...open.values()].sort((a, b) => place(a.categoryId.slug) - place(b.categoryId.slug))) {
       const { slug, name } = store.categoryId;
       if (!groups.has(slug)) groups.set(slug, { icon: categoryIcon(slug), name: name[lang], stores: [] });
-      groups.get(slug)!.stores.push({ slug: store.slug, name: store.name[lang], floor: store.floorId.name[lang], chosen: stores.includes(store.slug), visited: done.includes(store.slug) });
+      groups.get(slug)!.stores.push({ slug: store.slug, name: store.name[lang], floor: store.floorId.name[lang], chosen: stores.includes(store.slug), visited: done.includes(store.slug), coupon: coupons.has(store.slug) });
     }
     res.render("journey", {
       ...page,
@@ -205,6 +206,7 @@ export const showJourney: RequestHandler = async (req, res) => {
         number: numberOf(slug),
         name: store.name[lang],
         place: label(store),
+        coupon: !visited && coupons.has(slug),
         url: `/${lang}/stores/${slug}`,
         markUrl: step({ done: visited ? done.filter((item) => item !== slug) : [...done, slug] }),
         markText: (visited ? t.journey.markNotVisited : t.journey.markVisited).replace("{store}", () => store.name[lang]),

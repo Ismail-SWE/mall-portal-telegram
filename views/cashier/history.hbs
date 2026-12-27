@@ -1,0 +1,17 @@
+<h1>{{t.cashier.history}}</h1>
+<p class="verdict no" role="alert" data-problem hidden>{{> icon id="close"}} <span></span></p>
+{{#each days}}
+<section>
+  <h2 class="log-day">{{title}}</h2>
+  <ul class="log">
+    {{#each entries}}
+    <li>
+      <span>{{time}}</span> <b>{{name}}</b> <span>{{code}}</span>
+      {{#if id}}<button type="button" popovertarget="undo-{{id}}">{{@root.t.cashier.undo}}</button>{{> undo}}{{/if}}
+    </li>
+    {{/each}}
+  </ul>
+</section>
+{{else}}
+<p>{{t.cashier.empty}}</p>
+{{/each}}
