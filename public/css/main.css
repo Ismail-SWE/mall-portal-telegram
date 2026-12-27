@@ -2525,20 +2525,14 @@ a.option {
     margin-top: -4rem;
   }
 
-  /* The title stands in the row of the switch, so the first promotion fits on a low screen. */
-  main > .switch:has(+ h1),
+  /* Close together, so the first promotion still fits on a low screen. */
   main > .switch + h1 {
-    grid-area: 1 / 1;
-    align-self: center;
-  }
-
-  main > .switch + h1 {
-    justify-self: start;
-    margin-top: 0;
+    margin-top: -4.75rem;
   }
 
   main > .switch + h1 + .section {
-    margin-top: -4rem;
+    gap: 1rem;
+    margin-top: -5.5rem;
   }
 }
 
