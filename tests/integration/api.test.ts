@@ -47,6 +47,14 @@ describe("/api/search", () => {
     },
   );
 
+  it("knows nothing of guesses while Smart Search is off", async () => {
+    const { body } = await get("/api/search?q=krasovka");
+    expect(body).toEqual({ stores: [] });
+    const { text } = await get("/uz/stores?q=krasovka");
+    expect(text).not.toContain("data-guess");
+    expect(text).toContain("Mos do&#x27;kon topilmadi");
+  });
+
   it("returns public fields only", async () => {
     expect(await api("q=gucci&lang=ru")).toEqual([
       {
@@ -127,5 +135,56 @@ describe("rate limit", () => {
     expect(new Set(await sendMany(60, "/api/search?q=chanel"))).toEqual(new Set([200]));
     expect((await get("/api/search?q=chanel")).status).toBe(429);
     expect(log).toHaveBeenCalledWith(expect.stringContaining("Rate limit store failed"), "Error");
+  });
+});
+
+describe("Smart Search on the catalogue page", () => {
+  beforeEach(() => {
+    process.env.SMART_SEARCH = "on";
+  });
+  afterEach(() => {
+    delete process.env.SMART_SEARCH;
+  });
+  // Between the beginning of the box and the cards of the results.
+  const box = (html: string) => /<div data-guess[\s\S]*?<ul class="cards"/.exec(html)![0];
+  const isHidden = (html: string) => /^<div data-guess[^>]* hidden/.test(box(html));
+  const emptyIsHidden = (html: string) => /data-empty hidden/.test(html);
+
+  it("shows the stores of the corrected word and says which word it is", async () => {
+    const { text } = await get("/uz/stores?q=krasovka");
+    expect(box(text)).toContain('<a href="/uz/stores?q&#x3D;krossovka" data-word>krossovka</a><span data-after> demoqchidirsiz?</span>');
+    expect(text).toContain('href="/uz/stores/adidas"');
+    expect(text).toContain('href="/uz/stores/nike"');
+    expect(isHidden(text)).toBe(false);
+    expect(emptyIsHidden(text)).toBe(true);
+    const { body } = await get("/api/search?q=красовка&lang=ru");
+    expect(body.guess).toMatchObject({ before: "Возможно, вы имели в виду ", text: "кроссовки", after: "?", maybe: [] });
+    expect(body.stores).toHaveLength(2);
+  });
+
+  it("only asks when it is not sure", async () => {
+    const { body } = await get("/api/search?q=nkie");
+    expect(body.stores).toEqual([]);
+    expect(body.guess).toMatchObject({ text: "Nike", url: "/uz/stores?q=Nike" });
+    expect(body.guess.maybe.map((store: { url: string }) => store.url)).toEqual(["/uz/stores/nike"]);
+    const { text } = await get("/uz/stores?q=nkie");
+    expect(box(text)).toContain('class="hit" href="/uz/stores/nike"');
+    expect(emptyIsHidden(text)).toBe(true);
+  });
+
+  it("offers the categories when nothing fits, and stays quiet when everything does", async () => {
+    const nothing = (await get("/uz/stores?q=noutbuk")).text;
+    expect(isHidden(nothing)).toBe(true);
+    expect(emptyIsHidden(nothing)).toBe(false);
+    expect(nothing).toContain('<a class="option" href="/uz/stores?category=shoes">');
+    const right = (await get("/uz/stores?q=krossovka")).text;
+    expect(isHidden(right)).toBe(true);
+    expect(emptyIsHidden(right)).toBe(true);
+    expect((await get("/api/search?q=krossovka")).body.guess).toBeUndefined();
+  });
+
+  it("a hostile text comes back only escaped", async () => {
+    const { text } = await get(`/uz/stores?q=${encodeURIComponent('"><img src=x> krossovka')}`);
+    expect(text).not.toContain("<img src=x>");
   });
 });

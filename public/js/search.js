@@ -1,9 +1,14 @@
+import { makeHit } from "./store-hit.js";
+
 // Live search on the catalogue page. Without this file the form still works: it opens the same address.
 const form = document.getElementById("filters");
 const results = document.getElementById("results");
 const list = results.querySelector(".cards");
-const card = results.querySelector("template").content.firstElementChild;
+const card = results.querySelector(":scope > template").content.firstElementChild;
 const count = results.querySelector("[data-count]");
+// Smart Search: "did you mean". Missing when it is switched off.
+const guessBox = results.querySelector("[data-guess]");
+const hit = guessBox?.querySelector("template").content.firstElementChild;
 const errorText = results.querySelector("[data-error]");
 const languageSwitch = document.getElementById("switch");
 const lang = document.documentElement.lang;
@@ -34,9 +39,9 @@ async function search() {
   try {
     const response = await fetch(`/api/search?${new URLSearchParams([...filters, ["lang", lang]])}`, { signal });
     if (!response.ok) throw new Error(`Search failed: ${response.status}`);
-    const { stores, meaning } = await response.json();
+    const { stores, guess, meaning } = await response.json();
     if (signal.aborted) return;
-    show(stores, filters);
+    show(stores, filters, guess);
     // For stats.js.
     document.dispatchEvent(new CustomEvent("search:shown", { detail: { q: filters.get("q"), category: filters.get("category"), meaning } }));
   } catch {
@@ -45,17 +50,28 @@ async function search() {
   }
 }
 
-function show(stores, filters) {
+function show(stores, filters, guess) {
   errorText.textContent = "";
   list.replaceChildren(...stores.map(makeCard));
   list.dispatchEvent(new CustomEvent("stores:shown", { bubbles: true }));
   count.textContent = stores.length;
-  results.querySelector("[data-empty]").hidden = stores.length > 0;
+  results.querySelector("[data-empty]").hidden = stores.length > 0 || Boolean(guess);
+  if (guessBox) showGuess(guess);
   results.querySelector("[data-clear]").hidden = filters.size === 0;
 
   const query = filters.size ? `?${filters}` : "";
   history.replaceState(history.state, "", location.pathname + query);
   languageSwitch.href = languageSwitch.pathname + query;
+}
+
+function showGuess(guess) {
+  guessBox.hidden = !guess;
+  if (!guess) return;
+  for (const name of ["before", "after", "note"]) guessBox.querySelector(`[data-${name}]`).textContent = guess[name];
+  const word = guessBox.querySelector("[data-word]");
+  word.textContent = guess.text;
+  word.href = guess.url;
+  guessBox.querySelector("[data-maybe]").replaceChildren(...guess.maybe.map((store) => makeHit(hit, store)));
 }
 
 // textContent never runs HTML, so a store name cannot inject code.

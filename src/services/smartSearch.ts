@@ -79,7 +79,7 @@ type Words = Map<string, Word>;
 
 // Every word that an open store can be found by, in the form of normalize(), with a spelling to show.
 function readWords(stores: StoreRecord[]): Words {
-  const names = new Map<string, string>();
+  const names = new Map<string, string[]>();
   const spellings = new Map<string, string[]>();
   const add = (text: string) => {
     const whole = normalize(text);
@@ -91,16 +91,19 @@ function readWords(stores: StoreRecord[]): Words {
   };
   for (const store of stores) {
     for (const name of [store.name.uz, store.name.ru]) {
-      names.set(normalize(name), name);
+      names.set(normalize(name), [...(names.get(normalize(name)) ?? []), name]);
       add(name);
     }
     for (const text of [...store.keywords, store.categoryId.name.uz, store.categoryId.name.ru]) add(text);
   }
   return new Map(
     [...spellings].map(([key, all]) => {
-      // A brand is written as the store writes it.
-      const spelled = (cyrillic: boolean) =>
-        names.get(key) ?? all.find((text) => CYRILLIC.test(text) === cyrillic) ?? (cyrillic ? sameInCyrillic(key, spellings) : key);
+      // A brand is written as the store writes it, also when that is another alphabet.
+      const own = names.get(key) ?? [];
+      const spelled = (cyrillic: boolean) => {
+        const fits = (text: string) => CYRILLIC.test(text) === cyrillic;
+        return own.find(fits) ?? own[0] ?? all.find(fits) ?? (cyrillic ? sameInCyrillic(key, spellings) : key);
+      };
       return [key, { isName: names.has(key), spelled, show: (cyrillic: boolean) => spelled(cyrillic) ?? all[0]! }];
     }),
   );

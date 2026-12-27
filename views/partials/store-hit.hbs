@@ -1,0 +1,5 @@
+{{!-- One store in a slim row: the search asks "did you mean" about it, or offers it while the visitor is typing. --}}
+<li><a class="hit" href="{{url}}">
+  {{#if imageUrl}}<img src="{{imageUrl}}" alt="" width="640" height="480">{{/if}}
+  <span><b data-field="name">{{name}}</b><span data-field="category">{{category}}</span>, <span data-field="floor">{{floor}}</span></span>
+</a></li>
