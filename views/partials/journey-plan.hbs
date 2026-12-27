@@ -1,6 +1,6 @@
 {{!-- The floor of map-plan.hbs, quieter: only the stores of the journey stand out. The list beside it says and does the same, so the links here are for the mouse.
      On a phone it is small, so only those stores have names there; a mouse in a narrow window sees them all. --}}
-<svg class="plan plan-{{shape}}" viewBox="0 0 {{width}} {{height}}" role="img" aria-label="{{@root.planName}}">
+<svg class="plan plan-{{shape}}" viewBox="0 0 {{width}} {{height}}" role="{{#if @root.pointing}}group{{else}}img{{/if}}" aria-label="{{@root.planName}}">
   {{#each begin}}
   <g transform="translate({{x}} 0)">
     {{#if ../phone}}
@@ -15,7 +15,7 @@
   {{#each rooms}}<rect class="journey-room" x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}" rx="22"/>{{/each}}
   {{#each places}}
   {{#if name}}
-  {{#if url}}<a href="{{url}}" data-step tabindex="-1" aria-hidden="true">{{/if}}
+  {{#if url}}<a href="{{url}}" data-step{{#if at}} data-place="{{at}}"{{else}} tabindex="-1" aria-hidden="true"{{/if}}>{{/if}}
   <g class="journey-place{{#if visited}} visited{{else if stop}} stop{{/if}}{{#if quiet}} quiet{{/if}}">
     <rect x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}" rx="22"/>
     <text class="place-name" transform="translate({{centre.x}} {{centre.y}})" font-size="{{name.size}}">{{#each name.lines}}<tspan x="0" y="{{y}}">{{text}}</tspan>{{/each}}</text>
@@ -24,8 +24,8 @@
   {{else}}<rect class="journey-room" x="{{x}}" y="{{y}}" width="{{width}}" height="{{height}}" rx="22"/>{{/if}}
   {{/each}}
   {{#each rest}}<polyline class="journey-rest" points="{{this}}"/>{{/each}}
-  {{#if position}}
-  <g class="route">{{#each now}}<polyline points="{{this}}"/>{{/each}}<circle cx="{{position.x}}" cy="{{position.y}}" r="13"/>{{#if change}}<circle cx="{{change.x}}" cy="{{change.y}}" r="13"/>{{/if}}</g>
+  {{#if now}}
+  <g class="route">{{#each now}}<polyline points="{{this}}"/>{{/each}}{{#if position}}<circle cx="{{position.x}}" cy="{{position.y}}" r="13"/>{{/if}}{{#if change}}<circle cx="{{change.x}}" cy="{{change.y}}" r="13"/>{{/if}}</g>
   {{/if}}
   {{!-- The arch of the logo, with the number of the store, at its door. --}}
   {{#each marks}}
@@ -34,4 +34,11 @@
     {{#if visited}}<path class="tick" d="M-13-28l9 10 17-20"/>{{else}}<text y="-16">{{number}}</text>{{/if}}
   </g>
   {{/each}}
+  {{!-- The marked place: the corner of a QR code, the same sign as on the printed one. Not a blue dot, which would promise that it moves. --}}
+  {{#if here}}
+  <g class="qr-place">
+    <g transform="translate({{here.x}} {{here.y}}) scale({{here.size}})">{{> place-sign}}</g>
+    {{#if here.flag}}<g transform="translate({{here.flag.x}} {{here.flag.y}})"><rect class="qr-flag" width="{{here.flag.width}}" height="72" rx="36"/><text x="{{here.flag.middle}}" y="48">{{here.flag.text}}</text></g>{{/if}}
+  </g>
+  {{/if}}
 </svg>

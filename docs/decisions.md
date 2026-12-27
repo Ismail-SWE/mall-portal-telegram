@@ -11,6 +11,46 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-27 — 1.7.0 is released before the end of the grading, with QR navigation switched off
+Why: the developer chose it on 2026-12-27 at 21:35. With `QR_NAV` empty a shopper sees no difference from 1.6.0 (the pages of both were compared). Rollback: Vercel Instant Rollback to 1.6.0.
+Rejected: switching it on in the same step (Telegram's own scanner has not been tried yet).
+Revisit when: QR navigation is switched on.
+
+## 2026-12-27 — The sign of the visitor's place is red and beats like a heart
+Why: the developer asked for it after the first scan with a phone: a still green sign was hard to find among the shops. It is the same QR corner, on the map and in Shopping Journey, and beats in its place, so it does not look like live GPS. Supersedes only the colour of the entry below. It stands still for a visitor who has switched animations off.
+Rejected: a different sign in Shopping Journey (the same place would look like two things).
+Revisit when: visitors take it for the pin of the store, which is red too.
+
+## 2026-12-27 — The marked place on the map has the sign of the QR codes, not a blue dot
+Why: the developer's brief for QR navigation says that a marked place must not look like live GPS. A blue dot and a crosshair promise that the place moves with the phone; it does not. The corner of a QR code already stands for the place in Shopping Journey and on the printed signs. Supersedes only the look of the dot of 2026-12-26.
+Rejected: two different signs, for a scanned and for a shown place (one more thing to understand, and the ways are the same).
+Revisit when: the map can really follow a visitor.
+
+## 2026-12-27 — One button "I am here": on the map itself, with the scanner of QR navigation
+Why: two features had each put a button with the same name on the map page. The one on the map stays, because the visitor does not leave the map; with `QR_NAV=on` it also offers the scanner, and both pages read the same `at` (a QR point, a store or a service room). Service rooms have their own net, so no way of Shopping Journey changed.
+Rejected: two buttons (nobody knows which to press); only the button that opens the journey page (no way from or to a service room).
+Revisit when: visitors look for the scanner and do not find it behind the button.
+
+## 2026-12-27 — A QR code on the wall holds only the address of a point, and the points are in the code
+Why: the developer wants no GPS, no registration, no paid service and no new collection. The code says `<site>/q/<id>`; `/q/<id>` checks the id against eight points in `src/lib/navPoints.ts` and leads to `/<lang>/journey?at=<id>`. A point is also a place in the net of ways, so an admin who could add one freely could also draw a way through a wall. A test over all points and stores found no way through a wall, and the 1160 ways of before are the same.
+Rejected: the points in MongoDB (a new collection and a form for something that changes when the building does); the whole journey inside the code (an old print could never be corrected); GPS (inaccurate indoors and needs a permission).
+Revisit when: the mall wants to move or add signs without a developer.
+
+## 2026-12-27 — QR navigation is switched by QR_NAV, and a printed code works while it is off
+Why: the release must be easy to take back. Without `QR_NAV=on` no page changes and the admin section is not there, but `/q/<id>` still opens the plain map, because paper on a wall cannot be rolled back. The version is released with the switch off first; a rollback to a version older than 1.7.0 would answer 404, so the signs are printed only after it.
+Rejected: a constant in `features.ts` (every change would need a commit); 404 while it is off.
+Revisit when: the feature has been on for a season without trouble.
+
+## 2026-12-27 — The marked place is not remembered
+Why: the developer asked that no movement is stored without consent. The place is only in the address of the page. The journey kept in the browser for 12 hours has the stores and the visits, not the place, and the statistics do not get it. ASSUMPTION: the ordinary request log of the hosting contains the address of a page, as for every page; our code logs nothing.
+Rejected: keeping the last place in the browser (it would be old and wrong a minute later); counting scans of each point (useful for the mall, but needs its own decision).
+Revisit when: the client asks which signs are used.
+
+## 2026-12-27 — The site's own scanner uses Telegram's reader, the browser's, or the small `qr` package
+Why: the camera app of a phone opens our address in the browser, which does not know a journey begun inside Telegram. The scanner on the page keeps it. Telegram has a reader of its own, Android's Chrome too; an iPhone has none, so the `qr` package (already chosen for the coupons, served from our site) reads there. It is loaded only after the button is pressed. The text of a code is never opened: only the number of a point is taken from it.
+Rejected: a second QR library; opening whatever address the code contains.
+Revisit when: Safari gets BarcodeDetector.
+
 ## 2026-12-27 — 1.6.0 is released before the end of the grading, with the coupons switched off
 Why: the developer wrote "reliz qil" on 2026-12-27 at 17:58. This replaces "release after the grading" of the same day. The live site changes little: coupons stay off until `COUPONS` is set, so only the "Aksiyalar" tab of the Analytics page is new. Rollback: Vercel Instant Rollback to 1.4.0.
 Rejected: switching the coupons on in the same step (a phone as the cashier's camera has not been tried yet).
@@ -82,6 +122,11 @@ Revisit when: tills often refuse honest customers (clocks, slow scanning).
 Why: The project is reviewed after the 2026-12-27 deadline and stays in the portfolio; with the old entry the live site would lose its database around 2026-12-29. The developer changed it.
 Rejected: Renewing it every week — one forgotten renewal takes the site down.
 Revisit when: The demo is no longer shown (delete the entry), or the hosting gets fixed outgoing addresses.
+
+## 2026-12-26 — The visitor shows on the map where they stand; the phone does not look for them
+Why: GPS is unreliable inside a building and cannot tell the floor. A tap on the nearest store or room is enough, works in every browser and in Telegram, and asks for no permission. The place is only in the address (`at=z-1-03`, `at=r-1-bank`): never saved, never counted. The ways come from the same net as Shopping Journey.
+Rejected: GPS (see above); Bluetooth beacons or Wi-Fi positioning (equipment in the building, and a browser cannot use them everywhere).
+Revisit when: phones can find a place inside a building without equipment and permissions.
 
 ## 2026-12-26 — The heat map compares every store with the first one of the whole mall
 Why: the colours stand for shares of the store that was chosen most (from 70%, 50% and 25%), so both floors have the same measure and the page works with 20 choices and with 20,000. It counts drawn ways and journeys, which are already in the sums of 1.3.0: no new counting and no change of the database. Below 10 choices for the first store the page warns that the colours may change quickly.

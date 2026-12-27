@@ -14,6 +14,7 @@
 | `PUBLIC_BASE_URL` | Saytning `https://` manzili (admin formalari ham faqat shu manzildan qabul qilinadi) | Vercel, `.env.live`, `.env` |
 | `JWT_SECRET`, `CSRF_SECRET` | Ikki xil tasodifiy matn (`openssl rand -hex 32`). Bo'lmasa `/admin` 503 beradi, sayt ishlayveradi | Vercel (jonli), `.env` (lokal, boshqa qiymatlar) |
 | `STATS` | `on` bo'lsa tashriflar sanaladi (1.3.0 dan). Bo'sh yoki yo'q bo'lsa hech narsa yozilmaydi. O'zgartirgach Redeploy kerak | Vercel (Production), ixtiyoriy |
+| `QR_NAV` | `on` bo'lsa QR Navigation ishlaydi (1.7.0 dan). Bo'sh yoki yo'q bo'lsa tugmalar va admin bo'limi ko'rinmaydi, devordagi kodlar oddiy xaritani ochadi. O'zgartirgach Redeploy kerak. Kodlarga `PUBLIC_BASE_URL` yoziladi | Vercel (Production), ixtiyoriy |
 | `COUPONS` | `on`: kuponlar ishlaydi; `redeem`: yangisi berilmaydi, olinganlari ishlaydi; bo'sh: yopiq (1.5.0 dan). O'zgartirgach Redeploy kerak | Vercel, ixtiyoriy |
 | `COUPON_SECRET` | 32+ tasodifiy belgi. Kupon berila boshlagach **o'zgartirilmaydi**: "bir kishiga bitta" izi shundan olinadi | Vercel (jonli), `.env` (boshqa qiymat) |
 | `ADMIN_SEED_EMAIL`, `ADMIN_SEED_PASSWORD` | Birinchi admin, parol 12+ belgi. Faqat `seed:admin` skripti o'qiydi | `.env`, `.env.live`; Vercel'ga **kiritilmaydi** |
@@ -71,6 +72,15 @@ Reliz tartibi: VERSION va CHANGELOG → testlar → push → jonli `/health` yan
 4. Telefonda `/cashier` ni ochib, sinov kuponini skanerlang. Shundan keyingina boshqa aksiyalarda yoqing.
 
 `COUPONS` bo'sh ekan, `/cashier` va kupon sahifalari 404 qaytaradi, bazada kupon kolleksiyalari yaratilmaydi.
+
+## QR navigatsiyani yoqish (1.7.0 dan)
+
+1. Vercel → Settings → Environment Variables (Production): `QR_NAV` = `on`, keyin Redeploy.
+2. `/admin/qr` da 8 ta kod ko'rinadi. Har birining ostidagi manzil jonli saytniki ekanini tekshiring.
+3. Bitta kodni telefon kamerasi, saytdagi «QR kodni skanerlash» va Telegram ichida (iPhone va Android) sinang.
+4. Shundan keyingina chop eting. Kodda sayt manzili turadi: domen o'zgarsa, belgilar qayta chop etiladi.
+
+O'chirish: `QR_NAV` ni bo'shatib, Redeploy. Devordagi kodlar shunda ham oddiy xaritani ochadi. Lekin **1.6.0 yoki undan eski versiyaga qaytilsa, `/q/...` 404 beradi**.
 
 ## Telegram webhook
 

@@ -4,10 +4,10 @@
 
 <p align="center">
   Savdo markazi uchun veb-portal, interaktiv qavat xaritasi, admin panel, Telegram bot va Mini App: xaridor kerakli do'konni 2–3 bosishda topadi.<br>
-  <sub>Version 1.6.0 · web + Telegram · Express 5, TypeScript, Handlebars, MongoDB, grammY</sub>
+  <sub>Version 1.7.0 · web + Telegram · Express 5, TypeScript, Handlebars, MongoDB, grammY</sub>
 </p>
 
-<p align="center"><b>Holat:</b> 1.6.0 jonli: do'konlar katalogi, qidiruv, aksiyalar, interaktiv qavat xaritasi, Shopping Journey, shaxsiy tavsiyalar va Telegram bot, o'zbek va rus tilida; admin panel · <a href="#2-qism-dasturchilar-uchun">Dasturchilar uchun</a></p>
+<p align="center"><b>Holat:</b> 1.7.0 jonli: do'konlar katalogi, qidiruv, aksiyalar, interaktiv qavat xaritasi, Shopping Journey, shaxsiy tavsiyalar va Telegram bot, o'zbek va rus tilida; admin panel · <a href="#2-qism-dasturchilar-uchun">Dasturchilar uchun</a></p>
 
 <p align="center">
   <a href="https://mall-portal-telegram.vercel.app/uz"><b>Jonli demo</b></a> · <a href="https://youtu.be/tiI2n_Dwbv8"><b>▶ Demo video (60 soniya)</b></a> · Telegram: <a href="https://t.me/MohirMall_bot">@MohirMall_bot</a> (<code>/start</code>)
@@ -58,6 +58,15 @@ Tanlov faqat havolada turadi, bazaga yozilmaydi.
 <p align="center">
   <img src="docs/screenshots/journey-0.6.0.webp" alt="Shopping Journey: xaritada raqamlangan do'konlar va yonida sayohat tartibi" width="73%">&nbsp;&nbsp;&nbsp;&nbsp;<img src="docs/screenshots/journey-phone-0.6.0.webp" alt="Telefonda Shopping Journey: butun qavat, yo'l va keyingi do'kon bitta ekranda" width="21%">
 </p>
+
+## QR navigatsiya: "Men shu yerdaman"
+
+Bino ichida GPS aniq ishlamaydi. Shuning uchun kirish, eskalator va yo'laklarga QR kod qo'yiladi: xaridor uni skanerlaydi yoki xaritada
+yonidagi do'konni bosadi, yo'l esa o'sha joydan chiziladi. Boshqa qavatda bo'lsa, avval eskalator yoki liftga olib boradi. Begona QR ochilmaydi, joy bazaga yozilmaydi.
+
+<p align="center"><img src="docs/screenshots/qr-navigation-1.7.0.webp" alt="Telefonda: Men shu yerdaman tugmasi, QR skanerlangandan keyingi yo'l va boshqa qavatdagi joy" width="720"></p>
+
+QR navigatsiya `QR_NAV=on` sozlamasi bilan yoqiladi: u bo'sh bo'lsa, tugma ko'rinmaydi. Yoqish tartibi: [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## "Siz uchun": ikki savol, mos do'konlar
 
@@ -134,6 +143,7 @@ Bitta Express ilovasi, bitta deploy (Vercel), bitta baza (MongoDB Atlas). Batafs
 - **Bot** (`src/bot/`, `POST /bot/webhook`): grammY, webhook `secret_token` bilan. Bitta chat daqiqasiga 40 ta so'rov yubora oladi.
 - **Mini App** (`public/js/telegram.js`): Telegram'ning skripti faqat Telegram ichida yuklanadi. Xaridor sahifalarida CSP: `src/middleware/shopperHeaders.ts`.
 - **Shopping Journey** (`src/lib/journeyPlan.ts`, `views/journey.hbs`, `public/js/journey.js`): Dijkstra va barcha tartiblarni solishtirish. `src/lib/features.ts` dagi `JOURNEY = false` uni sayt va botdan o'chiradi.
+- **QR navigatsiya** (`src/lib/navPoints.ts`, `public/js/scan.js`): kodda faqat `/q/<raqam>` turadi, yo'lni Shopping Journey'ning Dijkstra to'ri topadi.
 - **Statistika** (`src/services/statsService.ts`, `statsReport.ts`): kunlik yig'indilar, takroriy to'plam bitta tranzaksiyada ushlanadi. Grafiklar serverda chizilgan SVG.
 - **Xarita** (`src/lib/floorPlan.ts`, `views/map.hbs`, `public/js/map.js`): serverda chizilgan inline SVG + @panzoom/panzoom (telefonda pinch-zoom). JavaScript'siz ham do'kon tanlanadi.
 

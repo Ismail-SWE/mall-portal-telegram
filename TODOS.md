@@ -1,7 +1,7 @@
 ## Now
-Phase 4 (Build): 1.6.0 (digital coupons, promotion analytics) is released on 2026-12-27 at the developer's word.
-Coupons are on on the live site since 21:27 that day; the developer tried them with a cashier on a phone.
-Next: watch the first coupons in Analytics, then 1.7.0 (QR navigation) from its own branch.
+Phase 4 (Build): 1.7.0 (QR navigation and the button "I am here") is released on 2026-12-27 at the developer's word.
+The coupons (1.6.0) are on on the live site and tried with a cashier on a phone; QR navigation stays off until QR_NAV is set on Vercel (docs/DEPLOY.md).
+Next: try Telegram's own scanner, then switch QR navigation on; after that 1.8.0 (Smart Search).
 
 ## Open
 - [ ] Stage 6: try the rollback on Vercel after the next release and write the result into docs/DEPLOY.md
@@ -14,6 +14,8 @@ Next: watch the first coupons in Analytics, then 1.7.0 (QR navigation) from its 
 - [ ] Decide with the developer whether and where the 3D building model goes on the site
 - [ ] 1.3.0: STATS=on is live (seen 2026-12-26 22:17); compare 20 bot messages with the count
 - [ ] Later: Telegram details on the Analytics page
+- [ ] 1.7.0: before QR_NAV is switched on: Telegram's own scanner on an iPhone and an Android phone
+- [ ] 1.7.0: switch QR navigation on, check /admin/qr on the live site, only then print the signs (docs/DEPLOY.md)
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
@@ -21,6 +23,7 @@ Next: watch the first coupons in Analytics, then 1.7.0 (QR navigation) from its 
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] QR navigation and the button "I am here" (1.7.0)
 - [x] Coupons switched on on the live site and tried with a cashier on a phone (1.6.0)
 - [x] Promotion analytics and coupon marks (1.6.0)
 - [x] Digital coupons: Telegram, cashier panel, admin (1.6.0)

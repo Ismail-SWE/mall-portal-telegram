@@ -32,6 +32,7 @@
         <li><a href="/admin/promotions"{{#if section.promotions}} aria-current="true"{{/if}}>{{> admin/icon id="promotions"}} Aksiyalar</a></li>
         {{#if coupons}}<li><a href="/admin/cashiers"{{#if section.cashiers}} aria-current="true"{{/if}}>{{> admin/icon id="login"}} Kassirlar</a></li>{{/if}}
         <li><a href="/admin/floors"{{#if section.floors}} aria-current="true"{{/if}}>{{> admin/icon id="floors"}} Qavatlar</a></li>
+        {{#if qrNav}}<li><a href="/admin/qr"{{#if section.qr}} aria-current="page"{{/if}}>{{> admin/icon id="qr"}} QR Navigation</a></li>{{/if}}
         <li><a href="/admin/settings"{{#if section.settings}} aria-current="true"{{/if}}>{{> admin/icon id="settings"}} Sozlamalar</a></li>
         <li><a href="/admin/audit"{{#if section.audit}} aria-current="true"{{/if}}>{{> admin/icon id="history"}} Tarix</a></li>
       </ul></nav>

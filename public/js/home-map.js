@@ -26,17 +26,18 @@ async function open(url) {
   const box = document.createElement("div");
   box.className = "map-box";
   box.append(page.querySelector(".map"), ...page.querySelectorAll("template[data-details]"));
-  const focused = document.activeElement?.closest(".map-floors");
+  const focused = section.querySelector(".map-box").contains(document.activeElement);
   section.querySelector(".map-box").replaceWith(box);
   if (focused) section.querySelector(".map-floors [aria-current]").focus({ preventScroll: true });
-  setUpMap(box);
+  setUpMap(box, reopen);
 }
+const reopen = (url) => open(url).catch(() => location.assign(url));
 
 section.addEventListener("click", (event) => {
-  const link = event.target.closest(".map-floors a");
-  if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  const link = event.target.closest(".map-floors a, .map-note a");
+  if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey) return;
   event.preventDefault();
-  open(link.href).catch(() => location.assign(link.href));
+  reopen(link.href);
 });
 
 const near = new IntersectionObserver(

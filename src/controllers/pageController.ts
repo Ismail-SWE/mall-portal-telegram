@@ -93,9 +93,11 @@ export const showPromotions: RequestHandler = async (_req, res) => {
 };
 
 // Texts only; the address of the bot comes from the mall settings (mallTelegram.ts).
-export const showHelp: RequestHandler = (_req, res) => {
+export const showHelp: RequestHandler = (req, res) => {
   const t = res.locals.t as (typeof messages)["uz"];
-  res.render("help", { title: `${t.help.title} | ${t.site.name}`, description: t.help.description });
+  // The second part is about the map.
+  const parts = t.help.parts.map((part, index) => (index === 1 && req.app.locals.qrNav ? { ...part, steps: [...part.steps, t.qr.help] } : part));
+  res.render("help", { title: `${t.help.title} | ${t.site.name}`, description: t.help.description, parts });
 };
 
 export const showAbout: RequestHandler = async (_req, res) => {

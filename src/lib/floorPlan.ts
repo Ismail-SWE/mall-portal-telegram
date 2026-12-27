@@ -1,5 +1,5 @@
 import type { messages } from "../i18n/index.js";
-import { PHONE, phonePassages, phonePin, phonePlaces, phoneRooms, phoneRoute, phoneStarts } from "./phonePlan.js";
+import { PHONE, phonePassages, phonePin, phonePlaces, phoneRooms, phoneRoute, phoneStarts, phoneStreet } from "./phonePlan.js";
 
 // The drawing of a floor, in its own units: the template puts these numbers into an SVG that fits any screen.
 // It is wide, like a real building. A phone gets the same floor drawn high (phonePlan.ts): shape "phone" in the functions below.
@@ -50,6 +50,7 @@ export const passages: Record<Shape, { along: readonly number[]; across: readonl
 };
 // Between the wall and what is outside.
 const street = 1130;
+export const streets: Record<Shape, number> = { wide: street, phone: phoneStreet };
 
 // Zone IDs are the ones stores have in the database; they never change (scripts/seed-data.ts).
 export function floorPlan(svgKey: FloorKey, shape: Shape = "wide") {
@@ -166,25 +167,28 @@ const rooms: Record<FloorKey, (Place & { room: Room })[]> = {
   ],
 };
 
+// The rooms of one floor with their names in the address. The second toilet of a floor is "toilet-2".
+export const roomSpots = (svgKey: FloorKey, shape: Shape = "wide") =>
+  rooms[svgKey].map((spot, index, all) => {
+    const box = shape === "phone" ? { ...phoneRooms[svgKey][index]!, room: spot.room } : spot;
+    const same = all.slice(0, index).filter(({ room }) => room === box.room).length;
+    return { ...box, id: same ? `${box.room}-${same + 1}` : box.room, pin: pin(box, shape) };
+  });
+
 // A high room has its icon above the name, a low one beside it.
 // On a phone the names would be too small to read: there a room shows only its icon, and a tap tells its name.
 export function floorRooms(svgKey: FloorKey, names: Record<Room, string>, shape: Shape = "wide") {
   const phone = shape === "phone";
-  return rooms[svgKey].map((spot, index, all) => {
-    const box = phone ? { ...phoneRooms[svgKey][index]!, room: spot.room } : spot;
+  return roomSpots(svgKey, shape).map((box) => {
     const high = box.height > 120;
     const space = high ? box.width - 24 : box.width - 92;
     const { size, lines } = wrap(names[box.room], space, high ? 60 : box.height - 12, high ? 30 : 28);
     const step = size * 1.1;
     const icon = phone ? 58 : 48;
     const middleY = box.y + box.height / 2 + (high ? 30 : 0);
-    // The second toilet of a floor is "toilet-2" in the address.
-    const same = all.slice(0, index).filter(({ room }) => room === box.room).length;
     return {
       ...box,
-      id: same ? `${box.room}-${same + 1}` : box.room,
       name: names[box.room],
-      pin: pin(box, shape),
       icon: phone
         ? { size: icon, x: box.x + (box.width - icon) / 2, y: box.y + (box.height - icon) / 2 }
         : high

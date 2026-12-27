@@ -127,7 +127,7 @@ questions.querySelector("form").addEventListener("submit", (event) => {
 async function ask() {
   await loadStyles();
   // Somebody who has begun to type, or who has opened something else, is not interrupted. The next visit asks.
-  if (read() || interests.open || document.querySelector(".helper[open]") || document.activeElement?.matches("input")) return;
+  if (read() || interests.open || document.querySelector(".helper[open], dialog[open], .map[data-picking]") || document.activeElement?.matches("input")) return;
   questions.showModal();
   tell({ act: "shown" });
 }

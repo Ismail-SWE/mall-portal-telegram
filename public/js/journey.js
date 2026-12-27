@@ -2,20 +2,32 @@
 // can be continued. Without this file every step is an ordinary link and the choice an ordinary form.
 import { KEY, saved } from "./journey-saved.js";
 import "./live.js";
+import { say, showScanButtons } from "./scan-button.js";
 
 export { saved };
 
-function save(query) {
+// The one on the screen, while an older one with visits is still offered.
+const NEWER = "journey:newer";
+
+function save(address, key = KEY) {
+  // Where the visitor stood is not kept: only the stores and the visits are.
+  const kept = new URLSearchParams(address ?? "");
+  kept.delete("at");
   try {
-    if (query) localStorage.setItem(KEY, JSON.stringify({ query, at: Date.now() }));
-    else localStorage.removeItem(KEY);
+    if (key === KEY) localStorage.removeItem(NEWER);
+    if (textOf(kept)) localStorage.setItem(key, JSON.stringify({ query: `?${textOf(kept)}`, at: Date.now() }));
+    else localStorage.removeItem(key);
   } catch {
     // See journey-saved.js.
   }
 }
 
 let root = document.getElementById("journey");
-let busy = false;
+// A promise while a step is on its way.
+let busy;
+
+// Commas as in the addresses of the server.
+const textOf = (query) => query.toString().replaceAll("%2C", ",");
 
 // What the page shows now has to be remembered, except when an older journey with visited stores would be lost: that one is offered.
 // After a step it is the same journey, also when the only visit was taken back.
@@ -23,51 +35,91 @@ function remember(stepped = false) {
   const old = saved();
   const begun = (query) => Boolean(query && new URLSearchParams(query).get("done"));
   if (root.hasAttribute("data-ended")) return save(null);
+  if (root.hasAttribute("data-nowhere")) {
+    // The camera of the phone has opened this page at a new place, while a journey is waiting: it goes on from here.
+    if (old && !stepped) return place(new URLSearchParams(location.search).get("at"));
+    return;
+  }
   if (root.hasAttribute("data-walking") && (stepped || begun(location.search) || !begun(old))) return save(location.search);
   const offer = root.querySelector("[data-resume]");
   // While the stores of the same journey are being changed there is nothing to go back to.
   if (!old || new URLSearchParams(location.search).has("edit") || !offer) return;
+  if (root.hasAttribute("data-walking")) save(location.search, NEWER);
   offer.firstElementChild.href = `${location.pathname}${old}`;
   offer.hidden = false;
 }
 
-async function open(url) {
-  if (busy) return;
-  busy = true;
+// The visitor has marked where they stand: the same stores and visits, a new beginning.
+async function place(id) {
+  while (busy) await busy;
+  const here = new URLSearchParams(location.search);
+  const continued = !here.has("stores") && (saved(Date.now(), NEWER) ?? saved());
+  const query = continued ? new URLSearchParams(continued) : here;
+  for (const name of ["floor", "where", "edit", "end"]) query.delete(name);
+  query.set("at", id);
+  if (!(await open(`${location.pathname}?${textOf(query)}`, Boolean(continued)))) return;
+  // An unknown place has no sign, and the page says so itself.
+  if (query.has("stores") && root.querySelector(".qr-place")) say(root.dataset.updated.replace("{n}", query.get("done")?.split(",").length ?? 0));
+}
+
+// True when the new step is on the screen.
+async function open(url, continued = false) {
+  if (busy) return false;
+  let free;
+  busy = new Promise((done) => (free = done));
+  const hadStores = root.hasAttribute("data-walking") && !root.hasAttribute("data-nowhere");
   root.setAttribute("aria-busy", "true");
   try {
     const response = await fetch(url);
     if (!response.ok) throw new Error(`Journey: ${response.status}`);
     const next = new DOMParser().parseFromString(await response.text(), "text/html").getElementById("journey");
+    // Its window goes away with the old step, and the camera must not stay on behind.
+    document.getElementById("camera")?.close();
     root.replaceWith(next);
     root = next;
+    // For stats.js: not a new journey.
+    root.toggleAttribute("data-continued", continued);
     // The steps replace each other: "Back" leaves the journey instead of walking it backwards.
     history.replaceState(history.state, "", url);
     const language = document.getElementById("switch");
     language.href = `${language.pathname}${location.search}`;
     // The keyboard goes on from the next store; the button that was pressed is gone.
-    root.querySelector(".journey-next h2, h1")?.focus({ preventScroll: true });
+    (root.querySelector(".journey-next h2") ?? root.querySelector("h1"))?.focus({ preventScroll: true });
     // The last store was removed: nothing to continue.
-    if (!root.hasAttribute("data-walking")) save(null);
+    if (hadStores && !new URLSearchParams(location.search).has("stores")) save(null);
     setUpForm();
+    showScanButtons(root);
     remember(true);
     // For stats.js.
     document.dispatchEvent(new Event("journey:shown"));
+    return true;
   } catch {
     location.assign(url);
+    return false;
   } finally {
-    busy = false;
+    busy = undefined;
+    free();
     root.removeAttribute("aria-busy");
   }
 }
 
 document.addEventListener("click", (event) => {
+  if (event.target.closest?.("[data-scan]")) {
+    const camera = document.getElementById("camera");
+    import("./scan.js").then(({ scan }) => scan(camera, place, say)).catch(() => say(camera.dataset.noCamera));
+    return;
+  }
+  // Beside the window with the question.
+  if (event.target.id === "where") return event.target.close();
   const link = event.target.closest?.("#journey a");
   if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
   // Finished or cancelled.
   if (link.hasAttribute("data-end")) save(null);
   if (!link.hasAttribute("data-step")) return;
   event.preventDefault();
+  if (link.dataset.place) return place(link.dataset.place);
+  const question = link.hasAttribute("data-where") && document.getElementById("where");
+  if (question) return question.showModal();
   // A link inside the drawing has an object as its href.
   open(new URL(link.getAttribute("href"), location.href).href);
 });
@@ -100,4 +152,5 @@ function setUpForm() {
 }
 
 setUpForm();
+showScanButtons(root);
 remember();

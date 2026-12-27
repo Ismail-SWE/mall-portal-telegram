@@ -14,6 +14,37 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-27 — QR kod ichida nima bo'lishi kerak?
+- **Faza / stage:** 4 (QR Navigation, 1.7.0)
+- **Qaror / vaziyat:** Kodda faqat `<sayt>/q/1-03` manzili bor. Server bu raqamni 8 ta tasdiqlangan nuqta bilan solishtiradi.
+- **Nega:** Devordagi qog'ozni masofadan o'zgartirib bo'lmaydi. Kod qisqa bo'lsa, manzil ortida nima ochilishini saytda istalgan payt o'zgartiramiz. Kodni hamma ko'radi, shuning uchun unda sir bo'lmasligi kerak.
+- **Muqobil:** Butun yo'lni kodga yozish: bitta do'kon ko'chsa, hamma belgini qayta chop etish kerak bo'lardi.
+- **Tekshiruv savoli:** Kimdir devorga `begona-sayt.uz/q/1-03` kodli qog'oz yopishtirsa, bizning skaner nima qiladi? Telefonning oddiy kamerasi-chi?
+- **Holat:** needs review
+
+## 2026-12-27 — Oxirgi aniq ma'lumot yutadi: QR nuqta va «Bordim»
+- **Faza / stage:** 4 (QR Navigation, 1.7.0)
+- **Qaror / vaziyat:** Yo'l odam oxirgi marta ma'lum bo'lgan joydan boshlanadi. QR skanerlansa, o'sha nuqtadan. Keyin do'konda «Bordim» bosilsa, o'sha do'kondan, QR belgisi olib tashlanadi.
+- **Nega:** Odam yurib ketgan, eski nuqtadan chizilgan yo'l uni orqaga qaytarardi.
+- **Muqobil:** Doim QR nuqtadan boshlash: birinchi do'kondan keyin yo'l noto'g'ri bo'lib qoladi.
+- **Tekshiruv savoli:** Xaridor QR kodni skanerlab, keyin Gucci'da «Bordim» bossa, keyingi yo'l qayerdan boshlanishi kerak va nega? (27-dekabrda berildi, javob kutilmoqda)
+- **Holat:** needs review
+
+## 2026-12-27 — Kalit (feature flag) va qaytarib bo'lmaydigan qog'oz
+- **Faza / stage:** 4 (QR Navigation, 1.7.0)
+- **Qaror / vaziyat:** `QR_NAV` o'chiq bo'lsa tugmalar yo'qoladi, lekin `/q/...` manzili oddiy xaritani ochaveradi.
+- **Nega:** Kodni orqaga qaytarish oson, devordagi belgilarni esa yo'q. O'chirilgan funksiya xaridorga xato sahifasini ko'rsatmasligi kerak.
+- **Muqobil:** O'chiqda 404: kod soddaroq, lekin har bir belgi buzilgan havolaga aylanadi.
+- **Tekshiruv savoli:** Nega belgilarni 1.7.0 chiqishidan oldin devorga yopishtirmaymiz?
+- **Holat:** needs review
+
+## 2026-12-26 — Holatni sahifa manzilida saqlash
+- **Faza / stage:** 4 (1.0.2 dan keyingi yangilik)
+- **Qaror / vaziyat:** Mijoz turgan joy bazaga ham, telefon xotirasiga ham yozilmaydi. U faqat manzilda turadi: `/uz/map?store=chicco&at=z-1-03`.
+- **Nega:** Shunda havolani ulashsa yoki sahifani yangilasa, joy yo'qolmaydi, maxfiy ma'lumot esa saqlanmaydi. Keyin QR kod qilish ham oson: kod ichida shu manzil bo'ladi, xolos.
+- **Muqobil:** Bazaga yozish: ortiqcha ma'lumot va rozilik so'rash kerak. Bir necha qurilmada bir xil holat kerak bo'lsa, baza yaxshiroq.
+- **Tekshiruv savoli:** Nega QR kod uchun yangi sahifa yoki baza jadvali kerak emas?
+
 ## 2026-12-27 — Foiz nimadan olinadi? (kogorta)
 - **Faza / stage:** 4 (1.6.0)
 - **Qaror / vaziyat:** Foydalanish darajasi "shu davrda berilgan kuponlarning qanchasi ishlatildi" deb hisoblanadi, "shu davrda ishlatilgan / shu davrda berilgan" deb emas.

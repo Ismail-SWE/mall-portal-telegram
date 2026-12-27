@@ -418,6 +418,18 @@ Barcha qoidalar bitta joyda: `src/services/couponService.ts`. Sayt, bot va kassa
 
 ---
 
+### 5.11 QR Navigation (F20, 1.7.0)
+1. Nuqtalar: `src/lib/navPoints.ts` (8 ta: raqam, qavat, ikkala chizmadagi joyi). Ular `journeyPlan.ts` to'riga qo'shiladi, yo'lni mavjud Dijkstra topadi. Bazada kolleksiya yo'q.
+2. `GET /q/<id>`: raqam ro'yxatda bo'lsa `/<til>/journey?at=<id>` ga, bo'lmasa `at=0` ga yo'naltiradi (sahifa joyni so'raydi). Til brauzerdan, javob keshlanmaydi.
+3. `at` (nuqta yoki ochiq do'kon joyi) yo'l boshini belgilaydi, `where=1` joylar ro'yxatini, `where=map` do'konni xaritada ko'rsatishni ochadi. «Bordim» bosilsa `at` olib tashlanadi.
+4. `public/js/journey.js`: yangi joy do'konlar va borilganlar ro'yxatini saqlab, faqat qolganiga yo'l so'raydi. Joy `localStorage` ga yozilmaydi, statistikaga yuborilmaydi. Manzil satrida turadi, shuning uchun hosting'ning oddiy so'rov jurnalida ko'rinishi mumkin.
+5. `public/js/scan.js` (faqat tugma bosilganda yuklanadi): Telegram skaneri, `BarcodeDetector` yoki `public/vendor/qr-0.7.2`. Koddagi manzil hech qachon ochilmaydi, undan faqat nuqta raqami olinadi.
+6. `/admin/qr`, `/admin/qr/print`: kodlar serverda SVG bo'lib chiziladi, PNG brauzerda yasaladi, PDF'ni brauzerning chop etish oynasi beradi. Faqat ko'rish.
+
+7. `/map` dagi «Men shu yerdaman»: bitta tugma, joy xaritada bosiladi yoki skanerlanadi. `at` do'kon (`z-1-03`), xona (`r-1-bank`) yoki nuqta (`1-03`); `pick=<qavat>` joyni ko'rsatish holati; `first=1` avval eskalatorgacha yo'l. Xonalar alohida to'rda, shuning uchun Shopping Journey yo'llari o'zgarmagan.
+
+Yoqish: `QR_NAV=on`. O'chiq holatda sahifalar o'zgarmaydi, `/q/<id>` oddiy xaritani ochadi.
+
 ## 6. Texnik tanlovlar va audit natijalari
 
 Batafsil: `docs/decisions.md`. Bu yerda faqat qisqa sabab.
@@ -473,6 +485,7 @@ CSRF va upload, Stage 5 da bot handler'lari. Topilganlar `docs/lessons.md` ga.
 | `PUBLIC_BASE_URL` | Bot, Mini App, sitemap | Bot tugmalari yaratilmaydi |
 | `BOT_TOKEN`, `BOT_WEBHOOK_SECRET` | Bot | `/bot/webhook` 503 |
 | `STATS` | Statistika (`on`) | Hech narsa sanalmaydi |
+| `QR_NAV` | QR Navigation (`on`) | Tugmalar yo'q, `/q/<id>` oddiy xaritani ochadi |
 | `COUPONS`, `COUPON_SECRET` | Kuponlar (`on`, `redeem`); 32+ belgili sir | Kuponlar yopiq, kolleksiyalar yaratilmaydi |
 | `BLOB_READ_WRITE_TOKEN` | Rasm yuklash | Yuklash o'chiq, qolgan admin ishlaydi |
 | `ADMIN_SEED_EMAIL`, `ADMIN_SEED_PASSWORD` | Faqat `seed:admin` skripti | Faqat shu skript to'xtaydi |

@@ -187,6 +187,9 @@ function journey() {
   } else if (!root.hasAttribute("data-walking")) {
     // Choosing from the beginning.
     if (stores.length === 0) keep("sessionStorage", JOURNEY, null);
+  } else if (root.hasAttribute("data-continued") && !mark) {
+    // A QR code opened a new tab: the journey was counted in the one before.
+    keep("sessionStorage", JOURNEY, key);
   } else if (stores.length > 0 && done.length === 0 && (!mark || ((mark.includes("|") || suggested) && mark.split("|")[0] !== key))) {
     add({ type: "journeyStart", stores, ...(suggested && { suggested }) });
     keep("sessionStorage", JOURNEY, key);
