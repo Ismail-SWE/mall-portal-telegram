@@ -28,6 +28,9 @@ export function publicBaseUrl(): string | null {
 // without changing the code.
 export const statsOn = () => process.env.STATS === "on";
 
+// Smart Search: help when the ordinary search finds nothing (src/services/smartSearch.ts). Empty = the search of 1.4.0.
+export const smartSearchOn = () => process.env.SMART_SEARCH === "on";
+
 const botSchema = z.object({
   // Given by @BotFather.
   BOT_TOKEN: z.string().regex(/^\d+:[\w-]{30,}$/),

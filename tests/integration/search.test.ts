@@ -1,9 +1,10 @@
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { reindexStores } from "../../scripts/reindex-lib.js";
 import { connectDb } from "../../src/db.js";
 import { Category, Floor, Store } from "../../src/models/index.js";
 import { searchFields } from "../../src/services/searchFields.js";
 import { searchStores } from "../../src/services/searchService.js";
+import { findStores } from "../../src/services/smartSearch.js";
 import { startTestDb } from "../helpers/db.js";
 
 let stop: () => Promise<void>;
@@ -155,6 +156,36 @@ describe("searchStores: unusual input", () => {
 
   it.each(["", "   "])("an empty query lists all active stores by name", async (q) => {
     expect(await slugs(q, { floor: 1 })).toEqual(["dokon-apostrophe", "nafis", "nuron", "tog", "yangi-nur"]);
+  });
+});
+
+describe("findStores", () => {
+  const find = async (q: string, filters: { category?: string; floor?: number } = {}) => {
+    const { stores, guess, maybe } = await findStores({ q, lang: "uz", ...filters });
+    return { stores: stores.map(({ slug }) => slug), text: guess?.text, maybe: maybe.map(({ slug }) => slug) };
+  };
+  beforeEach(() => {
+    process.env.SMART_SEARCH = "on";
+  });
+  afterEach(() => {
+    delete process.env.SMART_SEARCH;
+  });
+
+  it("is the ordinary search when it is switched off", async () => {
+    delete process.env.SMART_SEARCH;
+    expect(await find("Naffis")).toEqual({ stores: [], text: undefined, maybe: [] });
+    expect((await find("sharf")).stores).toEqual(await slugs("sharf"));
+  });
+
+  it("corrects a mistake inside the chosen floor and category only", async () => {
+    expect(await find("Naffis")).toEqual({ stores: ["nafis"], text: "Nafis", maybe: [] });
+    expect(await find("Naffis", { floor: 2 })).toEqual({ stores: [], text: undefined, maybe: [] });
+  });
+
+  it("never names a hidden store, not even in a question", async () => {
+    await Store.updateOne({ slug: "nafis" }, { isActive: false });
+    expect(await find("Naffis")).toEqual({ stores: [], text: undefined, maybe: [] });
+    await Store.updateOne({ slug: "nafis" }, { isActive: true });
   });
 });
 
