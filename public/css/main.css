@@ -924,10 +924,15 @@ a.coupon-word::after {
   grid-template-columns: 1fr 1fr;
   width: 100%;
   max-width: 26rem;
-  margin: 0 auto -1rem;
+  margin: 0 auto;
   padding: 0.25rem;
   background: var(--sand);
   border-radius: 2rem;
+}
+
+/* The switch belongs to what it switches, so nothing stands far below it. */
+main > .switch + * {
+  margin-top: -2.25rem;
 }
 
 .switch a {
@@ -2514,6 +2519,26 @@ a.option {
   .section:has(> .filters) + .section,
   .hero + .section {
     margin-top: -3rem;
+  }
+
+  main > .switch + * {
+    margin-top: -4rem;
+  }
+
+  /* The title stands in the row of the switch, so the first promotion fits on a low screen. */
+  main > .switch:has(+ h1),
+  main > .switch + h1 {
+    grid-area: 1 / 1;
+    align-self: center;
+  }
+
+  main > .switch + h1 {
+    justify-self: start;
+    margin-top: 0;
+  }
+
+  main > .switch + h1 + .section {
+    margin-top: -4rem;
   }
 }
 
