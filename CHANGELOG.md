@@ -17,6 +17,12 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-27 — A clearer sign on the button "I am here" (1.8.1)
+Source: Khusniddin, 2026-12-27 ("yanada yaxshiroq dizayn qil, balki QR ga o'xshatib")
+
+### Changed
+- The button "I am here" on the map and in Shopping Journey has a QR code with a pin instead of a plain square.
+
 ## 2026-12-27 — Smart Search 2.0: finds a store in spite of spelling mistakes (1.8.0)
 Source: Khusniddin, 2026-12-27 (brief for Smart Search 2.0; tried on localhost: "ishlayabdi tekshirdim")
 

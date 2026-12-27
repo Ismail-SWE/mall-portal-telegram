@@ -1,5 +1,5 @@
 ## Now
-Phase 4 (Build): 1.8.0 (Smart Search 2.0) is released on 2026-12-27 at the developer's word.
+Phase 4 (Build): 1.8.0 (Smart Search 2.0) is released on 2026-12-27 at the developer's word; 1.8.1 is a small change of a sign on the map.
 The coupons (1.6.0), QR navigation (1.7.0) and Smart Search are switched on on the live site (checked on 2026-12-27 at 22:03).
 Next: print the QR signs from /admin/qr of the live site (a live code was scanned in the live bot on 2026-12-27).
 
@@ -23,6 +23,7 @@ Next: print the QR signs from /admin/qr of the live site (a live code was scanne
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] A clearer sign on the button "I am here" (1.8.1)
 - [x] QR navigation is switched on on the live site; a live code scanned in the live bot (1.7.0)
 - [x] Smart Search switched on on the live site, checked there and in the bot (1.8.0)
 - [x] Smart Search 2.0 (1.8.0)
