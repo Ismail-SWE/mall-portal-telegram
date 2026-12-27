@@ -262,7 +262,8 @@
 - **Nega:** "Joy bo'shmi?" degan kod tekshiruvi bir vaqtdagi ikki so'rovda ikkalasiga ham "ha" deydi (race condition). Indeksni baza o'zi majburlaydi.
 - **Muqobil:** Faqat kod tekshiruvi. Oddiy (to'liq) unique indeks faolsiz do'konlarni ham zonada ushlab turardi.
 - **Tekshiruv savoli:** Ikkita admin bir soniyada bitta zonaga do'kon qo'shsa nima bo'ladi?
-- **Holat:** needs review
+- **Javob (2026-12-27, so'zma-so'z):** avval "bilmayman"; tushuntirishdan keyin, bitta email = bitta hisob misolida: "Faqat bu email bormi deb tekshirish emas, unique true qilib tekshirish ham kerak, shunda register qilish vaqtida bitta email bilan ikkita akkaunt ochib bo'lmaydi."
+- **Holat:** understood (tushuntirishdan keyin, yangi misolga o'zi qo'lladi)
 
 ## 2026-12-20 — Serverless'da xotira keshi nega xavfli
 - **Faza / stage:** 3 (Planning, audit'dan keyin)
