@@ -384,6 +384,8 @@ Kun o'rtasida o'chirib-yoqilsa, o'sha kunning sonlari chala bo'ladi va foiz buni
 5. `public/js/scan.js` (faqat tugma bosilganda yuklanadi): Telegram skaneri, `BarcodeDetector` yoki `public/vendor/qr-0.7.2`. Koddagi manzil hech qachon ochilmaydi, undan faqat nuqta raqami olinadi.
 6. `/admin/qr`, `/admin/qr/print`: kodlar serverda SVG bo'lib chiziladi, PNG brauzerda yasaladi, PDF'ni brauzerning chop etish oynasi beradi. Faqat ko'rish.
 
+7. `/map` dagi «Men shu yerdaman»: bitta tugma, joy xaritada bosiladi yoki skanerlanadi. `at` do'kon (`z-1-03`), xona (`r-1-bank`) yoki nuqta (`1-03`); `pick=<qavat>` joyni ko'rsatish holati; `first=1` avval eskalatorgacha yo'l. Xonalar alohida to'rda, shuning uchun Shopping Journey yo'llari o'zgarmagan.
+
 Yoqish: `QR_NAV=on`. O'chiq holatda sahifalar o'zgarmaydi, `/q/<id>` oddiy xaritani ochadi.
 
 ## 6. Texnik tanlovlar va audit natijalari

@@ -25,6 +25,9 @@ export const showMap: RequestHandler = async (req, res) => {
   const lang = res.locals.lang as Lang;
   const t = res.locals.t as (typeof messages)["uz"];
   const query = mapQuery.parse(req.query);
+  // "I am here" and the QR codes have one switch (QR_NAV). While it is off, the map knows nothing about the visitor's place.
+  const qrNav = Boolean(req.app.locals.qrNav);
+  if (!qrNav) query.at = query.pick = query.first = undefined;
 
   const [floors, wanted] = await Promise.all([listFloorPlans(), query.store ? findActiveStore(query.store) : null]);
   const missing = query.store !== "" && !wanted;
@@ -72,7 +75,6 @@ export const showMap: RequestHandler = async (req, res) => {
 
   const ground = floor?.number === floors[0]?.number;
   const hallName = (hall: number) => t.map.escalatorNumber.replace("{n}", String(hall + 1));
-  const qrNav = Boolean(req.app.locals.qrNav);
   const point = here && findPoint(here.zoneId);
   const hereName = () => {
     if (point) return t.qr.points[point.id as keyof typeof t.qr.points].short;
@@ -180,7 +182,8 @@ export const showMap: RequestHandler = async (req, res) => {
     rooms,
     // A floor can have two toilets; the list under the map names them once.
     services: rooms.filter((room, index) => rooms.findIndex((item) => item.name === room.name) === index),
-    stores,
+    // The lists under the map lead to the same addresses as the drawing.
+    stores: stores.map((store) => ({ ...store, link: drawings[0]?.places.find((place) => place.store === store)?.url ?? store.mapUrl })),
     chosen: stores.find((store) => store.selected),
     chosenRoom,
     floorName: floor?.name[lang],
@@ -195,7 +198,9 @@ export const showMap: RequestHandler = async (req, res) => {
     site: publicBaseUrl(),
     onThisFloor: here && standing === floor,
     picking,
-    pickUrl: address(`${go}&pick=${floor?.number}`),
+    // The store of the opening is only an example: nobody has chosen to go there.
+    example: opening && chosenSlug !== undefined && stores.some((store) => store.selected),
+    pickUrl: address(`${goalGo ? `${goalGo}&` : ""}pick=${floor?.number}`),
     cancelUrl: address(go),
     // The goal, while another floor is shown.
     elsewhere: floor !== goalFloor && goalGo,

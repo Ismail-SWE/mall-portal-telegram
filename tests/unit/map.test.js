@@ -19,7 +19,7 @@ it("shows the way, the pin and the details of the store or the room that was tap
     ${place("store=dior", "z-1-05", "310 380", "800,1100 310,380|1500,1100 310,380")}${place("floor=1&amp;room=bank", "r-1-bank", "1137 500", "800,1100 1137,500|1500,1100 1137,500")}
     <g class="route" hidden><polyline points=""/><circle cx="0" cy="0"/></g><g class="here" hidden></g><g class="map-pin" hidden><g></g></g></svg></div>
     <span class="legend-route" data-start="From the entrance" data-here="From you" hidden></span><div class="map-card"><button class="map-close" hidden></button><div id="map-store"></div></div></div>
-    <template data-details="store=dior"><h2>Dior</h2></template><template data-details="floor=1&amp;room=bank"><h2>Bank</h2></template>`;
+    <template data-details="">None</template><template data-details="store=dior"><h2>Dior</h2></template><template data-details="floor=1&amp;room=bank"><h2>Bank</h2></template>`;
   await import("../../public/js/map.js");
 
   const lines = () => [...document.querySelectorAll(".route polyline")].map((line) => line.getAttribute("points"));

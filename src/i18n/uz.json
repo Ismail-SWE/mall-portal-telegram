@@ -276,6 +276,7 @@
     "coupon": "Bu kupon QR kodi. Uni do'kon kassasida ko'rsating.",
     "noCamera": "Kamera ochilmadi. Ruxsatni tekshiring yoki joyni ro'yxatdan tanlang.",
     "noCameraMap": "Kamera ochilmadi. Ruxsatni tekshiring yoki yoningizdagi joyni xaritada bosing.",
+    "help": "Savdo markazi ichidamisiz? «Men shu yerdaman» tugmasini, keyin yoningizdagi joyni bosing: yo'l o'sha yerdan boshlanadi.",
     "byMap": "Joyni xaritada ko'rsatish",
     "list": "Joyni ro'yxatdan tanlash"
   },
@@ -403,7 +404,6 @@
           "Do'kon yonidagi «Xaritada» tugmasini bosing yoki «Xarita» bo'limini oching.",
           "Do'kon yoki xonani bosing: kirishdan unga boradigan yo'l chiziladi.",
           "Yuqorida qavatni va qaysi kirishda turganingizni almashtirish mumkin.",
-          "Savdo markazi ichidamisiz? «Men shu yerdaman» tugmasini, keyin yoningizdagi joyni bosing: yo'l o'sha yerdan boshlanadi.",
           "Xaritani ikki barmoq bilan yoki «+» va «−» tugmalari bilan kattalashtiring."
         ]
       },

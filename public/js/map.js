@@ -46,6 +46,8 @@ export function setUpMap(root, load = (url) => location.assign(url)) {
   let here = map.dataset.at;
   // The place to go to, while another floor is shown: the visitor looks for themselves there, or walks to the escalators.
   let elsewhere = map.dataset.elsewhere;
+  // The store that the map shows by itself at the opening. It is no goal of the visitor.
+  let example = map.hasAttribute("data-example");
   let picking = map.hasAttribute("data-picking");
   let latest = 0;
   const hereButton = root.querySelector(".map-here");
@@ -66,6 +68,7 @@ export function setUpMap(root, load = (url) => location.assign(url)) {
     details.replaceChildren(template.content.cloneNode(true));
 
     chosen = go;
+    example = false;
     elsewhere = undefined;
     drawWay();
     // For stats.js.
@@ -134,14 +137,14 @@ export function setUpMap(root, load = (url) => location.assign(url)) {
   // Links that this file does not catch: another floor, and everything in a new tab.
   function writeLinks() {
     const start = here ? `&at=${here}` : from ? `&from=${from}` : "";
-    const goal = elsewhere ?? chosen;
-    const now = goal ?? `floor=${thisFloor}`;
+    const goal = elsewhere ?? (example ? undefined : chosen);
+    const now = elsewhere ?? chosen ?? `floor=${thisFloor}`;
     for (const link of root.querySelectorAll(".map-floors a")) {
       const { floor } = link.dataset;
       link.setAttribute("href", `${path}?${picking ? `${goal ? `${goal}&` : ""}pick=${floor}` : `floor=${floor}`}${start}`);
     }
     for (const link of root.querySelectorAll("a[data-from]")) link.setAttribute("href", `${path}?${now}&from=${link.dataset.from}`);
-    hereButton.setAttribute("href", `${path}?${now}&pick=${thisFloor}${start}`);
+    hereButton.setAttribute("href", `${path}?${goal ? `${goal}&` : ""}pick=${thisFloor}${start}`);
     cancel.setAttribute("href", `${path}?${now}${start}`);
     const journey = root.querySelector("[data-journey]");
     journey?.setAttribute("href", `${journey.getAttribute("href").split("?")[0]}${here ? `?at=${here}` : ""}`);
@@ -152,15 +155,25 @@ export function setUpMap(root, load = (url) => location.assign(url)) {
   function pick(on) {
     picking = on;
     map.toggleAttribute("data-picking", on);
-    pickNote.hidden = !on;
     if (on) showCard(false);
+    // The pressed link or button goes away with its line.
+    else if (pickNote.contains(document.activeElement)) hereButton.focus({ preventScroll: true });
+    pickNote.hidden = !on;
     drawWay();
+  }
+
+  function forgetExample() {
+    example = false;
+    chosen = undefined;
+    for (const link of root.querySelectorAll("a[data-go][aria-current]")) link.removeAttribute("aria-current");
+    details.replaceChildren(root.querySelector('template[data-details=""]').content.cloneNode(true));
   }
 
   // The visitor stands beside this place, or at a QR code ("1-03"). The server works out the ways from there; only they are taken from its page, so the
   // zoom and the card stay as they are.
   async function standAt(at) {
     const spot = [...plan.querySelectorAll("a[data-at]")].find((link) => link.dataset.at === at);
+    if (example) forgetExample();
     // A code of the other floor: the way begins there.
     const there = at.match(/\d/)[0] !== thisFloor;
     if (elsewhere || (there && chosen)) return load(`${path}?${elsewhere ?? chosen}&at=${at}&first=1`);
@@ -176,7 +189,7 @@ export function setUpMap(root, load = (url) => location.assign(url)) {
       if (!response.ok) throw new Error(`Map: ${response.status}`);
       const page = new DOMParser().parseFromString(await response.text(), "text/html");
       // Meanwhile the visitor has shown another place or an entrance.
-      if (mine !== latest) return;
+      if (mine !== latest || !map.isConnected) return;
       for (const [index, drawing] of [...page.querySelectorAll(".plan")].entries()) {
         // A code is not one of the places, so its dot comes from the server too.
         plans[index].querySelector(".here").setAttribute("transform", drawing.querySelector(".here").getAttribute("transform"));
@@ -194,7 +207,8 @@ export function setUpMap(root, load = (url) => location.assign(url)) {
       keepAddress();
       showAll();
     } catch {
-      if (mine === latest) load(url);
+      // On the home page another floor may have taken the place of this box.
+      if (mine === latest && map.isConnected) load(url);
     } finally {
       if (mine === latest) map.removeAttribute("aria-busy");
     }
@@ -203,7 +217,7 @@ export function setUpMap(root, load = (url) => location.assign(url)) {
   // The address can be shared, and the other language opens the same store.
   function keepAddress() {
     if (root !== document) return;
-    const query = new URLSearchParams(chosen ?? location.search);
+    const query = new URLSearchParams(chosen ?? `floor=${thisFloor}`);
     for (const name of ["from", "at", "pick", "first"]) query.delete(name);
     if (here) query.set("at", here);
     else if (from) query.set("from", from);

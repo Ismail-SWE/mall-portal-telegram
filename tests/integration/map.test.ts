@@ -211,7 +211,9 @@ describe("the way to the store", () => {
 });
 
 describe("the visitor shows where they stand", () => {
-  const plain = async (path: string, status = 200) => (await page(path, status)).replaceAll("&amp;", "&");
+  const on = createApp();
+  on.locals.qrNav = true;
+  const plain = async (path: string) => (await request(on).get(path).expect(200)).text.replaceAll("&#x3D;", "=").replaceAll("&amp;", "&");
   const way = (html: string, shape = "wide") => drawing(html, shape).match(/<g class="route"[^>]*>\s*<polyline points="([^"]*)"/)![1]!;
   const dot = (html: string, shape = "wide") => drawing(html, shape).match(/<g class="here" transform="translate\(([^)]+)\)" aria-hidden="true">/)?.[1];
   const pinOf = (html: string, at: string, shape = "wide") => attribute(drawing(html, shape).match(new RegExp(`<a [^>]*data-at="${at}"[^>]*>`))![0], "data-pin");
@@ -270,6 +272,29 @@ describe("the visitor shows where they stand", () => {
     expect(html).toContain("<span>Nike yonida</span>");
     // A place without a store has only its number.
     expect(await plain("/uz/map?at=z-1-14")).toMatch(/<span>\d+-joy yonida<\/span>/);
+  });
+
+  it("the store of the opening is an example, not a goal", async () => {
+    const html = await plain("/uz/map");
+    expect(html).toContain(" data-example>");
+    expect(html).toContain('class="map-here" href="/uz/map?pick=1"');
+    expect(await plain("/uz/map?store=prada")).not.toContain("data-example");
+  });
+
+  it("the lists under the map keep the place too", async () => {
+    const html = await plain("/uz/map?store=chicco&at=z-1-03");
+    expect(html).toContain('<a class="option" href="/uz/map?store=dior&at=z-1-03"');
+    expect(html).toMatch(/<li><a href="\/uz\/map\?floor=1&room=bank&at=z-1-03"/);
+  });
+
+  it("while the switch is off there is no button, and the address changes nothing", async () => {
+    const html = (await page("/uz/map?store=chicco&at=z-1-03&pick=2")).replaceAll("&amp;", "&");
+    expect(html).toContain('class="map-here" hidden');
+    expect(openFloor(html)).toBe("1");
+    expect(dot(html)).toBeUndefined();
+    expect(html).not.toMatch(/ data-(at="z-1-03" data-from|picking)/);
+    expect(await page("/uz/help")).not.toContain("Men shu yerdaman");
+    expect(await plain("/uz/help")).toContain("Men shu yerdaman");
   });
 
   it("an unknown or impossible place counts as not given", async () => {

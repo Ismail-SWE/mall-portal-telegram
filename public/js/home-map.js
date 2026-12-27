@@ -26,7 +26,7 @@ async function open(url) {
   const box = document.createElement("div");
   box.className = "map-box";
   box.append(page.querySelector(".map"), ...page.querySelectorAll("template[data-details]"));
-  const focused = document.activeElement?.closest(".map-floors");
+  const focused = section.querySelector(".map-box").contains(document.activeElement);
   section.querySelector(".map-box").replaceWith(box);
   if (focused) section.querySelector(".map-floors [aria-current]").focus({ preventScroll: true });
   setUpMap(box, reopen);

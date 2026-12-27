@@ -1182,6 +1182,10 @@ h3 .promotion-link {
   color: var(--here);
 }
 
+.map-starts .map-here[hidden] {
+  display: none;
+}
+
 .map-here .icon {
   flex: none;
   width: 1.125rem;
