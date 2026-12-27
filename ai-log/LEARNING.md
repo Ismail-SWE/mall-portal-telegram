@@ -448,7 +448,8 @@
 - **Nega:** Escape qilinmasa, yomon niyatli havola boshqa odamning brauzerida o'z kodini ishga tushiradi. `{{{ }}}` escape qilmaydi, biz uni faqat layout'dagi `body` uchun ishlatamiz.
 - **Muqobil:** Kirishda "yomon" belgilarni o'chirish: ishonchsiz va oddiy matnni ham buzadi.
 - **Tekshiruv savoli:** `{{q}}` o'rniga `{{{q}}}` yozsak nima bo'ladi?
-- **Holat:** needs review
+- **Javob (2026-12-27, so'zma-so'z):** "Bu injection attack deyiladi to'g'ri eslasam, ya'ni input bo'limiga kod yuborish orqali buzishga urinish. Birinchisi oddiy qabul qilinsa kerak, ikkinchisi esa ekranga alert("salom") ni chiqarishi mumkin."
+- **Holat:** understood (qo'shimcha: {{ }} belgilarni escape qiladi; xavf boshqa odamga yuborilgan havolada)
 
 ## 2026-12-23 — Debounce va AbortController: eski javob yangisini bosmasligi
 - **Faza / stage:** 4 (Build), Stage 2
