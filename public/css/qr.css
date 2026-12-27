@@ -122,6 +122,11 @@
   height: 1.125rem;
 }
 
+.qr-chip .icon:first-child {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
 .map-starts + .qr-chip {
   margin-left: 0.5rem;
 }

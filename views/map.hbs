@@ -23,7 +23,7 @@
         <nav class="map-switch map-starts" aria-label="{{t.map.from}}">
           <span aria-hidden="true">{{t.map.from}}</span>
           {{#each begin}}<a href="{{url}}" data-from="{{number}}"{{#if selected}} aria-current="true"{{/if}}>{{name}}</a>{{/each}}
-          <a class="map-here"{{#unless qrNav}} hidden{{/unless}} href="{{pickUrl}}" data-label="{{t.map.here}}"{{#if at}} aria-current="true"{{else if picking}} aria-current="true"{{/if}}><i class="qr-eye"></i><span>{{#if at}}{{atName}}{{else}}{{t.map.here}}{{/if}}</span></a>
+          <a class="map-here"{{#unless qrNav}} hidden{{/unless}} href="{{pickUrl}}" data-label="{{t.map.here}}"{{#if at}} aria-current="true"{{else if picking}} aria-current="true"{{/if}}>{{> icon id="here"}}<span>{{#if at}}{{atName}}{{else}}{{t.map.here}}{{/if}}</span></a>
         </nav>
       </div>
       <div role="status">
