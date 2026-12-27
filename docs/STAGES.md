@@ -237,7 +237,8 @@ Tayyor bo'lish mezoni: 1 200 ta berilib, 340 tasi ishlatilsa sahifada 28,3% chiq
 - [x] Xaritada bitta tugma: joyni bosish yoki QR skanerlash
 - [x] Mustaqil tekshiruvlar, topilganlari tuzatildi
 - [x] Haqiqiy telefonda skanerlash (2026-12-27, dasturchi, tunnel orqali)
-- [ ] Telegram ichidagi skaner, iPhone va Android
+- [x] Telegram ichidagi skaner: test boti va jonli bot (2026-12-27, dasturchi, bitta telefon)
+- [ ] Ikkinchi turdagi telefon (iPhone yoki Android)
 - [x] VERSION, CHANGELOG, README, reliz (2026-12-27, `QR_NAV` o'chiq holda)
 
 Tayyor bo'lish mezoni: kod skanerlangach yo'l o'sha joydan chiziladi, begona kod rad etiladi; `QR_NAV` bo'sh bo'lsa saytda tugma yo'q.

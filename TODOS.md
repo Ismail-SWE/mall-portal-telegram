@@ -1,7 +1,7 @@
 ## Now
 Phase 4 (Build): 1.8.0 (Smart Search 2.0) is released on 2026-12-27 at the developer's word.
 The coupons (1.6.0), QR navigation (1.7.0) and Smart Search are switched on on the live site (checked on 2026-12-27 at 22:03).
-Next: scan one live code in the live bot, then print the signs from /admin/qr.
+Next: print the QR signs from /admin/qr of the live site (a live code was scanned in the live bot on 2026-12-27).
 
 ## Open
 - [ ] Stage 6: try the rollback on Vercel after the next release and write the result into docs/DEPLOY.md
@@ -15,7 +15,7 @@ Next: scan one live code in the live bot, then print the signs from /admin/qr.
 - [ ] 1.3.0: STATS=on is live (seen 2026-12-26 22:17); compare 20 bot messages with the count
 - [ ] 1.8.0: switch Smart Search on: SMART_SEARCH=on on Vercel, Redeploy, then try it on the live site, on a phone and in the bot (docs/DEPLOY.md)
 - [ ] Later: Telegram details on the Analytics page
-- [ ] 1.7.0: scan a live code in the live bot, then print the signs from /admin/qr of the live site
+- [ ] 1.7.0: print the signs from /admin/qr of the live site
 - [ ] 1.7.0: try the scan on the other kind of phone too (iPhone or Android)
 
 ## Phases
@@ -24,7 +24,7 @@ Next: scan one live code in the live bot, then print the signs from /admin/qr.
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
-- [x] QR navigation is switched on on the live site; Telegram's scanner tried with the test bot (1.7.0)
+- [x] QR navigation is switched on on the live site; a live code scanned in the live bot (1.7.0)
 - [x] Smart Search 2.0 (1.8.0)
 - [x] QR navigation and the button "I am here" (1.7.0)
 - [x] Coupons switched on on the live site and tried with a cashier on a phone (1.6.0)
