@@ -13,7 +13,7 @@ Next: the developer approved 1.6.0 on 2026-12-27; both are released after the gr
 - [ ] After the live pictures are updated: delete public/img/demo/ and the old storefronts in public/img/3d/ (keep mall.webp)
 - [ ] Decide with the developer whether and where the 3D building model goes on the site
 - [ ] 1.3.0: STATS=on is live (seen 2026-12-26 22:17); compare 20 bot messages with the count
-- [ ] 1.5.0: try a phone (Android and iPhone) as the camera of the cashier panel
+- [ ] 1.5.0: right after the release, before coupons are announced: a phone as the camera of the cashier panel, on the live site (needs no tunnel)
 - [ ] 1.5.0: release: VERSION, CHANGELOG, README with screenshots, COUPONS and COUPON_SECRET on Vercel, scripts/set-webhook.ts (each with permission)
 - [ ] 1.6.0: release: VERSION, CHANGELOG, README with a screenshot (with permission); later: Telegram details on the Analytics page
 
