@@ -102,13 +102,12 @@ mongorestore --uri "<MONGODB_URI>" --drop --nsInclude "mohirmall.*" backups/<vaq
 
 Bu buyruqni haqiqiy bazada hali hech kim ishlatmagan; sinovda faqat lokal vaqtinchalik server ishlatilgan.
 
-## Atlas tarmoq ruxsati (vaqtinchalik)
+## Atlas tarmoq ruxsati
 
 | Sozlama | Qiymat |
 |---|---|
 | IP Access List | `0.0.0.0/0` (hamma manzildan) |
 | Qo'shilgan | 2026-12-22 (dasturchi) |
-| Amal qilish muddati | 1 hafta, taxminan **2026-12-29** gacha (aniq vaqt Atlas → Network Access da) |
+| Amal qilish muddati | Muddatsiz (2026-12-27 da dasturchi o'zgartirdi; avval 2026-12-29 gacha edi) |
 
-Muddat tugasa Atlas yozuvni o'zi o'chiradi va jonli sayt bazaga ulana olmaydi (`/health` 503). Loyiha 2026-12-27 dan keyin
-ham ko'rsatilishi kerak bo'lsa, muddatdan oldin ruxsatni qayta qo'shish kerak. Himoya choralari: `docs/ARCHITECTURE.md` 9.1.
+Bu yozuv o'chirilsa, jonli sayt bazaga ulana olmaydi (`/health` 503). Loyiha endi ko'rsatilmaydigan bo'lsa, yozuvni qo'lda o'chirish kerak. Himoya choralari: `docs/ARCHITECTURE.md` 9.1.

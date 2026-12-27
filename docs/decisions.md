@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-27 — The 0.0.0.0/0 Atlas entry no longer expires (supersedes the 2026-12-22 one-week entry)
+Why: The project is reviewed after the 2026-12-27 deadline and stays in the portfolio; with the old entry the live site would lose its database around 2026-12-29. The developer changed it.
+Rejected: Renewing it every week — one forgotten renewal takes the site down.
+Revisit when: The demo is no longer shown (delete the entry), or the hosting gets fixed outgoing addresses.
+
 ## 2026-12-26 — The heat map compares every store with the first one of the whole mall
 Why: the colours stand for shares of the store that was chosen most (from 70%, 50% and 25%), so both floors have the same measure and the page works with 20 choices and with 20,000. It counts drawn ways and journeys, which are already in the sums of 1.3.0: no new counting and no change of the database. Below 10 choices for the first store the page warns that the colours may change quickly.
 Rejected: fixed limits such as "40 and more is red" (wrong as soon as the traffic changes); colours for each floor on its own (red upstairs could mean less than yellow downstairs); openings of the card as a choice (many come from the catalogue and have nothing to do with the map).

@@ -1,13 +1,12 @@
 ## Now
-Phase 4 (Build), Stage 6: 1.4.0 is the version for the submission; results of the final check are in docs/PRD.md 9.2. Left: the demo video, the last checks on a real phone, the submission form.
-Before 2026-12-29: renew the temporary Atlas network access. Deadline: 2026-12-27 23:59 Tashkent.
+Phase 4 (Build), Stage 6: 1.4.0 is the version for the submission; results of the final check are in docs/PRD.md 9.2. Left: the voice of the demo video, the submission form.
+Deadline: 2026-12-27 23:59 Tashkent.
 A 3D model of the building for Three.js is ready outside the repo (~/Desktop/mohir-mall-3d), not on the site.
 
 ## Open
 - [ ] Stage 6: demo video, 1-2 minutes
 - [ ] Stage 6: try the rollback on Vercel after the next release and write the result into docs/DEPLOY.md
 - [ ] Delete public/img/photos/promo-lego*.webp (the LEGO promotion is hidden since 0.3.0)
-- [ ] Stage 6: in the live bot try the language button, /delete and a dark Telegram on a real phone
 - [ ] Later: picture upload for the admin (Vercel Blob)
 - [ ] 0.2.6: open the bot on a real phone and check how fast it starts
 - [ ] After the winter: set SNOW to false in src/app.ts
@@ -15,7 +14,6 @@ A 3D model of the building for Three.js is ready outside the repo (~/Desktop/moh
 - [ ] After the live pictures are updated: delete public/img/demo/ and the old storefronts in public/img/3d/ (keep mall.webp)
 - [ ] Decide with the developer whether and where the 3D building model goes on the site
 - [ ] 1.3.0: STATS=on is live (seen 2026-12-26 22:17); compare 20 bot messages with the count
-- [ ] 1.3.0: a look at the two questions and "For you" on a real phone and in Telegram
 - [ ] 1.5.0: promotions and Telegram details on the Analytics page
 
 ## Phases
@@ -24,6 +22,8 @@ A 3D model of the building for Three.js is ready outside the repo (~/Desktop/moh
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 6: the developer checked the site and the bot on a real phone, everything is in place (1.4.0)
+- [x] The Atlas network access no longer expires (1.4.0)
 - [x] Heat map of the stores on the Analytics page (1.4.0)
 - [x] Stage 6: PORTFOLIO.md in the developer's own words (1.3.0)
 - [x] Two questions, "For you" and the Analytics page of the admin (1.3.0)
