@@ -617,7 +617,8 @@
 - **Nega:** Baza o'g'irlansa ham parol ko'rinmaydi. Argon2id ataylab sekin va ko'p xotira oladi, shuning uchun parolni taxmin qilib topish juda qimmat.
 - **Muqobil:** SHA-256 kabi tez xesh: videokarta soniyasiga milliardlab variantni sinaydi.
 - **Tekshiruv savoli:** Nega parolni unutgan adminga eski parolini aytib bera olmaymiz?
-- **Holat:** needs review
+- **Javob (2026-12-27, so'zma-so'z):** "Chunki, biz foydalanuvchidan parol o'rnatish jarayonida uning parollarini biz ham ko'ra olmaymiz va ular xeshlanadi. Xeshlangandan keyin uni qaytarib o'z holiga dasturchini o'zi ham qaytarib qo'ya olmaydi, faqatgina yangisini o'rnatish jarayonida misol uchun node.js kabi da bcrypt.compare() qilib solishtirish imkoni bo'ladi, lekin parolni o'zi ko'rinmaydi."
+- **Holat:** understood (aniqlik: solishtirish har kirishda bo'ladi; loyihada bcrypt emas, Argon2id)
 
 ## 2026-12-25 — CSRF: begona sayt sizning nomingizdan tugma bosishi
 - **Faza / stage:** 4 (Stage 4)
