@@ -1,7 +1,7 @@
 ## Now
 Phase 4 (Build): 1.4.0 is submitted and stays live until the grading is over.
 1.5.0 (digital coupons, tried by the developer on a phone) is pushed to the branch claude/project-thread-fbkggp; 1.6.0 (promotion analytics, coupon marks) is built there too: 652 tests pass, reviewed. Not released.
-Next: the developer looks at 1.6.0; the release of both comes after the grading, with a separate permission.
+Next: the developer approved 1.6.0 on 2026-12-27; both are released after the grading, with a separate permission.
 
 ## Open
 - [ ] Stage 6: try the rollback on Vercel after the next release and write the result into docs/DEPLOY.md
