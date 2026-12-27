@@ -644,7 +644,8 @@
 - **Nega:** 8 ta do'kon uchun bu aniq javobni bir necha millisekundda beradi. Bir xil savol qayta chiqsa, tayyor javob ishlatiladi (memoization), shuning uchun 47 ms o'rniga taxminan 7 ms ketadi.
 - **Muqobil:** Har safar eng yaqin do'konga borish: sodda, lekin umumiy yo'l uzunroq chiqishi mumkin. Do'konlar 15-20 ta bo'lsa, taxminiy usul kerak bo'lardi.
 - **Tekshiruv savoli:** Nega har safar eng yaqin do'konni tanlash umumiy yo'lni uzaytirib yuborishi mumkin?
-- **Holat:** needs review
+- **Javob (2026-12-27, so'zma-so'z; metrlari berilgan misol bo'yicha):** "Chunki boshida Gucciga 10 metr yurib borib, keyin Safiaga borish uchun yana o'sha 10 metrni orqaga qaytib yurganmiz. Shunga 20 metr ortiqcha yo'l bosib qo'yyapmiz."
+- **Holat:** understood (misol bilan)
 
 ## 2026-12-26 — Holatni bazada emas, manzilda saqlash
 - **Faza / stage:** 4 (Shopping Journey)
