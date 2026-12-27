@@ -1,7 +1,11 @@
 export { Admin } from "./Admin.js";
 export { AuditLog } from "./AuditLog.js";
 export { BotChat } from "./BotChat.js";
+export { Cashier } from "./Cashier.js";
 export { Category } from "./Category.js";
+export { Coupon } from "./Coupon.js";
+export { CouponCampaign } from "./CouponCampaign.js";
+export { CouponHolder } from "./CouponHolder.js";
 export { Floor } from "./Floor.js";
 export { MallSettings } from "./MallSettings.js";
 export { Promotion } from "./Promotion.js";
