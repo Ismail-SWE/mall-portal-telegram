@@ -86,6 +86,17 @@ export const limitChoices: RequestHandler = async (req, res, next) => {
   next();
 };
 
+// The coupons. An address may be the Wi-Fi of the whole mall, so the narrow limit is for the person whom Telegram has named.
+// In memory: the numbers of the people are written nowhere. A person can have only one coupon of a campaign anyway.
+const couponAddresses = new RateLimiterMemory({ points: 900, duration: 60, keyPrefix: "coupon-ip" });
+const couponPeople = new RateLimiterMemory({ points: 40, duration: 60, keyPrefix: "coupon" });
+
+export const limitCoupons: RequestHandler = async (req, res, next) => {
+  await couponAddresses.consume(addressKey(req.ip ?? "unknown")).catch((error: unknown) => refuse(res, error));
+  next();
+};
+export const limitPerson = async (res: Response, telegramId: number) => void (await couponPeople.consume(telegramId).catch((error: unknown) => refuse(res, error)));
+
 // Guessing the password: 20 tries in 15 minutes from one address, 5 for one email. Always counted in the database:
 // a refusal kept in memory would not know that the right password on another copy of the server cleared the counter.
 const LOGIN_ADDRESS = { points: 20, duration: 15 * 60, keyPrefix: "login-ip" };

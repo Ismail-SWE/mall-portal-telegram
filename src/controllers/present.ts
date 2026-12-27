@@ -70,9 +70,11 @@ function discount(promotion: PromotionRecord | undefined): string {
 
 const OWN_PHOTO = /^\/img\/photos\/promo-[a-z]+\.webp$/;
 
-export function promotionCard(promotion: PromotionRecord, lang: Lang, now = new Date()) {
+export function promotionCard(promotion: PromotionRecord, lang: Lang, coupons = new Set<string>(), now = new Date()) {
   const store = promotion.storeId;
   return {
+    // A coupon can still be had.
+    coupon: coupons.has(promotion._id.toString()),
     id: promotion._id.toString(),
     title: promotion.title[lang],
     terms: promotion.terms[lang],

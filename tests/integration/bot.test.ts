@@ -8,6 +8,7 @@ import { type BotContext, createBot } from "../../src/bot/bot.js";
 import { connectDb } from "../../src/db.js";
 import { BotChat, Category, MallSettings, Promotion, StatDay, StatReceipt, Store } from "../../src/models/index.js";
 import { saveChatStats } from "../../src/services/botChatService.js";
+import { switchCoupons } from "../helpers/coupons.js";
 import { startTestDb } from "../helpers/db.js";
 
 const BASE = "https://mall.example";
@@ -84,6 +85,7 @@ describe("menu and language", () => {
   });
 
   it("every command of the list that Telegram shows gets its own answer", async () => {
+    switchCoupons();
     const { messages } = await import("../../src/i18n/index.js");
     const menu = (await write("/unknown")).text;
     for (const command of Object.keys(messages.uz.bot.commands)) {
@@ -91,6 +93,7 @@ describe("menu and language", () => {
       expect(text).not.toBe("");
       if (command !== "menu") expect(text, command).not.toBe(menu);
     }
+    process.env.COUPONS = "";
   });
 
   it("remembers the chosen language, and stores nothing except the chat, the language and the time", async () => {

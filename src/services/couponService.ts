@@ -66,6 +66,15 @@ const holderKey = (campaignId: Types.ObjectId | string, telegramId: number) =>
 
 /* Giving a coupon */
 
+// Of these promotions the ones that still have a coupon for a new person.
+export async function withCoupons(promotions: { _id: Types.ObjectId }[], now = new Date()): Promise<Set<string>> {
+  if (couponsMode() !== "on" || promotions.length === 0) return new Set();
+  const campaigns = await CouponCampaign.find({
+    promotionId: { $in: promotions.map(({ _id }) => _id) }, status: "active", useUntil: { $gt: now }, $expr: { $lt: ["$issued", "$limit"] },
+  }).select("promotionId").lean();
+  return new Set(campaigns.map(({ promotionId }) => String(promotionId)));
+}
+
 export type Person = { telegramId: number; channel: "miniapp" | "bot"; lang: Lang; counted: boolean };
 export type Claim =
   | { result: "new" | "same"; couponId: Types.ObjectId }

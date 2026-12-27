@@ -291,11 +291,27 @@
       "menu": "Menyu",
       "stores": "Do'kon topish",
       "promotions": "Aksiyalar",
+      "coupons": "Kuponlarim",
       "map": "Qavatlar xaritasi",
       "visit": "Manzil va ish vaqti",
       "language": "Til / Язык",
       "help": "Qo'llanma",
       "delete": "Ma'lumotimni o'chirish"
+    },
+    "coupons": {
+      "button": "Kuponlarim",
+      "ready": "Kuponingiz tayyor",
+      "have": "Bu kupon sizda bor",
+      "show": "To'lovdan oldin QR kodni ochib, kassirga ko'rsating. Kupon bir marta ishlaydi.",
+      "open": "QR kodni ochish",
+      "list": "Faol kuponlaringiz: {n}",
+      "openAll": "Kuponlarimni ochish",
+      "empty": "Hozir faol kuponingiz yo'q. «Aksiyalar» bo'limida kuponli takliflarni ko'ring.",
+      "get": "Kupon: {name}",
+      "help": "Kupon olsangiz, unda ismingiz va raqamingiz yozilmaydi. Har kishiga bitta berish uchun raqamingizdan yasalgan yashirin belgi aksiya tugaganidan keyin yana 30 kun turadi. /delete faol kuponlarni bekor qiladi.",
+      "deleteAsk": "Faol kuponlaringiz: {n}. Ma'lumotingizni o'chirsangiz, ular bekor bo'ladi va shu aksiyalardan qayta kupon olib bo'lmaydi.\n\nO'chirilsinmi?",
+      "deleteYes": "Ha, o'chirilsin",
+      "deleted": "Kuponlaringiz bilan bog'lanish ham uzildi, faollari bekor qilindi. Har kishiga bitta kupon berish uchun yashirin belgi aksiya tugaganidan keyin 30 kungacha qoladi, undan begona odam raqamingizni bila olmaydi."
     }
   },
   "errors": {
@@ -481,5 +497,50 @@
       "other": "Xatolik yuz berdi. Qayta urinib ko'ring."
     },
     "back": "Kuponni tekshirishga qaytish"
+  },
+  "coupons": {
+    "title": "Kuponlarim",
+    "mark": "Kupon",
+    "get": "Kupon olish",
+    "take": "Telegram'da olish",
+    "open": "Telegram'da ochish",
+    "close": "Yopish",
+    "inTelegram": "Kupon Telegram'da saqlanadi",
+    "inTelegramText": "Ro'yxatdan o'tish shart emas. Botda «Boshlash» (Start) tugmasini bossangiz, kupon shu zahoti keladi va uni istalgan payt qayta ochasiz.",
+    "privacy": "Har kishiga bitta. Ismingiz va telefoningiz so'ralmaydi.",
+    "active": "Faol",
+    "history": "Tarix",
+    "all": "Barcha kuponlarim",
+    "empty": "Hali kupon yo'q",
+    "emptyText": "«Kupon» belgisi bor aksiyani tanlang va «Kupon olish» tugmasini bosing.",
+    "states": {
+      "active": "Faol",
+      "used": "Ishlatilgan",
+      "expired": "Muddati tugagan",
+      "cancelled": "Bekor qilingan"
+    },
+    "used": "{time} da ishlatilgan",
+    "expired": "Oxirgi kuni {date} edi",
+    "cancelled": "Bu kupon bekor qilingan",
+    "until": "{date} oxirigacha",
+    "hint": "To'lovdan oldin kassirga ko'rsating. Kod har 30 soniyada yangilanadi, skrinshot ishlamaydi.",
+    "qr": "Kassir uchun QR kod",
+    "old": "Xavfsizlik uchun kuponlar 3 soatdan keyin yopiladi. Ularni botdan qaytadan oching.",
+    "reopen": "Botni ochish",
+    "failed": "Kuponlar ochilmadi. Internetni tekshirib, qayta urinib ko'ring.",
+    "again": "Qayta urinish",
+    "none": "Bu aksiyada hozir kupon berilmayapti.",
+    "over": "Bu aksiyaning kuponlari tugadi.",
+    "deleted": "Siz bu aksiyaning kuponini olib, keyin ma'lumotingizni o'chirgansiz. Har kishiga bitta kupon beriladi.",
+    "help": {
+      "title": "Kuponlar",
+      "steps": [
+        "«Kupon» belgisi bor aksiyada «Kupon olish» tugmasini bosing. Har kishiga bitta kupon beriladi.",
+        "To'lovdan oldin kuponni Telegram'da ochib, QR kodni kassirga ko'rsating. Kod har 30 soniyada yangilanadi, shuning uchun skrinshot ishlamaydi.",
+        "Kupon bir marta ishlaydi. Holatini «Aksiyalar» bo'limidagi «Kuponlarim»da ko'rasiz.",
+        "Kuponda ismingiz va Telegram raqamingiz yozilmaydi. Har kishiga bitta berish uchun raqamingizdan yasalgan yashirin belgini aksiya tugaganidan keyin yana 30 kun saqlaymiz.",
+        "Botdagi /delete faol kuponlarni bekor qiladi va kuponlar bilan bog'lanishingizni uzadi. Belgi muddatigacha qoladi, shu sababli o'sha aksiyadan yana kupon olib bo'lmaydi."
+      ]
+    }
   }
 }

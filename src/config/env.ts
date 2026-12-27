@@ -41,6 +41,8 @@ export function couponsMode(): CouponsMode {
 }
 
 const couponSecretSchema = z.string().min(32);
+// Also true while coupons are switched off: /delete must still reach the ones given before.
+export const hasCouponSecret = () => couponSecretSchema.safeParse(process.env.COUPON_SECRET).success;
 export const couponSecret = () => couponSecretSchema.parse(process.env.COUPON_SECRET);
 
 const botSchema = z.object({

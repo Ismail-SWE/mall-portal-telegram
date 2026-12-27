@@ -5,6 +5,7 @@ import { adminRouter } from "./routes/admin.js";
 import { apiRouter } from "./routes/api.js";
 import { botRouter } from "./routes/bot.js";
 import { cashierRouter } from "./routes/cashier.js";
+import { couponsRouter } from "./routes/coupons.js";
 import { errorHandler, notFound } from "./middleware/errors.js";
 import { setLanguage } from "./middleware/language.js";
 import { limitVisits } from "./middleware/rateLimit.js";
@@ -55,8 +56,11 @@ export function createApp(extraRoutes?: Router) {
   app.use(botRouter());
   // Before the visitor limit too: it has its own (src/middleware/rateLimit.ts).
   if (statsOn()) app.use("/api/stats", statsRouter);
-  // The tills as well: the visitors on the same Wi-Fi must not use up their requests.
-  if (couponsMode() !== "off") app.use("/cashier", cashierRouter);
+  // The tills and the coupons as well: the visitors on the same Wi-Fi must not use up their requests.
+  if (couponsMode() !== "off") {
+    app.use("/cashier", cashierRouter);
+    app.use("/api/coupons", couponsRouter);
+  }
   app.use(limitVisits);
   app.use(healthRouter);
   app.use("/api", apiRouter);
