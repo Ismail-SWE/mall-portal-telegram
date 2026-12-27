@@ -42,7 +42,7 @@ ishlatiladi, shuning uchun bu qulaylik emas, zarurat.
 Imlo xatosi ham to'siq emas: "krasovka" yozilsa, krossovka sotadigan do'konlar chiqadi, "nkie" yozilsa, "Balki siz Nike demoqchidirsiz?" deb so'raladi.
 Sinonimlar ("sneakers", "кеды") ham tushuniladi. Bosh sahifada yozayotgandayoq do'konlar taklif qilinadi. Qidirilgan matn saqlanmaydi.
 
-<p align="center"><img src="docs/screenshots/smart-search-1.8.0.webp" alt="Telefonda: tuzatilgan so'z bo'yicha natijalar, aniqlashtiruvchi savol va bosh sahifadagi takliflar" width="720"></p>
+<p align="center"><img src="docs/screenshots/smart-search-1.8.0.webp" alt="Telefonda: tuzatilgan so'z bo'yicha natijalar, aniqlashtiruvchi savol va bosh sahifadagi takliflar" width="760"></p>
 
 Bu yordam `SMART_SEARCH=on` sozlamasi bilan yoqiladi: [docs/DEPLOY.md](docs/DEPLOY.md).
 
@@ -71,7 +71,7 @@ Tanlov faqat havolada turadi, bazaga yozilmaydi.
 Bino ichida GPS aniq ishlamaydi. Shuning uchun kirish, eskalator va yo'laklarga QR kod qo'yiladi: xaridor uni skanerlaydi yoki xaritada
 yonidagi do'konni bosadi, yo'l esa o'sha joydan chiziladi. Boshqa qavatda bo'lsa, avval eskalator yoki liftga olib boradi. Begona QR ochilmaydi, joy bazaga yozilmaydi.
 
-<p align="center"><img src="docs/screenshots/qr-navigation-1.8.1.webp" alt="Telefonda: Men shu yerdaman tugmasi, QR skanerlangandan keyingi yo'l va boshqa qavatdagi joy" width="720"></p>
+<p align="center"><img src="docs/screenshots/qr-navigation-1.8.1.webp" alt="Telefonda: Men shu yerdaman tugmasi, QR skanerlangandan keyingi yo'l va boshqa qavatdagi joy" width="760"></p>
 
 QR navigatsiya `QR_NAV=on` sozlamasi bilan yoqiladi: u bo'sh bo'lsa, tugma ko'rinmaydi. Yoqish tartibi: [docs/DEPLOY.md](docs/DEPLOY.md).
 
@@ -81,7 +81,7 @@ Bosh sahifa ikki narsani so'raydi: nima maqsadda keldingiz va qaysi kategoriyala
 tayyor yo'l taklif qiladi. Registratsiya yo'q, javob faqat brauzerda saqlanadi, uni istalgan payt o'zgartirish yoki o'chirish mumkin.
 
 <p align="center"><img src="docs/screenshots/for-you-1.3.0.webp" alt="Siz uchun bo'limi: mos do'konlar, aksiya va tayyor yo'l" width="720"><br><br>
-<img src="docs/screenshots/for-you-phone-1.3.0.webp" alt="Telefonda ikki savol, Siz uchun bo'limi va Qiziqishlarim oynasi" width="720"></p>
+<img src="docs/screenshots/for-you-phone-1.3.0.webp" alt="Telefonda ikki savol, Siz uchun bo'limi va Qiziqishlarim oynasi" width="830"></p>
 
 ## Telegram'dan chiqmasdan
 
@@ -97,7 +97,7 @@ Xaridor aksiyada "Kupon olish"ni bosadi va kuponni Telegram'da oladi: ro'yxatdan
 almashadi, shuning uchun skrinshot ishlamaydi. Kassir uni o'z panelida (`/cashier`) skanerlab tasdiqlaydi, kupon faqat bir marta ishlaydi,
 adashsa 10 daqiqa ichida qaytaradi. Kupon bor do'kon xaritada, "Siz uchun"da va Shopping Journey'da belgilanadi.
 
-<p align="center"><img src="docs/screenshots/coupons-1.6.0.webp" alt="Telefonda kupon olish, QR kodli kupon, kassirda tekshirish va tasdiqlash" width="720"></p>
+<p align="center"><img src="docs/screenshots/coupons-1.6.0.webp" alt="Telefonda kupon olish, QR kodli kupon, kassirda tekshirish va tasdiqlash" width="830"></p>
 
 Kuponlar `COUPONS=on` sozlamasi bilan yoqiladi: u bo'sh bo'lsa, saytda kupon ko'rinmaydi. Yoqish tartibi: [docs/DEPLOY.md](docs/DEPLOY.md).
 
@@ -118,7 +118,7 @@ Hisoblash `STATS=on` sozlamasi bilan yoqiladi, usiz hech narsa yozilmaydi.
 
 <p align="center">
   <img src="docs/screenshots/analytics-1.3.0.webp" alt="Analitika sahifasi, sinov raqamlari bilan" width="720"><br><br>
-  <img src="docs/screenshots/analytics-phone-1.3.0.webp" alt="Telefonda analitika: umumiy sonlar, auditoriya va Shopping Journey" width="720"><br>
+  <img src="docs/screenshots/analytics-phone-1.3.0.webp" alt="Telefonda analitika: umumiy sonlar, auditoriya va Shopping Journey" width="760"><br>
   <sub>Rasmlardagi raqamlar sinov uchun o'ylab topilgan.</sub>
 </p>
 
