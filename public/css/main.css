@@ -993,6 +993,51 @@ h3 .promotion-link {
   color: var(--accent-dark);
 }
 
+/* The list under the search field of the home page. suggest.js sets its place. */
+.suggest {
+  position: absolute;
+  inset: auto;
+  margin: 0;
+  padding: 0.25rem;
+  text-align: left;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--lift);
+}
+
+.suggest .hits {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.suggest [data-word] {
+  margin: 0;
+  padding: 0.375rem 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.suggest [data-category] {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  border-top: 1px solid var(--line);
+}
+
+.suggest [data-category] .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
 .panel .chips {
   margin: 0;
 }

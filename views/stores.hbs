@@ -37,7 +37,7 @@
   <ul class="cards" data-reveal>{{#each stores}}{{> store-card}}{{/each}}</ul>
   <div class="panel" data-empty{{#unless nothing}} hidden{{/unless}}>
     <h2>{{t.catalog.empty}}</h2>
-    <p>{{t.catalog.emptyHint}}</p>
+    <p>{{#if smart}}{{t.catalog.emptyCategories}}{{else}}{{t.catalog.emptyHint}}{{/if}}</p>
     {{#if smart}}<p class="chips">{{#each categories}}<a class="option" href="/{{@root.lang}}/stores?category={{value}}">{{> icon id=icon}}{{name}}</a>{{/each}}</p>{{/if}}
   </div>
   <template>{{> store-card blankCard}}</template>

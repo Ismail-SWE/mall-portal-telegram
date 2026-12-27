@@ -88,6 +88,9 @@
     "clear": "Filtrni tozalash",
     "empty": "Mos do'kon topilmadi",
     "emptyHint": "Boshqa so'z yozib ko'ring yoki filtrni tozalang.",
+    "emptyCategories": "Bunday do'kon yoki mahsulot haqida ma'lumotimiz yo'q. Kategoriyalardan qarab ko'ring:",
+    "suggestions": "Qidiruv takliflari",
+    "suggested": "Takliflar soni: {n}",
     "guess": {
       "maybe": {
         "before": "Balki siz ",

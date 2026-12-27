@@ -65,7 +65,14 @@ export const searchApi: RequestHandler = async (req, res) => {
   const { q, category, floor, lang } = searchQuery.parse(req.query);
   const [found, promotions] = await Promise.all([findStores({ q, category, floor, lang }), findActivePromotions()]);
   const { stores } = found;
-  res.set("Cache-Control", "no-store").json({ stores: storeCards(stores, promotions, lang), guess: guessView(found, promotions, lang), ...(q && statsOn() && { meaning: meaningOf(q, stores) }) });
+  // For the list under the search field of the home page: where to look further.
+  const further = smartSearchOn() && q ? (stores[0] ?? found.maybe[0])?.categoryId : undefined;
+  res.set("Cache-Control", "no-store").json({
+    stores: storeCards(stores, promotions, lang),
+    guess: guessView(found, promotions, lang),
+    category: further && { name: further.name[lang], url: `/${lang}/stores?category=${further.slug}` },
+    ...(q && statsOn() && { meaning: meaningOf(q, stores) }),
+  });
 };
 
 export const showStore: RequestHandler<{ slug: string }> = async (req, res) => {
