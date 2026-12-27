@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-27 — Cashiers: no limit for one login name, limits by the cashier's own number after the login
+Why: the independent review closed all tills from one phone on the shared Wi-Fi (600 openings of the login page) and locked a cashier out with five wrong passwords. The passwords are 12 random characters made by the system, so guessing is hopeless anyway.
+Rejected: 5 tries for one login as for the admin (anybody can use it against the cashier); a list of allowed addresses (the mall has one address for all).
+Revisit when: cashiers may choose their own passwords; then a limit for one login is needed again.
+
 ## 2026-12-27 — Digital coupons: the plan is approved with seven corrections; 1.5.0 is built on its own branch
 Why: the developer read the plan (coupons in 1.5.0, full analytics in 1.6.0, release after the grading) and asked for seven corrections before the code. The next entries are the answers. The code is written locally; push, merge, release, the live database and the live bot each need a separate OK.
 Rejected: everything in one release (three new interfaces at once, faults are hard to find).

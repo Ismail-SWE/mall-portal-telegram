@@ -14,6 +14,30 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-27 — Har 30 soniyada yangi QR, lekin internetsiz (TOTP)
+- **Faza / stage:** 4 (1.5.0). Pastdagi "QR ichidagi `#` va skrinshot" yozuvidagi "QR o'zgarmaydi" qarorining o'rniga
+- **Qaror / vaziyat:** Telefon va server bitta maxfiy kalitni biladi. Ikkalasi "kalit + hozirgi yarim daqiqa" dan bir xil 4 raqam hisoblaydi.
+- **Nega:** Raqamlar tarmoqdan kelmaydi, shuning uchun kassada internet bo'lmasa ham almashadi. Skrinshot esa bir daqiqada eskiradi. Bank ilovalaridagi 6 xonali kod ham shunday ishlaydi.
+- **Muqobil:** Serverdan har 30 soniyada yangi kod olish: soddaroq, lekin internet uzilsa kupon ishlamaydi.
+- **Tekshiruv savoli:** Telefon soati 5 daqiqa oldinda bo'lsa, raqamlar nega baribir to'g'ri chiqadi?
+- **Holat:** needs review
+
+## 2026-12-27 — Aloqa uzilsa, qayta bosish xavfsizmi? (idempotentlik)
+- **Faza / stage:** 4 (1.5.0)
+- **Qaror / vaziyat:** Tekshirishda kassir bitta amal raqami yozilgan chipta oladi, tasdiqlash shu raqam bilan ketadi.
+- **Nega:** Server ishlatib bo'lgan, javob yo'lda yo'qolgan bo'lishi mumkin. O'sha raqam bilan qayta kelsa, server "bu o'sha amal" deb eski javobni beradi va kassir "allaqachon ishlatilgan" degan qo'rqinchli xabarni ko'rmaydi.
+- **Muqobil:** Tugmani bir bosishda o'chirib qo'yish: javob yo'qolganda kassir nima bo'lganini bilmay qoladi.
+- **Tekshiruv savoli:** Qaytarilgan amalning raqamini nega o'chirmay, saqlab qo'yamiz?
+- **Holat:** needs review
+
+## 2026-12-27 — Limit himoyami yoki qurolmi?
+- **Faza / stage:** 4 (1.5.0, mustaqil tekshiruv topdi)
+- **Qaror / vaziyat:** "5 ta xato paroldan keyin login yopiladi" qoidasi kassirlardan olib tashlandi, tizimga kirgan kassir esa manzil bo'yicha emas, o'z raqami bo'yicha sanaladi.
+- **Nega:** Begona odam ataylab 5 marta xato yozib, kassirni ishdan to'xtata olardi. Parolni tizim yaratadi (12 tasodifiy belgi), uni topib bo'lmaydi, demak bu limit himoya bermay, faqat zarar keltirardi.
+- **Muqobil:** Admin'da limit qoladi: u parolni o'zi tanlaydi, oson parol bo'lishi mumkin.
+- **Tekshiruv savoli:** Savdo markazi Wi-Fi'sida hamma bitta manzildan chiqsa, manzil bo'yicha limit kimga zarar qiladi?
+- **Holat:** needs review
+
 ## 2026-12-27 — Ikki kassa, bitta kupon: atomik yangilash
 - **Faza / stage:** 3 (kuponlar rejasi)
 - **Qaror / vaziyat:** Kupon "holati faol bo'lsa, ishlatilgan deb belgila" degan bitta buyruq bilan ishlatiladi.

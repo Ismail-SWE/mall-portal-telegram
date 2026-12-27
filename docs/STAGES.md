@@ -206,6 +206,25 @@ PRD F11 qabul mezoni ochiq o'zgartiriladi. Login, audit va CSRF qisqartirilmaydi
 
 ---
 
+## Kuponlar va aksiyalar analitikasi (dasturchi g'oyasi, 1.0.0 dan keyin)
+
+Maqsad: xaridorga shaxsiy kupon, rahbariyatga aksiyaning haqiqiy natijasi. Asos: `docs/decisions.md`, 2026-12-27.
+
+**1.5.0 — Raqamli kuponlar**
+- [x] Kupon qoidalari, poyga testlari
+- [x] Admin: aksiyada kupon, kuponlar sahifasi, kassirlar
+- [x] Kassir paneli: kamera, tasdiqlash, qaytarish, tarix
+- [x] Xaridor: "Kupon olish", "Kuponlarim", bot
+- [x] Rollback sinovi (1.4.0 kuponli bazada) va mustaqil xavfsizlik tekshiruvi
+- [ ] Haqiqiy telefonda: kamera, Telegram ichida kupon
+- [ ] VERSION, CHANGELOG, README, reliz (alohida ruxsat bilan)
+
+Tayyor bo'lish mezoni: bitta kupon ikki kassada bir vaqtda faqat bir marta ishlaydi; eski versiyaga qaytib, yana yangisiga o'tilganda kupon yo'qolmaydi.
+
+**1.6.0 — Aksiyalar analitikasi**: ko'rish, berilgan, ishlatilgan, foiz, dinamika, voronka, filtrlar; "Siz uchun", Journey va xaritada kupon belgisi.
+
+**1.7.0** — QR orqali navigatsiya (alohida reja). **1.8.0** — saytda Telegram bilan kirish, eslatma, chek summasi (so'ralsa).
+
 ## Kechikilsa nima qilinadi (oldindan kelishilgan)
 
 **Qisqartirilishi mumkin** (har biri `decisions.md` ga yoziladi va PRD qabul mezoni ochiq o'zgartiriladi):
