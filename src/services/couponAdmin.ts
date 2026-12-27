@@ -5,7 +5,7 @@ import { addDays, startOfDay } from "../lib/tashkentTime.js";
 import { Coupon, CouponCampaign, CouponHolder, type Promotion } from "../models/index.js";
 import type { CouponInput } from "../validators/adminForms.js";
 import { type Actor, type Entry, withAudit } from "./auditService.js";
-import { prepareCoupons, purgeTimes, stateOf, undoCoupon } from "./couponService.js";
+import { HOLD_DAYS, prepareCoupons, purgeTimes, stateOf, undoCoupon } from "./couponService.js";
 
 // What the admin does with the coupons. Every change is one transaction with its record in the history.
 // The history uses only actions and names that 1.4.0 can show too: after a rollback its page must not break.
@@ -28,7 +28,10 @@ export async function saveCampaign(promotion: InstanceType<typeof Promotion>, co
     if (coupons) {
       for (const lang of ["uz", "ru"] as const) if ((campaign.rules?.[lang] ?? "") !== (coupons.rules?.[lang] ?? "")) errors[`couponRules_${lang}`] = LOCKED;
       if (coupons.limit < campaign.issued) errors.couponLimit = `${campaign.issued} ta kupon berib bo'lingan. Bundan kam bo'lmaydi`;
-      if (startOfDay(addDays(coupons.lastDay, 1)) < campaign.useUntil) errors.couponLastDay = "Kupon berilgan, muddatni faqat uzaytirish mumkin";
+      // By then the marks "one for each person" are deleted: everybody could take a second coupon.
+      if (Date.now() > campaign.useUntil.getTime() + HOLD_DAYS * 24 * 60 * 60 * 1000 && startOfDay(addDays(coupons.lastDay, 1)) > campaign.useUntil)
+        errors.couponLastDay = "Kuponlar tugaganiga ko'p bo'ldi, endi uzaytirib bo'lmaydi. Yangi aksiya yarating";
+      else if (startOfDay(addDays(coupons.lastDay, 1)) < campaign.useUntil) errors.couponLastDay = "Kupon berilgan, muddatni faqat uzaytirish mumkin";
     }
     if (coupons === null && campaign.status !== "cancelled") errors.couponOn = "Kupon berilgan. To'xtatish yoki bekor qilish uchun «Kuponlar» sahifasini oching";
     if (Object.keys(errors).length > 0) throw new FormError(errors);

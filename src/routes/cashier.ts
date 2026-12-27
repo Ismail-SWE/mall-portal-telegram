@@ -10,7 +10,7 @@ export const cashierRouter = Router();
 
 const readForm = express.urlencoded({ extended: false, limit: "5kb" });
 
-cashierRouter.use(cashierArea, limitTills, checkOrigin, readCashier);
+cashierRouter.use(cashierArea, checkOrigin, readCashier, limitTills);
 cashierRouter.get("/language/:lang", cashier.chooseLanguage);
 cashierRouter.get("/login", cashier.showLogin);
 cashierRouter.post("/login", readForm, cashier.sendLogin);

@@ -139,7 +139,7 @@ export function createBot(token: string, baseUrl: string, config?: BotConfig<Bot
 
   const showCoupons = async (ctx: BotContext) => show(ctx, say(ctx).coupons(await countActiveCoupons(ctx.chat!.id)));
   const giveCoupon = async (ctx: BotContext, promotionId: string) => {
-    const claim = await claimCoupon(promotionId, { telegramId: ctx.chat!.id, channel: "bot", lang: ctx.lang, counted: !ctx.noStats });
+    const claim = await inTime(claimCoupon(promotionId, { telegramId: ctx.chat!.id, channel: "bot", lang: ctx.lang, counted: !ctx.noStats }));
     if (!("couponId" in claim)) return show(ctx, say(ctx).note(messages[ctx.lang].coupons[claim.result as "none"]));
     const coupon = (await readCoupons(ctx.chat!.id)).find(({ _id }) => _id.equals(claim.couponId));
     if (coupon) await show(ctx, say(ctx).coupon(coupon, claim.result === "new"));

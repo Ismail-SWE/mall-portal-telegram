@@ -170,6 +170,16 @@ describe("the page of the coupons", () => {
   });
 });
 
+it("a campaign cannot be woken up after its marks are gone", async () => {
+  const { id, url, campaign } = await create();
+  await claimed(id, 4242);
+  await CouponCampaign.updateOne({ promotionId: id }, { useUntil: startOfDay(addDays(today, -31)) });
+  expect((await admin.post(url, await form())).status).toBe(422);
+  await CouponCampaign.updateOne({ promotionId: id }, { useUntil: startOfDay(addDays(today, -5)) });
+  expect((await admin.post(url, await form())).status).toBe(303);
+  expect((await campaign())!.useUntil).toEqual(startOfDay(addDays(today, 13)));
+});
+
 describe("cashiers", () => {
   const passwordOf = (html: string) => /<strong>([a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4})<\/strong>/.exec(html)?.[1];
 

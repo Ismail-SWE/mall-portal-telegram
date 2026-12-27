@@ -35,6 +35,16 @@ const list = (id: number, lang = "uz") => request(app).get(`/api/coupons?lang=${
 const claim = (id: number, promotionId: unknown, headers: Record<string, string> = {}) =>
   request(app).post("/api/coupons?lang=uz").set({ Host: "mall.example", Origin: BASE, Authorization: signedBy(id), ...headers }).send({ promotionId });
 
+// First: the others make the collections.
+it("asking what a person has makes nothing in the database", async () => {
+  const names = async () => (await mongoose.connection.db!.listCollections().toArray()).map(({ name }) => name).sort();
+  const before = await names();
+  const { countActiveCoupons } = await import("../../src/services/couponService.js");
+  expect(before).not.toContain("coupons");
+  expect(await countActiveCoupons(1)).toBe(0);
+  expect(await names()).toEqual(before);
+});
+
 describe("the coupons of a person", () => {
   it("are given once and shown only to that person", async () => {
     const { id } = await newCampaign();

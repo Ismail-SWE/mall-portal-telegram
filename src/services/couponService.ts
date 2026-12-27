@@ -157,7 +157,8 @@ async function heldBy(telegramId: number, now: Date, session: ClientSession | nu
 // Active ones first (the one that ends soonest at the top), then the others, newest first.
 // The key of the changing digits only for active ones: nobody else needs it.
 export async function readCoupons(telegramId: number, now = new Date()) {
-  await prepareCoupons();
+  // Only reads, so nothing has to be made for it: /delete asks this also while the coupons were never switched on.
+  await requireDb();
   const held = await heldBy(telegramId, now);
   const [coupons, campaigns] = await Promise.all([
     Coupon.find({ _id: { $in: held.map(({ couponId }) => couponId) } }).select("+key").lean(),
@@ -292,6 +293,13 @@ export async function undoCoupon(by: { cashier: Till } | "admin", couponId: stri
     return modifiedCount ? { code: coupon.code, campaignId: coupon.campaignId } : null;
   };
   return session ? work(session) : transaction(work);
+}
+
+// This cashier has just taken it back, and nobody has used it since.
+export async function wasUndone(cashier: Till, couponId: string, now = new Date()): Promise<boolean> {
+  const coupon = await Coupon.findOne({ _id: couponId, status: { $ne: "used" } }).lean();
+  const last = coupon?.undone?.at(-1);
+  return Boolean(last && last.by === "cashier" && last.cashierId.equals(cashier._id) && now.getTime() - last.at.getTime() < UNDO_MINUTES * 60_000);
 }
 
 const HISTORY = 50;

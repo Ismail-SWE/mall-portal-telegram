@@ -87,13 +87,13 @@ describe("the way in", () => {
     expect((await request(app).get("/cashier").set("Cookie", admin.cookie.replace("mm_admin", "mm_cashier"))).headers.location).toBe("/cashier/login");
   });
 
-  it("says the same for a wrong login and a wrong password, and stops after five tries", async () => {
+  it("says the same for a wrong login and a wrong password, and nobody can lock a cashier out", async () => {
     const cashier = await newCashier();
     const wrong = await tryLogin({ ...cashier, password: "wrong" });
     expect(wrong.status).toBe(401);
     expect((await tryLogin({ login: "nobody", password: "wrong" })).text).toBe(wrong.text.replace(cashier.login, "nobody"));
-    for (let i = 0; i < 4; i++) await tryLogin({ ...cashier, password: "wrong" });
-    expect((await tryLogin(cashier)).status).toBe(429);
+    for (let i = 0; i < 12; i++) await tryLogin({ ...cashier, password: "wrong" });
+    expect((await tryLogin(cashier)).status).toBe(303);
   });
 
   it("refuses a form of another site and one without the token", async () => {
@@ -150,6 +150,9 @@ describe("a coupon at the till", () => {
     expect((await other.post("/cashier/undo", { couponId })).status).toBe(409);
     expect((await mine.post("/cashier/undo", { couponId })).text).toContain("Qaytarildi");
     expect(await statusOf(coupon)).toBe("active");
+    // The answer was lost and the cashier pressed again.
+    expect((await mine.post("/cashier/undo", { couponId })).text).toContain("Qaytarildi");
+    expect((await other.post("/cashier/undo", { couponId })).status).toBe(409);
     const second = await confirm();
     expect(second.text).toContain("Tasdiqlandi");
     expect(second.text).not.toContain("Adashdim");
@@ -185,5 +188,17 @@ describe("a coupon at the till", () => {
   it("shows typed text only as text", async () => {
     const { post } = await atTill();
     expect((await post("/cashier/check", { code: '"><script>' })).text).not.toContain("<script>");
+  });
+});
+
+// Last: it uses up the address of all tests.
+describe("a flood", () => {
+  it("stays open for the cashiers inside while somebody floods the login page", async () => {
+    const { get } = await atTill();
+    const flood = async () => (await request(app).get("/cashier/login")).status;
+    let last = 200;
+    for (let i = 0; i < 20 && last !== 429; i++) last = Math.max(...(await Promise.all(Array.from({ length: 50 }, flood))));
+    expect(last).toBe(429);
+    expect((await get("/cashier")).status).toBe(200);
   });
 });

@@ -5,9 +5,9 @@ import type { Lang, messages } from "../i18n/index.js";
 import { readCode, showCode } from "../lib/couponCode.js";
 import { daysBetween, tashkentDay } from "../lib/tashkentTime.js";
 import { cashierOf, clearCashierCookie, setCashierCookie, setCashierLanguage } from "../middleware/cashierSession.js";
-import { countTillLogin, forgetTillLogins, giveBackTry, mayTryCode } from "../middleware/rateLimit.js";
+import { countTillLogin, giveBackTillLogin, giveBackTry, mayTryCode } from "../middleware/rateLimit.js";
 import { endShift, loginCashier } from "../services/cashierService.js";
-import { checkCoupon, readHistory, redeemCoupon, type Refusal, undoCoupon } from "../services/couponService.js";
+import { checkCoupon, readHistory, redeemCoupon, type Refusal, undoCoupon, wasUndone } from "../services/couponService.js";
 import { shortDay } from "./present.js";
 
 const texts = (res: Response) => (res.locals.t as (typeof messages)["uz"]).cashier;
@@ -37,10 +37,10 @@ export const showLogin: RequestHandler = (_req, res) => {
 export const sendLogin: RequestHandler = async (req, res) => {
   const form = loginForm.safeParse(req.body).data;
   if (form) {
-    await countTillLogin(req, res, form.login);
+    await countTillLogin(req, res);
     const token = await loginCashier(form.login, form.password, adminSecrets()!.jwt);
     if (token) {
-      await forgetTillLogins(form.login);
+      await giveBackTillLogin(req);
       setCashierCookie(req, res, token);
       return res.redirect(303, "/cashier");
     }
@@ -112,7 +112,9 @@ export const sendRedeem: RequestHandler = async (req, res) => {
 
 export const sendUndo: RequestHandler = async (req, res) => {
   const id = String(req.body.couponId ?? "");
-  const undone = /^[0-9a-f]{24}$/.test(id) && (await undoCoupon({ cashier: cashierOf(res) }, id));
+  const cashier = cashierOf(res);
+  // The second one: pressed again because the first answer was lost on the way.
+  const undone = /^[0-9a-f]{24}$/.test(id) && ((await undoCoupon({ cashier }, id)) ?? (await wasUndone(cashier, id)));
   if (undone) return void scan(res, { notice: texts(res).undone });
   scan(res.status(409), { problem: texts(res).undoLate });
 };

@@ -86,14 +86,19 @@ const showCount = (coupons) => {
 
 let encode;
 async function drawCode(coupon) {
-  // Both first, then the page: the picture and the digits under it always belong together.
-  const [pin, { encodeQR }] = await Promise.all([pinAt(coupon.key, Date.now() + ahead), (encode ??= import("/vendor/qr-0.7.2/index.js"))]);
+  const pin = await pinAt(coupon.key, Date.now() + ahead);
+  const digits = root.querySelector("[data-pin]");
+  // The digits first: they are enough for the till, also when the file for the picture did not arrive.
+  if (digits) digits.textContent = pin;
+  const { encodeQR } = await (encode ??= import("/vendor/qr-0.7.2/index.js").catch((error) => {
+    encode = undefined;
+    throw error;
+  }));
   const svg = root.querySelector(".ticket-qr");
   if (!svg) return;
   const rows = encodeQR(`${location.origin}/cashier#${coupon.code}${pin}`, "raw", { ecc: "medium", border: 2 });
   svg.setAttribute("viewBox", `0 0 ${rows.length} ${rows.length}`);
   svg.querySelector("path").setAttribute("d", rows.flatMap((row, y) => row.map((dark, x) => (dark ? `M${x} ${y}h1v1h-1z` : ""))).join(""));
-  root.querySelector("[data-pin]").textContent = pin;
 }
 
 let beat;

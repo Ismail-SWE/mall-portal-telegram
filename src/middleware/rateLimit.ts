@@ -122,32 +122,25 @@ export async function forgetFailedLogins(email: string): Promise<void> {
   await (await sharedLimiter(LOGIN_EMAIL)).delete(emailKey(email));
 }
 
-// The tills. They stand on the Wi-Fi of the mall, one address together with the visitors, so they have their own counters:
-// a crowd on the site must not close the tills, and one till not the others.
-const tills = new RateLimiterMemory({ points: 600, duration: 60, keyPrefix: "till" });
+// The tills. They stand on the Wi-Fi of the mall, one address together with the visitors, so a cashier who has logged in is counted by
+// the own number: neither a crowd on the site nor somebody who opens the login page without end can close the tills.
+const tills = new RateLimiterMemory({ points: 300, duration: 60, keyPrefix: "till" });
 
 export const limitTills: RequestHandler = async (req, res, next) => {
-  await tills.consume(addressKey(req.ip ?? "unknown")).catch((error: unknown) => refuse(res, error));
+  const cashier = res.locals.cashier as { _id: unknown } | undefined;
+  await tills.consume(cashier ? String(cashier._id) : addressKey(req.ip ?? "unknown")).catch((error: unknown) => refuse(res, error));
   next();
 };
 
-const TILL_ADDRESS = { points: 60, duration: 15 * 60, keyPrefix: "till-ip" };
-const TILL_LOGIN = { points: 5, duration: 15 * 60, keyPrefix: "till-login" };
+// Only wrong logins are counted, and only for the address. No limit for one login: the passwords are 12 random characters made by us and
+// cannot be guessed, but anybody could lock a cashier out by typing wrong ones. This limit keeps the server from checking them without end.
+const TILL_ADDRESS = { points: 300, duration: 15 * 60, keyPrefix: "till-ip" };
 
-// As for the admin: counted before the password is checked, and only in the database.
-export async function countTillLogin(req: Request, res: Response, login: string): Promise<void> {
+export async function countTillLogin(req: Request, res: Response): Promise<void> {
   await requireDb();
-  try {
-    await (await sharedLimiter(TILL_ADDRESS)).consume(addressKey(req.ip ?? "unknown"));
-    await (await sharedLimiter(TILL_LOGIN)).consume(emailKey(login));
-  } catch (error) {
-    refuse(res, error);
-  }
+  await (await sharedLimiter(TILL_ADDRESS)).consume(addressKey(req.ip ?? "unknown")).catch((error: unknown) => refuse(res, error));
 }
-
-export async function forgetTillLogins(login: string): Promise<void> {
-  await (await sharedLimiter(TILL_LOGIN)).delete(emailKey(login));
-}
+export const giveBackTillLogin = async (req: Request) => void (await (await sharedLimiter(TILL_ADDRESS)).reward(addressKey(req.ip ?? "unknown")));
 
 // Codes that do not exist or are too old: 30 in 15 minutes for one cashier, so nobody can try them out. Counted before the check and
 // given back after a right one. Returns false when there were too many.
