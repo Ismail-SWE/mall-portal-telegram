@@ -197,7 +197,8 @@
 - **Nega:** Aks holda begona odam soxta "update" yuborib, botni noto'g'ri ishlatishi mumkin.
 - **Muqobil:** Telegram IP manzillarini tekshirish — ro'yxat o'zgarishi mumkin va Bot API hujjatida berilmagan; secret sarlavha soddaroq.
 - **Tekshiruv savoli:** Nega `secret_token` kodga emas, `.env` ga yoziladi?
-- **Holat:** needs review
+- **Javob (2026-12-27, so'zma-so'z):** "Sababi, .env fayl GitHubga yuklanmaydi, biz uni gitignore qilib qo'yamiz. Agar adashib kalitlar GitHubga yuklanilsa boshqa yo'llar bilan, ularni o'chirishni foydasi bo'lmaydi, sababi ular saqlanib qoladi eski commitda."
+- **Holat:** understood (qo'shimcha: bunday kalit darrov yangisiga almashtiriladi)
 
 ## 2026-12-20 — Parolni xeshlash: Argon2id va bcrypt
 - **Faza / stage:** 2 (Research)
