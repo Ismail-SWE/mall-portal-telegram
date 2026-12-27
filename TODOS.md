@@ -1,7 +1,7 @@
 ## Now
-Phase 4 (Build): 1.4.0 is submitted and stays live until the grading is over.
-1.5.0 (digital coupons, tried by the developer on a phone) is pushed to the branch claude/project-thread-fbkggp; 1.6.0 (promotion analytics, coupon marks) is built there too: 652 tests pass, reviewed. Not released.
-Next: the developer approved 1.6.0 on 2026-12-27; both are released after the grading, with a separate permission.
+Phase 4 (Build): 1.6.0 (digital coupons, promotion analytics) is released on 2026-12-27 at the developer's word.
+Coupons are off on the live site until COUPONS and COUPON_SECRET are set on Vercel (docs/DEPLOY.md).
+Next: switch the coupons on with one test promotion; then 1.7.0 (QR navigation) from its own branch.
 
 ## Open
 - [ ] Stage 6: try the rollback on Vercel after the next release and write the result into docs/DEPLOY.md
@@ -13,9 +13,9 @@ Next: the developer approved 1.6.0 on 2026-12-27; both are released after the gr
 - [ ] After the live pictures are updated: delete public/img/demo/ and the old storefronts in public/img/3d/ (keep mall.webp)
 - [ ] Decide with the developer whether and where the 3D building model goes on the site
 - [ ] 1.3.0: STATS=on is live (seen 2026-12-26 22:17); compare 20 bot messages with the count
-- [ ] 1.5.0: right after the release, before coupons are announced: a phone as the camera of the cashier panel, on the live site (needs no tunnel)
-- [ ] 1.5.0: release: VERSION, CHANGELOG, README with screenshots, COUPONS and COUPON_SECRET on Vercel, scripts/set-webhook.ts (each with permission)
-- [ ] 1.6.0: release: VERSION, CHANGELOG, README with a screenshot (with permission); later: Telegram details on the Analytics page
+- [ ] 1.6.0: before coupons are announced: a phone as the camera of the cashier panel, on the live site (needs no tunnel)
+- [ ] 1.6.0: switch the coupons on: COUPON_SECRET and COUPONS on Vercel, scripts/set-webhook.ts (docs/DEPLOY.md)
+- [ ] Later: Telegram details on the Analytics page
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
@@ -23,6 +23,8 @@ Next: the developer approved 1.6.0 on 2026-12-27; both are released after the gr
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Promotion analytics and coupon marks (1.6.0)
+- [x] Digital coupons: Telegram, cashier panel, admin (1.6.0)
 - [x] Stage 6: demo video of 60 seconds, in the developer's own voice (1.4.0)
 - [x] Stage 6: the developer checked the site and the bot on a real phone, everything is in place (1.4.0)
 - [x] The Atlas network access no longer expires (1.4.0)

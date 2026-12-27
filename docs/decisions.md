@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-27 — 1.6.0 is released before the end of the grading, with the coupons switched off
+Why: the developer wrote "reliz qil" on 2026-12-27 at 17:58. This replaces "release after the grading" of the same day. The live site changes little: coupons stay off until `COUPONS` is set, so only the "Aksiyalar" tab of the Analytics page is new. Rollback: Vercel Instant Rollback to 1.4.0.
+Rejected: switching the coupons on in the same step (a phone as the cashier's camera has not been tried yet).
+Revisit when: the coupons are switched on.
+
 ## 2026-12-27 — Promotion analytics: the rate follows the coupons that were given in the period, the drawing follows the day of the use
 Why: 340 used of 1 200 given has to mean the same coupons, so the rate can never pass 100%. The drawing answers another question (how busy was the till on that day), so there a use stands on its own day. Coupons are counted from their own records: nothing to count twice, and a use that was taken back leaves the numbers by itself.
 Rejected: used in the period / given in the period (over 100% in a week with few new coupons); counters in the sums of the day (they drift when a use is taken back).

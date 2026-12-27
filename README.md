@@ -4,10 +4,10 @@
 
 <p align="center">
   Savdo markazi uchun veb-portal, interaktiv qavat xaritasi, admin panel, Telegram bot va Mini App: xaridor kerakli do'konni 2–3 bosishda topadi.<br>
-  <sub>Version 1.4.0 · web + Telegram · Express 5, TypeScript, Handlebars, MongoDB, grammY</sub>
+  <sub>Version 1.6.0 · web + Telegram · Express 5, TypeScript, Handlebars, MongoDB, grammY</sub>
 </p>
 
-<p align="center"><b>Holat:</b> 1.4.0 jonli: do'konlar katalogi, qidiruv, aksiyalar, interaktiv qavat xaritasi, Shopping Journey, shaxsiy tavsiyalar va Telegram bot, o'zbek va rus tilida; admin panel · <a href="#2-qism-dasturchilar-uchun">Dasturchilar uchun</a></p>
+<p align="center"><b>Holat:</b> 1.6.0 jonli: do'konlar katalogi, qidiruv, aksiyalar, interaktiv qavat xaritasi, Shopping Journey, shaxsiy tavsiyalar va Telegram bot, o'zbek va rus tilida; admin panel · <a href="#2-qism-dasturchilar-uchun">Dasturchilar uchun</a></p>
 
 <p align="center">
   <a href="https://mall-portal-telegram.vercel.app/uz"><b>Jonli demo</b></a> · <a href="https://youtu.be/tiI2n_Dwbv8"><b>▶ Demo video (60 soniya)</b></a> · Telegram: <a href="https://t.me/MohirMall_bot">@MohirMall_bot</a> (<code>/start</code>)
@@ -75,6 +75,16 @@ tanlagan tilni eslab qoladi, `/delete` uni o'chiradi. Qisqa yo'riqnoma: [Qo'llan
 
 <p align="center"><img src="docs/screenshots/bot-1.3.0.webp" alt="Telegram bot: salomlashish va menyu tugmalari" width="300"></p>
 
+## Raqamli kuponlar
+
+Xaridor aksiyada "Kupon olish"ni bosadi va kuponni Telegram'da oladi: ro'yxatdan o'tmaydi, har kishiga bitta. QR kod har 30 soniyada
+almashadi, shuning uchun skrinshot ishlamaydi. Kassir uni o'z panelida (`/cashier`) skanerlab tasdiqlaydi, kupon faqat bir marta ishlaydi,
+adashsa 10 daqiqa ichida qaytaradi. Kupon bor do'kon xaritada, "Siz uchun"da va Shopping Journey'da belgilanadi.
+
+<p align="center"><img src="docs/screenshots/coupons-1.6.0.webp" alt="Telefonda kupon olish, QR kodli kupon, kassirda tekshirish va tasdiqlash" width="720"></p>
+
+Kuponlar `COUPONS=on` sozlamasi bilan yoqiladi: u bo'sh bo'lsa, saytda kupon ko'rinmaydi. Yoqish tartibi: [docs/DEPLOY.md](docs/DEPLOY.md).
+
 ## Admin paneli va audit log
 
 Admin do'konlar, kategoriyalar, aksiyalar, joylar va savdo markazi ma'lumotini bitta joydan boshqaradi; o'zgarish saytda keyingi
@@ -100,6 +110,13 @@ Hisoblash `STATS=on` sozlamasi bilan yoqiladi, usiz hech narsa yozilmaydi.
 
 <p align="center">
   <img src="docs/screenshots/heatmap-1.4.0.webp" alt="Analitikadagi xarita: do'konlar tanlanishiga qarab yashildan qizilgacha bo'yalgan, yonida Dior sonlari" width="720"><br>
+  <sub>Rasmdagi raqamlar sinov uchun o'ylab topilgan.</sub>
+</p>
+
+**Aksiyalar:** aksiyani ko'rishdan kassagacha bo'lgan yo'l, kuponlardan foydalanish darajasi va dinamikasi. Kuponlar o'z yozuvlaridan sanaladi, shuning uchun ikki marta hisoblanmaydi.
+
+<p align="center">
+  <img src="docs/screenshots/promotion-stats-1.6.0.webp" alt="Aksiyalar analitikasi: berilgan va ishlatilgan kuponlar, ko'rishdan kassagacha, kunlik grafik" width="720"><br>
   <sub>Rasmdagi raqamlar sinov uchun o'ylab topilgan.</sub>
 </p>
 

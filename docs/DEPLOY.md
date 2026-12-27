@@ -63,6 +63,15 @@ oxirgi commit bilan solishtiring. Test yiqilsa sayt eski versiyada qoladi; tuzat
 
 Reliz tartibi: VERSION va CHANGELOG → testlar → push → jonli `/health` yangi versiyani ko'rsatadi → o'sha commitga `git tag -a vX.Y.Z` → `git push origin vX.Y.Z`.
 
+## Kuponlarni yoqish (1.6.0 dan)
+
+1. Vercel → Settings → Environment Variables (Production): `COUPON_SECRET` (`openssl rand -hex 32`, lokaldagidan boshqa) va `COUPONS` = `on`, keyin Redeploy.
+2. `npx tsx --env-file=.env.live scripts/set-webhook.ts`: botning buyruqlar ro'yxatiga `/coupons` qo'shiladi.
+3. Admin panel: **Kassirlar** da kassir, **Aksiyalar** da bitta sinov aksiyasida kupon (soni 1-2 ta).
+4. Telefonda `/cashier` ni ochib, sinov kuponini skanerlang. Shundan keyingina boshqa aksiyalarda yoqing.
+
+`COUPONS` bo'sh ekan, `/cashier` va kupon sahifalari 404 qaytaradi, bazada kupon kolleksiyalari yaratilmaydi.
+
 ## Telegram webhook
 
 ```bash
@@ -82,9 +91,9 @@ Sinov botiga tegmaydi. Main Mini App manzilini @BotFather'da qo'lda kiriting: `/
 **Chegaralari** ([Vercel Instant Rollback](https://vercel.com/docs/instant-rollback)): Hobby rejada faqat bevosita oldingi deploy'ga qaytadi.
 Rollback baza ma'lumotini, environment o'zgaruvchilarini va webhook sozlamasini qaytarmaydi.
 
-**1.5.0 dan 1.4.0 ga qaytish (kuponlar bilan).** Mahalliy bazada sinaldi, 2026-12-27: 1.4.0 kuponli bazada ishladi, hatto kuponli aksiya o'chirildi, 1.5.0 qaytgach oldin olingan kupon kassada o'tdi.
+**1.6.0 dan 1.4.0 ga qaytish (kuponlar bilan).** Mahalliy bazada sinaldi, 2026-12-27: 1.4.0 kuponli bazada ishladi, hatto kuponli aksiya o'chirildi, 1.5.0 qaytgach oldin olingan kupon kassada o'tdi.
 1. Avval `COUPONS=redeem` va Redeploy: ko'p hollarda shu yetadi, olingan kuponlar ishlayveradi.
-2. Yetmasa Instant Rollback. Bu vaqtda kassir paneli va "Kuponlarim" ochilmaydi, yozuvlar esa bazada turadi. **1.4.0 dagi `/delete` kuponlarga tegmaydi**: shu paytda so'raganlar 1.5.0 qaytgach yana yozishi kerak.
+2. Yetmasa Instant Rollback. Bu vaqtda kassir paneli va "Kuponlarim" ochilmaydi, yozuvlar esa bazada turadi. **1.4.0 dagi `/delete` kuponlarga tegmaydi**: shu paytda so'raganlar 1.6.0 qaytgach yana yozishi kerak.
 3. Yangi versiya qaytgach, admin aksiyaning kupon muddatini yo'qotilgan kunlarga uzaytiradi: berilgan kuponlar ham uzayadi.
 `COUPON_SECRET` hech qaysi qadamda o'zgarmaydi.
 
