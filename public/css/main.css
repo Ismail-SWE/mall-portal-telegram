@@ -1462,6 +1462,14 @@ h3 .promotion-link {
   display: none;
 }
 
+/* A QR code with a pin in its empty corner. */
+.map-here .icon {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--accent-dark);
+}
+
 .map-starts .map-here span {
   overflow: hidden;
   padding: 0;
