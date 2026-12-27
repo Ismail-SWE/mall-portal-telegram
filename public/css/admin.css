@@ -2109,3 +2109,86 @@ main > .note {
     grid-template-columns: minmax(0, 1fr) 16rem;
   }
 }
+
+/* QR Navigation */
+.qr-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.qr-floor {
+  margin-top: 1.75rem;
+}
+
+.qr-signs {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qr-signs li {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  align-items: center;
+  padding: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+
+.qr-signs svg:not(.icon) {
+  width: 100%;
+  /* A camera needs black on white, whatever the colours of the panel are. */
+  background: #fff;
+}
+
+.qr-signs div {
+  display: grid;
+  line-height: 1.35;
+}
+
+.qr-signs :is(span, small) {
+  color: var(--muted);
+}
+
+.qr-signs p {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 0.5rem;
+}
+
+.qr-signs .button {
+  flex: 1 1 auto;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+@media (min-width: 72rem) {
+  .qr-signs {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .qr-signs li {
+    grid-template-columns: 7rem minmax(0, 1fr);
+  }
+
+  .qr-signs svg:not(.icon) {
+    grid-row: 1 / 3;
+  }
+
+  .qr-signs p {
+    grid-column: 2;
+  }
+
+  .qr-signs .button {
+    flex: none;
+  }
+}

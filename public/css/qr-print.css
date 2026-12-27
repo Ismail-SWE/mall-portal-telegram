@@ -1,0 +1,168 @@
+/* The signs with the QR codes, one sheet of A4 each. Sizes are in millimetres, as on the paper. */
+@font-face {
+  font-family: Manrope;
+  src: url("/fonts/manrope.woff2") format("woff2");
+  font-weight: 400 800;
+}
+
+@font-face {
+  font-family: Cormorant;
+  src: url("/fonts/cormorant-latin.woff2") format("woff2");
+  font-weight: 600 700;
+  unicode-range: U+0020-00FF, U+02BB-02BC, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2212;
+}
+
+@font-face {
+  font-family: Cormorant;
+  src: url("/fonts/cormorant-cyrillic.woff2") format("woff2");
+  font-weight: 600 700;
+  unicode-range: U+0400-045F;
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: Manrope, sans-serif;
+  color: #1c2522;
+  background: #e6e1d5;
+  /* Browsers leave colours behind the text out of a print otherwise. */
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  padding: 1rem;
+}
+
+.tools button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.125rem;
+  font: 700 1rem Manrope, sans-serif;
+  color: #fff;
+  background: #0f5c4a;
+  border: 0;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.sheet {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
+  width: 210mm;
+  height: 297mm;
+  margin: 0 auto 1rem;
+  overflow: hidden;
+  background: #fff;
+}
+
+.sheet header {
+  display: flex;
+  gap: 5mm;
+  align-items: center;
+  padding: 9mm 14mm;
+  font: 700 11mm Cormorant, serif;
+  color: #fff;
+  background: #0a3a30;
+}
+
+.sheet header img {
+  width: 15mm;
+  height: 15mm;
+}
+
+.sheet header > span {
+  margin-left: auto;
+  font: 700 5.6mm/1.25 Manrope, sans-serif;
+  color: #d3b37c;
+  text-align: right;
+}
+
+.sheet h1 {
+  padding: 11mm 14mm 0;
+  font: 700 21mm/1 Cormorant, serif;
+  color: #0a3a30;
+}
+
+.sheet h1 small {
+  display: block;
+  margin-top: 2mm;
+  font-size: 12.5mm;
+  color: #7a5230;
+}
+
+.sheet svg {
+  place-self: center;
+  width: 142mm;
+  height: 142mm;
+}
+
+.place {
+  display: flex;
+  gap: 6mm;
+  align-items: center;
+  padding: 0 14mm 8mm;
+  font-size: 6mm;
+}
+
+/* The same sign marks the place on the map in the phone (qr.css). */
+.place i {
+  flex: none;
+  width: 16mm;
+  height: 16mm;
+  background: linear-gradient(#b98a3e, #b98a3e) center / 6mm 6mm no-repeat;
+  border: 2.4mm solid #0a3a30;
+  border-radius: 4mm;
+}
+
+.place b {
+  display: block;
+  font-size: 8mm;
+  line-height: 1.2;
+}
+
+.sheet footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3mm 9mm;
+  padding: 7mm 14mm;
+  font-size: 4.3mm;
+  line-height: 1.4;
+  background: #f1e7da;
+}
+
+.sheet footer small {
+  grid-column: 1 / -1;
+  font-size: 3.7mm;
+  color: #5a645f;
+}
+
+@media print {
+  body {
+    background: none;
+  }
+
+  .tools {
+    display: none;
+  }
+
+  .sheet {
+    margin: 0;
+  }
+
+  /* Not after the last one: that would be an empty page. */
+  .sheet + .sheet {
+    break-before: page;
+  }
+}
