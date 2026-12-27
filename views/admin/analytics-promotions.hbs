@@ -46,7 +46,7 @@
     <tbody>
       {{#each rows}}
       <tr>
-        <td class="name"><a href="{{url}}">{{name}}</a><small>{{owner}}</small></td>
+        <td class="name">{{#if url}}<a href="{{url}}">{{name}}</a>{{else}}<b>{{name}}</b>{{/if}}<small>{{owner}}</small></td>
         <td data-name="Ko'rilgan">{{seen}}</td>
         <td data-name="Ochilgan">{{opened}}</td>
         {{#if ../withCoupons}}<td data-name="Berilgan">{{issued}}</td><td data-name="Ishlatilgan">{{used}}</td><td class="rate" data-name="Darajasi">{{rate}}</td>{{/if}}

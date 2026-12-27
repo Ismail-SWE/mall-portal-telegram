@@ -28,12 +28,12 @@ export const showForYou: RequestHandler = async (req, res) => {
   const categoryOf = new Map(stores.map((store) => [store.slug, store.categoryId.slug]));
   // First a promotion with a percentage for those who look for discounts, for the others one of the stores above it.
   const later = (promotion: (typeof promotions)[number]) => Number(aim === "discounts" ? !promotion.discountPercent : !shown.has(promotion.storeId!.slug));
-  // Among those that fit, one with a coupon goes first: it is the only thing here that can be taken along.
+  // One with a coupon goes before the others, but who looks for discounts still sees a percentage first.
   const coupons = await withCoupons(promotions);
   const without = ({ _id }: (typeof promotions)[number]) => Number(!coupons.has(String(_id)));
   const fitting = promotions
     .filter(({ storeId }) => storeId && found.categories.includes(categoryOf.get(storeId.slug) ?? ""))
-    .sort((a, b) => without(a) - without(b) || later(a) - later(b));
+    .sort((a, b) => (aim === "discounts" ? later(a) - later(b) || without(a) - without(b) : without(a) - without(b) || later(a) - later(b)));
   // A promotion of the mall itself is for everybody.
   const deals = (fitting.length > 0 ? fitting : promotions.filter(({ type }) => type === "mall")).slice(0, aim === "discounts" ? 3 : 1);
 

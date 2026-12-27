@@ -36,7 +36,7 @@ export const showPromotionStats: RequestHandler = async (req, res) => {
   };
   const campaignOf = new Map(campaigns.map((campaign) => [String(campaign.promotionId), campaign]));
   const known = [
-    ...promotions.map(({ _id, title, storeId, isActive, startsAt, endsAt }) => ({ id: String(_id), name: title.uz, ...place(storeId), shown: isActive && startsAt <= now && endsAt > now })),
+    ...promotions.map(({ _id, title, storeId, isActive, startsAt, endsAt }) => ({ id: String(_id), name: title.uz, ...place(storeId), shown: isActive && startsAt <= now && endsAt > now && (!storeId || Boolean(storeOf.get(String(storeId))?.isActive)) })),
     // The promotion was deleted, also by an older version of the site; its coupons keep their own copy of the name.
     ...campaigns
       .filter(({ promotionId }) => !promotions.some(({ _id }) => _id.equals(promotionId)))
@@ -55,6 +55,12 @@ export const showPromotionStats: RequestHandler = async (req, res) => {
     const { seen = 0, opened = 0 } = counted.get(promotion.id) ?? {};
     return { ...promotion, seen, opened, coupons: perCampaign.get(String(campaignOf.get(promotion.id)?._id)) ?? EMPTY };
   });
+  // Deleted together with their campaign, so nothing tells whose they were. Their views still belong to the whole.
+  if (!one && !chosen.store && !chosen.category) {
+    const gone = stats.promotions.filter(({ id }) => !known.some((promotion) => promotion.id === id));
+    const sum = (name: "seen" | "opened") => gone.reduce((count, { numbers }) => count + (numbers[name] ?? 0), 0);
+    all.push({ id: "", name: "O'chirilgan aksiyalar", owner: "Kuponsiz", seen: sum("seen"), opened: sum("opened"), coupons: EMPTY, shown: false });
+  }
   // What shoppers see now belongs here with a zero too. An old one only with numbers.
   const list = all.filter(({ shown, seen, opened, coupons }) => shown || seen + opened + coupons.issued > 0);
   const coupons = total(list.map((row) => row.coupons));
@@ -103,7 +109,7 @@ export const showPromotionStats: RequestHandler = async (req, res) => {
     shops: bars([...usedIn].map(([id, count]) => [storeOf.get(id)?.name.uz ?? "O'chirilgan do'kon", count]), coupons.used).slice(0, TOP),
     columns: Object.fromEntries(shownColumns.map((key) => [key, key !== "name" && order.replace("-", "") !== key ? { ...column(params, key, COLUMNS[key]), url: `?${address({ ...params, sort: `-${key}` })}` } : column(params, key, COLUMNS[key])])),
     rows: rows.map(({ id, name, owner, seen, opened, coupons }) => ({
-      name, owner, url: link(PATH, { promotion: id, by, sort }),
+      name, owner, url: id && link(PATH, { promotion: id, by, sort }),
       seen: number.format(seen), opened: number.format(opened), issued: number.format(coupons.issued), used: number.format(coupons.used), rate: rate(coupons.used, coupons.issued),
     })),
   });

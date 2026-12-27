@@ -2,7 +2,7 @@
 <section class="box whole{{#if chart.pair}} two-lines{{/if}}"{{#if chart.id}} id="{{chart.id}}"{{/if}}>
   <div class="head">
     <h2>{{chart.title}}</h2>
-    {{#if chart.before}}<p class="key"><span><i class="now"></i>{{#if chart.now}}{{chart.now}}{{else}}Tanlangan davr{{/if}}</span> <span><i class="before"></i>{{chart.before}}</span></p>{{else if chart.range}}<p class="key">{{chart.range}}</p>{{/if}}
+    {{#if chart.before}}<p class="key"><span><i class="now"></i>{{#if chart.now}}{{chart.now}}{{else}}Tanlangan davr{{/if}}</span> <span><i class="before"></i>{{chart.before}}</span>{{#if chart.range}}{{#if chart.pair}} <span>{{chart.range}}</span>{{/if}}{{/if}}</p>{{else if chart.range}}<p class="key">{{chart.range}}</p>{{/if}}
     {{#if chart.steps}}<nav class="choice small" aria-label="Qanday bo'lib ko'rsatish">{{#each chart.steps}}<a href="{{url}}"{{#if selected}} aria-current="true"{{/if}}>{{name}}</a>{{/each}}</nav>{{/if}}
   </div>
   {{#each chart.shapes}}{{> admin/line-chart title=../chart.title}}{{/each}}

@@ -13,12 +13,14 @@ export function saved(now = Date.now()) {
   }
 }
 
-// The remembered journey with one more store. Without one, a new journey of this store alone.
+// The remembered journey with one more store. Without one, a new journey of this store alone. The new store stands first: if there are
+// too many, the page leaves out the last one and says so (journeyController.ts). The way through them is planned there, whatever their order.
 export function journeyWith(slug, query = saved()) {
   const old = new URLSearchParams(query ?? "");
-  const stores = (old.get("stores") ?? "").split(",").filter(Boolean);
-  if (!stores.includes(slug)) stores.push(slug);
+  // Also when it was visited before: the coupon is a reason to go there again.
+  const others = (name) => (old.get(name) ?? "").split(",").filter((item) => item && item !== slug);
   // The floor on the screen and an open form belong to the old page.
-  const kept = ["done", "from"].filter((name) => old.get(name)).map((name) => `&${name}=${old.get(name)}`);
-  return `?stores=${stores.join(",")}${kept.join("")}`;
+  const done = others("done").join(",");
+  const from = old.get("from");
+  return `?stores=${[slug, ...others("stores")].join(",")}${done && `&done=${done}`}${from ? `&from=${from}` : ""}`;
 }

@@ -164,6 +164,22 @@ it("sorts by the number that was asked for, and keeps the name of a deleted prom
   expect(rows(await page("?sort=-rate")).slice(0, 2)).toEqual(["Sinov oz", "Sinov ko'p"]);
 });
 
+it("keeps the views of a promotion that was deleted without a coupon, and shows none for a hidden store", async () => {
+  await look("a".repeat(24), 200, 50);
+  const html = await page();
+  expect(funnel(html).slice(0, 2)).toEqual([["200", "–"], ["50", "25%"]]);
+  expect(html).toContain("O'chirilgan aksiyalar");
+  expect(await page("?store=nike")).not.toContain("O'chirilgan aksiyalar");
+  await newCampaign({ store: "nike" });
+  expect(rows(await page("?store=nike"))).toContain("Sinov 20%");
+  await Store.updateOne({ slug: "nike" }, { isActive: false });
+  try {
+    expect(rows(await page("?store=nike"))).not.toContain("Sinov 20%");
+  } finally {
+    await Store.updateOne({ slug: "nike" }, { isActive: true });
+  }
+});
+
 it("without coupons only the views are shown, and nothing is created in the database", async () => {
   switchCoupons("off");
   try {

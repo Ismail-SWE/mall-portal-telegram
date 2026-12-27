@@ -318,8 +318,11 @@ async function show(ctx: BotContext, { text, keyboard, photo }: Screen): Promise
       return;
     } catch (error) {
       if (!(error instanceof GrammyError) || error.error_code !== 400) throw error;
-      // The same button twice.
-      if (error.description.includes("message is not modified")) return;
+      // The same button twice: nothing new was shown, so nothing was seen again.
+      if (error.description.includes("message is not modified")) {
+        delete ctx.did?.seen;
+        return;
+      }
       // Too old to be changed: a new message instead.
     }
   }

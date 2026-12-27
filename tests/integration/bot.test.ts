@@ -455,6 +455,16 @@ describe("counting the answers", () => {
     for (const secret of ["telefonim", "secret_name", "Ism"]) expect(everything).not.toContain(secret);
   });
 
+  it("does not count promotions as seen again when the same button changes nothing", async () => {
+    await tap("promotions");
+    refuse.editMessageText = "Bad Request: message is not modified";
+    await tap("promotions");
+    await settled({ promotions: 2 });
+    const [day] = await StatDay.find().lean<{ promotions: Record<string, object> }[]>();
+    expect(Object.values(day!.promotions).length).toBeGreaterThan(0);
+    for (const numbers of Object.values(day!.promotions)) expect(numbers).toEqual({ seen: 1 });
+  });
+
   it("counts an update that Telegram sent twice only once", async () => {
     await write("/start");
     updateId--;

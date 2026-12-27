@@ -189,6 +189,8 @@ export function couponSteps({ issued, used, unfinished }: Awaited<ReturnType<typ
       narrow: 6,
     }),
     now: "Berilgan",
+    // Other days than in the figures: the drawing goes back from the last chosen day.
+    range: rangeText(issued[0]!.start, issued.at(-1)!.end),
     pair: true,
   };
 }
