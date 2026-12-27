@@ -225,7 +225,11 @@ function readTicket(cashier: Till, ticket: string) {
   return { couponId: match[2]!, op: match[3]!, until: Number(match[4]) };
 }
 
-export type Redeemed = { ok: true; couponId: Types.ObjectId; code: string; usedAt: Date } | { ok: false; why: Refusal; usedAt?: Date };
+const redeemedNow = async (coupon: Parameters<typeof describe>[0] & Parameters<typeof canUndo>[0] & { _id: Types.ObjectId; used?: { at: Date } | null }, now: Date) => ({
+  ok: true as const, couponId: coupon._id, code: coupon.code, usedAt: coupon.used!.at, canUndo: canUndo(coupon, now), campaign: (await describe(coupon)).campaign,
+});
+
+export type Redeemed = Awaited<ReturnType<typeof redeemedNow>> | { ok: false; why: Refusal; usedAt?: Date };
 
 // One update with every condition in it: of two tills at the same moment only one finds an active coupon.
 export async function redeemCoupon(cashier: Till, ticket: string, now = new Date()): Promise<Redeemed> {
@@ -240,12 +244,12 @@ export async function redeemCoupon(cashier: Till, ticket: string, now = new Date
       { $set: { status: "used", used: { at: now, storeId: cashier.storeId, cashierId: cashier._id, op } } },
       { returnDocument: "after" },
     ).lean();
-    if (used) return { ok: true, couponId: used._id, code: used.code, usedAt: now };
+    if (used) return redeemedNow(used, now);
   }
   // Not this time. Perhaps it was this same request before, and only the answer was lost on the way.
   const coupon = await Coupon.findById(couponId).lean();
   if (!coupon) return { ok: false, why: "unknown" };
-  if (coupon.used?.op === op) return { ok: true, couponId: coupon._id, code: coupon.code, usedAt: coupon.used.at };
+  if (coupon.used?.op === op) return redeemedNow(coupon, now);
   if (coupon.undone?.some((entry) => entry.op === op)) return { ok: false, why: "undone" };
   const state = stateOf(coupon, now);
   if (state === "used") return { ok: false, why: "used", usedAt: coupon.used!.at };

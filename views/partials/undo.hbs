@@ -1,0 +1,10 @@
+<div class="ask" id="undo-{{id}}" popover role="dialog" aria-labelledby="undo-title-{{id}}">
+  <h2 id="undo-title-{{id}}">{{@root.t.cashier.undoTitle}}</h2>
+  <p>{{@root.t.cashier.undoText}}</p>
+  <form method="post" action="/cashier/undo">
+    <input type="hidden" name="csrf" value="{{@root.csrf}}">
+    <input type="hidden" name="couponId" value="{{id}}">
+    <button class="button button-main">{{@root.t.cashier.undoYes}}</button>
+    <button class="button" type="button" popovertarget="undo-{{id}}" popovertargetaction="hide">{{@root.t.cashier.undoNo}}</button>
+  </form>
+</div>

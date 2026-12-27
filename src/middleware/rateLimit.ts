@@ -111,6 +111,49 @@ export async function forgetFailedLogins(email: string): Promise<void> {
   await (await sharedLimiter(LOGIN_EMAIL)).delete(emailKey(email));
 }
 
+// The tills. They stand on the Wi-Fi of the mall, one address together with the visitors, so they have their own counters:
+// a crowd on the site must not close the tills, and one till not the others.
+const tills = new RateLimiterMemory({ points: 600, duration: 60, keyPrefix: "till" });
+
+export const limitTills: RequestHandler = async (req, res, next) => {
+  await tills.consume(addressKey(req.ip ?? "unknown")).catch((error: unknown) => refuse(res, error));
+  next();
+};
+
+const TILL_ADDRESS = { points: 60, duration: 15 * 60, keyPrefix: "till-ip" };
+const TILL_LOGIN = { points: 5, duration: 15 * 60, keyPrefix: "till-login" };
+
+// As for the admin: counted before the password is checked, and only in the database.
+export async function countTillLogin(req: Request, res: Response, login: string): Promise<void> {
+  await requireDb();
+  try {
+    await (await sharedLimiter(TILL_ADDRESS)).consume(addressKey(req.ip ?? "unknown"));
+    await (await sharedLimiter(TILL_LOGIN)).consume(emailKey(login));
+  } catch (error) {
+    refuse(res, error);
+  }
+}
+
+export async function forgetTillLogins(login: string): Promise<void> {
+  await (await sharedLimiter(TILL_LOGIN)).delete(emailKey(login));
+}
+
+// Codes that do not exist or are too old: 30 in 15 minutes for one cashier, so nobody can try them out. Counted before the check and
+// given back after a right one. Returns false when there were too many.
+const WRONG_CODES = { points: 30, duration: 15 * 60, keyPrefix: "till-code" };
+
+export async function mayTryCode(cashierId: string): Promise<boolean> {
+  try {
+    await (await sharedLimiter(WRONG_CODES)).consume(cashierId);
+    return true;
+  } catch (error) {
+    if (error instanceof RateLimiterRes) return false;
+    throw error;
+  }
+}
+
+export const giveBackTry = async (cashierId: string) => void (await (await sharedLimiter(WRONG_CODES)).reward(cashierId));
+
 function refuse(res: Response, error: unknown): never {
   if (!(error instanceof RateLimiterRes)) throw error;
   res.set("Retry-After", String(Math.max(1, Math.ceil(error.msBeforeNext / 1000))));

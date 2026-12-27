@@ -396,5 +396,90 @@
         ]
       }
     ]
+  },
+  "cashier": {
+    "title": "Kassir",
+    "loginTitle": "Kassir kirishi",
+    "login": "Login",
+    "password": "Parol",
+    "enter": "Kirish",
+    "help": "Login va parolni savdo markazi administratori beradi.",
+    "failed": "Login yoki parol noto'g'ri.",
+    "logout": "Chiqish",
+    "who": "Kassir: {name}",
+    "check": "Tekshirish",
+    "history": "Tarix",
+    "aim": "Kamerani mijozning kuponiga tuting",
+    "camera": "Kamerani yoqish",
+    "cameraWhy": "Kamera faqat QR kodni o'qiydi, hech narsa yozib olinmaydi.",
+    "noCamera": "Kamera ochilmadi. Brauzer sozlamasida ruxsat bering yoki kodni yozing.",
+    "foreign": "Bu kupon QR kodi emas.",
+    "type": "Yoki kodni yozing",
+    "typeHint": "8 ta belgi va ostidagi 4 ta raqam",
+    "placeholder": "7K4Q 9XHD 4821",
+    "wrong": "Kod to'liq emas: 8 ta belgi va 4 ta raqam kerak.",
+    "valid": "Kupon haqiqiy, hali ishlatilmagan",
+    "until": "{date} oxirigacha",
+    "warning": "Tasdiqlagach, kupon qayta ishlamaydi",
+    "confirm": "Chegirmani tasdiqlash",
+    "cancel": "Bekor qilish",
+    "done": "Tasdiqlandi",
+    "give": "Kassada {discount} chegirma bering",
+    "giveOffer": "Aksiya shartini bajaring: {title}",
+    "next": "Keyingi kupon",
+    "undo": "Adashdim, qaytarish",
+    "undoTitle": "Tasdiq qaytarilsinmi?",
+    "undoText": "Kupon yana faol bo'ladi va mijoz uni ishlata oladi. Chegirma berilgan bo'lsa, qaytarmang.",
+    "undoYes": "Ha, qaytarilsin",
+    "undoNo": "Yo'q",
+    "undone": "Qaytarildi: kupon yana faol.",
+    "undoLate": "Qaytarib bo'lmadi: 10 daqiqa o'tgan yoki kupon bir marta qaytarilgan. Administratorga murojaat qiling.",
+    "refused": {
+      "unknown": [
+        "Bunday kupon yo'q",
+        "Kodni qaytadan skanerlang yoki tekshirib yozing."
+      ],
+      "old": [
+        "Kod eskirgan",
+        "Raqamlar har 30 soniyada almashadi. Mijozdan kuponni Telegram'da ochishni so'rang: skrinshot ishlamaydi."
+      ],
+      "store": [
+        "Boshqa do'kon kuponi",
+        "Bu kupon sizning do'koningizda ishlamaydi."
+      ],
+      "expired": [
+        "Muddati tugagan",
+        "Bu kuponning oxirgi kuni o'tib ketgan."
+      ],
+      "cancelled": [
+        "Kupon bekor qilingan",
+        "Chegirma bermang."
+      ],
+      "used": [
+        "Bu kupon ishlatib bo'lingan",
+        "{time} da ishlatilgan. Chegirma bermang: har bir kupon faqat bir marta ishlaydi."
+      ],
+      "undone": [
+        "Bu tasdiq qaytarilgan",
+        "Kuponni qaytadan skanerlang."
+      ]
+    },
+    "tooMany": [
+      "Noto'g'ri kodlar juda ko'p",
+      "15 daqiqadan keyin qayta urinib ko'ring."
+    ],
+    "offline": "Internet yo'q. Kupon hali tasdiqlanmagan bo'lishi mumkin: aloqa tiklangach yana bosing, ikki marta hisoblanmaydi.",
+    "today": "Bugun",
+    "yesterday": "Kecha",
+    "empty": "Hali kupon tasdiqlanmagan.",
+    "errors": {
+      "401": "Kirish muddati tugagan. Qaytadan kiring.",
+      "403": "Sahifa eskirgan. Uni yangilab, qayta urinib ko'ring.",
+      "404": "Bunday sahifa yo'q.",
+      "429": "Urinishlar juda ko'p. 15 daqiqadan keyin qayta urinib ko'ring.",
+      "503": "Xizmat vaqtincha ishlamayapti. Birozdan keyin qayta urinib ko'ring.",
+      "other": "Xatolik yuz berdi. Qayta urinib ko'ring."
+    },
+    "back": "Kuponni tekshirishga qaytish"
   }
 }

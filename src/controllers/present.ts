@@ -50,6 +50,10 @@ export function promotionDates(startsAt: Date, endsAt: Date, lang: Lang): string
   return range.replace(/-/g, "\u2011").replace(/(?<![\s–])\s(?![\s–])/g, "\u00A0");
 }
 
+// "26-yanvar", "26 января"
+export const shortDay = (moment: Date, lang: Lang) =>
+  new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", timeZone: "Asia/Tashkent" }).format(moment).replace(/-/g, "\u2011").replace(/\s/g, "\u00A0");
+
 // "Bugun oxirgi kun" on the last day, "3 kun qoldi" three days before it. Russian needs three plural forms.
 export function timeLeft(now: Date, endsAt: Date, lang: Lang): string {
   const days = daysBetween(now, new Date(endsAt.getTime() - 1));

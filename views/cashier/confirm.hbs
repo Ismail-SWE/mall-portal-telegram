@@ -1,0 +1,19 @@
+<p class="verdict" role="status">{{> icon id="check"}} {{t.cashier.valid}}</p>
+<section class="offer">
+  {{#if discount}}<p class="offer-big">{{discount}}</p>{{/if}}
+  <h1>{{title}}</h1>
+  <ul class="facts">
+    <li>{{> icon id="info"}} {{terms}}</li>
+    {{#if rules}}<li>{{> icon id="check"}} {{rules}}</li>{{/if}}
+    <li>{{> icon id="clock"}} {{until}}</li>
+    <li>{{> icon id="promotions"}} {{code}}</li>
+  </ul>
+</section>
+<p class="verdict no" role="alert" data-problem hidden>{{> icon id="close"}} <span></span></p>
+<form class="push" method="post" action="/cashier/redeem">
+  <input type="hidden" name="csrf" value="{{csrf}}">
+  <input type="hidden" name="ticket" value="{{ticket}}">
+  <p class="quiet">{{t.cashier.warning}}</p>
+  <button class="button button-main">{{t.cashier.confirm}}</button>
+  <a class="button" href="/cashier">{{t.cashier.cancel}}</a>
+</form>
