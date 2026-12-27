@@ -3,7 +3,7 @@
 {{!-- One of these: choosing the stores, walking, the end; with the QR codes also the question where the visitor is. "data-nowhere": only their place is known, no stores yet. journey.js puts the next step into this place without loading the page. --}}
 <div class="journey" id="journey"{{#if where}} data-updated="{{t.qr.updated}}"{{/if}}{{#if walking}} data-walking{{#unless next}} data-nowhere{{/unless}}{{/if}}{{#if ended}} data-ended{{/if}}>
   <div class="journey-head">
-    <h1>{{#if ended}}{{t.journey.ended}}{{else if asking}}{{t.qr.where}}{{else if pointing}}{{t.qr.pointing}}{{else}}{{t.journey.title}}{{/if}}</h1>
+    <h1 tabindex="-1">{{#if ended}}{{t.journey.ended}}{{else if asking}}{{t.qr.where}}{{else if pointing}}{{t.qr.pointing}}{{else}}{{t.journey.title}}{{/if}}</h1>
     {{#if choosing}}<p class="muted">{{t.journey.lead}}</p>{{/if}}
   </div>
   {{#each notices}}<p class="journey-notice" role="status">{{this}}</p>{{/each}}

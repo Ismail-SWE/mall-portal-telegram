@@ -83,13 +83,14 @@ export async function scan(dialog, found, say) {
   try {
     stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } } });
     // Closed while the browser was still asking.
-    if (!open) return stop();
+    if (!open || !dialog.open) return stop();
     video.srcObject = stream;
     await video.play();
     const read = await makeReader();
     while (open) {
       const text = video.readyState >= 2 ? await read(video) : undefined;
       if (!open) return;
+      if (!dialog.isConnected) return stop();
       if (text) {
         const meaning = meaningOf(text, sites);
         if (meaning.id) {
