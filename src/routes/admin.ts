@@ -1,6 +1,7 @@
 import express, { Router } from "express";
 import { sendBrowser, showAnalytics } from "../controllers/admin/analyticsController.js";
 import { showHeatMap } from "../controllers/admin/analyticsMap.js";
+import { showPromotionStats } from "../controllers/admin/analyticsPromotions.js";
 import { showAudience, showJourneyStats, showOneStore, showStoreStats } from "../controllers/admin/analyticsTabs.js";
 import { cashiersAdmin } from "../controllers/admin/cashierController.js";
 import { couponsAdmin } from "../controllers/admin/couponController.js";
@@ -32,6 +33,7 @@ adminRouter.get("/analytics/stores", showStoreStats);
 adminRouter.get("/analytics/stores/:slug", showOneStore);
 adminRouter.get("/analytics/map", showHeatMap);
 adminRouter.get("/analytics/journeys", showJourneyStats);
+adminRouter.get("/analytics/promotions", showPromotionStats);
 adminRouter.post("/analytics/browser", sendBrowser);
 adminRouter.use("/stores", storesAdmin);
 adminRouter.use("/categories", categoriesAdmin);

@@ -2264,3 +2264,66 @@ main > .note {
   letter-spacing: 0.04em;
   user-select: all;
 }
+
+/* Promotions and coupons: two lines of the same weight, given and used. */
+.two-lines .chart .line.before {
+  stroke: var(--gold);
+  stroke-width: 2.5;
+}
+
+.two-lines .chart .area {
+  opacity: 0;
+}
+
+.two-lines .key .before {
+  background: var(--gold);
+}
+
+.funnel small,
+.promotions .name small {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.promotions .rate {
+  font-weight: 700;
+}
+
+.only {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.only > div {
+  flex: 1 1 14rem;
+}
+
+.stats + .note {
+  margin: 0.75rem 0 1.25rem;
+}
+
+@media (max-width: 47.99rem) {
+  .numbers.funnel td svg {
+    display: block;
+    width: 100%;
+  }
+
+  .numbers.funnel :is(th, td):nth-child(2) {
+    width: 32%;
+  }
+
+  .numbers.funnel :is(th, td):last-child {
+    width: 24%;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 71.99rem) {
+  .promotions .name {
+    flex: 1 0 100%;
+  }
+}
