@@ -37,7 +37,7 @@
   {{!-- The marked place: the corner of a QR code, the same sign as on the printed one. Not a blue dot, which would promise that it moves. --}}
   {{#if here}}
   <g class="qr-place">
-    <g transform="translate({{here.x}} {{here.y}}) scale({{here.size}})"><rect x="-27" y="-27" width="54" height="54" rx="13"/><rect class="qr-eye-dot" x="-12" y="-12" width="24" height="24" rx="5"/></g>
+    <g transform="translate({{here.x}} {{here.y}}) scale({{here.size}})">{{> place-sign}}</g>
     {{#if here.flag}}<g transform="translate({{here.flag.x}} {{here.flag.y}})"><rect class="qr-flag" width="{{here.flag.width}}" height="72" rx="36"/><text x="{{here.flag.middle}}" y="48">{{here.flag.text}}</text></g>{{/if}}
   </g>
   {{/if}}

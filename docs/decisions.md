@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-27 — The sign of the visitor's place is red and beats like a heart
+Why: the developer asked for it after the first scan with a phone: a still green sign was hard to find among the shops. It is the same QR corner, on the map and in Shopping Journey, and beats in its place, so it does not look like live GPS. Supersedes only the colour of the entry below. It stands still for a visitor who has switched animations off.
+Rejected: a different sign in Shopping Journey (the same place would look like two things).
+Revisit when: visitors take it for the pin of the store, which is red too.
+
 ## 2026-12-27 — The marked place on the map has the sign of the QR codes, not a blue dot
 Why: the developer's brief for QR navigation says that a marked place must not look like live GPS. A blue dot and a crosshair promise that the place moves with the phone; it does not. The corner of a QR code already stands for the place in Shopping Journey and on the printed signs. Supersedes only the look of the dot of 2026-12-26.
 Rejected: two different signs, for a scanned and for a shown place (one more thing to understand, and the ways are the same).

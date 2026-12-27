@@ -1653,17 +1653,6 @@ a.option {
   stroke-width: 4;
 }
 
-.here {
-  fill: var(--surface);
-  stroke: var(--accent-dark);
-  stroke-width: 10;
-}
-
-.here .here-eye {
-  fill: #b98a3e;
-  stroke: none;
-}
-
 .route,
 .here,
 .map-pin {
