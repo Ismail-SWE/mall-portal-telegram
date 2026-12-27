@@ -1,0 +1,26 @@
+{{> admin/title add="Yangi kassir"}}
+{{#with secret}}
+<section class="box secret" role="status">
+  <h2>{{name}} uchun kirish tayyor</h2>
+  <p class="muted">Parol faqat hozir ko'rinadi. Uni kassirga bering, keyin qayta ko'rsatib bo'lmaydi.</p>
+  <dl class="facts"><dt>Manzil</dt><dd>{{address}}</dd><dt>Login</dt><dd>{{login}}</dd><dt>Parol</dt><dd><strong>{{password}}</strong></dd></dl>
+</section>
+{{/with}}
+{{#if rows.length}}
+<table class="table">
+  <thead><tr><th scope="col">Kassir</th><th scope="col">Do'kon</th><th scope="col">Oxirgi kirish</th><th scope="col">30 kunda tasdiqlagan</th><th scope="col">Holati</th></tr></thead>
+  <tbody>
+    {{#each rows}}
+    <tr{{#unless isActive}} class="row-hidden"{{/unless}}>
+      <td class="name"><a href="{{@root.home}}/{{id}}"><span>{{name}}</span></a></td>
+      <td class="second">{{store}}</td>
+      <td class="extra">{{seen}}</td>
+      <td class="third">{{used}} ta{{#if undone}}, {{undone}} tasini qaytargan{{/if}}</td>
+      <td class="state"><span class="status{{#unless isActive}} off{{/unless}}">{{#if isActive}}Ishlayapti{{else}}To'xtatilgan{{/if}}</span></td>
+    </tr>
+    {{/each}}
+  </tbody>
+</table>
+{{else}}
+<p class="muted">Hali kassir yo'q. Kuponni kassada qabul qilish uchun har do'konga kamida bitta kassir qo'shing.</p>
+{{/if}}

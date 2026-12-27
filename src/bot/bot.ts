@@ -1,7 +1,7 @@
 import { Bot, type BotConfig, type Context, GrammyError, HttpError as NoAnswer } from "grammy";
 import type { MessageEntity } from "grammy/types";
 import { RateLimiterMemory, type RateLimiterRes } from "rate-limiter-flexible";
-import { statsOn } from "../config/env.js";
+import { couponsMode, hasCouponSecret, statsOn } from "../config/env.js";
 import { isDbOutage } from "../db.js";
 import { type Lang, messages } from "../i18n/index.js";
 import { inBackground } from "../lib/background.js";
@@ -11,6 +11,7 @@ import { MAX_STOPS } from "../lib/journeyPlan.js";
 import { type BotAction, type BotEvent } from "../lib/statTally.js";
 import { fresh } from "../lib/version.js";
 import { findChat, forgetChat, saveChatLanguage, saveChatStats } from "../services/botChatService.js";
+import { claimCoupon, countActiveCoupons, forgetPerson, readCoupons, withCoupons } from "../services/couponService.js";
 import { findMall, listCategories, listFloors } from "../services/mallService.js";
 import { findActivePromotions } from "../services/promotionService.js";
 import { meaningOf, searchStores } from "../services/searchService.js";
@@ -108,21 +109,62 @@ export function createBot(token: string, baseUrl: string, config?: BotConfig<Bot
   const open = {
     menu: async (ctx: BotContext) => show(ctx, say(ctx).menu()),
     find: async (ctx: BotContext) => show(ctx, say(ctx).find(await listCategories())),
-    promotions: async (ctx: BotContext) => show(ctx, say(ctx).promotions(await findActivePromotions(), new Date())),
+    promotions: async (ctx: BotContext) => {
+      const promotions = await findActivePromotions();
+      const screen = say(ctx).promotions(promotions, new Date(), await withCoupons(promotions));
+      if (ctx.did) ctx.did.seen = screen.promotions;
+      await show(ctx, screen);
+    },
     map: async (ctx: BotContext) => show(ctx, say(ctx).map(await listFloors())),
     about: async (ctx: BotContext) => show(ctx, say(ctx).about(await findMall())),
     visit: async (ctx: BotContext) => show(ctx, say(ctx).visit(await findMall())),
     contact: async (ctx: BotContext) => show(ctx, say(ctx).contact(await findMall(), `https://t.me/${ctx.me.username}`)),
     language: async (ctx: BotContext) => show(ctx, say(ctx).language()),
+    // Active coupons would be lost with the rest, so that is said first.
     delete: async (ctx: BotContext) => {
-      await forgetChat(ctx.chat!.id);
-      ctx.lang = guess(ctx);
-      const { deleted, stats } = messages[ctx.lang].bot;
-      await show(ctx, say(ctx).note(statsOn() ? `${deleted}\n\n${stats.deleted}` : deleted));
+      const active = hasCouponSecret() ? await countActiveCoupons(ctx.chat!.id) : 0;
+      if (active > 0) await show(ctx, say(ctx).deleteQuestion(active));
+      else await forget(ctx);
     },
   };
 
-  chat.command("start", did("start"), (ctx) => show(ctx, say(ctx).menu(true)));
+  // The number of a private chat is the number of the person: the coupons of the Mini App and of the bot are the same ones.
+  const forget = async (ctx: BotContext) => {
+    // The coupons first: when that fails, nothing is said to be deleted, and the visitor can try again.
+    const had = hasCouponSecret() && (await readCoupons(ctx.chat!.id)).length > 0;
+    if (had) await forgetPerson(ctx.chat!.id);
+    await forgetChat(ctx.chat!.id);
+    ctx.lang = guess(ctx);
+    const { deleted, stats, coupons } = messages[ctx.lang].bot;
+    await show(ctx, say(ctx).note([deleted, had && coupons.deleted, statsOn() && stats.deleted].filter(Boolean).join("\n\n")));
+  };
+
+  const showCoupons = async (ctx: BotContext) => show(ctx, say(ctx).coupons(await countActiveCoupons(ctx.chat!.id)));
+  const giveCoupon = async (ctx: BotContext, promotionId: string) => {
+    const claim = await inTime(claimCoupon(promotionId, { telegramId: ctx.chat!.id, channel: "bot", lang: ctx.lang, counted: !ctx.noStats }));
+    if (!("couponId" in claim)) return show(ctx, say(ctx).note(messages[ctx.lang].coupons[claim.result as "none"]));
+    const coupon = (await readCoupons(ctx.chat!.id)).find(({ _id }) => _id.equals(claim.couponId));
+    if (coupon) await show(ctx, say(ctx).coupon(coupon, claim.result === "new"));
+  };
+
+  // The links of the site: t.me/<bot>?start=c_<promotion> and ?start=coupons.
+  chat.command("start", did("start"), async (ctx) => {
+    const promotionId = /^c_([0-9a-f]{24})$/.exec(ctx.match)?.[1];
+    if (couponsMode() !== "off" && promotionId) return giveCoupon(ctx, promotionId);
+    if (couponsMode() !== "off" && ctx.match === "coupons") return showCoupons(ctx);
+    await show(ctx, say(ctx).menu(true));
+  });
+  // Switched off: these fall through, and the visitor gets the menu, as for any unknown command or old button.
+  const withCouponsOn = chat.filter(() => couponsMode() !== "off");
+  withCouponsOn.command("coupons", did("coupons"), showCoupons);
+  withCouponsOn.callbackQuery("coupons", did("coupons"), showCoupons);
+  withCouponsOn.callbackQuery(/^coupon:([0-9a-f]{24})$/, (ctx) => {
+    // Only here: who comes from the site by a link was counted there when the button was pressed.
+    ctx.did = { action: "coupons", opened: ctx.match[1]! };
+    return giveCoupon(ctx, ctx.match[1]!);
+  });
+  chat.callbackQuery(["coupons", /^coupon:/], open.menu);
+  chat.callbackQuery("delete:yes", forget);
   chat.command("menu", did("menu"), open.menu);
   chat.command("stores", did("find"), open.find);
   chat.command("promotions", did("promotions"), open.promotions);
@@ -163,9 +205,10 @@ export function createBot(token: string, baseUrl: string, config?: BotConfig<Bot
   chat.callbackQuery(/^store:([a-z0-9-]{1,50})$/, async (ctx) => {
     const store = await findActiveStore(ctx.match[1]!);
     if (!store) return show(ctx, say(ctx).note(messages[ctx.lang].bot.gone));
-    ctx.did = { action: "store", store: store.slug };
     const [mall, promotions] = await Promise.all([store.workingHours ? null : findMall(), findActivePromotions({ storeId: store._id })]);
-    await show(ctx, say(ctx).store({ ...store, imageUrl: store.imageUrl && fresh(store.imageUrl) }, mall, promotions));
+    const screen = say(ctx).store({ ...store, imageUrl: store.imageUrl && fresh(store.imageUrl) }, mall, promotions);
+    ctx.did = { action: "store", store: store.slug, seen: screen.promotions };
+    await show(ctx, screen);
   });
 
   if (JOURNEY) {
@@ -275,8 +318,11 @@ async function show(ctx: BotContext, { text, keyboard, photo }: Screen): Promise
       return;
     } catch (error) {
       if (!(error instanceof GrammyError) || error.error_code !== 400) throw error;
-      // The same button twice.
-      if (error.description.includes("message is not modified")) return;
+      // The same button twice: nothing new was shown, so nothing was seen again.
+      if (error.description.includes("message is not modified")) {
+        delete ctx.did?.seen;
+        return;
+      }
       // Too old to be changed: a new message instead.
     }
   }

@@ -90,6 +90,7 @@ Buyurtmachi tasdiqlamagan, o'zimiz taxmin qilgan joylar **ASSUMPTION** deb belgi
 | F20 | QR kod orqali "Siz shu yerdasiz" navigatsiyasi: 8 nuqta, qayta skanerlashda yo'l yangilanadi, admin belgilarni chop etadi (1.7.0 ga rejalangan, `QR_NAV` bilan yoqiladi). ASSUMPTION: nuqtalar joyi demo xaritaga qarab tanlangan | Could |
 | F25 | Shopping Journey: 8 tagacha do'konga bitta eng qisqa yo'l, raqamlar, "Bordim", qayta hisoblash; botda tanlash (dasturchi g'oyasi, buyurtmachi talabi emas; 0.6.0) | Could |
 | F26 | Smart Onboarding va "Siz uchun": ikki savol, shularga mos 4 ta do'kon, aksiya va tayyor yo'l; javob brauzerda turadi, registratsiya yo'q (dasturchi g'oyasi, buyurtmachi talabi emas; 1.2.0) | Could |
+| F27 | Raqamli kuponlar: aksiyaga admin yoqadi; har kishiga bitta, faqat Telegram orqali; QR har 30 soniyada yangilanadi; kassir skanerlaydi, shartini ko'radi va tasdiqlaydi (skanerning o'zi ishlatmaydi); kassir faqat o'z do'koni; xatoni qaytarish; "Kuponlarim" (dasturchi g'oyasi, buyurtmachi talabi emas; 1.5.0). 1.6.0: aksiyalar analitikasi va kupon belgilari ("Siz uchun", xarita, Journey) | Could |
 | F21 | Mahsulotlar katalogi, narxlar | Could |
 | F22 | Marketplace, onlayn buyurtma, to'lov (Click/Payme), yetkazib berish | Could |
 | F23 | Loyalty dasturi, CRM/POS integratsiyalari, murakkab analitika | Could |
@@ -232,13 +233,13 @@ Accessibility 97–100, Best Practices va SEO 100. Batafsil: `docs/design/README
 - A3. MVP bot xaridorlar uchun; ijarachilar ma'lumotni admin orqali yangilaydi (ovozli xabar 2 dan ongli farq: vaqt sababli).
 - A4. MVP da bitta Admin roli; tizim keyin rol qo'shishga tayyor bo'ladi.
 - A5. Interfeys: o'zbek (lotin) + rus. Qidiruv: dasturchi "eski/yangi alifbo" deganda faqat kirill/lotinni emas, turk-uslubidagi yozuvni ham nazarda tutgan (ş, ç, ğ, ö, õ). Harf moslashuvi dasturchi tomonidan **tasdiqlandi**: ş=sh, ç=ch, ğ=g', ö=õ=o'; apostrofli va apostrofsiz yozuv ikkalasi ham topiladi. Aynan mos natijalar birinchi, normallashtirish orqali topilganlar keyin chiqadi. **Research (2026-12-20):** ş, ç, ğ, ö 2026-yil 21-oktabrda imzolangan qonun bo'yicha rasmiy alifbo harflari, 2027-yil 22-aprelda kuchga kiradi (`RESEARCH.md` 2.1-bo'lim); amalga oshirish taklifi `RESEARCH.md` 2.3.
-- A6. Xaridor ro'yxatdan o'tmaydi. Bot tili uchun saqlanadigan ma'lumotlar A12 da ko'rsatilgan.
+- A6. Xaridor ro'yxatdan o'tmaydi. Bot tili uchun saqlanadigan ma'lumotlar A12 da ko'rsatilgan. 1.5.0 dan kupon olgan odam uchun raqamsiz yashirin iz ham turadi (F27, `decisions.md` 2026-12-27).
 - A7. Mini App MVP da (TZ da 2-bosqich), chunki Telegram O'zbekistonda asosiy kanal (TZ 10-bo'lim).
 - A8. Savdo markazi manzili, ish vaqti, aloqa ma'lumotlari, tavsiflar va rasmlar demo (o'ylab topilgan); haqiqiy qiymatlarni admin kiritadi.
 - A9. Audit log MVP da oddiy: kim, nima, qachon (dasturchi qarori; buyurtmachi tafsilotni aytmagan).
 - A10. Muvaffaqiyat mezonlari (2-bo'lim) va 24/24 do'kon tekshiruvi bizning o'z mezonlarimiz.
 - A11. Aksiya sanalari Toshkent kalendar kunlarida kiritiladi; aksiya tugash kuni oxirigacha, ya'ni keyingi kun 00:00 (Toshkent) gacha ko'rinadi (`endsAt` chegaraga kirmaydi) (Planning, `decisions.md`).
-- A12. Bot tilni eslab qolishi uchun faqat Telegram chat ID, tanlangan til va oxirgi faollik vaqti saqlanadi (dasturchi tasdiqladi 2026-12-20); ism, telefon va xabarlar saqlanmaydi. 180 kun faol bo'lmasa avtomatik o'chadi; foydalanuvchi so'rasa ("Ma'lumotimni o'chirish", `/delete`) o'chiriladi; bloklansa o'chiriladi. Bu A6 ga aniqlik kiritadi (`OPEN_QUESTIONS.md` #17).
+- A12. Bot tilni eslab qolishi uchun faqat Telegram chat ID, tanlangan til va oxirgi faollik vaqti saqlanadi (dasturchi tasdiqladi 2026-12-20); ism, telefon va xabarlar saqlanmaydi. 180 kun faol bo'lmasa avtomatik o'chadi; foydalanuvchi so'rasa ("Ma'lumotimni o'chirish", `/delete`) o'chiriladi; bloklansa o'chiriladi. Bu A6 ga aniqlik kiritadi (`OPEN_QUESTIONS.md` #17). Kupon yozuvlari alohida: Telegram raqami yozilmaydi, undan olingan iz kampaniyadan keyin 30 kun turadi va `/delete` dan keyin ham qoladi (1.5.0).
 - A13. Admin panel interfeysi faqat o'zbek tilida; F13 xaridor interfeysi uchun (admin bitta, savdo markazi xodimi).
 - A15. Admin rasmni o'zi yuklamaydi, tayyor rasmlardan tanlaydi (dasturchi qarori, 2026-12-25); yuklash keyingi versiyada.
 - A14. Yuklama maqsadi: 1 demo admin va bir vaqtda ~10 sinovchi; pullik servis xarajati 0 (bu buyurtmachining trafik bashorati emas).

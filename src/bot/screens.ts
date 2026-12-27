@@ -1,15 +1,18 @@
 import { InlineKeyboard } from "grammy";
-import { phoneText, promotionDates, timeLeft } from "../controllers/present.js";
+import { phoneText, promotionDates, shortDay, timeLeft } from "../controllers/present.js";
+import { couponsMode } from "../config/env.js";
 import { type Lang, messages } from "../i18n/index.js";
 import { JOURNEY } from "../lib/features.js";
 import { MAX_STOPS } from "../lib/journeyPlan.js";
+import type { readCoupons } from "../services/couponService.js";
 import type { findMall, listCategories, listFloors } from "../services/mallService.js";
 import type { findActivePromotions } from "../services/promotionService.js";
 import type { searchStores } from "../services/searchService.js";
 import type { findActiveStore } from "../services/storeService.js";
 
 // What the bot says: a text (Telegram HTML) and the buttons under it. Nothing here reads the database or calls Telegram.
-export type Screen = { text: string; keyboard: InlineKeyboard; photo?: string };
+// promotions: the ones the message really shows, for the statistics.
+export type Screen = { text: string; keyboard: InlineKeyboard; photo?: string; promotions?: string[] };
 // A question whose answer has to be a reply to it: Telegram opens the reply by itself.
 export type Question = { text: string; placeholder: string };
 
@@ -81,6 +84,8 @@ export function screens(lang: Lang, baseUrl: string) {
         .text(`🔎 ${t.bot.find}`, "find")
         .text(`🎁 ${t.bot.promotions}`, "promotions")
         .row()
+        .add(...(couponsMode() !== "off" ? [InlineKeyboard.text(`🎟️ ${t.bot.coupons.button}`, "coupons")] : []))
+        .row()
         .text(`🗺️ ${t.bot.map}`, "map")
         .text(`💚 ${t.bot.about}`, "about")
         .row()
@@ -111,12 +116,13 @@ export function screens(lang: Lang, baseUrl: string) {
     }),
 
     store: (store: FullStore, mall: Mall, promotions: Promotions): Screen => {
+      const shown = promotions.slice(0, 2);
       const hours = (store.workingHours ?? mall?.workingHours)?.[lang];
       const facts = [
         `${escapeHtml(store.categoryId.name[lang])}, ${escapeHtml(store.floorId.name[lang])}`,
         hours && `${escapeHtml(t.store.hours)}: ${escapeHtml(hours)}`,
         store.phone && `${escapeHtml(t.store.phone)}: ${phoneLink(store.phone)}`,
-        ...promotions.slice(0, 2).map((promotion) => `${escapeHtml(t.promotions.title)}: ${escapeHtml(cut(promotion.title[lang], 120))}`),
+        ...shown.map((promotion) => `${escapeHtml(t.promotions.title)}: ${escapeHtml(cut(promotion.title[lang], 120))}`),
       ].filter(Boolean);
       const keyboard = new InlineKeyboard().webApp(`📍 ${t.actions.showOnMap}`, page(`/map?store=${store.slug}`)).success().row().webApp(t.bot.details, page(`/stores/${store.slug}`));
       if (store.telegramUrl) keyboard.url(t.actions.telegram, store.telegramUrl);
@@ -127,13 +133,15 @@ export function screens(lang: Lang, baseUrl: string) {
         text: `${bold(store.name[lang])}\n\n${escapeHtml(cut(store.description[lang], Math.min(500, Math.max(1, room))))}${rest}`,
         keyboard: withMenu(keyboard),
         photo: store.imageUrl ? new URL(store.imageUrl, baseUrl).href : undefined,
+        promotions: shown.map(({ _id }) => String(_id)),
       };
     },
 
-    promotions: (promotions: Promotions, now: Date): Screen => {
+    promotions: (promotions: Promotions, now: Date, coupons = new Set<string>()): Screen => {
       const keyboard = new InlineKeyboard();
       if (promotions.length === 0) return { text: escapeHtml(t.promotions.empty), keyboard: withMenu(keyboard) };
       const parts: string[] = [bold(t.promotions.title)];
+      const seen: string[] = [];
       let length = parts[0]!.length;
       for (const promotion of promotions.slice(0, MAX_PROMOTIONS)) {
         const store = promotion.storeId;
@@ -145,9 +153,42 @@ export function screens(lang: Lang, baseUrl: string) {
         if (length + part.length + 2 > MAX_MESSAGE) break;
         length += part.length + 2;
         parts.push(part);
+        seen.push(String(promotion._id));
+        if (coupons.has(String(promotion._id))) {
+          const name = [promotion.discountPercent && `−${promotion.discountPercent}%`, store ? store.name[lang] : t.site.name].filter(Boolean).join(" ");
+          keyboard.text(`🎟️ ${t.bot.coupons.get.replace("{name}", () => cut(name, 40))}`, `coupon:${promotion._id}`).row();
+        }
       }
-      return { text: parts.join("\n\n"), keyboard: withMenu(keyboard.webApp(`🎁 ${t.home.allPromotions}`, page("/promotions")).success()) };
+      return { text: parts.join("\n\n"), keyboard: withMenu(keyboard.webApp(`🎁 ${t.home.allPromotions}`, page("/promotions")).success()), promotions: seen };
     },
+
+    coupon: (coupon: Awaited<ReturnType<typeof readCoupons>>[number], isNew: boolean): Screen => {
+      const { campaign, state, expiresAt } = coupon;
+      const lastDay = t.coupons.until.replace("{date}", shortDay(new Date(expiresAt.getTime() - 1), lang));
+      const facts = [
+        `${campaign.discountPercent ? `${bold(`−${campaign.discountPercent}%`)}, ` : ""}${escapeHtml(campaign.title[lang])}`,
+        campaign.storeName && escapeHtml(campaign.storeName[lang]),
+        escapeHtml(state === "active" ? lastDay : t.coupons.states[state]),
+      ].filter(Boolean).join("\n");
+      const heading = bold(isNew ? t.bot.coupons.ready : t.bot.coupons.have);
+      const keyboard = new InlineKeyboard();
+      // The QR changes every 30 seconds, so it is not a picture in the chat but a page.
+      if (state === "active") keyboard.webApp(`🎟️ ${t.bot.coupons.open}`, page(`/coupons?coupon=${coupon._id}`)).success().row();
+      return {
+        text: `${heading}\n\n${facts}${state === "active" ? `\n\n${escapeHtml(t.bot.coupons.show)}` : ""}`,
+        keyboard: keyboard.text(t.bot.coupons.button, "coupons").text(`‹ ${t.bot.menu}`, "menu"),
+      };
+    },
+
+    coupons: (active: number): Screen => ({
+      text: escapeHtml(active ? t.bot.coupons.list.replace("{n}", String(active)) : t.bot.coupons.empty),
+      keyboard: withMenu(new InlineKeyboard().webApp(`🎟️ ${t.bot.coupons.openAll}`, page("/coupons")).success().row().text(`🎁 ${t.bot.promotions}`, "promotions")),
+    }),
+
+    deleteQuestion: (active: number): Screen => ({
+      text: escapeHtml(t.bot.coupons.deleteAsk.replace("{n}", String(active))),
+      keyboard: withMenu(new InlineKeyboard().text(t.bot.coupons.deleteYes, "delete:yes")),
+    }),
 
     map: (floors: Awaited<ReturnType<typeof listFloors>>): Screen => {
       const keyboard = new InlineKeyboard();
@@ -216,9 +257,10 @@ export function screens(lang: Lang, baseUrl: string) {
     // counted: whether the answers to this chat are counted; undefined while the statistics are off.
     help: (counted?: boolean): Screen => {
       const keyboard = new InlineKeyboard().webApp(`📖 ${t.bot.help}`, page("/help"));
-      if (counted === undefined) return { text: escapeHtml(t.bot.helpText), keyboard: withMenu(keyboard) };
+      const text = couponsMode() === "off" ? t.bot.helpText : `${t.bot.helpText}\n\n${t.bot.coupons.help}`;
+      if (counted === undefined) return { text: escapeHtml(text), keyboard: withMenu(keyboard) };
       keyboard.row().text(counted ? t.bot.stats.refuse : t.bot.stats.join, counted ? "stats:off" : "stats:on");
-      return { text: escapeHtml(`${t.bot.helpText}\n\n${counted ? t.bot.stats.on : t.bot.stats.off}`), keyboard: withMenu(keyboard) };
+      return { text: escapeHtml(`${text}\n\n${counted ? t.bot.stats.on : t.bot.stats.off}`), keyboard: withMenu(keyboard) };
     },
 
     // A short answer with the way back to the menu.

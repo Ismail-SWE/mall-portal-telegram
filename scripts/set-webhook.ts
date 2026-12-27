@@ -3,7 +3,7 @@
 // Usage: npx tsx --env-file=.env.live scripts/set-webhook.ts
 import { Api, GrammyError } from "grammy";
 import { UPDATES } from "../src/bot/bot.js";
-import { botConfig, webhookSecret } from "../src/config/env.js";
+import { botConfig, couponsMode, webhookSecret } from "../src/config/env.js";
 import { messages } from "../src/i18n/index.js";
 
 const config = botConfig();
@@ -21,7 +21,10 @@ try {
     allowed_updates: [...UPDATES],
   });
   // Telegram shows the Russian names to those whose Telegram is in Russian, and the first list to everybody else.
-  const commands = (lang: "uz" | "ru") => Object.entries(messages[lang].bot.commands).map(([command, description]) => ({ command, description }));
+  const commands = (lang: "uz" | "ru") => Object.entries(messages[lang].bot.commands)
+    // Only while the bot answers it (COUPONS in the .env file of the live site).
+    .filter(([command]) => command !== "coupons" || couponsMode() !== "off")
+    .map(([command, description]) => ({ command, description }));
   await api.setMyCommands(commands("uz"));
   await api.setMyCommands(commands("ru"), { language_code: "ru" });
   // "/" sends each visitor to the language of the phone.

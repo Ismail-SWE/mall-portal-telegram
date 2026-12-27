@@ -28,14 +28,19 @@ export function storeCard(store: StoreRecord, lang: Lang, promotion?: PromotionR
   };
 }
 
-// Cards with the promotion each store has now. The promotions arrive sorted, so the one that ends first is shown.
-export function storeCards(stores: StoreRecord[], promotions: PromotionRecord[], lang: Lang) {
+// Cards with the promotion each store has now. The promotions arrive sorted, so the one that ends first is shown; one with a coupon
+// goes before it, so that the mark "coupon" always belongs to the promotion beside it.
+export function storeCards(stores: StoreRecord[], promotions: PromotionRecord[], lang: Lang, coupons = new Set<string>()) {
   const byStore = new Map<string, PromotionRecord>();
-  for (const promotion of promotions) {
+  const has = (promotion: PromotionRecord | undefined) => Boolean(promotion && coupons.has(String(promotion._id)));
+  for (const promotion of promotions.toSorted((a, b) => Number(has(b)) - Number(has(a)))) {
     const id = promotion.storeId?._id.toString();
     if (id && !byStore.has(id)) byStore.set(id, promotion);
   }
-  return stores.map((store) => storeCard(store, lang, byStore.get(store._id.toString())));
+  return stores.map((store) => {
+    const promotion = byStore.get(store._id.toString());
+    return { ...storeCard(store, lang, promotion), ...(has(promotion) && { coupon: messages[lang].coupons.mark }) };
+  });
 }
 
 // endsAt is the first moment after the promotion, so the last day shown is one millisecond earlier.
@@ -49,6 +54,10 @@ export function promotionDates(startsAt: Date, endsAt: Date, lang: Lang): string
   // Unbreakable hyphens and spaces: on a narrow screen the line may break only after the dash.
   return range.replace(/-/g, "\u2011").replace(/(?<![\s–])\s(?![\s–])/g, "\u00A0");
 }
+
+// "26-yanvar", "26 января"
+export const shortDay = (moment: Date, lang: Lang) =>
+  new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", timeZone: "Asia/Tashkent" }).format(moment).replace(/-/g, "\u2011").replace(/\s/g, "\u00A0");
 
 // "Bugun oxirgi kun" on the last day, "3 kun qoldi" three days before it. Russian needs three plural forms.
 export function timeLeft(now: Date, endsAt: Date, lang: Lang): string {
@@ -66,9 +75,11 @@ function discount(promotion: PromotionRecord | undefined): string {
 
 const OWN_PHOTO = /^\/img\/photos\/promo-[a-z]+\.webp$/;
 
-export function promotionCard(promotion: PromotionRecord, lang: Lang, now = new Date()) {
+export function promotionCard(promotion: PromotionRecord, lang: Lang, coupons = new Set<string>(), now = new Date()) {
   const store = promotion.storeId;
   return {
+    // A coupon can still be had.
+    coupon: coupons.has(promotion._id.toString()),
     id: promotion._id.toString(),
     title: promotion.title[lang],
     terms: promotion.terms[lang],

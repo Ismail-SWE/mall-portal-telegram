@@ -3,6 +3,7 @@ import type { Lang, messages } from "../i18n/index.js";
 import { statsOn } from "../config/env.js";
 import { HttpError } from "../lib/httpError.js";
 import { findMall, listCategories, listFloors } from "../services/mallService.js";
+import { withCoupons } from "../services/couponService.js";
 import { findActivePromotions } from "../services/promotionService.js";
 import { meaningOf, searchStores } from "../services/searchService.js";
 import { findActiveStore } from "../services/storeService.js";
@@ -57,7 +58,10 @@ export const showStore: RequestHandler<{ slug: string }> = async (req, res) => {
     store.workingHours ? null : findMall(),
   ]);
 
+  const coupons = await withCoupons(promotions);
+
   res.render("store", {
+    withCoupons: coupons.size > 0,
     title: `${store.name[lang]} | ${t.site.name}`,
     description: store.description[lang],
     store: storeCard(store, lang, promotions[0]),
@@ -68,6 +72,6 @@ export const showStore: RequestHandler<{ slug: string }> = async (req, res) => {
     phone: store.phone,
     phoneText: phoneText(store.phone),
     telegramUrl: store.telegramUrl,
-    promotions: promotions.map((promotion) => ({ ...promotionCard(promotion, lang), store: undefined })),
+    promotions: promotions.map((promotion) => ({ ...promotionCard(promotion, lang, coupons), store: undefined })),
   });
 };

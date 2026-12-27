@@ -34,7 +34,7 @@
       {{#unless ../phone}}<text class="place-number" y="-38">{{label}}</text>{{/unless}}
       <text class="place-name" font-size="{{name.size}}">{{#each name.lines}}<tspan x="0" y="{{y}}">{{text}}</tspan>{{/each}}</text>
     </g>
-    {{#if store.promotion}}<circle cx="{{mark.x}}" cy="{{mark.y}}" r="10"/>{{/if}}
+    {{#if store.coupon}}<path class="coupon-ticket" transform="translate({{mark.x}} {{mark.y}})" d="M-17-10h28v6a4 4 0 0 0 0 8v6h-28v-6a4 4 0 0 0 0-8z"/>{{else if store.promotion}}<circle cx="{{mark.x}}" cy="{{mark.y}}" r="10"/>{{/if}}
   </a>
   {{else}}
   <g class="place-free" data-zone="{{zoneId}}">

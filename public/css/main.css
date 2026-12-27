@@ -739,6 +739,143 @@ button:hover {
   border-radius: 2rem;
 }
 
+/* This promotion gives a digital coupon. */
+.coupon-mark {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: center;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+  background: #fff;
+  border-radius: 2rem;
+}
+
+.coupon-mark .icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* The same in a line of text: a small red ticket, with a bite on each side. */
+.coupon-word {
+  --bite: transparent 0.1875rem, var(--sale) 0.21875rem;
+
+  display: inline-block;
+  padding: 0 0.625rem;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  text-decoration: none;
+  background:
+    radial-gradient(circle at 0 50%, var(--bite)) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, var(--bite)) right / 51% 100% no-repeat;
+  border-radius: 0.25rem;
+}
+
+/* A finger needs a larger place than the drawing shows. */
+a.coupon-word {
+  position: relative;
+}
+
+a.coupon-word::after {
+  content: "";
+  position: absolute;
+  inset: -0.75rem -0.25rem;
+}
+
+/* Above the link that covers the whole card. */
+.promotion-text p a.claim {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  margin: 0.375rem 0 0;
+  color: var(--on-accent);
+  text-decoration: none;
+}
+
+.switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  max-width: 26rem;
+  margin: 0 auto -1rem;
+  padding: 0.25rem;
+  background: var(--sand);
+  border-radius: 2rem;
+}
+
+.switch a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+  text-decoration: none;
+  border-radius: 2rem;
+}
+
+.switch [aria-current] {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+.sheet {
+  width: 100%;
+  max-width: 28rem;
+  margin: auto auto 0;
+  padding: 1.5rem var(--edge) max(1.5rem, var(--safe-bottom));
+  color: var(--ink);
+  background: var(--surface);
+  border: 0;
+  border-radius: 1.25rem 1.25rem 0 0;
+}
+
+.sheet::backdrop {
+  background: rgb(10 40 34 / 0.55);
+}
+
+.sheet > * + * {
+  margin-top: 0.75rem;
+}
+
+.sheet h2 {
+  padding-right: 2.5rem;
+  font-size: 1.625rem;
+}
+
+.sheet form {
+  position: absolute;
+  top: 0;
+  right: 0.5rem;
+}
+
+.sheet-close {
+  padding: 0.5rem;
+  color: var(--muted);
+  background: none;
+  border: 0;
+}
+
+.sheet-close:hover {
+  background: none;
+}
+
+@media (min-width: 40rem) {
+  .sheet {
+    margin: auto;
+    border-radius: 1.25rem;
+  }
+}
+
 /* The badge stands at the bottom, so it does not cover the middle of the store picture. */
 .card .badge {
   top: auto;
@@ -1466,6 +1603,15 @@ a.option {
   fill: var(--sale);
 }
 
+/* A ticket in place of the dot: here a coupon can be had. */
+.place .coupon-ticket {
+  fill: var(--sale);
+}
+
+.place[aria-current] .coupon-ticket {
+  fill: #fff;
+}
+
 .place:active rect {
   fill: var(--tint);
 }
@@ -1624,6 +1770,14 @@ a.option {
   border-radius: 0;
 }
 
+.map-legend .legend-coupon::before {
+  width: 0.9375rem;
+  background:
+    radial-gradient(circle at 0 50%, transparent 0.125rem, var(--sale) 0.15625rem) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 0.125rem, var(--sale) 0.15625rem) right / 51% 100% no-repeat;
+  border-radius: 0.0625rem;
+}
+
 .map-legend .legend-free::before {
   background: var(--floor-line);
   border-radius: 0.125rem;
@@ -1633,6 +1787,12 @@ a.option {
 .map-store:has(.picture) {
   display: grid;
   grid-template-columns: 6.5rem minmax(0, 1fr);
+}
+
+.map-coupon {
+  justify-self: start;
+  padding: 0.125rem 0.75rem;
+  font-size: 0.875rem;
 }
 
 .map-store .button {

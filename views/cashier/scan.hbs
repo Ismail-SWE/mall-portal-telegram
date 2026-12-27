@@ -1,0 +1,18 @@
+<h1 class="visually-hidden">{{t.cashier.check}}</h1>
+{{#if notice}}<p class="verdict" role="status">{{> icon id="check"}} {{notice}}</p>{{/if}}
+<p class="verdict no" role="alert" data-problem{{#unless problem}} hidden{{/unless}}>{{> icon id="close"}} <span>{{problem}}</span></p>
+{{!-- Shown by public/js/cashier.js, when the browser can use a camera. --}}
+<section class="camera" data-camera data-no-camera="{{t.cashier.noCamera}}" data-foreign="{{t.cashier.foreign}}" hidden>
+  <div class="camera-view">
+    <video playsinline muted></video>
+    <button class="button" type="button">{{t.cashier.camera}}</button>
+  </div>
+  <p>{{t.cashier.aim}}</p>
+  <p class="quiet">{{t.cashier.cameraWhy}}</p>
+</section>
+<form class="push" method="post" action="/cashier/check" data-check>
+  <input type="hidden" name="csrf" value="{{csrf}}">
+  <label class="till-field">{{t.cashier.type}}<input name="code" value="{{typed}}" placeholder="{{t.cashier.placeholder}}" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" required aria-describedby="code-hint"></label>
+  <p class="quiet" id="code-hint">{{t.cashier.typeHint}}</p>
+  <button class="button">{{t.cashier.check}}</button>
+</form>

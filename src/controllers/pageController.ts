@@ -4,6 +4,7 @@ import { AIMS } from "../lib/forYou.js";
 import { fresh } from "../lib/version.js";
 import type { Lang, messages } from "../i18n/index.js";
 import { findMall, listCategories } from "../services/mallService.js";
+import { withCoupons } from "../services/couponService.js";
 import { findActivePromotions } from "../services/promotionService.js";
 import { searchStores } from "../services/searchService.js";
 import { MAX_QUERY } from "../validators/searchQuery.js";
@@ -38,6 +39,7 @@ export const showHome: RequestHandler = async (_req, res) => {
   const chosen = new Set([...others].sort((a, b) => Number(Boolean(b.promotion)) - Number(Boolean(a.promotion))).slice(0, HOME_STORES - opening.length));
 
   const heroImageUrl = mall?.heroImageUrl ?? MALL_PICTURE;
+  const coupons = await withCoupons(promotions);
 
   // An event of the mall itself stands in the middle: a promotion of a shop would look like the store cards above it.
   const shown = promotions.slice(0, HOME_PROMOTIONS);
@@ -66,7 +68,7 @@ export const showHome: RequestHandler = async (_req, res) => {
     mall: mall && mallView(mall, lang),
     categories: categories.map((category) => ({ slug: category.slug, icon: categoryIcon(category.slug), name: category.name[lang] })),
     stores: [...storeCards(opening, promotions, lang), ...others.filter((card) => chosen.has(card))],
-    promotions: shown.map((promotion) => promotionCard(promotion, lang)),
+    promotions: shown.map((promotion) => promotionCard(promotion, lang, coupons)),
     // Without such an event the second card, so that there is one on each side of it.
     firstPromotion: event === -1 ? 1 : event,
   });
@@ -76,8 +78,9 @@ export const showPromotions: RequestHandler = async (_req, res) => {
   const lang = res.locals.lang as Lang;
   const t = res.locals.t as (typeof messages)["uz"];
   const promotions = await findActivePromotions();
+  const coupons = await withCoupons(promotions);
   const ofType = (type: string) =>
-    promotions.filter((promotion) => promotion.type === type).map((promotion) => promotionCard(promotion, lang));
+    promotions.filter((promotion) => promotion.type === type).map((promotion) => promotionCard(promotion, lang, coupons));
 
   res.render("promotions", {
     title: `${t.promotions.title} | ${t.site.name}`,
@@ -85,6 +88,7 @@ export const showPromotions: RequestHandler = async (_req, res) => {
     mallPromotions: ofType("mall"),
     storePromotions: ofType("store"),
     empty: promotions.length === 0,
+    withCoupons: coupons.size > 0,
   });
 };
 

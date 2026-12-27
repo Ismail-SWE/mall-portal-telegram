@@ -4,10 +4,12 @@ import { engine } from "express-handlebars";
 import { adminRouter } from "./routes/admin.js";
 import { apiRouter } from "./routes/api.js";
 import { botRouter } from "./routes/bot.js";
+import { cashierRouter } from "./routes/cashier.js";
+import { couponsRouter } from "./routes/coupons.js";
 import { errorHandler, notFound } from "./middleware/errors.js";
 import { setLanguage } from "./middleware/language.js";
 import { limitVisits } from "./middleware/rateLimit.js";
-import { qrNavOn, statsOn } from "./config/env.js";
+import { couponsMode, qrNavOn, statsOn } from "./config/env.js";
 import { openPoint } from "./controllers/qrController.js";
 import { FOR_YOU, JOURNEY } from "./lib/features.js";
 import { inlineScripts } from "./lib/inlineScripts.js";
@@ -41,6 +43,7 @@ export function createApp(extraRoutes?: Router) {
   app.locals.forYou = FOR_YOU;
   app.locals.stats = statsOn();
   app.locals.qrNav = qrNavOn();
+  app.locals.coupons = couponsMode() !== "off";
   // Part of the address of the style file.
   app.locals.assets = assets;
   app.locals.styles = styles;
@@ -55,6 +58,11 @@ export function createApp(extraRoutes?: Router) {
   app.use(botRouter());
   // Before the visitor limit too: it has its own (src/middleware/rateLimit.ts).
   if (statsOn()) app.use("/api/stats", statsRouter);
+  // The tills and the coupons as well: the visitors on the same Wi-Fi must not use up their requests.
+  if (couponsMode() !== "off") {
+    app.use("/cashier", cashierRouter);
+    app.use("/api/coupons", couponsRouter);
+  }
   app.use(limitVisits);
   app.use(healthRouter);
   app.use("/api", apiRouter);

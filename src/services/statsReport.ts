@@ -151,10 +151,8 @@ const monthStart = (day: string, back = 0) => {
   return new Date(Date.UTC(year, month - 1 - back, 1)).toISOString().slice(0, 10);
 };
 
-// One main number in steps, up to the day "to". An hour: that day, with the day before it. A longer step has its own, longer time:
-// one point for a chosen week would say nothing. count: null = nobody was counting then, or it has not come yet.
-export async function readSteps({ to, step, what, channel, now = new Date() }: { to: string; step: Step; what: Main; channel?: Channel; now?: Date }) {
-  await requireDb();
+// Where each step begins, and the last day of the last one.
+export function stepStarts(to: string, step: Step, now: Date) {
   const today = tashkentDay(now);
   // A week and a month are shown to their end.
   const whole = step === "week" ? addDays(monday(to), 6) : step === "month" ? addDays(monthStart(to, -1), -1) : to;
@@ -164,6 +162,14 @@ export async function readSteps({ to, step, what, channel, now = new Date() }: {
     const back = count - 1 - index;
     return step === "week" ? addDays(monday(last), -7 * back) : step === "month" ? monthStart(last, back) : addDays(last, -back);
   });
+  return { today, last, starts };
+}
+
+// One main number in steps, up to the day "to". An hour: that day, with the day before it. A longer step has its own, longer time:
+// one point for a chosen week would say nothing. count: null = nobody was counting then, or it has not come yet.
+export async function readSteps({ to, step, what, channel, now = new Date() }: { to: string; step: Step; what: Main; channel?: Channel; now?: Date }) {
+  await requireDb();
+  const { today, last, starts } = stepStarts(to, step, now);
   const first = starts[0] ?? addDays(last, -1);
 
   const [records, oldest, counted] = await Promise.all([

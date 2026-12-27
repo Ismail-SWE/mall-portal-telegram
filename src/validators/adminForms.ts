@@ -103,6 +103,26 @@ export const categoryForm = z
   .transform((form) => ({ name: { uz: form.name_uz, ru: form.name_ru }, order: form.order }));
 export type CategoryInput = z.output<typeof categoryForm>;
 
+export type CouponInput = { limit: number; lastDay: string; rules?: { uz: string; ru: string } };
+export const MOST_COUPONS = 20_000;
+
+type CouponFields = { firstDay: string; couponPart?: string; couponOn?: string; couponLimit?: string; couponLastDay?: string; couponRules_uz?: string; couponRules_ru?: string };
+
+// undefined: the form had no such part. null: the promotion has no coupons.
+function readCoupons(form: CouponFields, context: z.RefinementCtx): CouponInput | null | undefined {
+  if (!form.couponPart) return undefined;
+  if (!form.couponOn) return null;
+  const wrong = (field: string, message: string) => context.addIssue({ code: "custom", path: [field], message });
+  const limit = /^\d{1,5}$/.test(form.couponLimit ?? "") ? Number(form.couponLimit) : 0;
+  if (limit < 1 || limit > MOST_COUPONS) wrong("couponLimit", `1 dan ${MOST_COUPONS} gacha butun son`);
+  const lastDay = day.safeParse(form.couponLastDay).data;
+  if (!lastDay) wrong("couponLastDay", "Sanani tanlang");
+  else if (lastDay < form.firstDay) wrong("couponLastDay", "Aksiya boshlanishidan oldin bo'lmasin");
+  const [uz, ru] = [form.couponRules_uz ?? "", form.couponRules_ru ?? ""];
+  if (Boolean(uz) !== Boolean(ru)) wrong(uz ? "couponRules_ru" : "couponRules_uz", "Ikki tilda ham yozing yoki ikkalasini bo'sh qoldiring");
+  return { limit, lastDay: lastDay ?? "", rules: uz && ru ? { uz, ru } : undefined };
+}
+
 export const promotionForm = (currentPicture?: string | null) =>
   z
     .object({
@@ -116,6 +136,13 @@ export const promotionForm = (currentPicture?: string | null) =>
       discountPercent: orNothing(z.string().regex(/^([1-9]|[1-8]\d|90)$/, "1 dan 90 gacha butun son yoki bo'sh")),
       firstDay: day,
       lastDay: day,
+      // Only while coupons are switched on (couponsMode): "couponPart" says that the form had this part at all.
+      couponPart: z.string().optional(),
+      couponOn: z.string().optional(),
+      couponLimit: optionalText(10).optional(),
+      couponLastDay: z.string().optional(),
+      couponRules_uz: optionalText(200).optional(),
+      couponRules_ru: optionalText(200).optional(),
     })
     .transform((form, context) => {
       // Days are written as 2026-12-27, so the order of the texts is the order of the days.
@@ -123,6 +150,7 @@ export const promotionForm = (currentPicture?: string | null) =>
         context.addIssue({ code: "custom", path: ["lastDay"], message: "Tugash kuni boshlanish kunidan oldin bo'lmasin" });
         return z.NEVER;
       }
+      const coupons = readCoupons(form, context);
       return {
         storeId: form.storeId,
         title: { uz: form.title_uz, ru: form.title_ru },
@@ -131,9 +159,18 @@ export const promotionForm = (currentPicture?: string | null) =>
         discountPercent: form.discountPercent ? Number(form.discountPercent) : undefined,
         firstDay: form.firstDay,
         lastDay: form.lastDay,
+        coupons,
       };
     });
 export type PromotionInput = z.output<ReturnType<typeof promotionForm>>;
+
+const cashierFields = { name: text(60), storeId: id };
+export const cashierForm = z.object(cashierFields);
+export const newCashierForm = z.object({
+  ...cashierFields,
+  login: line.transform((value) => value.toLowerCase()).pipe(z.string().regex(/^[a-z0-9][a-z0-9-]{2,30}$/, "3 dan 31 tagacha lotin harfi, raqam yoki chiziqcha")),
+});
+export type CashierInput = z.output<typeof cashierForm>;
 
 // The labels arrive as label_z-1-01, label_z-1-02...: exactly the places this floor has.
 export const floorForm = (zoneIds: string[]) =>

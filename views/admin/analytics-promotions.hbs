@@ -1,0 +1,60 @@
+{{> admin/analytics-top}}
+{{#if one}}
+<section class="box only">
+  <div><h2>{{one.name}}</h2><p class="muted">{{one.owner}}</p></div>
+  {{#if one.manage}}<a class="button quiet" href="{{one.manage}}">Kuponlarni boshqarish</a>{{/if}}
+  <a class="button quiet" href="{{one.clear}}">Hamma aksiyalar</a>
+</section>
+{{else}}
+<form class="filters" method="get" action="{{path}}">
+  {{#each filters.kept}}<input type="hidden" name="{{name}}" value="{{value}}">{{/each}}
+  {{> admin/select name="store" label="Do'kon" all="Hammasi" list=filters.stores}}
+  {{> admin/select name="category" label="Kategoriya" all="Hammasi" list=filters.categories}}
+  <button class="button quiet">Ko'rsatish</button>
+</form>
+{{/if}}
+{{!-- admin.js puts a new answer here when a filter is changed. --}}
+<div id="list">
+{{#if filters.clear}}<p class="count"><a href="{{filters.clear}}">Filtrni tozalash</a></p>{{/if}}
+{{#if none}}<div class="empty">{{> admin/icon id="search"}}<p>Bu tanlovda aksiya yo'q.</p></div>
+{{else if any}}
+{{#if withCoupons}}
+{{> admin/figures list=figures}}
+<p class="note">Shu davrda berilgan kuponlar va ularning hozirgi holati. Faol kuponlar hali ishlatilishi mumkin, shuning uchun daraja keyin ham o'sadi.</p>
+{{/if}}
+<div class="boxes">
+  <section class="box whole">
+    <h2>{{#if withCoupons}}Ko'rishdan kassagacha{{else}}Ko'rish va ochish{{/if}}</h2>
+    <table class="numbers bars funnel">
+      <thead><tr><th scope="col">Qadam</th><th scope="col">Soni</th><th scope="col">Oldingi qadamdan</th></tr></thead>
+      <tbody>{{#each funnel}}<tr><th scope="row">{{name}} <small>{{unit}}</small></th><td><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="{{bar}}" height="10"/></svg> {{count}}</td><td>{{#if share}}{{share}}{{else}}–{{/if}}</td></tr>{{/each}}</tbody>
+    </table>
+    <p class="note">Ko'rish va ochish odam emas, marta: bir kishi ikki marta ko'rishi mumkin.{{#if withCoupons}}{{#if channel}} Saytda bosilgan kupon botda beriladi, shuning uchun bitta kanal tanlanganda qadamlar orasidagi foiz ko'rsatilmaydi.{{/if}}{{#if refused}} Statistikani rad etganlarning {{refused}} ta kuponi bu yerga kirmagan, chunki ularning ko'rishlari ham sanalmaydi.{{/if}}{{/if}}</p>
+  </section>
+  {{> admin/stat-chart}}
+  {{#if withCoupons}}
+  <section class="box whole">
+    <h2>Kuponlar qaysi do'konda ishlatildi</h2>
+    {{#if shops}}{{> admin/bars rows=shops first="Do'kon" second="Ishlatilgan" share="Ulushi"}}{{else}}<p class="muted">Bu davrda berilgan kuponlar hali ishlatilmagan.</p>{{/if}}
+  </section>
+  {{/if}}
+</div>
+{{#if rows.length}}{{#unless one}}
+<h2 class="apart">Aksiyalar</h2>
+<table class="table counts promotions">
+    <thead><tr>{{> admin/column column=columns.name}}{{> admin/column column=columns.seen}}{{> admin/column column=columns.opened}}{{#if withCoupons}}{{> admin/column column=columns.issued}}{{> admin/column column=columns.used}}{{> admin/column column=columns.rate}}{{/if}}</tr></thead>
+    <tbody>
+      {{#each rows}}
+      <tr>
+        <td class="name">{{#if url}}<a href="{{url}}">{{name}}</a>{{else}}<b>{{name}}</b>{{/if}}<small>{{owner}}</small></td>
+        <td data-name="Ko'rilgan">{{seen}}</td>
+        <td data-name="Ochilgan">{{opened}}</td>
+        {{#if ../withCoupons}}<td data-name="Berilgan">{{issued}}</td><td data-name="Ishlatilgan">{{used}}</td><td class="rate" data-name="Darajasi">{{rate}}</td>{{/if}}
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+{{/unless}}{{/if}}
+{{else}}{{> admin/analytics-nothing}}{{/if}}
+</div>
+{{> admin/analytics-end}}

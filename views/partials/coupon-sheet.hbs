@@ -1,0 +1,8 @@
+{{!-- "Get the coupon" in an ordinary browser (public/js/claim.js). Without the script the button leads to the page of the coupons. --}}
+<dialog class="sheet" id="coupon-sheet" data-bot="{{mallTelegram}}" aria-labelledby="coupon-sheet-title">
+  <h2 id="coupon-sheet-title">{{t.coupons.inTelegram}}</h2>
+  <p>{{t.coupons.inTelegramText}}</p>
+  <a class="button button-main" href="{{mallTelegram}}" rel="noopener">{{> icon id="telegram"}}{{t.coupons.take}}</a>
+  <p class="muted">{{t.coupons.privacy}}</p>
+  <form method="dialog"><button class="sheet-close" aria-label="{{t.coupons.close}}">{{> icon id="close"}}</button></form>
+</dialog>

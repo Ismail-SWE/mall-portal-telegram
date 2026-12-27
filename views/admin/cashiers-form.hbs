@@ -1,0 +1,33 @@
+{{> admin/form-start}}
+<div class="edit">
+<form class="panel" method="post" action="{{action}}">
+  <input type="hidden" name="csrf" value="{{csrf}}">
+  <section class="part">
+    <h2>Asosiy ma'lumot</h2>
+    <div class="pair">
+      {{> admin/field name="name" label="Ismi" value=values.name error=errors.name max=60 required=true}}
+      <p class="field{{#if errors.storeId}} wrong{{/if}}">
+        <label for="storeId">Do'koni</label>
+        <select id="storeId" name="storeId" required aria-describedby="storeId-note"{{#if errors.storeId}} aria-invalid="true"{{/if}}>
+          <option value="">Tanlang</option>
+          {{#each stores}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{name}}</option>{{/each}}
+        </select>
+        <span class="note" id="storeId-note">{{#if errors.storeId}}{{errors.storeId}}{{else}}Faqat shu do'kon kuponlarini qabul qiladi{{/if}}</span>
+      </p>
+      {{#if id}}<p class="field"><label for="login">Login</label><input id="login" value="{{values.login}}" disabled></p>
+      {{else}}{{> admin/field name="login" label="Login" value=values.login error=errors.login max=31 required=true hint="Masalan gucci-malika. Keyin o'zgarmaydi"}}{{/if}}
+    </div>
+    {{#unless id}}<p class="muted">Parolni tizim yaratadi va saqlagandan keyin bir marta ko'rsatadi.</p>{{/unless}}
+  </section>
+  <div class="save"><button class="button">Saqlash</button><a class="button quiet" href="{{listUrl}}">Bekor qilish</a></div>
+</form>
+{{#if id}}
+<aside class="state-panel">
+  <h2>Kirish huquqi</h2>
+  <p><span class="status{{#unless isActive}} off{{/unless}}">{{#if isActive}}Ishlayapti{{else}}To'xtatilgan{{/if}}</span></p>
+  <form method="post" action="{{action}}/{{#if isActive}}stop{{else}}resume{{/if}}"><input type="hidden" name="csrf" value="{{csrf}}"><button class="button quiet">{{#if isActive}}To'xtatish{{else}}Yana ruxsat berish{{/if}}</button></form>
+  <form method="post" action="{{action}}/password"><input type="hidden" name="csrf" value="{{csrf}}"><button class="button quiet">Yangi parol berish</button></form>
+  <p class="muted">Yangi parol berilsa yoki kassir to'xtatilsa, uning ochiq kirishi darhol yopiladi.</p>
+</aside>
+{{/if}}
+</div>

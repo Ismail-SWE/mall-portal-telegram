@@ -27,7 +27,7 @@
         {{#if change}}<p class="journey-change">{{change}}</p>{{/if}}
         {{!-- The number itself marks the store as visited, or takes that back: for a visit out of turn. --}}
         <a class="journey-number" href="{{markUrl}}" data-step aria-label="{{markText}}">{{#if visited}}{{> icon id="check"}}{{else}}{{number}}{{/if}}</a>
-        <p><a href="{{url}}">{{name}}</a><small>{{place}}</small></p>
+        <p><a href="{{url}}">{{name}}</a>{{#if coupon}} <a class="coupon-word" href="{{url}}#promotions">{{@root.t.coupons.mark}}</a>{{/if}}<small>{{place}}</small></p>
         {{#if visited}}<a class="journey-mark" href="{{markUrl}}" data-step aria-hidden="true" tabindex="-1">{{@root.t.journey.undo}}</a>{{/if}}
         {{#if removeUrl}}<a class="journey-remove" href="{{removeUrl}}" data-step aria-label="{{removeText}}">{{> icon id="close"}}</a>{{/if}}
       </li>

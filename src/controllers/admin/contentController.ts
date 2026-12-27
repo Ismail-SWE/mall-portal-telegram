@@ -1,12 +1,14 @@
 import type { RequestHandler } from "express";
+import { couponsMode } from "../../config/env.js";
 import { HttpError } from "../../lib/httpError.js";
 import { PICTURES } from "../../lib/pictures.js";
 import { addDays, tashkentDay } from "../../lib/tashkentTime.js";
 import { fresh } from "../../lib/version.js";
 import { actor } from "../../middleware/adminSession.js";
 import * as content from "../../services/contentService.js";
+import { listCampaigns } from "../../services/couponAdmin.js";
 import { findMall } from "../../services/mallService.js";
-import { categoryForm, floorForm, promotionForm, readForm, settingsForm, storeForm } from "../../validators/adminForms.js";
+import { categoryForm, floorForm, MOST_COUPONS, promotionForm, readForm, settingsForm, storeForm } from "../../validators/adminForms.js";
 import { promotionList, storeList } from "../../validators/adminLists.js";
 import { promotionDates } from "../present.js";
 import { crud, notice, problems, submit, type Values } from "./crud.js";
@@ -15,7 +17,11 @@ import { address, column, matcher, options, sorted } from "./lists.js";
 type Item<T extends (...args: any) => Promise<any[]>> = Awaited<ReturnType<T>>[number];
 type Store = Item<typeof content.readStores>;
 type Category = Item<typeof content.readCategories>;
-type Promotion = Item<typeof content.readPromotions>;
+type Campaign = Item<typeof listCampaigns>;
+type Promotion = Item<typeof content.readPromotions> & { campaign?: Campaign };
+
+// While coupons are switched off, nothing asks for them.
+const readCampaigns = async (): Promise<Campaign[]> => (couponsMode() === "off" ? [] : listCampaigns());
 
 const byId = async <T extends { _id: unknown }>(list: Promise<T[]>, id: string) => (await list).find((item) => String(item._id) === id);
 
@@ -152,7 +158,7 @@ export const categoriesAdmin = crud<Category>({
 });
 
 // endsAt is the first moment after the promotion.
-const lastDay = (promotion: Promotion) => tashkentDay(new Date(promotion.endsAt.getTime() - 1));
+const lastDay = (promotion: { endsAt: Date }) => tashkentDay(new Date(promotion.endsAt.getTime() - 1));
 
 const STATES = { now: "Hozir ko'rinadi", soon: "Boshlanmagan", over: "Tugagan", hidden: "Yashirilgan" };
 
@@ -169,7 +175,7 @@ export const promotionsAdmin = crud<Promotion>({
   one: "Aksiya",
   list: async (query) => {
     const params = promotionList.parse(query);
-    const [promotions, stores] = await Promise.all([content.readPromotions(), content.readStores()]);
+    const [promotions, stores, campaigns] = await Promise.all([content.readPromotions(), content.readStores(), readCampaigns()]);
     const matches = matcher(params.q);
     const rows = promotions
       .map((promotion) => {
@@ -184,6 +190,7 @@ export const promotionsAdmin = crud<Promotion>({
           name: promotion.title.uz,
           picture: promotion.imageUrl && fresh(promotion.imageUrl),
           owner: promotion.type === "store" ? (store?.name.uz ?? "Do'kon topilmadi") : "Savdo markazi",
+          coupons: campaigns.some(({ promotionId }) => promotionId.equals(promotion._id)),
           discount: promotion.discountPercent && `−${promotion.discountPercent}%`,
           dates: promotionDates(promotion.startsAt, promotion.endsAt, "uz"),
           status: storeHidden ? "Do'koni yashirilgan" : STATES[state],
@@ -208,7 +215,10 @@ export const promotionsAdmin = crud<Promotion>({
       },
     };
   },
-  find: (id) => byId(content.readPromotions(), id),
+  find: async (id) => {
+    const promotion = await byId(content.readPromotions(), id);
+    return promotion && { ...promotion, campaign: (await readCampaigns()).find(({ promotionId }) => promotionId.equals(promotion._id)) };
+  },
   name: (promotion) => promotion.title.uz,
   isActive: (promotion) => promotion.isActive,
   values: (promotion) => ({
@@ -221,6 +231,11 @@ export const promotionsAdmin = crud<Promotion>({
     discountPercent: promotion?.discountPercent,
     firstDay: tashkentDay(promotion?.startsAt ?? new Date()),
     lastDay: promotion ? lastDay(promotion) : addDays(tashkentDay(new Date()), 13),
+    couponOn: promotion?.campaign && "1",
+    couponLimit: promotion?.campaign?.limit ?? 500,
+    couponLastDay: promotion?.campaign ? lastDay({ endsAt: promotion.campaign.useUntil }) : undefined,
+    couponRules_uz: promotion?.campaign?.rules?.uz,
+    couponRules_ru: promotion?.campaign?.rules?.ru,
   }),
   choices: async (values, record) => ({
     stores: (await content.readStores()).map((store) => ({
@@ -229,6 +244,7 @@ export const promotionsAdmin = crud<Promotion>({
       selected: String(store._id) === values.storeId,
     })),
     ...pictures(values.imageUrl, record?.imageUrl),
+    coupons: couponsMode() !== "off" && { campaign: record?.campaign, over: record?.campaign?.status === "cancelled", most: MOST_COUPONS },
   }),
   save: async (who, id, body, record) => content.savePromotion(who, id, readForm(promotionForm(record?.imageUrl), body)),
   setActive: content.setPromotionActive,

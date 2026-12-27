@@ -69,7 +69,8 @@ export async function findSession(token: string, secret: string) {
     return null;
   }
   const session = sessionSchema.safeParse(content).data;
-  if (!session) return null;
+  // A cashier's login is signed with the same secret but made for another door (cashierService.ts).
+  if (!session || (content as jwt.JwtPayload).aud !== undefined) return null;
   await requireDb();
   const admin = await Admin.findOne({ _id: session.sub, isActive: true, sessionVersion: session.sv }).select("name").lean();
   return admin && { admin, id: session.jti };

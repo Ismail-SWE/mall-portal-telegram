@@ -11,7 +11,7 @@ import { findSession, SESSION_HOURS } from "../services/adminService.js";
 const COOKIE = "mm_admin";
 
 // http://localhost on our own computer. Never on Vercel, whatever the request says about itself.
-const isLocal = (req: Request) => !process.env.VERCEL && ["localhost", "127.0.0.1"].includes(req.hostname);
+export const isLocal = (req: Request) => !process.env.VERCEL && ["localhost", "127.0.0.1"].includes(req.hostname);
 
 // The browser sends the cookie only to /admin, only from our own pages, and shows it to no script.
 const cookieOptions = (req: Request): CookieOptions => ({ httpOnly: true, secure: !isLocal(req), sameSite: "strict", path: "/admin" });
@@ -24,7 +24,8 @@ export function clearSessionCookie(req: Request, res: Response): void {
   res.clearCookie(COOKIE, cookieOptions(req));
 }
 
-const securityHeaders = helmet({
+// The cashier panel uses the same ones.
+export const securityHeaders = helmet({
   contentSecurityPolicy: {
     useDefaults: false,
     // Only our own files, and no scripts written inside the page: injected text cannot run.
@@ -72,8 +73,7 @@ export const readSession: RequestHandler = async (req, res, next) => {
   const session = token ? await findSession(token, secrets.jwt) : null;
   if (session) {
     res.locals.admin = session.admin;
-    // Hidden in every form of this login. Another site cannot read it, and it is useless for another login.
-    res.locals.csrf = createHmac("sha256", secrets.csrf).update(session.id).digest("base64url");
+    res.locals.csrf = formToken(session.id);
   }
   next();
 };
@@ -83,6 +83,9 @@ export const requireAdmin: RequestHandler = (req, res, next) => {
   if (req.method === "GET" || req.method === "HEAD") return res.redirect(302, "/admin/login");
   next(new HttpError(401, "Not logged in"));
 };
+
+// Hidden in every form of one login. Another site cannot read it, and it is useless for another login.
+export const formToken = (sessionId: string) => createHmac("sha256", adminSecrets()!.csrf).update(sessionId).digest("base64url");
 
 // After requireAdmin and after the form was read.
 export const checkCsrf: RequestHandler = (req, res, next) => {

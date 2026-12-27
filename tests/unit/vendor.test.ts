@@ -23,6 +23,7 @@ it.each(["index.js", "decode.js"])("the qr file %s on the site is the installed 
 
 it("has no old copies, and the pages load the current ones", () => {
   expect(readdirSync("public/vendor").sort()).toEqual([...copies.map((copy) => copy.name), qr].sort());
+  expect(readFileSync("public/js/cashier.js", "utf8")).toContain(`/vendor/${qr}/decode.js`);
   expect(readFileSync("views/partials/motion.hbs", "utf8")).toContain(`/vendor/${copies[0]!.name}`);
   expect(readFileSync("views/map.hbs", "utf8")).toContain(`/vendor/${copies[1]!.name}`);
 });

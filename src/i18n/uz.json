@@ -334,11 +334,27 @@
       "menu": "Menyu",
       "stores": "Do'kon topish",
       "promotions": "Aksiyalar",
+      "coupons": "Kuponlarim",
       "map": "Qavatlar xaritasi",
       "visit": "Manzil va ish vaqti",
       "language": "Til / Язык",
       "help": "Qo'llanma",
       "delete": "Ma'lumotimni o'chirish"
+    },
+    "coupons": {
+      "button": "Kuponlarim",
+      "ready": "Kuponingiz tayyor",
+      "have": "Bu kupon sizda bor",
+      "show": "To'lovdan oldin QR kodni ochib, kassirga ko'rsating. Kupon bir marta ishlaydi.",
+      "open": "QR kodni ochish",
+      "list": "Faol kuponlaringiz: {n}",
+      "openAll": "Kuponlarimni ochish",
+      "empty": "Hozir faol kuponingiz yo'q. «Aksiyalar» bo'limida kuponli takliflarni ko'ring.",
+      "get": "Kupon: {name}",
+      "help": "Kupon olsangiz, unda ismingiz va raqamingiz yozilmaydi. Har kishiga bitta berish uchun raqamingizdan yasalgan yashirin belgi aksiya tugaganidan keyin yana 30 kun turadi. /delete faol kuponlarni bekor qiladi.",
+      "deleteAsk": "Faol kuponlaringiz: {n}. Ma'lumotingizni o'chirsangiz, ular bekor bo'ladi va shu aksiyalardan qayta kupon olib bo'lmaydi.\n\nO'chirilsinmi?",
+      "deleteYes": "Ha, o'chirilsin",
+      "deleted": "Kuponlaringiz bilan bog'lanish ham uzildi, faollari bekor qilindi. Har kishiga bitta kupon berish uchun yashirin belgi aksiya tugaganidan keyin 30 kungacha qoladi, undan begona odam raqamingizni bila olmaydi."
     }
   },
   "errors": {
@@ -439,5 +455,136 @@
         ]
       }
     ]
+  },
+  "cashier": {
+    "title": "Kassir",
+    "loginTitle": "Kassir kirishi",
+    "login": "Login",
+    "password": "Parol",
+    "enter": "Kirish",
+    "help": "Login va parolni savdo markazi administratori beradi.",
+    "failed": "Login yoki parol noto'g'ri.",
+    "logout": "Chiqish",
+    "who": "Kassir: {name}",
+    "check": "Tekshirish",
+    "history": "Tarix",
+    "aim": "Kamerani mijozning kuponiga tuting",
+    "camera": "Kamerani yoqish",
+    "cameraWhy": "Kamera faqat QR kodni o'qiydi, hech narsa yozib olinmaydi.",
+    "noCamera": "Kamera ochilmadi. Brauzer sozlamasida ruxsat bering yoki kodni yozing.",
+    "foreign": "Bu kupon QR kodi emas.",
+    "type": "Yoki kodni yozing",
+    "typeHint": "8 ta belgi va ostidagi 4 ta raqam",
+    "placeholder": "7K4Q 9XHD 4821",
+    "wrong": "Kod to'liq emas: 8 ta belgi va 4 ta raqam kerak.",
+    "valid": "Kupon haqiqiy, hali ishlatilmagan",
+    "until": "{date} oxirigacha",
+    "warning": "Tasdiqlagach, kupon qayta ishlamaydi",
+    "confirm": "Chegirmani tasdiqlash",
+    "cancel": "Bekor qilish",
+    "done": "Tasdiqlandi",
+    "give": "Kassada {discount} chegirma bering",
+    "giveOffer": "Aksiya shartini bajaring: {title}",
+    "next": "Keyingi kupon",
+    "undo": "Adashdim, qaytarish",
+    "undoTitle": "Tasdiq qaytarilsinmi?",
+    "undoText": "Kupon yana faol bo'ladi va mijoz uni ishlata oladi. Chegirma berilgan bo'lsa, qaytarmang.",
+    "undoYes": "Ha, qaytarilsin",
+    "undoNo": "Yo'q",
+    "undone": "Qaytarildi: kupon yana faol.",
+    "undoLate": "Qaytarib bo'lmadi: 10 daqiqa o'tgan yoki kupon bir marta qaytarilgan. Administratorga murojaat qiling.",
+    "refused": {
+      "unknown": [
+        "Bunday kupon yo'q",
+        "Kodni qaytadan skanerlang yoki tekshirib yozing."
+      ],
+      "old": [
+        "Kod eskirgan",
+        "Raqamlar har 30 soniyada almashadi. Mijozdan kuponni Telegram'da ochishni so'rang: skrinshot ishlamaydi."
+      ],
+      "store": [
+        "Boshqa do'kon kuponi",
+        "Bu kupon sizning do'koningizda ishlamaydi."
+      ],
+      "expired": [
+        "Muddati tugagan",
+        "Bu kuponning oxirgi kuni o'tib ketgan."
+      ],
+      "cancelled": [
+        "Kupon bekor qilingan",
+        "Chegirma bermang."
+      ],
+      "used": [
+        "Bu kupon ishlatib bo'lingan",
+        "{time} da ishlatilgan. Chegirma bermang: har bir kupon faqat bir marta ishlaydi."
+      ],
+      "undone": [
+        "Bu tasdiq qaytarilgan",
+        "Kuponni qaytadan skanerlang."
+      ]
+    },
+    "tooMany": [
+      "Noto'g'ri kodlar juda ko'p",
+      "15 daqiqadan keyin qayta urinib ko'ring."
+    ],
+    "offline": "Internet yo'q. Kupon hali tasdiqlanmagan bo'lishi mumkin: aloqa tiklangach yana bosing, ikki marta hisoblanmaydi.",
+    "today": "Bugun",
+    "yesterday": "Kecha",
+    "empty": "Hali kupon tasdiqlanmagan.",
+    "errors": {
+      "401": "Kirish muddati tugagan. Qaytadan kiring.",
+      "403": "Sahifa eskirgan. Uni yangilab, qayta urinib ko'ring.",
+      "404": "Bunday sahifa yo'q.",
+      "429": "Urinishlar juda ko'p. 15 daqiqadan keyin qayta urinib ko'ring.",
+      "503": "Xizmat vaqtincha ishlamayapti. Birozdan keyin qayta urinib ko'ring.",
+      "other": "Xatolik yuz berdi. Qayta urinib ko'ring."
+    },
+    "back": "Kuponni tekshirishga qaytish"
+  },
+  "coupons": {
+    "title": "Kuponlarim",
+    "mark": "Kupon",
+    "get": "Kupon olish",
+    "take": "Telegram'da olish",
+    "open": "Telegram'da ochish",
+    "close": "Yopish",
+    "inTelegram": "Kupon Telegram'da saqlanadi",
+    "inTelegramText": "Ro'yxatdan o'tish shart emas. Botda «Boshlash» (Start) tugmasini bossangiz, kupon shu zahoti keladi va uni istalgan payt qayta ochasiz.",
+    "privacy": "Har kishiga bitta. Ismingiz va telefoningiz so'ralmaydi.",
+    "active": "Faol",
+    "history": "Tarix",
+    "journey": "Yo'lga qo'shish",
+    "all": "Barcha kuponlarim",
+    "empty": "Hali kupon yo'q",
+    "emptyText": "«Kupon» belgisi bor aksiyani tanlang va «Kupon olish» tugmasini bosing.",
+    "states": {
+      "active": "Faol",
+      "used": "Ishlatilgan",
+      "expired": "Muddati tugagan",
+      "cancelled": "Bekor qilingan"
+    },
+    "used": "{time} da ishlatilgan",
+    "expired": "Oxirgi kuni {date} edi",
+    "cancelled": "Bu kupon bekor qilingan",
+    "until": "{date} oxirigacha",
+    "hint": "To'lovdan oldin kassirga ko'rsating. Kod har 30 soniyada yangilanadi, skrinshot ishlamaydi.",
+    "qr": "Kassir uchun QR kod",
+    "old": "Xavfsizlik uchun kuponlar 3 soatdan keyin yopiladi. Ularni botdan qaytadan oching.",
+    "reopen": "Botni ochish",
+    "failed": "Kuponlar ochilmadi. Internetni tekshirib, qayta urinib ko'ring.",
+    "again": "Qayta urinish",
+    "none": "Bu aksiyada hozir kupon berilmayapti.",
+    "over": "Bu aksiyaning kuponlari tugadi.",
+    "deleted": "Siz bu aksiyaning kuponini olib, keyin ma'lumotingizni o'chirgansiz. Har kishiga bitta kupon beriladi.",
+    "help": {
+      "title": "Kuponlar",
+      "steps": [
+        "«Kupon» belgisi bor aksiyada «Kupon olish» tugmasini bosing. Har kishiga bitta kupon beriladi.",
+        "To'lovdan oldin kuponni Telegram'da ochib, QR kodni kassirga ko'rsating. Kod har 30 soniyada yangilanadi, shuning uchun skrinshot ishlamaydi.",
+        "Kupon bir marta ishlaydi. Holatini «Aksiyalar» bo'limidagi «Kuponlarim»da ko'rasiz.",
+        "Kuponda ismingiz va Telegram raqamingiz yozilmaydi. Har kishiga bitta berish uchun raqamingizdan yasalgan yashirin belgini aksiya tugaganidan keyin yana 30 kun saqlaymiz.",
+        "Botdagi /delete faol kuponlarni bekor qiladi va kuponlar bilan bog'lanishingizni uzadi. Belgi muddatigacha qoladi, shu sababli o'sha aksiyadan yana kupon olib bo'lmaydi."
+      ]
+    }
   }
 }

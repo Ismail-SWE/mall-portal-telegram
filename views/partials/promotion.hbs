@@ -2,6 +2,7 @@
   <div class="picture">
     {{#if imageUrl}}<picture>{{#if largeImageUrl}}<source media="(min-width: 60rem)" srcset="{{largeImageUrl}}">{{/if}}<img src="{{imageUrl}}" alt="" width="640" height="480" loading="lazy"></picture>{{/if}}
     {{#if discount}}<p class="badge">{{discount}}</p>{{/if}}
+    {{#if coupon}}<p class="coupon-mark">{{> icon id="promotions"}}{{@root.t.coupons.mark}}</p>{{/if}}
   </div>
   <div class="promotion-text">
     {{!-- One link covers the whole card in CSS: to the store, or from the home page to all promotions when it is for the whole mall. --}}
@@ -10,5 +11,6 @@
     <p>{{terms}}</p>
     <p class="time-left">{{> icon id="clock"}}{{timeLeft}}</p>
     <p class="dates muted">{{@root.t.promotions.dates}} {{dates}}</p>
+    {{#if coupon}}{{#unless @root.section.home}}<p><a class="button button-main claim" href="/{{@root.lang}}/coupons?promotion={{id}}" rel="nofollow" data-claim="{{id}}">{{@root.t.coupons.get}}</a></p>{{/unless}}{{/if}}
   </div>
 </article>

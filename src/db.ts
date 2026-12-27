@@ -45,6 +45,8 @@ const OUTAGE_ERRORS = [
   "MongoNetworkTimeoutError",
   "MongoServerSelectionError",
   "MongooseServerSelectionError",
+  // A transaction of the coupons that did not finish in its time.
+  "MongoOperationTimeoutError",
 ];
 
 export function isDbOutage(error: unknown): boolean {

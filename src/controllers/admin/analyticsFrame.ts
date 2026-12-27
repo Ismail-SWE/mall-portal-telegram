@@ -5,6 +5,7 @@ import { readCookie } from "../../lib/readCookie.js";
 import { addDays, daysBetween, startOfDay, tashkentDay } from "../../lib/tashkentTime.js";
 import { NO_STATS } from "../../middleware/stats.js";
 import { MAX_DAYS, type readSteps, readStats, type Step } from "../../services/statsReport.js";
+import type { readCouponSteps } from "../../services/couponReport.js";
 import { statsView } from "../../validators/adminLists.js";
 import { address } from "./lists.js";
 
@@ -13,7 +14,7 @@ import { address } from "./lists.js";
 export type Stats = Awaited<ReturnType<typeof readStats>>;
 
 const HOME = "/admin/analytics";
-const TABS = [[HOME, "Umumiy"], [`${HOME}/audience`, "Auditoriya"], [`${HOME}/stores`, "Do'konlar va qidiruv"], [`${HOME}/map`, "Xarita"], [`${HOME}/journeys`, "Journey"]] as const;
+const TABS = [[HOME, "Umumiy"], [`${HOME}/audience`, "Auditoriya"], [`${HOME}/stores`, "Do'konlar va qidiruv"], [`${HOME}/map`, "Xarita"], [`${HOME}/journeys`, "Journey"], [`${HOME}/promotions`, "Aksiyalar"]] as const;
 const MONTHS = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
 const SHORT = ["yan", "fev", "mar", "apr", "may", "iyn", "iyl", "avg", "sen", "okt", "noy", "dek"];
 const PERIODS = [["today", "Bugun"], ["7", "7 kun"], ["30", "30 kun"], ["dates", "Sana"]] as const;
@@ -49,7 +50,7 @@ function daysOf({ period, from, to }: View, today: string, asked: boolean): { fr
 
 // "path" is the address of this page. "tab" is the tab it belongs to, when the page is deeper than the tab.
 // "kept": what this page itself was asked for; it stays when another time or channel is chosen.
-export async function analyticsPage(req: Request, path: string, { tab = path, store, together, kept = {} }: { tab?: string; store?: string; together?: "pairs" | "sets"; kept?: Record<string, string> } = {}) {
+export async function analyticsPage(req: Request, path: string, { tab = path, store, together, kept = {} }: { tab?: string; store?: string; together?: "pairs" | "sets"; kept?: Record<string, string | undefined> } = {}) {
   const now = new Date();
   const today = tashkentDay(now);
   const view = statsView.parse(req.query);
@@ -65,6 +66,7 @@ export async function analyticsPage(req: Request, path: string, { tab = path, st
     chosen,
     link,
     today,
+    from,
     to,
     period,
     page: {
@@ -88,23 +90,24 @@ export async function analyticsPage(req: Request, path: string, { tab = path, st
 }
 
 type Count = { count: number | null; coming?: boolean };
-type Drawing = { title: string; first: string; now: Count[]; before: Count[] | null; beforeName?: string; names: string[]; beforeNames?: string[]; labels: string[]; note?: string; wide: number; narrow: number };
+type Drawing = { title: string; first: string; second?: string; now: Count[]; before: Count[] | null; beforeName?: string; names: string[]; beforeNames?: string[]; labels: string[]; note?: string; wide: number; narrow: number };
 
 const said = ({ count, coming }: Count) => (count !== null ? number.format(count) : coming ? "hali kelmagan" : "hisoblanmagan");
 
 // "names" stand in the table and beside the mouse, the short "labels" under the drawing. "note": the last point is not finished.
-function drawn({ title, first, now, before, beforeName, names, beforeNames, labels, note, wide, narrow }: Drawing) {
+function drawn({ title, first, second, now, before, beforeName, names, beforeNames, labels, note, wide, narrow }: Drawing) {
   const drawing = { now, before, labels, unfinished: Boolean(note) };
   return {
     title,
     first,
+    second,
     before: before ? beforeName : undefined,
     note,
     // A drawing that only shrinks has letters too small to read on a phone.
     shapes: [lineChart({ ...drawing, width: 1000, height: 270, names: wide }), lineChart({ ...drawing, width: 340, height: 220, names: narrow })].map((shape, index) => ({
       ...shape,
       size: index === 0 ? "wide" : "narrow",
-      strips: shape.strips.map((strip, at) => ({ ...strip, title: `${names[at]}: ${said(now[at]!)}${before ? `\n${beforeNames![at]}: ${said(before[at]!)}` : ""}` })),
+      strips: shape.strips.map((strip, at) => ({ ...strip, title: `${names[at]}${second ? `, ${second.toLowerCase()}` : ""}: ${said(now[at]!)}${before ? `\n${beforeNames![at]}: ${said(before[at]!)}` : ""}` })),
     })),
     rows: now.flatMap(({ count, coming }, index) => (coming ? [] : [{ day: names[index], count: count ?? "–", before: before?.[index]?.count ?? "–" }])).reverse(),
   };
@@ -164,6 +167,41 @@ export function stepsOf({ points, before, unfinished, since }: Awaited<ReturnTyp
     now: "hour" in from ? dayText(from.start) : undefined,
     range: "end" in last ? rangeText(from.start, last.end) : rangeText(from.start, from.start),
   };
+}
+
+// Two lines in one drawing: given and used coupons.
+export function couponSteps({ issued, used, unfinished }: Awaited<ReturnType<typeof readCouponSteps>>, step: Exclude<Step, "hour">) {
+  const { title, first, note } = STEPS[step];
+  const names = issued.map(({ start, end }) => (step === "month" ? `${MONTHS[split(start)[1] - 1]}, ${split(start)[0]}` : step === "week" ? rangeText(start, end) : dayText(start)));
+  return {
+    ...drawn({
+      title: `Berilgan va ishlatilgan kuponlar, ${title}`,
+      first,
+      second: "Berilgan",
+      now: issued,
+      before: used,
+      beforeName: "Ishlatilgan",
+      names,
+      beforeNames: names.map(() => "Ishlatilgan"),
+      labels: issued.map(({ start }) => (step === "month" ? SHORT[split(start)[1] - 1]! : shortText(start))),
+      note: unfinished ? note : undefined,
+      wide: 12,
+      narrow: 6,
+    }),
+    now: "Berilgan",
+    // Other days than in the figures: the drawing goes back from the last chosen day.
+    range: rangeText(issued[0]!.start, issued.at(-1)!.end),
+    pair: true,
+  };
+}
+
+// 28,3%: a rate that is compared between promotions needs the digit after the comma.
+const tenth = new Intl.NumberFormat("ru", { maximumFractionDigits: 1 });
+export function rate(part: number, whole: number): string {
+  if (!whole) return "–";
+  const share = (part / whole) * 100;
+  if (part > 0 && share < 0.1) return "<0,1%";
+  return part < whole && share > 99.9 ? ">99,9%" : `${tenth.format(share)}%`;
 }
 
 // 4 of 1000 is not nothing, and 996 of 1000 is not all.

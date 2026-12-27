@@ -1,0 +1,10 @@
+<section class="done" role="status">
+  {{> icon id="check"}}
+  <h1>{{t.cashier.done}}</h1>
+  <p class="done-give">{{give}}</p>
+  <p>{{at}}, {{code}}</p>
+  <a class="button" href="/cashier">{{t.cashier.next}}</a>
+  {{#if id}}<button class="done-undo" type="button" popovertarget="undo-{{id}}">{{t.cashier.undo}}</button>{{/if}}
+</section>
+<p class="verdict no" role="alert" data-problem hidden>{{> icon id="close"}} <span></span></p>
+{{#if id}}{{> undo}}{{/if}}

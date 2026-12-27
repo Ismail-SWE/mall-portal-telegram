@@ -1,23 +1,14 @@
 // Shopping Journey, quicker: the next step comes into the page without loading it again, and a journey that was closed by accident
 // can be continued. Without this file every step is an ordinary link and the choice an ordinary form.
+import { KEY, saved } from "./journey-saved.js";
 import "./live.js";
 import { say, showScanButtons } from "./scan-button.js";
 
-const KEY = "journey";
+export { saved };
+
 // The one on the screen, while an older one with visits is still offered.
 const NEWER = "journey:newer";
-// A journey of yesterday is of no use.
-const HALF_DAY = 12 * 60 * 60 * 1000;
 
-// Only on this phone, never sent anywhere. The storage can be closed (private windows): then there is simply nothing to continue.
-export function saved(now = Date.now(), key = KEY) {
-  try {
-    const { query, at } = JSON.parse(localStorage.getItem(key));
-    return typeof query === "string" && now - at < HALF_DAY ? query : null;
-  } catch {
-    return null;
-  }
-}
 function save(address, key = KEY) {
   // Where the visitor stood is not kept: only the stores and the visits are.
   const kept = new URLSearchParams(address ?? "");
@@ -27,7 +18,7 @@ function save(address, key = KEY) {
     if (textOf(kept)) localStorage.setItem(key, JSON.stringify({ query: `?${textOf(kept)}`, at: Date.now() }));
     else localStorage.removeItem(key);
   } catch {
-    // See above.
+    // See journey-saved.js.
   }
 }
 

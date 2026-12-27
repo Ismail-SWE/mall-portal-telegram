@@ -86,6 +86,17 @@ export const limitChoices: RequestHandler = async (req, res, next) => {
   next();
 };
 
+// The coupons. An address may be the Wi-Fi of the whole mall, so the narrow limit is for the person whom Telegram has named.
+// In memory: the numbers of the people are written nowhere. A person can have only one coupon of a campaign anyway.
+const couponAddresses = new RateLimiterMemory({ points: 900, duration: 60, keyPrefix: "coupon-ip" });
+const couponPeople = new RateLimiterMemory({ points: 40, duration: 60, keyPrefix: "coupon" });
+
+export const limitCoupons: RequestHandler = async (req, res, next) => {
+  await couponAddresses.consume(addressKey(req.ip ?? "unknown")).catch((error: unknown) => refuse(res, error));
+  next();
+};
+export const limitPerson = async (res: Response, telegramId: number) => void (await couponPeople.consume(telegramId).catch((error: unknown) => refuse(res, error)));
+
 // Guessing the password: 20 tries in 15 minutes from one address, 5 for one email. Always counted in the database:
 // a refusal kept in memory would not know that the right password on another copy of the server cleared the counter.
 const LOGIN_ADDRESS = { points: 20, duration: 15 * 60, keyPrefix: "login-ip" };
@@ -110,6 +121,42 @@ export async function countLogin(req: Request, res: Response, email: string): Pr
 export async function forgetFailedLogins(email: string): Promise<void> {
   await (await sharedLimiter(LOGIN_EMAIL)).delete(emailKey(email));
 }
+
+// The tills. They stand on the Wi-Fi of the mall, one address together with the visitors, so a cashier who has logged in is counted by
+// the own number: neither a crowd on the site nor somebody who opens the login page without end can close the tills.
+const tills = new RateLimiterMemory({ points: 300, duration: 60, keyPrefix: "till" });
+
+export const limitTills: RequestHandler = async (req, res, next) => {
+  const cashier = res.locals.cashier as { _id: unknown } | undefined;
+  await tills.consume(cashier ? String(cashier._id) : addressKey(req.ip ?? "unknown")).catch((error: unknown) => refuse(res, error));
+  next();
+};
+
+// Only wrong logins are counted, and only for the address. No limit for one login: the passwords are 12 random characters made by us and
+// cannot be guessed, but anybody could lock a cashier out by typing wrong ones. This limit keeps the server from checking them without end.
+const TILL_ADDRESS = { points: 300, duration: 15 * 60, keyPrefix: "till-ip" };
+
+export async function countTillLogin(req: Request, res: Response): Promise<void> {
+  await requireDb();
+  await (await sharedLimiter(TILL_ADDRESS)).consume(addressKey(req.ip ?? "unknown")).catch((error: unknown) => refuse(res, error));
+}
+export const giveBackTillLogin = async (req: Request) => void (await (await sharedLimiter(TILL_ADDRESS)).reward(addressKey(req.ip ?? "unknown")));
+
+// Codes that do not exist or are too old: 30 in 15 minutes for one cashier, so nobody can try them out. Counted before the check and
+// given back after a right one. Returns false when there were too many.
+const WRONG_CODES = { points: 30, duration: 15 * 60, keyPrefix: "till-code" };
+
+export async function mayTryCode(cashierId: string): Promise<boolean> {
+  try {
+    await (await sharedLimiter(WRONG_CODES)).consume(cashierId);
+    return true;
+  } catch (error) {
+    if (error instanceof RateLimiterRes) return false;
+    throw error;
+  }
+}
+
+export const giveBackTry = async (cashierId: string) => void (await (await sharedLimiter(WRONG_CODES)).reward(cashierId));
 
 function refuse(res: Response, error: unknown): never {
   if (!(error instanceof RateLimiterRes)) throw error;
